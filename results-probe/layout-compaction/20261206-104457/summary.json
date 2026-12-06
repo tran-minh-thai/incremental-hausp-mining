@@ -1,0 +1,96 @@
+{
+ "variants": {
+  "prefix": {
+   "maint_s": [
+    7.58,
+    3.72,
+    3.13
+   ],
+   "search_s": [
+    679.93,
+    324.64,
+    259.29
+   ],
+   "search_ratio_vs_rebuild": [
+    0.7047,
+    1.294,
+    1.0034
+   ],
+   "median_ratio": 1.0034
+  },
+  "prefix+both": {
+   "maint_s": [
+    16.46,
+    9.1,
+    8.5
+   ],
+   "search_s": [
+    457.87,
+    257.49,
+    251.19
+   ],
+   "search_ratio_vs_rebuild": [
+    0.4745,
+    1.0264,
+    0.972
+   ],
+   "median_ratio": 0.972
+  },
+  "prefix+flat": {
+   "maint_s": [
+    10.44,
+    4.61,
+    4.02
+   ],
+   "search_s": [
+    576.71,
+    262.26,
+    247.18
+   ],
+   "search_ratio_vs_rebuild": [
+    0.5977,
+    1.0454,
+    0.9565
+   ],
+   "median_ratio": 0.9565
+  },
+  "prefix+roots": {
+   "maint_s": [
+    14.78,
+    7.57,
+    7.19
+   ],
+   "search_s": [
+    549.54,
+    261.42,
+    247.77
+   ],
+   "search_ratio_vs_rebuild": [
+    0.5695,
+    1.042,
+    0.9588
+   ],
+   "median_ratio": 0.9588
+  },
+  "rebuild": {
+   "maint_s": [
+    24.12,
+    7.61,
+    7.57
+   ],
+   "search_s": [
+    964.91,
+    250.88,
+    258.42
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_ratio": 1.0
+  }
+ },
+ "batches_compared": 6,
+ "problems": []
+}

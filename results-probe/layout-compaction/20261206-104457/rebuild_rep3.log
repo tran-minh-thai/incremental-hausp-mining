@@ -1,0 +1,26 @@
+[launcher] run id              : 20261206-1225
+[launcher] provenance          : # run_id=20261206-1225 git=0dcf4e6 jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 3 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-104457/rebuild --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-104457/rebuild
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[rebuild+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[rebuild+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-104457/rebuild/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,0,995083,0,995083,10610,299300257,1001020625,101,16367581958,0,4975622552,3365235048,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,1,445171,370650,1069604,10716,458736180,1270502375,46,25336543792,41,5791639912,3907788912,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,2,466720,389241,1147083,10662,639465617,1204568667,53,36342112916,42,6315319408,4375130936,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,3,431695,352920,1225858,10492,884733445,1559911667,62,44440877416,0,6306607928,4842416624,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,4,492594,414328,1304124,10405,1213445048,1649274125,103,63922796334,65,7738583536,5370540904,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],3,5,462436,404279,1362281,10183,1613896982,1881271375,116,88377931125,1,8080061288,5891592344,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---

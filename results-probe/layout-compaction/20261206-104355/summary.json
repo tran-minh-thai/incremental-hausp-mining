@@ -1,0 +1,66 @@
+{
+ "variants": {
+  "prefix": {
+   "maint_s": [
+    0.21
+   ],
+   "search_s": [
+    4.29
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0877
+   ],
+   "median_ratio": 1.0877
+  },
+  "prefix+both": {
+   "maint_s": [
+    0.5
+   ],
+   "search_s": [
+    4.16
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0557
+   ],
+   "median_ratio": 1.0557
+  },
+  "prefix+flat": {
+   "maint_s": [
+    0.27
+   ],
+   "search_s": [
+    3.97
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0065
+   ],
+   "median_ratio": 1.0065
+  },
+  "prefix+roots": {
+   "maint_s": [
+    0.49
+   ],
+   "search_s": [
+    4.15
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0517
+   ],
+   "median_ratio": 1.0517
+  },
+  "rebuild": {
+   "maint_s": [
+    0.71
+   ],
+   "search_s": [
+    3.94
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0
+   ],
+   "median_ratio": 1.0
+  }
+ },
+ "batches_compared": 6,
+ "problems": []
+}

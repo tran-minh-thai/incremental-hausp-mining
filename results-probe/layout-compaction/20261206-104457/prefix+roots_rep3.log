@@ -1,0 +1,27 @@
+[launcher] run id              : 20261206-1216
+[launcher] provenance          : # run_id=20261206-1216 git=0dcf4e6 jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 3 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-104457/prefix+roots --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-104457/prefix+roots
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-104457/prefix+roots/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,0,995083,0,995083,10610,299300257,1080419167,83,16670247917,0,4529848320,3301195064,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,1,445171,370650,1069604,10716,458736180,1177573875,59,24429582084,0,5467553080,3932394568,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,2,466720,389241,1147083,10662,639465617,1461997875,0,32836614583,47,5779985480,4394455496,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,3,431695,352920,1225858,10492,884733445,1144333208,0,44659292375,0,5585637832,4847891360,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,4,492594,414328,1304124,10405,1213445048,1686068000,0,62916679458,0,6244594592,5384376040,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],3,5,462436,404279,1362281,10183,1613896982,1717804000,0,82925030834,0,6726553320,5895194768,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---
+PROBE layout compaction: roots

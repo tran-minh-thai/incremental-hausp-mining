@@ -1,0 +1,27 @@
+[launcher] run id              : 20261206-1115
+[launcher] provenance          : # run_id=20261206-1115 git=0dcf4e6 jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-104457/prefix+flat --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-104457/prefix+flat
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-104457/prefix+flat/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,0,995083,0,995083,10610,299300257,2432269000,152,60484997875,2,4673632664,3301738224,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,1,445171,370650,1069604,10716,458736180,2762989875,142,59146266667,0,5161912048,3562134456,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,2,466720,389241,1147083,10662,639465617,1594862250,110,75827538167,98,5894167480,3781451040,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,3,431695,352920,1225858,10492,884733445,1908341333,153,97560833417,0,5454978336,3995314840,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,4,492594,414328,1304124,10405,1213445048,1935511166,177,141601839709,159,6782429848,4271660200,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,5,462436,404279,1362281,10183,1613896982,2241971833,332,202570417209,0,6846962856,4522049000,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---
+PROBE layout compaction: flat
