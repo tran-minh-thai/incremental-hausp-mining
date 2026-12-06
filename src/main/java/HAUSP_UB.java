@@ -733,6 +733,9 @@ public class HAUSP_UB {
             }
         }
         if (appendInPlace) mergeRootRuns();
+        // PROBE (memory layout): re-allocate per-sequence arrays and/or root lists in internal-id order
+        if (appendInPlace && batchId > 0 && PROBE_COMPACT.contains("flat")) probeCompactFlat();
+        if (appendInPlace && batchId > 0 && PROBE_COMPACT.contains("roots")) compactRoots();
 
         if (anyDead && deadEntries > COMPACT_AT * liveEntries) compactRoots();
 
@@ -1737,6 +1740,23 @@ public class HAUSP_UB {
      * itemsets of its stored sequence. Stored positions are not touched: pre continues from the
      * stored u(S). Arrays grow by half their length when full.
      */
+    static final String PROBE_COMPACT = System.getProperty("hausp.probe.compact", "");
+    static { if (!PROBE_COMPACT.isEmpty()) System.err.println("PROBE layout compaction: " + PROBE_COMPACT); }
+
+    /** PROBE: copies the arrays of every stored sequence to exact length, in internal-id order. */
+    private void probeCompactFlat() {
+        for (int sid = 0; sid < flatLen.length && sid < flatItemIds.length; sid++) {
+            if (flatItemIds[sid] == null) continue;
+            int len = flatLen[sid], n = isetCount[sid];
+            flatItemIds[sid] = Arrays.copyOf(flatItemIds[sid], len);
+            flatItemUtils[sid] = Arrays.copyOf(flatItemUtils[sid], len);
+            flatToTid[sid] = Arrays.copyOf(flatToTid[sid], len);
+            flatPre[sid] = Arrays.copyOf(flatPre[sid], len);
+            itemsetOffsets[sid] = Arrays.copyOf(itemsetOffsets[sid], n);
+            itemsetSizes[sid] = Arrays.copyOf(itemsetSizes[sid], n);
+        }
+    }
+
     private void appendFlat(Sequence a, int oldLen, int oldIsets) {
         int sid = a.sid;
         int m = 0;
