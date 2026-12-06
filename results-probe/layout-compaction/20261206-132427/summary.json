@@ -1,0 +1,51 @@
+{
+ "variants": {
+  "prefix": {
+   "maint_s": [
+    0.11,
+    0.12
+   ],
+   "search_s": [
+    1.63,
+    1.81
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0007,
+    1.0657
+   ],
+   "median_ratio": 1.0332
+  },
+  "prefix+flat": {
+   "maint_s": [
+    0.11,
+    0.11
+   ],
+   "search_s": [
+    1.76,
+    1.63
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0803,
+    0.9618
+   ],
+   "median_ratio": 1.021
+  },
+  "rebuild": {
+   "maint_s": [
+    0.15,
+    0.25
+   ],
+   "search_s": [
+    1.63,
+    1.7
+   ],
+   "search_ratio_vs_rebuild": [
+    1.0,
+    1.0
+   ],
+   "median_ratio": 1.0
+  }
+ },
+ "batches_compared": 6,
+ "problems": []
+}

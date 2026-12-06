@@ -1,0 +1,27 @@
+[launcher] run id              : 20261206-1324
+[launcher] provenance          : # run_id=20261206-1324 git=9c0de1e jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=MODIFIED(2) data=51a0304d3d57 cmd=--exp 16 --dataset tafeng-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 0.0014865 --rep 2 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/rebuild --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-132427/rebuild
+[launcher] dataset filter       : [tafeng-l5]
+[launcher] arm filter           : [HAUSP-UB[rebuild+noEUCS]]
+[launcher] timeout override     : 90 min
+[launcher] WARNING: working tree is MODIFIED(2); the commit hash in the provenance line does not describe the code that runs.
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [tafeng-l5]
+ Algorithms : [HAUSP-UB[rebuild+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-132427/rebuild/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,0,23945,0,23945,57,2180474,65950791,0,161060000,0,170469272,91015080,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,1,5291,4199,25037,53,2695333,75839167,0,145033750,0,141346728,100554432,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,2,11478,8706,27809,44,4906795,76960542,0,269080958,0,159274688,118975320,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,3,6689,5512,28986,45,5944984,36228792,0,305108875,0,177695576,132672984,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,4,8766,7317,30435,45,7303252,33595292,0,414800833,0,195587544,148393128,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[rebuild+noEUCS],2,5,11398,9567,32266,100,9914729,32264916,0,565054209,0,219696296,168224456,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---

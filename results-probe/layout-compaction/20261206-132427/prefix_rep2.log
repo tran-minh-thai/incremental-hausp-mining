@@ -1,0 +1,27 @@
+[launcher] run id              : 20261206-1324
+[launcher] provenance          : # run_id=20261206-1324 git=9c0de1e jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=MODIFIED(2) data=51a0304d3d57 cmd=--exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 2 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-132427/prefix
+[launcher] dataset filter       : [tafeng-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+[launcher] WARNING: working tree is MODIFIED(2); the commit hash in the provenance line does not describe the code that runs.
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [tafeng-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-132427/prefix/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,0,23945,0,23945,57,2180474,43825917,0,199917291,0,174201240,90417208,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,1,5291,4199,25037,53,2695333,29957458,0,203709417,0,107194424,93368760,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,2,11478,8706,27809,44,4906795,38819292,0,286875041,0,122728888,105946328,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,3,6689,5512,28986,45,5944984,13488291,0,332953250,0,122723544,113136880,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,4,8766,7317,30435,45,7303252,16854750,0,417859125,0,134108400,121397352,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],2,5,11398,9567,32266,100,9914729,19394208,0,569228958,0,146563176,133882872,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---

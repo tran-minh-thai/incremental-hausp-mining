@@ -8,9 +8,9 @@ from pathlib import Path
 
 d = Path(sys.argv[1])
 runs, det, problems = {}, {}, []
-for v in sorted(p for p in d.iterdir() if p.is_dir()):
+for v in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith("_")):
     for f in v.rglob("experiment16_end_to_end.csv"):
-        for r in csv.DictReader(l for l in open(f) if not l.startswith("#")):
+        for r in csv.DictReader(l for l in open(f, encoding="utf-8") if not l.startswith("#")):
             if r["status"] != "OK":
                 problems.append(f"{v.name} rep {r['rep']} batch {r['batch']}: {r['status']}")
             key = (r["batch"], r["patterns"], r["candidates"])
@@ -21,7 +21,7 @@ for v in sorted(p for p in d.iterdir() if p.is_dir()):
             t[0] += int(r["maint_ns"]); t[1] += int(r["search_ns"])
 for log in d.glob("*_rep*.log"):
     v = log.name.rsplit("_rep", 1)[0]
-    flagged = "PROBE layout compaction" in log.read_text()
+    flagged = "PROBE layout compaction" in log.read_text(encoding="utf-8", errors="replace")
     if flagged != (v not in ("rebuild", "prefix")):
         problems.append(f"{log.name}: compaction flag {'present' if flagged else 'absent'}")
 for b, s in sorted(det.items(), key=lambda x: int(x[0])):
@@ -39,5 +39,5 @@ for v in sorted({v for v, _ in runs}):
 print(f"deterministic columns compared over {len(det)} batches; problems: {len(problems)}")
 for p in problems:
     print(" -", p)
-(d / "summary.json").write_text(json.dumps({"variants": out, "batches_compared": len(det), "problems": problems}, indent=1) + "\n")
+(d / "summary.json").write_text(json.dumps({"variants": out, "batches_compared": len(det), "problems": problems}, indent=1) + "\n", encoding="utf-8")
 sys.exit(1 if problems else 0)

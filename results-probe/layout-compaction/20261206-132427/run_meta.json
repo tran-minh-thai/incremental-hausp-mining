@@ -1,0 +1,67 @@
+{
+  "kind": "PROBE (development machine; seconds are not measurements)",
+  "command": "python3 analysis/probe_layout_compaction.py --dataset tafeng-l5 --xi 0.0014865 --reps 2 --variants rebuild prefix prefix+flat --warmup",
+  "git_commit": "9c0de1e1a4f00e1497d7d8f2c0dbded74c2c97ef",
+  "branch": "probe/locality-layout",
+  "tree": "clean",
+  "jar_sha256": "f5bbc144bcd37969e8db91c4a16bc13905a97848dca47e7db5084bb822c69f87",
+  "code_sha256": "17d73a9efda7f10c2eba64ecb984d5d3528a9e65cb6a5bbe72212fdf8f963946",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+    "OpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "python": "3.9.6",
+  "date": "2026-12-06 13:24:45",
+  "runs": [
+    {
+      "variant": "rebuild",
+      "rep": 0,
+      "rc": 0,
+      "wall_s": 2.6,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 0.0014865 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/_warmup --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 2.5,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 0.0014865 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 2.5,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 2.5,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 2.7,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 2 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 2.5,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 2 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 2.7,
+      "cmd": "java -Xmx8g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset tafeng-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 0.0014865 --rep 2 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/rebuild --timeout 90"
+    }
+  ]
+}

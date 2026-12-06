@@ -1,0 +1,28 @@
+[launcher] run id              : 20261206-1324
+[launcher] provenance          : # run_id=20261206-1324 git=9c0de1e jvm=25.0.4.1 heap=8g host=ThaiTMs-MacBook-Pro.local tree=MODIFIED(2) data=51a0304d3d57 cmd=--exp 16 --dataset tafeng-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 0.0014865 --rep 1 --limit-s 3600 --results-dir results-probe/layout-compaction/20261206-132427/prefix+flat --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261206-132427/prefix+flat
+[launcher] dataset filter       : [tafeng-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+[launcher] WARNING: working tree is MODIFIED(2); the commit hash in the provenance line does not describe the code that runs.
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [tafeng-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261206-132427/prefix+flat/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,0,23945,0,23945,57,2180474,46842000,0,165925625,0,178263448,90340048,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,1,5291,4199,25037,53,2695333,26654583,0,198335000,0,119700176,92019872,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,2,11478,8706,27809,44,4906795,35533958,0,263436875,0,142351520,103468432,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,3,6689,5512,28986,45,5944984,15373250,0,320934375,0,141217168,110170040,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,4,8766,7317,30435,45,7303252,18623417,0,406653875,0,160501688,117540696,OK
+[exp16] TAFENG,L5,0.0014865,HAUSP-UB[prefix+noEUCS],1,5,11398,9567,32266,100,9914729,17913916,0,566597667,0,180455256,129515864,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---
+PROBE layout compaction: flat
