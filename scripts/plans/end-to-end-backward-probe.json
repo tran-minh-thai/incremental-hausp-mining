@@ -1,0 +1,147 @@
+{
+ "name": "end-to-end-backward-probe",
+ "note": "Probe twin of end-to-end-backward (first 8 commands).",
+ "ledger_dir": "results-probe/end-to-end-backward-probe",
+ "java_pin": [
+  "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "OpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)"
+ ],
+ "commands": [
+  {
+   "id": 1,
+   "exp": 16,
+   "dataset": "hm-l5",
+   "algo": "HAUSP-UB[prefix+noEUCS]",
+   "args": [
+    "--xi",
+    "0.0002627801297667858",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 2.07,
+   "label": "probe exp16 hm-l5 xi=0.0002627801297667858 HAUSP-UB[prefix+noEUCS] rep 1 (session check)"
+  },
+  {
+   "id": 2,
+   "exp": 16,
+   "dataset": "rees46_cosmetics-l5",
+   "algo": "HAUSP-UB[prefix+noEUCS]",
+   "args": [
+    "--xi",
+    "0.00022097086912079613",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.08,
+   "label": "probe exp16 rees46_cosmetics-l5 xi=0.00022097086912079613 HAUSP-UB[prefix+noEUCS] rep 1 (session check)"
+  },
+  {
+   "id": 3,
+   "exp": 16,
+   "dataset": "rees46_multi-l5",
+   "algo": "HAUSP-UB[prefix+noEUCS]",
+   "args": [
+    "--xi",
+    "0.0014865088937534012",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.06,
+   "label": "probe exp16 rees46_multi-l5 xi=0.0014865088937534012 HAUSP-UB[prefix+noEUCS] rep 1 (session check)"
+  },
+  {
+   "id": 4,
+   "exp": 16,
+   "dataset": "tafeng-l5",
+   "algo": "HAUSP-UB[prefix+noEUCS]",
+   "args": [
+    "--xi",
+    "0.0014865088937534012",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.05,
+   "label": "probe exp16 tafeng-l5 xi=0.0014865088937534012 HAUSP-UB[prefix+noEUCS] rep 1 (session check)"
+  },
+  {
+   "id": 5,
+   "exp": 16,
+   "dataset": "tafeng-l5",
+   "algo": "Backward-global",
+   "args": [
+    "--xi",
+    "0.0014865088937534012",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.05,
+   "label": "probe exp16 tafeng-l5 xi=0.0014865088937534012 Backward-global rep 1"
+  },
+  {
+   "id": 6,
+   "exp": 16,
+   "dataset": "rees46_multi-l5",
+   "algo": "Backward-global",
+   "args": [
+    "--xi",
+    "0.0014865088937534012",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.06,
+   "label": "probe exp16 rees46_multi-l5 xi=0.0014865088937534012 Backward-global rep 1"
+  },
+  {
+   "id": 7,
+   "exp": 16,
+   "dataset": "tafeng-l5",
+   "algo": "Backward-global",
+   "args": [
+    "--xi",
+    "0.001363134665831572",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.06,
+   "label": "probe exp16 tafeng-l5 xi=0.001363134665831572 Backward-global rep 1"
+  },
+  {
+   "id": 8,
+   "exp": 16,
+   "dataset": "rees46_multi-w8",
+   "algo": "Backward-global",
+   "args": [
+    "--xi",
+    "0.0014865088937534012",
+    "--rep",
+    "1",
+    "--limit-s",
+    "3600"
+   ],
+   "results_dir": "results-probe/end-to-end-backward-probe",
+   "est_min": 0.07,
+   "label": "probe exp16 rees46_multi-w8 xi=0.0014865088937534012 Backward-global rep 1"
+  }
+ ]
+}
