@@ -1339,15 +1339,17 @@ public class HAUSP_UB {
         // node entry (miningDFS), as the arm's flags say.
         long l2Start = profilePhases ? RunIsolation.cpuTimeNs() : 0L;
         double reqChildHAUSP  = threshold * (dul.itemSize + 1);
-        double reqChildExtend = reqChildHAUSP + threshold;
+        // Both thresholds as threshold * length, the form of the HAUSP test: threshold * (L+1) + threshold can round
+        // above threshold * (L+2) and cut a pattern whose utility equals the threshold exactly.
+        double reqChildExtend = threshold * (dul.itemSize + 2);
         if (enableLayer2IAUUB) {
             iDirtyCount = coupledFilter(iExMap, iDirty, iDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
             sDirtyCount = coupledFilter(sExMap, sDirty, sDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
         }
         if (profilePhases) timeLayer2Ns += RunIsolation.cpuTimeNs() - l2Start;
 
-        processRecurse(iExMap, iDirty, iDirtyCount, true,  threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP);
-        processRecurse(sExMap, sDirty, sDirtyCount, false, threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP);
+        processRecurse(iExMap, iDirty, iDirtyCount, true,  threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP, reqChildExtend);
+        processRecurse(sExMap, sDirty, sDirtyCount, false, threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP, reqChildExtend);
     }
 
     private void generateExtensionsSparse(AUDUL dul, double threshold, BufferedWriter writer, int depth, int lastCompactId, int patternLen, double reqUtil) throws IOException {
@@ -1530,15 +1532,17 @@ public class HAUSP_UB {
         // node entry (miningDFS), as the arm's flags say.
         long l2Start = profilePhases ? RunIsolation.cpuTimeNs() : 0L;
         double reqChildHAUSP  = threshold * (dul.itemSize + 1);
-        double reqChildExtend = reqChildHAUSP + threshold;
+        // Both thresholds as threshold * length, the form of the HAUSP test: threshold * (L+1) + threshold can round
+        // above threshold * (L+2) and cut a pattern whose utility equals the threshold exactly.
+        double reqChildExtend = threshold * (dul.itemSize + 2);
         if (enableLayer2IAUUB) {
             iDirtyCount = coupledFilter(iExMap, iDirty, iDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
             sDirtyCount = coupledFilter(sExMap, sDirty, sDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
         }
         if (profilePhases) timeLayer2Ns += RunIsolation.cpuTimeNs() - l2Start;
 
-        processRecurse(iExMap, iDirty, iDirtyCount, true,  threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP);
-        processRecurse(sExMap, sDirty, sDirtyCount, false, threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP);
+        processRecurse(iExMap, iDirty, iDirtyCount, true,  threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP, reqChildExtend);
+        processRecurse(sExMap, sDirty, sDirtyCount, false, threshold, writer, depth, patternLen, lastCompactId, reqChildHAUSP, reqChildExtend);
     }
 
     /**
@@ -1576,14 +1580,12 @@ public class HAUSP_UB {
 
     private void processRecurse(AUDUL[] mapArray, int[] dirtyList, int dirtyCount, boolean isI,
                                 double threshold, BufferedWriter writer, int depth, int patternLen,
-                                int lastCompactId, double reqChildHAUSP) throws IOException {
+                                int lastCompactId, double reqChildHAUSP, double reqChildExtend) throws IOException {
         if (dirtyCount == 0) return;
 
         if (patternLen + 2 >= currentPattern.length) {
             currentPattern = Arrays.copyOf(currentPattern, currentPattern.length * 2);
         }
-
-        double reqChildExtend = reqChildHAUSP + threshold;
 
         for (int i = 0; i < dirtyCount; i++) {
             int cId = dirtyList[i];
