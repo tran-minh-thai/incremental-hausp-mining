@@ -1,0 +1,12 @@
+REES46_MULTI-W8 batch 0: result 615, reference 615, nodes 36807, C 615, promoted 615, demoted 0, problems 0
+REES46_MULTI-W8 batch 1: result 677, reference 677, nodes 98136, C 302, promoted 128, demoted 66, problems 0
+REES46_MULTI-W8 batch 2: result 774, reference 774, nodes 11268254, C 431, promoted 142, demoted 45, problems 0
+REES46_MULTI-W8 batch 3: result 806, reference 806, nodes 741266978, C 444, promoted 72, demoted 40, problems 0
+REES46_MULTI-W8 batch 4: result 871, reference 871, nodes 1865848467, C 721, promoted 84, demoted 19, problems 0
+REES46_MULTI-W8 batch 5: result 925, reference 925, nodes 693881316, C 717, promoted 75, demoted 21, problems 0
+REES46_MULTI-W8 batch 6: result 947, reference 947, nodes 404263255, C 487, promoted 61, demoted 39, problems 0
+REES46_MULTI-W8 batch 7: result 956, reference 956, nodes 3176074, C 403, promoted 51, demoted 42, problems 0
+REES46_MULTI-W8 batch 8: BUDGET (node budget exceeded: 2000000000 nodes); later batches not run
+compared 8 batches, 6571 result patterns; disagreements: 0
+
+--- stderr ---

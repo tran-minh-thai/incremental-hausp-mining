@@ -1,0 +1,5 @@
+REES46_MULTI-L5 batch 0: result 881, reference 881, nodes 398916, C 881, promoted 881, demoted 0, problems 0
+REES46_MULTI-L5 batch 1: BUDGET (node budget exceeded: 2000000000 nodes); later batches not run
+compared 1 batches, 881 result patterns; disagreements: 0
+
+--- stderr ---

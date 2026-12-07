@@ -1,0 +1,3 @@
+case	batch	sequences_in_batch	u_delta	h_before	kept	kept_by_old_value	demoted	nodes	expanded	candidates	c_size	promoted	step4_reads	anchored_checks	result	reference	missing	extra	value_mismatch	definition_mismatch
+REES46_MULTI-L5	0	384302	25803499945	0	0	0	0	398916	1351	881	881	881	2211560	427775	881	881	0	0	0	0
+REES46_MULTI-L5	1	78042	BUDGET					2000000001
