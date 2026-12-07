@@ -1,0 +1,9 @@
+REES46_MULTI-L5 batch 0: result 881, reference 881, nodes 398916, C 881, promoted 881, demoted 0, problems 0
+REES46_MULTI-L5 batch 1: result 925, reference 925, nodes 203431, C 59, promoted 59, demoted 15, problems 0
+REES46_MULTI-L5 batch 2: result 966, reference 966, nodes 257236, C 62, promoted 62, demoted 21, problems 0
+REES46_MULTI-L5 batch 3: result 934, reference 934, nodes 330968, C 51, promoted 51, demoted 83, problems 0
+REES46_MULTI-L5 batch 4: result 967, reference 967, nodes 292771, C 45, promoted 45, demoted 12, problems 0
+REES46_MULTI-L5 batch 5: result 1007, reference 1007, nodes 431679, C 54, promoted 54, demoted 14, problems 0
+compared 6 batches, 5680 result patterns; disagreements: 0
+
+--- stderr ---

@@ -1,0 +1,12 @@
+REES46_MULTI-W8 batch 0: result 95, reference 95, nodes 22100, C 95, promoted 95, demoted 0, problems 0
+REES46_MULTI-W8 batch 1: result 92, reference 92, nodes 37475, C 6, promoted 6, demoted 9, problems 0
+REES46_MULTI-W8 batch 2: result 93, reference 93, nodes 52535, C 6, promoted 6, demoted 5, problems 0
+REES46_MULTI-W8 batch 3: result 94, reference 94, nodes 56623, C 5, promoted 5, demoted 4, problems 0
+REES46_MULTI-W8 batch 4: result 92, reference 92, nodes 60257, C 1, promoted 1, demoted 3, problems 0
+REES46_MULTI-W8 batch 5: result 95, reference 95, nodes 68629, C 5, promoted 5, demoted 2, problems 0
+REES46_MULTI-W8 batch 6: result 98, reference 98, nodes 79143, C 4, promoted 4, demoted 1, problems 0
+REES46_MULTI-W8 batch 7: result 98, reference 98, nodes 115693, C 4, promoted 4, demoted 4, problems 0
+REES46_MULTI-W8 batch 8: result 102, reference 102, nodes 101704, C 5, promoted 5, demoted 1, problems 0
+compared 9 batches, 859 result patterns; disagreements: 0
+
+--- stderr ---
