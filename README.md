@@ -257,6 +257,25 @@ never changes. The paper numbers its experiments in the order it presents them.
 
 <!-- END experiment-numbering -->
 
+### What the clock of each experiment-16 arm contains
+
+Read from the code of each arm (`Experiment16Runner` and the arm's `processBatch`). Every arm reads the input file
+once, before batch 0; that read is outside every clock. Phases are split with `System.nanoTime`, read once per phase
+boundary; no arm has a timer inside its recursion. Per-node counters (plain `long` increments) exist in every arm.
+
+| step | `HAUSP-UB[prefix+noEUCS]` (incremental) | `HAUSP-UB[rebuild+noEUCS]` (re-mining, same search) | `Remine-PEAU` | `CandidateTree-AU` | `Backward-global` / `Backward-batch` |
+|---|---|---|---|---|---|
+| join a customer's stored and appended parts | inside (appends in place) | outside (stands for receiving the accumulated database) | outside (same reason) | inside (its own copy of the database) | inside (appends to its own prefix-encoded copy) |
+| build per-sequence structures | inside, appended part only | inside, every sequence, every batch | inside, every sequence, every batch | inside | inside, appended part only (prefix utility per position) |
+| state kept between batches | root lists, pool | nothing | nothing | candidate tree and database copy | result set with utilities, database copy |
+| search | inside: full search over the accumulated database | inside: full search | inside: full search (its own bound) | inside: pass over the tree | inside: update of the result set, backward search, promotions |
+| self-checks | none | none | none | none | off (`selfCheck = false`, no duplicate-key set) |
+| node budget test | none | none | none | none | one comparison per node (`maxNodes` = unlimited) |
+| memory columns | peak heap over the batch and live heap after it, the same for every arm | | | | |
+
+The kept state of an incremental arm (root lists, candidate tree, result set and database copy) is counted in its
+heap columns, not in its time.
+
 ## Output format
 
 Every CSV starts with a provenance line (readers skip lines beginning with `#`), followed by the
