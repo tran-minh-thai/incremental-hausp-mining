@@ -24,6 +24,8 @@ import java.util.TreeSet;
  *   java -cp JAR BackwardUpdateCheck --random N [--seed S] [--fault F] --out DIR
  * </pre>
  * Option --pruning batch|global (global: the control pruned against the threshold of the whole database).
+ * The per-batch counters of the reference re-mining (lists assembled, nodes recursed into) are the ones HAUSP-UB
+ * already keeps in every arm; nothing is added to its timed code.
  * Faults (each must be caught): stale, noTypeI, noStep4 (batch pruning), noUntouched (global pruning). Writes DIR/batches.tsv (one row per batch: counters and the
  * comparison) and exits 1 on any disagreement, 0 otherwise. The comparison counts are printed so that a check over
  * zero patterns is visible as such.
@@ -57,7 +59,7 @@ public class BackwardUpdateCheck {
         StringBuilder tsv = new StringBuilder("case\tbatch\tsequences_in_batch\tu_delta\th_before\tkept\tkept_by_old_value\tdemoted"
                 + "\tnodes\texpanded\tcandidates\tc_size\tpromoted\tstep4_reads\tanchored_checks\tresult\treference"
                 + "\tmissing\textra\tvalue_mismatch\tdefinition_mismatch\tpruning\tscanned\tscanned_untouched"
-                + "\tuntouched_entries\tno_anchor_dropped\n");
+                + "\tuntouched_entries\tno_anchor_dropped\tremine_lists_assembled\tremine_nodes_recursed\n");
         long disagreements = 0, comparedPatterns = 0, batchesCompared = 0;
         if (dataset != null) {
             Path dir = Paths.get(dataset);
@@ -115,7 +117,7 @@ public class BackwardUpdateCheck {
                 System.out.printf(Locale.ROOT, "%s batch %d: BUDGET (%s); later batches not run%n", name, b, e.getMessage());
                 return new long[]{0, compared, b};
             }
-            ref.processBatch(new ArrayList<>(batch), b);
+            RunResult rr = ref.processBatch(new ArrayList<>(batch), b);
             File f = new File("out/HAUSP_bucheck_B" + b + "_mu" + xi + ".txt");
             Map<String, String> want = new HashMap<>();
             for (String line : Files.readAllLines(f.toPath(), StandardCharsets.UTF_8)) {
@@ -148,9 +150,10 @@ public class BackwardUpdateCheck {
                     Integer.toString(got.size()), Integer.toString(want.size()), Integer.toString(missing),
                     Integer.toString(extra), Integer.toString(valueBad), Integer.toString(defBad), bu.pruning,
                     Long.toString(bu.scanned), Long.toString(bu.scannedUntouched), Long.toString(bu.untouchedEntries),
-                    Long.toString(bu.noAnchorDropped))).append('\n');
-            System.out.printf(Locale.ROOT, "%s batch %d: result %d, reference %d, nodes %d, C %d, promoted %d, demoted %d, problems %d%n",
-                    name, b, got.size(), want.size(), bu.nodes, bu.cSize, bu.promoted, bu.demoted, n);
+                    Long.toString(bu.noAnchorDropped), Long.toString(rr.numCand), Long.toString(rr.numRecursed))).append('\n');
+            System.out.printf(Locale.ROOT, "%s batch %d: result %d, reference %d, nodes %d, C %d, promoted %d, demoted %d, problems %d,"
+                    + " re-mining lists %d recursed %d%n",
+                    name, b, got.size(), want.size(), bu.nodes, bu.cSize, bu.promoted, bu.demoted, n, rr.numCand, rr.numRecursed);
             int shown = 0;
             for (String ex : examples) { if (shown++ >= 3) break; System.out.println("   " + ex); }
         }
