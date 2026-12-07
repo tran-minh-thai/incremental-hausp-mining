@@ -33,6 +33,7 @@ public class BackwardUpdateCheck {
         double xi = Double.NaN;
         int random = 0;
         long seed = 1;
+        long maxNodes = Long.MAX_VALUE;
         for (int i = 0; i + 1 < args.length; i++) {
             switch (args[i]) {
                 case "--dataset": dataset = args[i + 1]; break;
@@ -41,6 +42,7 @@ public class BackwardUpdateCheck {
                 case "--out": out = args[i + 1]; break;
                 case "--random": random = Integer.parseInt(args[i + 1]); break;
                 case "--seed": seed = Long.parseLong(args[i + 1]); break;
+                case "--max-nodes": maxNodes = Long.parseLong(args[i + 1]); break;
                 default:
             }
         }
@@ -64,14 +66,14 @@ public class BackwardUpdateCheck {
                 batches.add(new ArrayList<>(db.subList(start, start + n)));
                 start += n;
             }
-            long[] r = runCase(dir.getFileName().toString(), batches, xi, fault, tsv);
+            long[] r = runCase(dir.getFileName().toString(), batches, xi, fault, tsv, false, maxNodes);
             disagreements += r[0]; comparedPatterns += r[1]; batchesCompared += r[2];
         } else {
             Random rnd = new Random(seed);
             double[] xis = {0.02, 0.05, 0.1, 0.15, 0.25};
             for (int c = 0; c < random; c++) {
                 List<List<Sequence>> batches = randomBatches(rnd);
-                long[] r = runCase("random" + c, batches, xis[c % xis.length], fault, tsv);
+                long[] r = runCase("random" + c, batches, xis[c % xis.length], fault, tsv, true, maxNodes);
                 disagreements += r[0]; comparedPatterns += r[1]; batchesCompared += r[2];
             }
         }
@@ -82,7 +84,8 @@ public class BackwardUpdateCheck {
     }
 
     /** Returns {disagreements, patterns compared, batches compared}. */
-    static long[] runCase(String name, List<List<Sequence>> batches, double xi, String fault, StringBuilder tsv) throws Exception {
+    static long[] runCase(String name, List<List<Sequence>> batches, double xi, String fault, StringBuilder tsv,
+                          boolean checkDuplicates, long maxNodes) throws Exception {
         File props = File.createTempFile("bucheck", ".properties");
         props.deleteOnExit();
         Files.write(props.toPath(), ("dataset.path=bucheck_seq.txt\nminUtil.percentage=" + xi + "\n").getBytes(StandardCharsets.UTF_8));
@@ -91,10 +94,19 @@ public class BackwardUpdateCheck {
         ref.topK = 0;
         ref.enableIO = true;
         BackwardUpdate bu = new BackwardUpdate(xi, fault);
+        bu.checkDuplicates = checkDuplicates;
+        bu.maxNodes = maxNodes;
         long bad = 0, compared = 0;
         for (int b = 0; b < batches.size(); b++) {
             List<Sequence> batch = batches.get(b);
-            bu.processBatch(batch, b);
+            try {
+                bu.processBatch(batch, b);
+            } catch (BackwardUpdate.BudgetExceeded e) {
+                tsv.append(String.join("\t", name, Integer.toString(b), Integer.toString(batch.size()), "BUDGET", "", "", "", "",
+                        Long.toString(bu.nodes))).append('\n');
+                System.out.printf(Locale.ROOT, "%s batch %d: BUDGET (%s); later batches not run%n", name, b, e.getMessage());
+                return new long[]{0, compared, b};
+            }
             ref.processBatch(new ArrayList<>(batch), b);
             File f = new File("out/HAUSP_bucheck_B" + b + "_mu" + xi + ".txt");
             Map<String, String> want = new HashMap<>();

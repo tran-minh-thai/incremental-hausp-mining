@@ -1,0 +1,18 @@
+{
+  "kind": "INVARIANT (counts and result sets; no times)",
+  "command": "python3 analysis/run_backward_check.py --label random50-seed1-budget -- --random 50",
+  "java_command": "java -Xmx16g -cp build/incremental-hausp-mining-1.0.0.jar BackwardUpdateCheck --random 50 --out results-invariant/backward-update/random50-seed1-budget",
+  "exit": 0,
+  "expect_fail": false,
+  "git_commit": "ae9d14a592f736d4551caeff767d061768e640c5",
+  "tree": "MODIFIED (2 files)",
+  "jar_sha256": "d72e1ccb2a9bfff8093097e4510f949c864dda9c41ef1f77da853177edc8c0cb",
+  "code_sha256": "acc8c2a5cd199948b2a54eacdfc7e7de9ea629481de751a55ffd4a473d8de7a9",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-07 09:26:35",
+  "wall_s": 1.4,
+  "last_line": "compared 200 batches, 208564 result patterns; disagreements: 0"
+}

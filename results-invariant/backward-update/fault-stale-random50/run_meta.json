@@ -1,0 +1,18 @@
+{
+  "kind": "INVARIANT (counts and result sets; no times)",
+  "command": "python3 analysis/run_backward_check.py --expect-fail --label fault-stale-random50 -- --random 50 --fault stale",
+  "java_command": "java -Xmx16g -cp build/incremental-hausp-mining-1.0.0.jar BackwardUpdateCheck --random 50 --fault stale --out results-invariant/backward-update/fault-stale-random50",
+  "exit": 1,
+  "expect_fail": true,
+  "git_commit": "ae9d14a592f736d4551caeff767d061768e640c5",
+  "tree": "clean",
+  "jar_sha256": "1ef8b9741acc7ba17639b8eafb62c3a4651d954d97c3cbda64b37180ea242677",
+  "code_sha256": "655d2a4b7cd0653a31dc6c483d21d41aed808bd122c4d226cd5d131417f47d4c",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-07 09:26:01",
+  "wall_s": 1.5,
+  "last_line": "compared 200 batches, 208564 result patterns; disagreements: 11324"
+}

@@ -1,0 +1,541 @@
+random0 batch 0: result 36, reference 155, nodes 41, C 36, promoted 36, demoted 0, problems 119
+   missing <(1)(1)(2,3)>
+   missing <(1)(1,2)(2)>
+   missing <(1)(1,2)(2,3)>
+random0 batch 1: result 35, reference 122, nodes 12, C 5, promoted 5, demoted 6, problems 87
+   missing <(1)(1,4)>
+   missing <(1)(2,3)>
+   missing <(1,2)(1)(2)>
+random0 batch 2: result 116, reference 740, nodes 141, C 112, promoted 87, demoted 6, problems 624
+   missing <(1)(1)(1,3)(3)>
+   missing <(1)(1)(1,3)>
+   missing <(1)(1)(1,3,5)(3)>
+random0 batch 3: result 141, reference 856, nodes 39, C 34, promoted 34, demoted 9, problems 715
+   missing <(1)(1)(1,3)(3)(4)>
+   missing <(1)(1)(1,3)(3)>
+   missing <(1)(1)(1,3)(4)>
+random1 batch 0: result 11, reference 22, nodes 18, C 11, promoted 11, demoted 0, problems 11
+   missing <(1,2)>
+   missing <(1,2,5)>
+   missing <(1,5)(3)>
+random1 batch 1: result 24, reference 55, nodes 97, C 62, promoted 14, demoted 1, problems 31
+   missing <(1)(2,4)>
+   missing <(1,2)(2,4)>
+   missing <(1,2)(4)>
+random1 batch 2: result 24, reference 55, nodes 0, C 0, promoted 0, demoted 0, problems 31
+   missing <(1)(2,4)>
+   missing <(1,2)(2,4)>
+   missing <(1,2)(4)>
+random1 batch 3: result 30, reference 85, nodes 33, C 17, promoted 6, demoted 0, problems 55
+   missing <(1)(2,4)>
+   missing <(1)(4,5)>
+   missing <(1,2)(2,4)>
+random2 batch 0: result 5, reference 8, nodes 20, C 5, promoted 5, demoted 0, problems 3
+   missing <(2,4)(5)>
+   missing <(2,4)>
+   missing <(4,5)>
+random2 batch 1: result 8, reference 11, nodes 141, C 69, promoted 4, demoted 1, problems 3
+   missing <(2,4)(5)>
+   missing <(2,4)>
+   missing <(4,5)>
+random2 batch 2: result 9, reference 11, nodes 242, C 185, promoted 2, demoted 1, problems 2
+   missing <(2,4)(3)>
+   missing <(2,4)>
+random2 batch 3: result 8, reference 9, nodes 2965, C 1199, promoted 1, demoted 2, problems 1
+   missing <(2,4)>
+random3 batch 0: result 3, reference 4, nodes 15, C 3, promoted 3, demoted 0, problems 1
+   missing <(1,2)>
+random3 batch 1: result 3, reference 5, nodes 24, C 8, promoted 0, demoted 0, problems 2
+   missing <(1,2)>
+   missing <(1,5)>
+random3 batch 2: result 4, reference 4, nodes 12, C 2, promoted 1, demoted 0, problems 0
+random3 batch 3: result 2, reference 2, nodes 61, C 10, promoted 0, demoted 2, problems 0
+random4 batch 0: result 0, reference 0, nodes 8, C 0, promoted 0, demoted 0, problems 0
+random4 batch 1: result 0, reference 0, nodes 29, C 1, promoted 0, demoted 0, problems 0
+random4 batch 2: result 0, reference 0, nodes 25, C 0, promoted 0, demoted 0, problems 0
+random4 batch 3: result 0, reference 0, nodes 206, C 12, promoted 0, demoted 0, problems 0
+random5 batch 0: result 30, reference 80, nodes 33, C 30, promoted 30, demoted 0, problems 50
+   missing <(1)(1,4)>
+   missing <(1)(1,4,5)>
+   missing <(1)(1,5)>
+random5 batch 1: result 217, reference 3071, nodes 223, C 198, promoted 187, demoted 0, problems 2854
+   missing <(1)(1,2)>
+   missing <(1)(1,2,4)>
+   missing <(1)(1,4)>
+random5 batch 2: result 2407, reference 77821, nodes 2463, C 2317, promoted 2195, demoted 5, problems 75414
+   missing <(1)(1)(2)(2,4)>
+   missing <(1)(1)(2,3)(2)>
+   missing <(1)(1)(2,3)(2,4)>
+random5 batch 3: result 2172, reference 63812, nodes 187, C 111, promoted 44, demoted 279, problems 61640
+   missing <(1)(1)(2)(2,4)>
+   missing <(1)(1)(2,3)(2,4)>
+   missing <(1)(1)(2,3)(4)>
+random6 batch 0: result 34, reference 221, nodes 36, C 34, promoted 34, demoted 0, problems 187
+   missing <(1)(1,3)>
+   missing <(1)(3)(1,3)>
+   missing <(1)(3,4)(1)>
+random6 batch 1: result 20, reference 154, nodes 7, C 2, promoted 0, demoted 14, problems 134
+   missing <(1)(1,4)>
+   missing <(1)(3)(1,3)>
+   missing <(1)(3,4)(1)>
+random6 batch 2: result 13, reference 20, nodes 37, C 17, promoted 4, demoted 11, problems 7
+   missing <(1,2,3)>
+   missing <(1,3)>
+   missing <(1,3,5)>
+random6 batch 3: result 33, reference 62, nodes 352, C 215, promoted 25, demoted 5, problems 29
+   missing <(1,3)>
+   missing <(2)(2,3)>
+   missing <(2)(2,5)(4)>
+random7 batch 0: result 8, reference 12, nodes 18, C 8, promoted 8, demoted 0, problems 4
+   missing <(2,3)>
+   missing <(2,4)>
+   missing <(2,5)>
+random7 batch 1: result 5, reference 7, nodes 333, C 62, promoted 1, demoted 4, problems 2
+   missing <(2,3)>
+   missing <(3,4)>
+random7 batch 2: result 9, reference 10, nodes 158, C 106, promoted 4, demoted 0, problems 1
+   missing <(2,3)>
+random7 batch 3: result 10, reference 11, nodes 187, C 39, promoted 3, demoted 2, problems 1
+   missing <(3,5)>
+random8 batch 0: result 3, reference 4, nodes 5, C 3, promoted 3, demoted 0, problems 1
+   missing <(3,4)>
+random8 batch 1: result 4, reference 5, nodes 53, C 26, promoted 1, demoted 0, problems 1
+   missing <(3,4)>
+random8 batch 2: result 2, reference 2, nodes 170, C 7, promoted 0, demoted 2, problems 0
+random8 batch 3: result 1, reference 1, nodes 24, C 16, promoted 0, demoted 1, problems 0
+random9 batch 0: result 2, reference 3, nodes 8, C 2, promoted 2, demoted 0, problems 1
+   missing <(1,2)>
+random9 batch 1: result 1, reference 1, nodes 19, C 3, promoted 0, demoted 1, problems 0
+random9 batch 2: result 0, reference 0, nodes 10, C 1, promoted 0, demoted 1, problems 0
+random9 batch 3: result 0, reference 0, nodes 15, C 0, promoted 0, demoted 0, problems 0
+random10 batch 0: result 26, reference 80, nodes 28, C 26, promoted 26, demoted 0, problems 54
+   missing <(1)(1,3)>
+   missing <(1)(1,3,5)>
+   missing <(1)(1,5)>
+random10 batch 1: result 36, reference 112, nodes 23, C 12, promoted 10, demoted 0, problems 76
+   missing <(1)(1,2)>
+   missing <(1)(1,3)>
+   missing <(1)(1,3,5)>
+random10 batch 2: result 164, reference 1582, nodes 170, C 143, promoted 129, demoted 1, problems 1418
+   missing <(1)(1)(1,4)>
+   missing <(1)(1)(1,4,5)>
+   missing <(1)(1)(1,5)>
+random10 batch 3: result 166, reference 1340, nodes 155, C 97, promoted 43, demoted 41, problems 1174
+   missing <(1)(1)(1,4)>
+   missing <(1)(1)(1,4,5)>
+   missing <(1)(1)(1,5)>
+random11 batch 0: result 19, reference 54, nodes 23, C 19, promoted 19, demoted 0, problems 35
+   missing <(1,2)(1)>
+   missing <(1,2)>
+   missing <(1,2,3)(1)>
+random11 batch 1: result 26, reference 47, nodes 83, C 61, promoted 9, demoted 2, problems 21
+   missing <(1,2)>
+   missing <(1,3)(1)>
+   missing <(1,3)(4)>
+random11 batch 2: result 41, reference 76, nodes 746, C 607, promoted 25, demoted 10, problems 35
+   missing <(1,2)>
+   missing <(1,3)(1)>
+   missing <(1,3)>
+random11 batch 3: result 32, reference 66, nodes 6924, C 5703, promoted 4, demoted 13, problems 34
+   missing <(1)(1,4)>
+   missing <(1)(2,4)>
+   missing <(1,2)(1)>
+random12 batch 0: result 9, reference 19, nodes 38, C 9, promoted 9, demoted 0, problems 10
+   missing <(2)(4,5)>
+   missing <(2,3)(4)>
+   missing <(2,3)(4,5)>
+random12 batch 1: result 10, reference 20, nodes 33, C 21, promoted 2, demoted 1, problems 10
+   missing <(2,3)(4)>
+   missing <(2,3)(4,5)>
+   missing <(2,3)(5)>
+random12 batch 2: result 10, reference 17, nodes 11, C 4, promoted 0, demoted 0, problems 7
+   missing <(2,3)(4)>
+   missing <(2,3)>
+   missing <(2,5)>
+random12 batch 3: result 10, reference 16, nodes 47, C 7, promoted 1, demoted 1, problems 6
+   missing <(2,3)(4)>
+   missing <(2,3)(5)>
+   missing <(2,3)>
+random13 batch 0: result 3, reference 5, nodes 11, C 3, promoted 3, demoted 0, problems 2
+   missing <(1,4)>
+   missing <(2,4)>
+random13 batch 1: result 2, reference 2, nodes 27, C 1, promoted 1, demoted 2, problems 0
+random13 batch 2: result 2, reference 2, nodes 170, C 28, promoted 0, demoted 0, problems 0
+random13 batch 3: result 2, reference 2, nodes 41, C 6, promoted 1, demoted 1, problems 0
+random14 batch 0: result 2, reference 2, nodes 10, C 2, promoted 2, demoted 0, problems 0
+random14 batch 1: result 0, reference 0, nodes 38, C 1, promoted 0, demoted 2, problems 0
+random14 batch 2: result 0, reference 0, nodes 22, C 0, promoted 0, demoted 0, problems 0
+random14 batch 3: result 0, reference 0, nodes 47, C 1, promoted 0, demoted 0, problems 0
+random15 batch 0: result 25, reference 51, nodes 25, C 25, promoted 25, demoted 0, problems 26
+   missing <(1,4)>
+   missing <(1,5)>
+   missing <(2)(2)(3,4)>
+random15 batch 1: result 212, reference 939, nodes 216, C 196, promoted 187, demoted 0, problems 727
+   missing <(1)(1)(1)(1,2)>
+   missing <(1)(1)(1)(1,2,4)>
+   missing <(1)(1)(1)(1,4)>
+random15 batch 2: result 439, reference 2600, nodes 373, C 301, promoted 242, demoted 15, problems 2161
+   missing <(1)(1)(1)(1,2)>
+   missing <(1)(1)(1)(1,2,4)>
+   missing <(1)(1)(1)(2,4)>
+random15 batch 3: result 426, reference 2457, nodes 2, C 0, promoted 0, demoted 13, problems 2031
+   missing <(1)(1)(1)(1,2)>
+   missing <(1)(1)(1)(1,2,4)>
+   missing <(1)(1)(1)(2,4)>
+random16 batch 0: result 27, reference 206, nodes 46, C 27, promoted 27, demoted 0, problems 179
+   missing <(1)(2)(2,4)>
+   missing <(1)(2,3)(2)>
+   missing <(1)(2,3)(2,4)>
+random16 batch 1: result 71, reference 150, nodes 478, C 256, promoted 49, demoted 5, problems 79
+   missing <(1)(2,5)>
+   missing <(1,4)(2)>
+   missing <(1,4)(3)(2)>
+random16 batch 2: result 57, reference 93, nodes 5213, C 4785, promoted 9, demoted 23, problems 36
+   missing <(1)(2,5)>
+   missing <(2)(2,4)>
+   missing <(2)(2,5)>
+random16 batch 3: result 46, reference 76, nodes 78, C 48, promoted 7, demoted 18, problems 30
+   missing <(1)(2,5)>
+   missing <(1)(3,4)>
+   missing <(1,3)>
+random17 batch 0: result 16, reference 74, nodes 47, C 16, promoted 16, demoted 0, problems 58
+   missing <(1,3)(5)(5)>
+   missing <(1,3)(5)>
+   missing <(1,3,5)(1,5)>
+random17 batch 1: result 16, reference 74, nodes 0, C 0, promoted 0, demoted 0, problems 58
+   missing <(1,3)(5)(5)>
+   missing <(1,3)(5)>
+   missing <(1,3,5)(1,5)>
+random17 batch 2: result 7, reference 7, nodes 1560, C 306, promoted 5, demoted 14, problems 0
+random17 batch 3: result 9, reference 12, nodes 36, C 31, promoted 5, demoted 3, problems 3
+   missing <(1)(1,2)>
+   missing <(1,2)>
+   missing <(4)(1,2)>
+random18 batch 0: result 5, reference 5, nodes 31, C 5, promoted 5, demoted 0, problems 0
+random18 batch 1: result 3, reference 3, nodes 44, C 20, promoted 0, demoted 2, problems 0
+random18 batch 2: result 2, reference 2, nodes 288, C 241, promoted 0, demoted 1, problems 0
+random18 batch 3: result 2, reference 2, nodes 3309, C 3051, promoted 0, demoted 0, problems 0
+random19 batch 0: result 0, reference 0, nodes 5, C 0, promoted 0, demoted 0, problems 0
+random19 batch 1: result 0, reference 0, nodes 34, C 2, promoted 0, demoted 0, problems 0
+random19 batch 2: result 0, reference 0, nodes 82, C 19, promoted 0, demoted 0, problems 0
+random19 batch 3: result 0, reference 0, nodes 30, C 0, promoted 0, demoted 0, problems 0
+random20 batch 0: result 40, reference 247, nodes 42, C 40, promoted 40, demoted 0, problems 207
+   missing <(1)(1,2)>
+   missing <(1)(2)(1,2)>
+   missing <(1)(2,3)(1)>
+random20 batch 1: result 141, reference 1040, nodes 131, C 109, promoted 104, demoted 3, problems 899
+   missing <(1)(1,2)>
+   missing <(1)(1,3)(3)>
+   missing <(1)(1,3)>
+random20 batch 2: result 134, reference 1078, nodes 46, C 17, promoted 15, demoted 22, problems 944
+   missing <(1)(1)(2,4)>
+   missing <(1)(1,2)>
+   missing <(1)(1,2,4)(1,2)>
+random20 batch 3: result 287, reference 2606, nodes 408, C 329, promoted 186, demoted 33, problems 2319
+   missing <(1)(1)(1)(1,2)>
+   missing <(1)(1)(1)(2,4)>
+   missing <(1)(1)(1,2)>
+random21 batch 0: result 25, reference 102, nodes 36, C 25, promoted 25, demoted 0, problems 77
+   missing <(1)(1,4)>
+   missing <(1,2)>
+   missing <(1,2,3)>
+random21 batch 1: result 47, reference 147, nodes 75, C 62, promoted 34, demoted 12, problems 100
+   missing <(1)(1)(2,5)(2)>
+   missing <(1)(1,4)(2)(2)>
+   missing <(1)(1,4)(2)>
+random21 batch 2: result 29, reference 53, nodes 29, C 15, promoted 2, demoted 20, problems 24
+   missing <(1)(1,4)>
+   missing <(1,2)(1)(2)>
+   missing <(1,2)(4)>
+random21 batch 3: result 27, reference 48, nodes 10, C 3, promoted 3, demoted 5, problems 21
+   missing <(1)(1,4)>
+   missing <(1,2)(4)>
+   missing <(1,2)(5)>
+random22 batch 0: result 8, reference 15, nodes 18, C 8, promoted 8, demoted 0, problems 7
+   missing <(2,3)>
+   missing <(3)(2,3)>
+   missing <(3,5)(2)>
+random22 batch 1: result 4, reference 6, nodes 64, C 33, promoted 1, demoted 5, problems 2
+   missing <(2,3)>
+   missing <(3)(2,3)>
+random22 batch 2: result 5, reference 5, nodes 16, C 10, promoted 2, demoted 1, problems 0
+random22 batch 3: result 5, reference 5, nodes 0, C 0, promoted 0, demoted 0, problems 0
+random23 batch 0: result 5, reference 8, nodes 15, C 5, promoted 5, demoted 0, problems 3
+   missing <(2,5)(2)>
+   missing <(2,5)>
+   missing <(5)(1,2)>
+random23 batch 1: result 2, reference 2, nodes 239, C 7, promoted 0, demoted 3, problems 0
+random23 batch 2: result 0, reference 0, nodes 2116, C 1, promoted 0, demoted 2, problems 0
+random23 batch 3: result 0, reference 0, nodes 80, C 6, promoted 0, demoted 0, problems 0
+random24 batch 0: result 0, reference 0, nodes 5, C 0, promoted 0, demoted 0, problems 0
+random24 batch 1: result 0, reference 0, nodes 33, C 1, promoted 0, demoted 0, problems 0
+random24 batch 2: result 0, reference 0, nodes 251, C 3, promoted 0, demoted 0, problems 0
+random24 batch 3: result 0, reference 0, nodes 15, C 0, promoted 0, demoted 0, problems 0
+random25 batch 0: result 30, reference 124, nodes 30, C 30, promoted 30, demoted 0, problems 94
+   missing <(1,2)(4)>
+   missing <(1,2)>
+   missing <(1,2,3)(4)>
+random25 batch 1: result 99, reference 679, nodes 115, C 95, promoted 69, demoted 0, problems 580
+   missing <(1)(2)(2,5)>
+   missing <(1)(2,4)(2)>
+   missing <(1)(2,4)(2,5)>
+random25 batch 2: result 185, reference 1841, nodes 135, C 105, promoted 91, demoted 5, problems 1656
+   missing <(1)(1,2)(2)>
+   missing <(1)(1,2)>
+   missing <(1)(1,2,4)(2)>
+random25 batch 3: result 1309, reference 22934, nodes 2174, C 1990, promoted 1132, demoted 8, problems 21625
+   missing <(1)(1)(1)(2,3)>
+   missing <(1)(1)(1)(2,3,4)>
+   missing <(1)(1)(1)(2,4)>
+random26 batch 0: result 4, reference 8, nodes 4, C 4, promoted 4, demoted 0, problems 4
+   missing <(1,2)>
+   missing <(1,2,5)>
+   missing <(1,5)>
+random26 batch 1: result 31, reference 190, nodes 46, C 33, promoted 28, demoted 1, problems 159
+   missing <(1)(2,3)>
+   missing <(1)(3,5)>
+   missing <(1,2)(2,3)>
+random26 batch 2: result 21, reference 65, nodes 20, C 7, promoted 2, demoted 12, problems 44
+   missing <(1)(1,3)>
+   missing <(1)(2,3)>
+   missing <(1,2)(3)>
+random26 batch 3: result 27, reference 71, nodes 76, C 60, promoted 8, demoted 2, problems 44
+   missing <(1)(1,3)>
+   missing <(1)(2,3)>
+   missing <(1)(3,5)>
+random27 batch 0: result 17, reference 67, nodes 39, C 17, promoted 17, demoted 0, problems 50
+   missing <(1,3)>
+   missing <(3)(1)(1,2)>
+   missing <(3)(1)(2,5)>
+random27 batch 1: result 9, reference 12, nodes 165, C 49, promoted 3, demoted 11, problems 3
+   missing <(3,4)>
+   missing <(3,4,5)>
+   missing <(3,5)>
+random27 batch 2: result 6, reference 9, nodes 2, C 1, promoted 1, demoted 4, problems 3
+   missing <(2,5)>
+   missing <(3,4)>
+   missing <(3,5)>
+random27 batch 3: result 4, reference 5, nodes 1973, C 1912, promoted 0, demoted 2, problems 1
+   missing <(2,5)>
+random28 batch 0: result 5, reference 5, nodes 19, C 5, promoted 5, demoted 0, problems 0
+random28 batch 1: result 2, reference 2, nodes 170, C 21, promoted 0, demoted 3, problems 0
+random28 batch 2: result 2, reference 2, nodes 784, C 210, promoted 0, demoted 0, problems 0
+random28 batch 3: result 2, reference 2, nodes 170, C 26, promoted 0, demoted 0, problems 0
+random29 batch 0: result 0, reference 0, nodes 10, C 0, promoted 0, demoted 0, problems 0
+random29 batch 1: result 0, reference 0, nodes 29, C 16, promoted 0, demoted 0, problems 0
+random29 batch 2: result 0, reference 0, nodes 34, C 2, promoted 0, demoted 0, problems 0
+random29 batch 3: result 0, reference 0, nodes 12, C 1, promoted 0, demoted 0, problems 0
+random30 batch 0: result 23, reference 87, nodes 23, C 23, promoted 23, demoted 0, problems 64
+   missing <(1,2)>
+   missing <(1,2,3)>
+   missing <(1,3)>
+random30 batch 1: result 49, reference 185, nodes 42, C 28, promoted 27, demoted 1, problems 136
+   missing <(1)(4,5)(2)>
+   missing <(1)(4,5)>
+   missing <(1,2)(5)>
+random30 batch 2: result 92, reference 528, nodes 58, C 43, promoted 43, demoted 0, problems 436
+   missing <(1)(2,3)>
+   missing <(1)(4,5)(2)>
+   missing <(1)(4,5)>
+random30 batch 3: result 433, reference 2785, nodes 418, C 373, promoted 345, demoted 4, problems 2352
+   missing <(1)(1)(3,4)>
+   missing <(1)(1,2)(3)>
+   missing <(1)(1,2)(3,4)>
+random31 batch 0: result 10, reference 26, nodes 18, C 10, promoted 10, demoted 0, problems 16
+   missing <(1,5)>
+   missing <(2,3)>
+   missing <(2,3,5)>
+random31 batch 1: result 16, reference 45, nodes 21, C 15, promoted 8, demoted 2, problems 29
+   missing <(2)(2,3)(3)>
+   missing <(2)(2,3)>
+   missing <(2)(2,5)(3)>
+random31 batch 2: result 24, reference 36, nodes 128, C 97, promoted 11, demoted 3, problems 12
+   missing <(1)(2,4)(3)>
+   missing <(1)(2,4)>
+   missing <(2,3)(3)>
+random31 batch 3: result 27, reference 42, nodes 666, C 237, promoted 7, demoted 4, problems 15
+   missing <(1)(2,4)(3)>
+   missing <(1)(2,4)>
+   missing <(1,4)(3)>
+random32 batch 0: result 7, reference 15, nodes 22, C 7, promoted 7, demoted 0, problems 8
+   missing <(1)(1,3)>
+   missing <(1)(1,3,4)>
+   missing <(1)(1,4)>
+random32 batch 1: result 8, reference 14, nodes 126, C 50, promoted 3, demoted 2, problems 6
+   missing <(1,4)>
+   missing <(1,5)>
+   missing <(3,4)(5)>
+random32 batch 2: result 7, reference 8, nodes 143, C 13, promoted 2, demoted 3, problems 1
+   missing <(1,4)>
+random32 batch 3: result 6, reference 7, nodes 202, C 38, promoted 0, demoted 1, problems 1
+   missing <(1,4)>
+random33 batch 0: result 3, reference 3, nodes 32, C 3, promoted 3, demoted 0, problems 0
+random33 batch 1: result 2, reference 2, nodes 264, C 198, promoted 1, demoted 2, problems 0
+random33 batch 2: result 3, reference 4, nodes 961, C 234, promoted 1, demoted 0, problems 1
+   missing <(1,5)>
+random33 batch 3: result 1, reference 1, nodes 497, C 101, promoted 0, demoted 2, problems 0
+random34 batch 0: result 0, reference 0, nodes 14, C 0, promoted 0, demoted 0, problems 0
+random34 batch 1: result 0, reference 0, nodes 25, C 0, promoted 0, demoted 0, problems 0
+random34 batch 2: result 0, reference 0, nodes 91, C 6, promoted 0, demoted 0, problems 0
+random34 batch 3: result 0, reference 0, nodes 57, C 7, promoted 0, demoted 0, problems 0
+random35 batch 0: result 8, reference 15, nodes 8, C 8, promoted 8, demoted 0, problems 7
+   missing <(1,3)>
+   missing <(3)(1,3)>
+   missing <(3,5)(1)>
+random35 batch 1: result 137, reference 786, nodes 139, C 131, promoted 129, demoted 0, problems 649
+   missing <(1)(1)(2)(3,4)>
+   missing <(1)(1)(2)(3,4,5)>
+   missing <(1)(1)(2)(3,5)>
+random35 batch 2: result 388, reference 2255, nodes 270, C 255, promoted 253, demoted 2, problems 1867
+   missing <(1)(1)(2)(3,4)(1)(1)>
+   missing <(1)(1)(2)(3,4)(1)>
+   missing <(1)(1)(2)(3,4)>
+random35 batch 3: result 364, reference 2125, nodes 79, C 36, promoted 17, demoted 41, problems 1761
+   missing <(1)(1)(2)(3,4)(1)(1)>
+   missing <(1)(1)(2)(3,4)(1)>
+   missing <(1)(1)(2)(3,4)>
+random36 batch 0: result 20, reference 45, nodes 24, C 20, promoted 20, demoted 0, problems 25
+   missing <(1)(1)(2,3)>
+   missing <(1)(2,3)>
+   missing <(1,3)(2)>
+random36 batch 1: result 31, reference 52, nodes 87, C 52, promoted 14, demoted 3, problems 21
+   missing <(1,5)(1)>
+   missing <(1,5)(2)>
+   missing <(1,5)>
+random36 batch 2: result 33, reference 47, nodes 102, C 78, promoted 7, demoted 5, problems 14
+   missing <(2)(2)(3,5)>
+   missing <(2)(2,3)>
+   missing <(2)(3,5)>
+random36 batch 3: result 25, reference 36, nodes 8, C 0, promoted 0, demoted 8, problems 11
+   missing <(2)(2,3)>
+   missing <(2)(3,5)>
+   missing <(2,3)(2)>
+random37 batch 0: result 12, reference 29, nodes 19, C 12, promoted 12, demoted 0, problems 17
+   missing <(2,3)(3)(3)>
+   missing <(2,3)(3)(3,5)>
+   missing <(2,3)(3)(5)>
+random37 batch 1: result 8, reference 11, nodes 47, C 8, promoted 2, demoted 6, problems 3
+   missing <(1)(3,4)>
+   missing <(2,3)>
+   missing <(3,4)>
+random37 batch 2: result 7, reference 9, nodes 47, C 9, promoted 1, demoted 2, problems 2
+   missing <(1)(3,4)>
+   missing <(3,4)>
+random37 batch 3: result 6, reference 6, nodes 210, C 63, promoted 1, demoted 2, problems 0
+random38 batch 0: result 2, reference 2, nodes 16, C 2, promoted 2, demoted 0, problems 0
+random38 batch 1: result 1, reference 1, nodes 24, C 3, promoted 0, demoted 1, problems 0
+random38 batch 2: result 2, reference 2, nodes 11, C 7, promoted 1, demoted 0, problems 0
+random38 batch 3: result 2, reference 2, nodes 192, C 27, promoted 0, demoted 0, problems 0
+random39 batch 0: result 2, reference 2, nodes 12, C 2, promoted 2, demoted 0, problems 0
+random39 batch 1: result 2, reference 2, nodes 45, C 32, promoted 0, demoted 0, problems 0
+random39 batch 2: result 2, reference 2, nodes 0, C 0, promoted 0, demoted 0, problems 0
+random39 batch 3: result 0, reference 0, nodes 37, C 11, promoted 0, demoted 2, problems 0
+random40 batch 0: result 27, reference 83, nodes 27, C 27, promoted 27, demoted 0, problems 56
+   missing <(1)(1,2)>
+   missing <(1)(1,2,3)>
+   missing <(1)(1,3)>
+random40 batch 1: result 39, reference 158, nodes 20, C 12, promoted 12, demoted 0, problems 119
+   missing <(1)(1,2)>
+   missing <(1)(1,2,3)>
+   missing <(1)(1,3)>
+random40 batch 2: result 39, reference 158, nodes 3, C 0, promoted 0, demoted 0, problems 119
+   missing <(1)(1,2)>
+   missing <(1)(1,2,3)>
+   missing <(1)(1,3)>
+random40 batch 3: result 151, reference 634, nodes 142, C 118, promoted 112, demoted 0, problems 483
+   missing <(1)(1)(3,5)(1)>
+   missing <(1)(1)(3,5)>
+   missing <(1)(1,2)(1)>
+random41 batch 0: result 26, reference 110, nodes 34, C 26, promoted 26, demoted 0, problems 84
+   missing <(1)(1)(1,2)>
+   missing <(1)(1,2)(1)>
+   missing <(1)(1,2)(1,2)>
+random41 batch 1: result 22, reference 76, nodes 13, C 7, promoted 1, demoted 5, problems 54
+   missing <(1)(1)(1,2)>
+   missing <(1)(1,2)(1)>
+   missing <(1)(1,2)(1,2)>
+random41 batch 2: result 27, reference 49, nodes 247, C 112, promoted 10, demoted 5, problems 22
+   missing <(1,2)>
+   missing <(1,3)>
+   missing <(1,3,4)>
+random41 batch 3: result 37, reference 57, nodes 1875, C 1752, promoted 13, demoted 3, problems 20
+   missing <(1,3)>
+   missing <(1,4)(1)>
+   missing <(1,4)(2)>
+random42 batch 0: result 5, reference 9, nodes 20, C 5, promoted 5, demoted 0, problems 4
+   missing <(1,2)>
+   missing <(1,2,4)>
+   missing <(1,4)>
+random42 batch 1: result 9, reference 19, nodes 28, C 23, promoted 4, demoted 0, problems 10
+   missing <(1,2)(2)>
+   missing <(1,2)>
+   missing <(1,2,4)>
+random42 batch 2: result 6, reference 7, nodes 318, C 46, promoted 0, demoted 3, problems 1
+   missing <(1,2)>
+random42 batch 3: result 8, reference 9, nodes 47, C 29, promoted 2, demoted 0, problems 1
+   missing <(1,2)>
+random43 batch 0: result 5, reference 5, nodes 25, C 5, promoted 5, demoted 0, problems 0
+random43 batch 1: result 3, reference 3, nodes 32, C 25, promoted 0, demoted 2, problems 0
+random43 batch 2: result 4, reference 4, nodes 68, C 68, promoted 1, demoted 0, problems 0
+random43 batch 3: result 2, reference 2, nodes 416, C 205, promoted 0, demoted 2, problems 0
+random44 batch 0: result 1, reference 1, nodes 7, C 1, promoted 1, demoted 0, problems 0
+random44 batch 1: result 0, reference 0, nodes 5, C 0, promoted 0, demoted 1, problems 0
+random44 batch 2: result 1, reference 1, nodes 54, C 2, promoted 1, demoted 0, problems 0
+random44 batch 3: result 1, reference 1, nodes 67, C 18, promoted 0, demoted 0, problems 0
+random45 batch 0: result 51, reference 460, nodes 52, C 51, promoted 51, demoted 0, problems 409
+   missing <(1)(1)(1,2)>
+   missing <(1)(1)(1,2,4)>
+   missing <(1)(1)(1,3)>
+random45 batch 1: result 53, reference 472, nodes 9, C 6, promoted 4, demoted 2, problems 419
+   missing <(1)(1)(1,2)>
+   missing <(1)(1)(1,2,4)>
+   missing <(1)(1)(1,3)>
+random45 batch 2: result 270, reference 4265, nodes 387, C 347, promoted 218, demoted 1, problems 3995
+   missing <(1)(1)(1,2,4)>
+   missing <(1)(1)(1,3)(5)>
+   missing <(1)(1)(1,3)>
+random45 batch 3: result 271, reference 3555, nodes 85, C 51, promoted 36, demoted 35, problems 3284
+   missing <(1)(1)(1)(3,4)>
+   missing <(1)(1)(1,2,4)>
+   missing <(1)(1)(1,3)(3,4)>
+random46 batch 0: result 8, reference 27, nodes 12, C 8, promoted 8, demoted 0, problems 19
+   missing <(1)(2,5)>
+   missing <(1,2)(2)>
+   missing <(1,2)(2,5)>
+random46 batch 1: result 13, reference 21, nodes 22, C 12, promoted 6, demoted 1, problems 8
+   missing <(1)(1,2)>
+   missing <(1)(5)(1,2)>
+   missing <(1,2)(2)>
+random46 batch 2: result 20, reference 26, nodes 44, C 35, promoted 8, demoted 1, problems 6
+   missing <(1,2)(2)>
+   missing <(1,2)>
+   missing <(1,5)>
+random46 batch 3: result 33, reference 48, nodes 116, C 104, promoted 19, demoted 6, problems 15
+   missing <(1)(3,4)(5)>
+   missing <(1)(3,4)>
+   missing <(1)(3,5)(5)>
+random47 batch 0: result 10, reference 14, nodes 43, C 10, promoted 10, demoted 0, problems 4
+   missing <(1)(4,5)>
+   missing <(1,5)(5)>
+   missing <(1,5)>
+random47 batch 1: result 9, reference 11, nodes 270, C 40, promoted 1, demoted 2, problems 2
+   missing <(1)(4,5)>
+   missing <(1,5)>
+random47 batch 2: result 12, reference 15, nodes 330, C 25, promoted 3, demoted 0, problems 3
+   missing <(1)(4,5)>
+   missing <(1,5)>
+   missing <(4,5)>
+random47 batch 3: result 13, reference 13, nodes 810, C 215, promoted 2, demoted 1, problems 0
+random48 batch 0: result 3, reference 4, nodes 10, C 3, promoted 3, demoted 0, problems 1
+   missing <(1,4)>
+random48 batch 1: result 4, reference 5, nodes 6, C 4, promoted 1, demoted 0, problems 1
+   missing <(3,5)>
+random48 batch 2: result 3, reference 3, nodes 39, C 4, promoted 0, demoted 1, problems 0
+random48 batch 3: result 3, reference 3, nodes 51, C 5, promoted 1, demoted 1, problems 0
+random49 batch 0: result 2, reference 2, nodes 16, C 2, promoted 2, demoted 0, problems 0
+random49 batch 1: result 2, reference 2, nodes 4, C 3, promoted 1, demoted 1, problems 0
+random49 batch 2: result 2, reference 2, nodes 66, C 53, promoted 1, demoted 1, problems 0
+random49 batch 3: result 1, reference 1, nodes 19, C 6, promoted 1, demoted 2, problems 0
+compared 200 batches, 208564 result patterns; disagreements: 195740
+
+--- stderr ---

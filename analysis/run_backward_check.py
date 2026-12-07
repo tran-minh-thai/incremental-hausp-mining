@@ -64,6 +64,8 @@ def main():
     m = re.match(r"compared (\d+) batches, (\d+) result patterns; disagreements: (\d+)", meta["last_line"])
     if not m or int(m.group(2)) == 0:
         sys.exit("no comparison was made (zero patterns or no summary line): unverified, not passed")
+    if "BUDGET" in r.stdout:
+        sys.exit("incomplete: a batch exceeded the node budget (see output.txt); not a pass")
     ok = (r.returncode == 1 and int(m.group(3)) > 0) if a.expect_fail else (r.returncode == 0 and int(m.group(3)) == 0)
     sys.exit(0 if ok else 1)
 

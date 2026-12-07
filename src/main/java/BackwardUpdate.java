@@ -45,6 +45,14 @@ public class BackwardUpdate {
      *  extensions), "noStep4" (untouched part not read for promoted patterns). Empty for the real algorithm. */
     public final String fault;
     public final double xi;
+    /** Self-check only: refuse a pattern generated twice in one batch (keeps every key; off on large data). */
+    public boolean checkDuplicates = false;
+    /** Node budget per batch; past it the batch stops with {@link BudgetExceeded}. */
+    public long maxNodes = Long.MAX_VALUE;
+
+    public static final class BudgetExceeded extends RuntimeException {
+        BudgetExceeded(long n) { super("node budget exceeded: " + n + " nodes"); }
+    }
 
     // ---- prefix-encoded store ----
     private final Map<Integer, Integer> keyToIdx = new HashMap<>();
@@ -251,10 +259,10 @@ public class BackwardUpdate {
     }
 
     private void visit(int[][] pat, Node node, boolean first, double thr, double minDelta, Map<String, Object[]> next) {
-        nodes++;
+        if (++nodes > maxNodes) throw new BudgetExceeded(maxNodes);
         int len = length(pat);
         String key = key(pat);
-        if (!visitedThisBatch.add(key)) throw new IllegalStateException("pattern generated twice: " + key);
+        if (checkDuplicates && !visitedThisBatch.add(key)) throw new IllegalStateException("pattern generated twice: " + key);
         double sumU = 0, bound = 0;
         int n = node.seq.length;
         for (int i = 0; i < n; ) {
