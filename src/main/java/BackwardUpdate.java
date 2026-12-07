@@ -49,6 +49,11 @@ public class BackwardUpdate {
     public boolean checkDuplicates = false;
     /** Node budget per batch; past it the batch stops with {@link BudgetExceeded}. */
     public long maxNodes = Long.MAX_VALUE;
+    /** "batch": the anchored search pruned against xi * U_delta (the algorithm). "global": the control in the style
+     *  of BSPinc, the same backward search pruned against the threshold of the whole database xi * totalU', so every
+     *  node carries the entries of untouched sequences too; a node with no anchored entry is dropped (its utility and
+     *  that of every extension did not change). */
+    public String pruning = "batch";
 
     public static final class BudgetExceeded extends RuntimeException {
         BudgetExceeded(long n) { super("node budget exceeded: " + n + " nodes"); }
@@ -80,6 +85,9 @@ public class BackwardUpdate {
     // ---- counters of the last batch ----
     public long nodes, expanded, candidates, cSize, promoted, demoted, kept, keptByOldValue, step4Reads, hSizeBefore;
     public long anchoredChecks;        // anchored values cross-checked against the per-sequence dynamic programme
+    public long scanned, scannedUntouched; // positions read by the extension scans (and root scans), all / untouched
+    public long untouchedEntries;      // node entries in sequences outside the batch (global pruning only)
+    public long noAnchorDropped;       // children dropped for having no anchored entry (global pruning only)
 
     public BackwardUpdate(double xi, String fault) {
         this.xi = xi;
@@ -97,7 +105,7 @@ public class BackwardUpdate {
     // ------------------------------------------------------------------------------------------------------------
     public void processBatch(List<Sequence> batch, int batchId) {
         nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = 0;
-        anchoredChecks = 0;
+        anchoredChecks = scanned = scannedUntouched = untouchedEntries = noAnchorDropped = 0;
         hSizeBefore = H.size();
         pmaxCache.clear();
         // 1. append
@@ -165,10 +173,31 @@ public class BackwardUpdate {
 
         // 3. anchored backward search, and 4. promotion
         visitedThisBatch = new HashSet<>();
+        if (pruning.equals("global")) {
+            for (int item : new java.util.TreeSet<>(newItemSeqs.keySet())) {
+                NodeBuilder nb = new NodeBuilder();
+                IntArrayList holders = itemSeqs.get(item);
+                for (int s : holders) {
+                    boolean inBatch = aPos[s] != Integer.MAX_VALUE;
+                    if (!inBatch && fault.equals("noUntouched")) continue;
+                    int[] id = ids.get(s);
+                    long[] ut = uts.get(s);
+                    int L = lens.getInt(s);
+                    scanned += L;
+                    if (!inBatch) scannedUntouched += L;
+                    for (int p = 0; p < L; p++) if (id[p] == item) nb.add(s, p, ut[p], p >= aPos[s] ? ut[p] : NEG);
+                }
+                visitGlobal(new int[][]{{item}}, nb.build(), thr, next);
+            }
+            H.clear();
+            H.putAll(next);
+            return;
+        }
         Map<Integer, NodeBuilder> roots = new LinkedHashMap<>();
         for (int s : batchSeqs) {
             int[] id = ids.get(s);
             long[] ut = uts.get(s);
+            scanned += lens.getInt(s) - aPos[s];
             for (int p = aPos[s]; p < lens.getInt(s); p++) {
                 roots.computeIfAbsent(id[p], k -> new NodeBuilder()).add(s, p, ut[p]);
             }
@@ -222,11 +251,19 @@ public class BackwardUpdate {
     /** Entries of a node: per sequence, start positions ascending, each with the largest anchored utility. */
     static final class Node {
         int[] seq, start; long[] u;
+        long[] ua;                            // global pruning: largest anchored utility starting there (NEG if none)
     }
 
     static final class NodeBuilder {
         IntArrayList seq = new IntArrayList(), start = new IntArrayList();
         it.unimi.dsi.fastutil.longs.LongArrayList u = new it.unimi.dsi.fastutil.longs.LongArrayList();
+        it.unimi.dsi.fastutil.longs.LongArrayList ua = new it.unimi.dsi.fastutil.longs.LongArrayList();
+        boolean anyAnchored;
+        void add(int s, int k, long v, long va) {
+            add(s, k, v);
+            ua.add(va);
+            if (va > NEG) anyAnchored = true;
+        }
         int segFrom = 0, curSeq = -1;
         boolean descending;
         void add(int s, int k, long v) {
@@ -238,6 +275,7 @@ public class BackwardUpdate {
                 for (int i = segFrom, j = seq.size() - 1; i < j; i++, j--) {
                     int a = start.getInt(i); start.set(i, start.getInt(j)); start.set(j, a);
                     long b = u.getLong(i); u.set(i, u.getLong(j)); u.set(j, b);
+                    if (!ua.isEmpty()) { long c = ua.getLong(i); ua.set(i, ua.getLong(j)); ua.set(j, c); }
                 }
             }
         }
@@ -245,6 +283,7 @@ public class BackwardUpdate {
             close();
             Node n = new Node();
             n.seq = seq.toIntArray(); n.start = start.toIntArray(); n.u = u.toLongArray();
+            if (!ua.isEmpty()) n.ua = ua.toLongArray();
             return n;
         }
     }
@@ -302,6 +341,7 @@ public class BackwardUpdate {
             int e = j - 1;                    // entries i..j-1, start ascending
             long sMax = NEG, inMax = NEG;
             int curT = Integer.MAX_VALUE;
+            scanned += node.start[j - 1];
             for (int p = node.start[j - 1] - 1; p >= 0; p--) {
                 int tp = td[p];
                 if (tp < curT) { sMax = Math.max(sMax, inMax); inMax = NEG; curT = tp; }
@@ -320,6 +360,104 @@ public class BackwardUpdate {
             int item = (int) (ck >> 1);
             boolean typeI = (ck & 1) == 1;
             visit(prepend(pat, item, typeI), c.getValue().build(), first, thr, minDelta, next);
+        }
+    }
+
+    /** The control: the same backward search pruned against the threshold of the whole database. */
+    private void visitGlobal(int[][] pat, Node node, double thr, Map<String, Object[]> next) {
+        if (++nodes > maxNodes) throw new BudgetExceeded(maxNodes);
+        int len = length(pat);
+        String key = key(pat);
+        if (checkDuplicates && !visitedThisBatch.add(key)) throw new IllegalStateException("pattern generated twice: " + key);
+        long sumAll = 0;
+        double bound = 0;
+        int n = node.seq.length;
+        for (int i = 0; i < n; ) {
+            int s = node.seq[i];
+            long best = 0;
+            double b = 0;
+            long[] pre = pres.get(s), mx = pmax(s);
+            int j = i;
+            for (; j < n && node.seq[j] == s; j++) {
+                long v = node.u[j];
+                int k = node.start[j];
+                best = Math.max(best, v);
+                double c1 = (double) (v + pre[k]) / (len + 1);
+                double c2 = Math.max((double) v / len, (double) mx[k]);
+                b = Math.max(b, Math.min(c1, c2));
+            }
+            if (aPos[s] == Integer.MAX_VALUE) untouchedEntries += j - i;
+            sumAll += best;
+            bound += b;
+            i = j;
+        }
+        if ((double) sumAll >= thr * len * (1 - SLACK)) {
+            candidates++;
+            considerGlobal(pat, key, len, node, sumAll, thr, next);
+        }
+        boolean extend = bound >= thr * (1 - SLACK) && xi * (len + 1) <= 1 + SLACK;
+        if (!extend) return;
+        expanded++;
+        Map<Long, NodeBuilder> children = new LinkedHashMap<>();
+        for (int i = 0; i < n; ) {
+            int s = node.seq[i];
+            int j = i;
+            while (j < n && node.seq[j] == s) j++;
+            int[] id = ids.get(s), td = tids.get(s);
+            long[] ut = uts.get(s);
+            int e = j - 1;
+            long sMax = NEG, inMax = NEG, sMaxA = NEG, inMaxA = NEG;
+            int curT = Integer.MAX_VALUE;
+            scanned += node.start[j - 1];
+            if (aPos[s] == Integer.MAX_VALUE) scannedUntouched += node.start[j - 1];
+            for (int p = node.start[j - 1] - 1; p >= 0; p--) {
+                int tp = td[p];
+                if (tp < curT) {
+                    sMax = Math.max(sMax, inMax); inMax = NEG;
+                    sMaxA = Math.max(sMaxA, inMaxA); inMaxA = NEG;
+                    curT = tp;
+                }
+                while (e >= i && node.start[e] > p) {
+                    if (td[node.start[e]] == tp) { inMax = Math.max(inMax, node.u[e]); inMaxA = Math.max(inMaxA, node.ua[e]); }
+                    else { sMax = Math.max(sMax, node.u[e]); sMaxA = Math.max(sMaxA, node.ua[e]); }
+                    e--;
+                }
+                if (sMax > NEG) child(children, id[p], false).add(s, p, ut[p] + sMax, sMaxA > NEG ? ut[p] + sMaxA : NEG);
+                if (inMax > NEG && !fault.equals("noTypeI"))
+                    child(children, id[p], true).add(s, p, ut[p] + inMax, inMaxA > NEG ? ut[p] + inMaxA : NEG);
+            }
+            i = j;
+        }
+        for (Map.Entry<Long, NodeBuilder> c : children.entrySet()) {
+            NodeBuilder b = c.getValue();
+            if (!b.anyAnchored) { noAnchorDropped++; continue; }
+            long ck = c.getKey();
+            visitGlobal(prepend(pat, (int) (ck >> 1), (ck & 1) == 1), b.build(), thr, next);
+        }
+    }
+
+    /** Global pruning: the utility over the whole database is the sum of the node's entries; cross-check the batch
+     *  sequences against the dynamic programme, then promote. */
+    private void considerGlobal(int[][] pat, String key, int len, Node node, long sumAll, double thr,
+                                Map<String, Object[]> next) {
+        if (H.containsKey(key)) return;        // handled in step 2
+        cSize++;
+        for (int i = 0; i < node.seq.length; ) {
+            int s = node.seq[i];
+            long best = NEG, bestA = NEG;
+            int j = i;
+            for (; j < node.seq.length && node.seq[j] == s; j++) { best = Math.max(best, node.u[j]); bestA = Math.max(bestA, node.ua[j]); }
+            if (aPos[s] != Integer.MAX_VALUE) {
+                long[] r = dp(pat, s);
+                anchoredChecks++;
+                if (r[2] != best || r[1] != Math.max(bestA, 0)) throw new IllegalStateException("global entries of " + key
+                        + " in sequence " + s + ": search " + best + "/" + bestA + ", dynamic programme " + Arrays.toString(r));
+            }
+            i = j;
+        }
+        if ((double) sumAll >= thr * len) {
+            next.put(key, new Object[]{pat, sumAll});
+            promoted++;
         }
     }
 

@@ -23,13 +23,16 @@ import java.util.TreeSet;
  *   java -cp JAR BackwardUpdateCheck --dataset datasets/maint/TAFENG-L5 --xi X [--fault F] --out DIR
  *   java -cp JAR BackwardUpdateCheck --random N [--seed S] [--fault F] --out DIR
  * </pre>
- * Faults (each must be caught): stale, noTypeI, noStep4. Writes DIR/batches.tsv (one row per batch: counters and the
+ * Option --pruning batch|global (global: the control pruned against the threshold of the whole database).
+ * Faults (each must be caught): stale, noTypeI, noStep4 (batch pruning), noUntouched (global pruning). Writes DIR/batches.tsv (one row per batch: counters and the
  * comparison) and exits 1 on any disagreement, 0 otherwise. The comparison counts are printed so that a check over
  * zero patterns is visible as such.
  */
 public class BackwardUpdateCheck {
+    static String PRUNING = "batch";
+
     public static void main(String[] args) throws Exception {
-        String dataset = null, fault = "", out = null;
+        String dataset = null, fault = "", out = null, pruning = "batch";
         double xi = Double.NaN;
         int random = 0;
         long seed = 1;
@@ -43,14 +46,18 @@ public class BackwardUpdateCheck {
                 case "--random": random = Integer.parseInt(args[i + 1]); break;
                 case "--seed": seed = Long.parseLong(args[i + 1]); break;
                 case "--max-nodes": maxNodes = Long.parseLong(args[i + 1]); break;
+                case "--pruning": pruning = args[i + 1]; break;
                 default:
             }
         }
         if (out == null || (dataset == null && random == 0)) throw new IllegalArgumentException("give --out and --dataset or --random");
+        if (!pruning.equals("batch") && !pruning.equals("global")) throw new IllegalArgumentException("--pruning batch|global");
+        PRUNING = pruning;
         new File(out).mkdirs();
         StringBuilder tsv = new StringBuilder("case\tbatch\tsequences_in_batch\tu_delta\th_before\tkept\tkept_by_old_value\tdemoted"
                 + "\tnodes\texpanded\tcandidates\tc_size\tpromoted\tstep4_reads\tanchored_checks\tresult\treference"
-                + "\tmissing\textra\tvalue_mismatch\tdefinition_mismatch\n");
+                + "\tmissing\textra\tvalue_mismatch\tdefinition_mismatch\tpruning\tscanned\tscanned_untouched"
+                + "\tuntouched_entries\tno_anchor_dropped\n");
         long disagreements = 0, comparedPatterns = 0, batchesCompared = 0;
         if (dataset != null) {
             Path dir = Paths.get(dataset);
@@ -96,6 +103,7 @@ public class BackwardUpdateCheck {
         BackwardUpdate bu = new BackwardUpdate(xi, fault);
         bu.checkDuplicates = checkDuplicates;
         bu.maxNodes = maxNodes;
+        bu.pruning = PRUNING;
         long bad = 0, compared = 0;
         for (int b = 0; b < batches.size(); b++) {
             List<Sequence> batch = batches.get(b);
@@ -138,7 +146,9 @@ public class BackwardUpdateCheck {
                     Long.toString(bu.expanded), Long.toString(bu.candidates), Long.toString(bu.cSize),
                     Long.toString(bu.promoted), Long.toString(bu.step4Reads), Long.toString(bu.anchoredChecks),
                     Integer.toString(got.size()), Integer.toString(want.size()), Integer.toString(missing),
-                    Integer.toString(extra), Integer.toString(valueBad), Integer.toString(defBad))).append('\n');
+                    Integer.toString(extra), Integer.toString(valueBad), Integer.toString(defBad), bu.pruning,
+                    Long.toString(bu.scanned), Long.toString(bu.scannedUntouched), Long.toString(bu.untouchedEntries),
+                    Long.toString(bu.noAnchorDropped))).append('\n');
             System.out.printf(Locale.ROOT, "%s batch %d: result %d, reference %d, nodes %d, C %d, promoted %d, demoted %d, problems %d%n",
                     name, b, got.size(), want.size(), bu.nodes, bu.cSize, bu.promoted, bu.demoted, n);
             int shown = 0;
