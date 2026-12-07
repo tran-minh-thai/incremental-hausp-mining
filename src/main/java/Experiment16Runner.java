@@ -33,6 +33,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *   <li>{@code CandidateTree-AU}: {@link CandidateTreeAU}, the candidate tree after IncUSP-Miner+, kept across
  *       batches. It keeps its own copy of the accumulated database: joining the parts of the batch into it is the
  *       maintenance phase, the pass over the tree the search phase (System.nanoTime, inside it).</li>
+ *   <li>{@code Backward-global} / {@code Backward-batch}: {@link BackwardUpdate}, the exact backward update of the
+ *       result set, pruned against the threshold of the whole database (global) or against xi * U_delta (batch). It
+ *       keeps the result set and its own prefix-encoded copy of the accumulated database; appending the parts of the
+ *       batch is the maintenance phase, updating the result set and the backward search the search phase
+ *       (System.nanoTime, inside it). Self-checks off; the candidates column holds the nodes visited.</li>
  *   <li>{@code Remine-PEAU}: {@link EHAUSM_Remining}, a re-miner with its own search (the PEAU bound), given the
  *       accumulated database at every batch. Joining a customer's stored and appended parts is done before the clock,
  *       as for the rebuild arm of HAUSP-UB: it stands for receiving the accumulated database, like reading a file.
@@ -56,6 +61,7 @@ public class Experiment16Runner {
             + "maint_ns,maint_gc_ms,search_ns,search_gc_ms,heap_peak_bytes,heap_live_bytes,status";
     static final String REMINE = "Remine-PEAU";
     static final String TREE = "CandidateTree-AU";
+    static final String BACK_GLOBAL = "Backward-global", BACK_BATCH = "Backward-batch";
     private static final Object WRITE_LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
@@ -111,7 +117,13 @@ public class Experiment16Runner {
         HAUSP_UB ub = null;
         EHAUSM_Remining re = null;
         CandidateTreeAU ct = null;
-        if (arm.equals(TREE)) {
+        BackwardUpdate bu = null;
+        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH)) {
+            if (whole) throw new IllegalArgumentException(arm + " is not part of the search-organization study (--whole)");
+            bu = new BackwardUpdate(xi, "");
+            bu.pruning = arm.equals(BACK_GLOBAL) ? "global" : "batch";
+            bu.selfCheck = false;
+        } else if (arm.equals(TREE)) {
             if (whole) throw new IllegalArgumentException(TREE + " is not part of the search-organization study (--whole)");
             ct = new CandidateTreeAU(dataset);
             ct.setConfig(xi);
@@ -160,6 +172,17 @@ public class Experiment16Runner {
                 maintNs = re.lastBuildNanos;
                 searchNs = re.lastSearchNanos;
                 maintGc = -1;                                   // the re-miner reports the collector time of the whole batch
+                searchGc = gc1 - gc0;
+            } else if (bu != null) {
+                long gc0 = HAUSP_UB.gcMillis();
+                bu.processBatch(batch, b);
+                long gc1 = HAUSP_UB.gcMillis();
+                r = new RunResult();
+                r.hauspFound = bu.result().size();
+                r.numCand = bu.nodes;
+                maintNs = bu.lastMaintNanos;
+                searchNs = bu.lastSearchNanos;
+                maintGc = -1;                                   // as for the re-miner: collector time of the whole batch
                 searchGc = gc1 - gc0;
             } else if (ct != null) {
                 long gc0 = HAUSP_UB.gcMillis();

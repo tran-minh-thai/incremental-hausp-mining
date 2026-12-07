@@ -54,6 +54,13 @@ public class BackwardUpdate {
      *  node carries the entries of untouched sequences too; a node with no anchored entry is dropped (its utility and
      *  that of every extension did not change). */
     public String pruning = "batch";
+    /** Cross-check every candidate of the global pruning against the per-sequence dynamic programme (self-check only;
+     *  off in timed runs). */
+    public boolean selfCheck = true;
+    /** Phase times of the last batch (System.nanoTime, two reads per phase): maintenance = appending the parts of the
+     *  batch to the store; search = updating H, the backward search and the promotions. */
+    public long lastMaintNanos = -1, lastSearchNanos = -1;
+    private long tSearchStart;
 
     public static final class BudgetExceeded extends RuntimeException {
         BudgetExceeded(long n) { super("node budget exceeded: " + n + " nodes"); }
@@ -104,6 +111,14 @@ public class BackwardUpdate {
 
     // ------------------------------------------------------------------------------------------------------------
     public void processBatch(List<Sequence> batch, int batchId) {
+        long t0 = System.nanoTime();
+        processBatchPhases(batch, batchId);
+        long t2 = System.nanoTime();
+        lastMaintNanos = tSearchStart - t0;
+        lastSearchNanos = t2 - tSearchStart;
+    }
+
+    private void processBatchPhases(List<Sequence> batch, int batchId) {
         nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = 0;
         anchoredChecks = scanned = scannedUntouched = untouchedEntries = noAnchorDropped = 0;
         hSizeBefore = H.size();
@@ -127,6 +142,7 @@ public class BackwardUpdate {
             batchSeqs.add((int) idx);
         }
         totalU += uDelta;
+        tSearchStart = System.nanoTime();
         aPos = new int[ids.size()];
         aIset = new int[ids.size()];
         Arrays.fill(aPos, Integer.MAX_VALUE);
@@ -442,7 +458,7 @@ public class BackwardUpdate {
                                 Map<String, Object[]> next) {
         if (H.containsKey(key)) return;        // handled in step 2
         cSize++;
-        for (int i = 0; i < node.seq.length; ) {
+        for (int i = 0; selfCheck && i < node.seq.length; ) {
             int s = node.seq[i];
             long best = NEG, bestA = NEG;
             int j = i;
