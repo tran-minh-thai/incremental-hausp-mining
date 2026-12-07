@@ -1,0 +1,27 @@
+[launcher] run id              : 20261207-2158
+[launcher] provenance          : # run_id=20261207-2158 git=c07a26e jvm=25.0.4.1 heap=24g host=PC-THAI tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 2 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261207-213603/prefix+flat
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261207-213603/prefix+flat/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,0,995083,0,995083,10610,299300257,1471924700,37,17214066600,0,4328521728,3311817512,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,1,445171,370650,1069604,10716,458736180,973263400,0,23290617500,0,4821766952,3536937384,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,2,466720,389241,1147083,10662,639465617,911795600,0,31685154800,0,5197881768,3760964208,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,3,431695,352920,1225858,10492,884733445,927001500,9,42296042600,0,5412165440,3978700000,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,4,492594,414328,1304124,10405,1213445048,1162175300,9,59892150200,0,5924207168,4254285800,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],2,5,462436,404279,1362281,10183,1613896982,1129416700,9,80129241200,0,6325888464,4509562968,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---
+PROBE layout compaction: flat

@@ -1,0 +1,193 @@
+{
+  "kind": "PROBE (development machine; seconds are not measurements)",
+  "command": "python3 analysis/probe_layout_compaction.py --dataset hm-l5 --xi 2.6450303651111185E-5 --reps 8 --variants rebuild prefix prefix+flat --warmup --java D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe --heap 24g --limit-s 1800",
+  "git_commit": "c07a26e475f26077369583dd6a3e7aaa9f6e0b5a",
+  "branch": "probe/locality-layout",
+  "tree": "clean",
+  "jar_sha256": "43c0b4c5d8b50627e4eaafa6704375234d8e2bbadd2b9681f7666b4bd98f4654",
+  "code_sha256": "02f6e1a56e963a54c61181f7c0a84982529d5fe6e99ba9088ff5466e30cb2a06",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+    "OpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)"
+  ],
+  "host": "PC-THAI",
+  "python": "3.11.9",
+  "date": "2026-12-07 23:29:21",
+  "runs": [
+    {
+      "variant": "rebuild",
+      "rep": 0,
+      "rc": 0,
+      "wall_s": 272.8,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/_warmup --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 272.8,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 271.5,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 1,
+      "rc": 0,
+      "wall_s": 264.9,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 268.4,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 2 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 270.1,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 2 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 2,
+      "rc": 0,
+      "wall_s": 272.1,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 2 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 3,
+      "rc": 0,
+      "wall_s": 271.7,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 3 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 3,
+      "rc": 0,
+      "wall_s": 273.6,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 3 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 3,
+      "rc": 0,
+      "wall_s": 275.5,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 3 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 4,
+      "rc": 0,
+      "wall_s": 271.2,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 4 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 4,
+      "rc": 0,
+      "wall_s": 274.1,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 4 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 4,
+      "rc": 0,
+      "wall_s": 270.6,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 4 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 5,
+      "rc": 0,
+      "wall_s": 271.4,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 5 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 5,
+      "rc": 0,
+      "wall_s": 272.7,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 5 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 5,
+      "rc": 0,
+      "wall_s": 268.6,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 5 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 6,
+      "rc": 0,
+      "wall_s": 266.9,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 6 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 6,
+      "rc": 0,
+      "wall_s": 272.1,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 6 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 6,
+      "rc": 0,
+      "wall_s": 279.4,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 6 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 7,
+      "rc": 0,
+      "wall_s": 270.2,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 7 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 7,
+      "rc": 0,
+      "wall_s": 272.9,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 7 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 7,
+      "rc": 0,
+      "wall_s": 274.6,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 7 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "prefix",
+      "rep": 8,
+      "rc": 0,
+      "wall_s": 273.5,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 8 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90"
+    },
+    {
+      "variant": "prefix+flat",
+      "rep": 8,
+      "rc": 0,
+      "wall_s": 269.8,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -Dhausp.probe.compact=flat -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 8 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix+flat --timeout 90"
+    },
+    {
+      "variant": "rebuild",
+      "rep": 8,
+      "rc": 0,
+      "wall_s": 276.4,
+      "cmd": "D:\\jdk\\jdk-25.0.4.1+1\\bin\\java.exe -Xmx24g -XX:+UseG1GC -jar build/incremental-hausp-mining-1.0.0.jar --exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 8 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90"
+    }
+  ]
+}

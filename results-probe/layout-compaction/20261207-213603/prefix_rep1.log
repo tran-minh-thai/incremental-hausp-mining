@@ -1,0 +1,26 @@
+[launcher] run id              : 20261207-2145
+[launcher] provenance          : # run_id=20261207-2145 git=c07a26e jvm=25.0.4.1 heap=24g host=PC-THAI tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[prefix+noEUCS] --xi 2.6450303651111185E-5 --rep 1 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/prefix --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261207-213603/prefix
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[prefix+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[prefix+noEUCS]]
+ Output     : results-probe/layout-compaction/20261207-213603/prefix/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,0,995083,0,995083,10610,299300257,1547810400,40,16712387600,0,4479204344,3309110168,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,1,445171,370650,1069604,10716,458736180,844446900,0,23215149200,0,4265411480,3653136104,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,2,466720,389241,1147083,10662,639465617,793472900,0,31888015100,0,4341001960,3883975360,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,3,431695,352920,1225858,10492,884733445,838243400,9,42684754400,0,4472343720,4119477640,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,4,492594,414328,1304124,10405,1213445048,1012460900,9,60665041100,0,4873216128,4419146344,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[prefix+noEUCS],1,5,462436,404279,1362281,10183,1613896982,959363100,9,80822908900,0,5114194920,4695707536,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---

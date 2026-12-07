@@ -1,0 +1,26 @@
+[launcher] run id              : 20261207-2203
+[launcher] provenance          : # run_id=20261207-2203 git=c07a26e jvm=25.0.4.1 heap=24g host=PC-THAI tree=clean data=51a0304d3d57 cmd=--exp 16 --dataset hm-l5 --algo HAUSP-UB[rebuild+noEUCS] --xi 2.6450303651111185E-5 --rep 2 --limit-s 1800 --results-dir results-probe/layout-compaction/20261207-213603/rebuild --timeout 90
+[launcher] experiments to run  : [16]
+[launcher] repeats per config   : 3
+[launcher] results directory   : results-probe/layout-compaction/20261207-213603/rebuild
+[launcher] dataset filter       : [hm-l5]
+[launcher] arm filter           : [HAUSP-UB[rebuild+noEUCS]]
+[launcher] timeout override     : 90 min
+
+------------------------------------------------------------
+ Experiment 16: End-to-end cost per batch under the mixed append model
+ Datasets   : [hm-l5]
+ Algorithms : [HAUSP-UB[rebuild+noEUCS]]
+ Output     : results-probe/layout-compaction/20261207-213603/rebuild/exp16/experiment16_end_to_end.csv
+------------------------------------------------------------
+
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,0,995083,0,995083,10610,299300257,1464966900,43,16224251700,0,4572561752,3380938384,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,1,445171,370650,1069604,10716,458736180,1497348600,0,22840917400,0,5176100496,3894072248,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,2,466720,389241,1147083,10662,639465617,1697060400,14,31244273400,0,5706011576,4364838152,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,3,431695,352920,1225858,10492,884733445,1965146400,15,41893245100,0,6295099328,4847016080,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,4,492594,414328,1304124,10405,1213445048,2308763800,17,58760190400,0,6999195384,5363317312,OK
+[exp16] HM,L5,2.6450303651111185E-5,HAUSP-UB[rebuild+noEUCS],2,5,462436,404279,1362281,10183,1613896982,2735159400,22,78269003500,0,7662641744,5888707216,OK
+
+[launcher] All requested experiments finished.
+
+--- stderr ---
