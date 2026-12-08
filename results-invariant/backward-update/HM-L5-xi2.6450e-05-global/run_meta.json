@@ -1,0 +1,18 @@
+{
+  "kind": "INVARIANT (counts and result sets; no times)",
+  "command": "python3 analysis/run_backward_check.py --heap 26g --label HM-L5-xi2.6450e-05-global -- --dataset datasets/maint/HM-L5 --xi 2.6450303651111185E-5 --max-nodes 3000000000 --pruning global",
+  "java_command": "java -Xmx26g -cp build/incremental-hausp-mining-1.0.0.jar BackwardUpdateCheck --dataset datasets/maint/HM-L5 --xi 2.6450303651111185E-5 --max-nodes 3000000000 --pruning global --out results-invariant/backward-update/HM-L5-xi2.6450e-05-global",
+  "exit": 0,
+  "expect_fail": false,
+  "git_commit": "572dba7e288847610d41ac35679b448ee8e5e98c",
+  "tree": "clean",
+  "jar_sha256": "5291bc0281154436848d39e3fb88ca1835c510a72441f723cfc2b98d63e42ef8",
+  "code_sha256": "acc8c2a5cd199948b2a54eacdfc7e7de9ea629481de751a55ffd4a473d8de7a9",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-08 17:52:22",
+  "wall_s": 4832.3,
+  "last_line": "compared 6 batches, 63068 result patterns; disagreements: 0"
+}

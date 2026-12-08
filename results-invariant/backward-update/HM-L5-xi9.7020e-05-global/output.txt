@@ -1,0 +1,9 @@
+HM-L5 batch 0: result 1825, reference 1825, nodes 85100335, C 1825, promoted 1825, demoted 0, problems 0, re-mining lists 152831595 recursed 34041
+HM-L5 batch 1: result 1625, reference 1625, nodes 31850731, C 261, promoted 261, demoted 461, problems 0, re-mining lists 204238022 recursed 38946
+HM-L5 batch 2: result 1495, reference 1495, nodes 34070156, C 157, promoted 157, demoted 287, problems 0, re-mining lists 257403970 recursed 43342
+HM-L5 batch 3: result 1294, reference 1294, nodes 31731336, C 86, promoted 86, demoted 287, problems 0, re-mining lists 319440247 recursed 48722
+HM-L5 batch 4: result 1139, reference 1139, nodes 45464395, C 109, promoted 109, demoted 264, problems 0, re-mining lists 402103089 recursed 54081
+HM-L5 batch 5: result 1015, reference 1015, nodes 38821098, C 63, promoted 63, demoted 187, problems 0, re-mining lists 487970702 recursed 60311
+compared 6 batches, 8393 result patterns; disagreements: 0
+
+--- stderr ---
