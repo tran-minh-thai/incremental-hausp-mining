@@ -1815,6 +1815,281 @@
      "thresholds": null
     }
    ]
+  },
+  {
+   "id": 15,
+   "title": "Maintenance cost under the mixed append model, no search",
+   "output_subdir": "exp15",
+   "log_file": "experiment15_maintenance.csv",
+   "timeout_minutes": 90,
+   "enable_io": false,
+   "algorithms": [
+    "HAUSP-UB[prefix+noEUCS]",
+    "HAUSP-UB[noEUCS]",
+    "HAUSP-UB[rebuild+noEUCS]",
+    "HAUSP-UB[prefix]",
+    "HAUSP-UB[rebuild]"
+   ],
+   "runs": [
+    {
+     "dataset": "tafeng-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "tafeng-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "online_retail_ii-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "online_retail_ii-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "dunnhumby-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "dunnhumby-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "hm-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "hm-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_multi-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_multi-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s2-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s2-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s4-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s4-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s8-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s8-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s16-l5",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "valued_shoppers_s16-w8",
+     "csv_name": "db",
+     "min_util": 0.01,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "End-to-end cost per batch under the mixed append model",
+   "output_subdir": "exp16",
+   "log_file": "experiment16_end_to_end.csv",
+   "timeout_minutes": 0,
+   "enable_io": false,
+   "algorithms": [
+    "HAUSP-UB[prefix+noEUCS]",
+    "HAUSP-UB[noEUCS]",
+    "HAUSP-UB[rebuild+noEUCS]",
+    "HAUSP-UB[prefix]",
+    "HAUSP-UB[rebuild]",
+    "Remine-PEAU",
+    "CandidateTree-AU",
+    "Backward-global",
+    "Backward-batch",
+    "HAUSP-UB[noL2+noEUCS]",
+    "HAUSP-UB[noL2+L3@node+noEUCS]",
+    "HAUSP-UB[nopool+noEUCS]"
+   ],
+   "runs": [
+    {
+     "dataset": "tafeng-l5",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "tafeng-w8",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_multi-l5",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_multi-w8",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "hm-l5",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "hm-w8",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_cosmetics-l5",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    },
+    {
+     "dataset": "rees46_cosmetics-w8",
+     "csv_name": "db",
+     "min_util": 0.0,
+     "mu": 0.0,
+     "batch_ratios": [],
+     "min_utils": null,
+     "thresholds": null
+    }
+   ]
   }
  ]
 }
