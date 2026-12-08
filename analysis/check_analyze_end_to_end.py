@@ -5,6 +5,8 @@
 Copies a fixture CSV of experiment 16 (default: the probe results-probe/e2e-analysis-test, three repetitions of four
 arms on one cell plus the search-organization study), applies one fault at a time, and requires the analysis to exit 1
 naming the fault, while the unchanged fixture exits 0. Each fault must change exactly the rows it targets (checked).
+One case is not a fault: a prefix arm slower than re-mining with the same search must be reported under "E2 losses"
+with exit 0 (rule amended 2026-12-08, see the docstring of analyze_end_to_end.py).
 
 Usage: python3 analysis/check_analyze_end_to_end.py [--fixture CSV]
 """
@@ -84,8 +86,11 @@ def fault(lines, name):
 EXPECT = {"patterns_differ_across_arms": "pattern counts differ", "candidates_differ_same_search": "same-search group",
           "deterministic_differs_across_reps": "deterministic columns differ", "bad_status": "neither OK nor OT",
           "unregistered_xi": "not a registered threshold", "duplicate_row": "two rows",
-          "prefix_slower_than_rebuild": "code does not allow it", "missing_repetition": "have a gap",
+          "prefix_slower_than_rebuild": "E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): [{\"cell\"", "missing_repetition": "have a gap",
           "modified_tree": "not one clean environment", "measured_code_differs": "measured code differs"}
+
+# exit code each case must produce; a reported E2 loss is not an integrity problem
+WANT_RC = {"prefix_slower_than_rebuild": 0}
 
 FAULTS = ("patterns_differ_across_arms", "candidates_differ_same_search", "deterministic_differs_across_reps",
           "bad_status", "unregistered_xi", "duplicate_row", "prefix_slower_than_rebuild", "missing_repetition",
@@ -117,7 +122,7 @@ def main():
             rc, out = run(f)
             named = EXPECT[name] in out
             others = [l for l in out.splitlines() if l.startswith("- ") and EXPECT[name] not in l]
-            caught = rc == 1 and named
+            caught = rc == WANT_RC.get(name, 1) and named
             print(f"{name}: rows changed {changed}, exit {rc}, {'caught' if caught else 'NOT CAUGHT'}"
                   f"{'' if named else ' (problem not named)'}; other problems {len(others)}")
             ok &= caught and changed > 0

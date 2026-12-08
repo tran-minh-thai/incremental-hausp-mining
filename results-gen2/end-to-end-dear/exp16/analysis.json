@@ -1,0 +1,539 @@
+{
+ "source": [
+  "results-gen2/end-to-end-dear/exp16/experiment16_end_to_end.csv"
+ ],
+ "provenance": [
+  [
+   "8d20798",
+   "25.0.4.1",
+   "24g",
+   "PC-THAI",
+   "clean",
+   "51a0304d3d57",
+   102
+  ]
+ ],
+ "commits": [
+  "8d20798"
+ ],
+ "measured_code_diff": {},
+ "rows": 475,
+ "runs": 102,
+ "cells": 6,
+ "values_compared": 494,
+ "problems": [],
+ "cells_detail": {
+  "REES46_COSMETICS/ALL/1.1048543456039807E-4": {
+   "arms": {
+    "HAUSP-UB[noEUCS]": {
+     "median_total_ms": 3352.031,
+     "maintenance_share": 0.0582,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 185.3,
+     "heap_peak_max_mb": 348.5
+    },
+    "HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "median_total_ms": 4051.824,
+     "maintenance_share": 0.0432,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 191.5,
+     "heap_peak_max_mb": 348.6
+    },
+    "HAUSP-UB[noL2+noEUCS]": {
+     "median_total_ms": 3374.193,
+     "maintenance_share": 0.0542,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 191.5,
+     "heap_peak_max_mb": 348.5
+    },
+    "HAUSP-UB[nopool+noEUCS]": {
+     "median_total_ms": 4239.376,
+     "maintenance_share": 0.0429,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 166.9,
+     "heap_peak_max_mb": 1140.8
+    },
+    "Remine-PEAU": {
+     "median_total_ms": 12327.872,
+     "maintenance_share": 0.0146,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 153.2,
+     "heap_peak_max_mb": 1117.1
+    }
+   },
+   "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+    "ratio_of_medians": 0.9934,
+    "repetitions": 5,
+    "per_rep": [
+     0.8324,
+     0.9999,
+     1.0011,
+     1.0804,
+     0.9251
+    ],
+    "per_rep_sd": 0.0935,
+    "outcome": "tie",
+    "repetitions_above_1": 2
+   },
+   "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+    "ratio_of_medians": 0.8273,
+    "repetitions": 5,
+    "per_rep": [
+     0.7751,
+     0.8487,
+     0.7133,
+     0.9282,
+     0.7556
+    ],
+    "per_rep_sd": 0.0849,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+    "ratio_of_medians": 0.7907,
+    "repetitions": 5,
+    "per_rep": [
+     0.7408,
+     0.7832,
+     0.782,
+     0.8726,
+     0.7927
+    ],
+    "per_rep_sd": 0.0481,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "search_full_vs_Remine-PEAU": {
+    "ratio_of_medians": 0.2719,
+    "repetitions": 5,
+    "per_rep": [
+     0.2578,
+     0.2693,
+     0.2684,
+     0.2964,
+     0.2795
+    ],
+    "per_rep_sd": 0.0145,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   }
+  },
+  "REES46_COSMETICS/L5/1.1048543456039807E-4": {
+   "arms": {
+    "HAUSP-UB[noEUCS]": {
+     "median_total_ms": 46548.378,
+     "maintenance_share": 0.0044,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 225.1,
+     "heap_peak_max_mb": 254.2
+    },
+    "HAUSP-UB[prefix+noEUCS]": {
+     "median_total_ms": 46640.96,
+     "maintenance_share": 0.0035,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 209.2,
+     "heap_peak_max_mb": 224.9
+    },
+    "HAUSP-UB[prefix]": {
+     "median_total_ms": 143275.778,
+     "maintenance_share": 0.0153,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 778.8,
+     "heap_peak_max_mb": 948.3
+    },
+    "HAUSP-UB[rebuild+noEUCS]": {
+     "median_total_ms": 47274.265,
+     "maintenance_share": 0.0108,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 266.0,
+     "heap_peak_max_mb": 365.6
+    },
+    "HAUSP-UB[rebuild]": {
+     "median_total_ms": 158901.372,
+     "maintenance_share": 0.052,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 834.6,
+     "heap_peak_max_mb": 2243.4
+    },
+    "Remine-PEAU": {
+     "median_total_ms": 159342.723,
+     "maintenance_share": 0.0035,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 156.1,
+     "heap_peak_max_mb": 1590.7
+    }
+   },
+   "E2_vs_rebuild": {
+    "ratio_of_medians": 0.9866,
+    "repetitions": 5,
+    "per_rep": [
+     0.9871,
+     1.0011,
+     0.9814,
+     0.988,
+     0.9811
+    ],
+    "per_rep_sd": 0.0081,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "E3_vs_rewrite": {
+    "ratio_of_medians": 1.0025,
+    "repetitions": 3,
+    "per_rep": [
+     0.9921,
+     1.042,
+     0.9911
+    ],
+    "per_rep_sd": 0.0291,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "E4_vs_remine": {
+    "ratio_of_medians": 0.2929,
+    "repetitions": 3,
+    "per_rep": [
+     0.2928,
+     0.3036,
+     0.2895
+    ],
+    "per_rep_sd": 0.0074,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "eucs_on_vs_rebuild": {
+    "ratio_of_medians": 0.9017,
+    "repetitions": 3,
+    "per_rep": [
+     0.9216,
+     0.8948,
+     0.9082
+    ],
+    "per_rep_sd": 0.0134,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   }
+  },
+  "REES46_COSMETICS/W8/1.1048543456039807E-4": {
+   "arms": {
+    "HAUSP-UB[noEUCS]": {
+     "median_total_ms": 34827.858,
+     "maintenance_share": 0.0054,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 235.1,
+     "heap_peak_max_mb": 258.4
+    },
+    "HAUSP-UB[prefix+noEUCS]": {
+     "median_total_ms": 35105.702,
+     "maintenance_share": 0.004,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 217.6,
+     "heap_peak_max_mb": 252.7
+    },
+    "HAUSP-UB[prefix]": {
+     "median_total_ms": 124503.846,
+     "maintenance_share": 0.0167,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 783.8,
+     "heap_peak_max_mb": 1096.1
+    },
+    "HAUSP-UB[rebuild+noEUCS]": {
+     "median_total_ms": 36008.906,
+     "maintenance_share": 0.023,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 305.9,
+     "heap_peak_max_mb": 368.8
+    },
+    "HAUSP-UB[rebuild]": {
+     "median_total_ms": 137901.844,
+     "maintenance_share": 0.1037,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 877.3,
+     "heap_peak_max_mb": 2335.1
+    },
+    "Remine-PEAU": {
+     "median_total_ms": 124181.458,
+     "maintenance_share": 0.0077,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 155.5,
+     "heap_peak_max_mb": 1511.7
+    }
+   },
+   "E2_vs_rebuild": {
+    "ratio_of_medians": 0.9749,
+    "repetitions": 5,
+    "per_rep": [
+     0.9818,
+     1.0462,
+     0.9509,
+     0.9804,
+     0.9688
+    ],
+    "per_rep_sd": 0.0361,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "E3_vs_rewrite": {
+    "ratio_of_medians": 1.0258,
+    "repetitions": 3,
+    "per_rep": [
+     1.0057,
+     1.0778,
+     0.9998
+    ],
+    "per_rep_sd": 0.0434,
+    "outcome": "tie",
+    "repetitions_above_1": 2
+   },
+   "E4_vs_remine": {
+    "ratio_of_medians": 0.2877,
+    "repetitions": 3,
+    "per_rep": [
+     0.2886,
+     0.3019,
+     0.2757
+    ],
+    "per_rep_sd": 0.0131,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "eucs_on_vs_rebuild": {
+    "ratio_of_medians": 0.9028,
+    "repetitions": 3,
+    "per_rep": [
+     0.8986,
+     0.905,
+     0.9084
+    ],
+    "per_rep_sd": 0.005,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   }
+  },
+  "REES46_MULTI/ALL/7.8125E-5": {
+   "arms": {
+    "HAUSP-UB[noEUCS]": {
+     "median_total_ms": 1080270.656,
+     "maintenance_share": 0.0003,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 565.7,
+     "heap_peak_max_mb": 931.2
+    },
+    "HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "median_total_ms": 1172344.433,
+     "maintenance_share": 0.0003,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 613.4,
+     "heap_peak_max_mb": 1022.0
+    },
+    "HAUSP-UB[noL2+noEUCS]": {
+     "median_total_ms": 1136659.571,
+     "maintenance_share": 0.0003,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 613.4,
+     "heap_peak_max_mb": 1031.9
+    },
+    "HAUSP-UB[nopool+noEUCS]": {
+     "median_total_ms": 1332927.31,
+     "maintenance_share": 0.0002,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 521.6,
+     "heap_peak_max_mb": 2362.5
+    },
+    "Remine-PEAU": {
+     "median_total_ms": null,
+     "maintenance_share": null,
+     "time_outs": 3,
+     "heap_live_last_batch_mb": -0.0,
+     "heap_peak_max_mb": -0.0
+    }
+   },
+   "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+    "ratio_of_medians": 0.9504,
+    "repetitions": 3,
+    "per_rep": [
+     0.9874,
+     0.9905,
+     0.9477
+    ],
+    "per_rep_sd": 0.0239,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+    "ratio_of_medians": 0.9215,
+    "repetitions": 3,
+    "per_rep": [
+     1.0043,
+     0.9105,
+     0.9193
+    ],
+    "per_rep_sd": 0.0518,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+    "ratio_of_medians": 0.8104,
+    "repetitions": 3,
+    "per_rep": [
+     0.847,
+     0.8069,
+     0.8085
+    ],
+    "per_rep_sd": 0.0227,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "search_full_vs_Remine-PEAU": {
+    "outcome": "time-out",
+    "ot_arms": [
+     "Remine-PEAU"
+    ]
+   }
+  },
+  "REES46_MULTI/L5/7.8125E-5": {
+   "arms": {
+    "HAUSP-UB[prefix+noEUCS]": {
+     "median_total_ms": 4999522.933,
+     "maintenance_share": 0.0001,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 730.1,
+     "heap_peak_max_mb": 880.0
+    },
+    "HAUSP-UB[rebuild+noEUCS]": {
+     "median_total_ms": 4930829.139,
+     "maintenance_share": 0.0003,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 836.7,
+     "heap_peak_max_mb": 1165.3
+    },
+    "Remine-PEAU": {
+     "median_total_ms": null,
+     "maintenance_share": null,
+     "time_outs": 3,
+     "heap_live_last_batch_mb": -0.0,
+     "heap_peak_max_mb": 2191.9
+    }
+   },
+   "E2_vs_rebuild": {
+    "ratio_of_medians": 1.0139,
+    "repetitions": 3,
+    "per_rep": [
+     1.021,
+     1.0016,
+     1.0175
+    ],
+    "per_rep_sd": 0.0103,
+    "outcome": "tie",
+    "repetitions_above_1": 3
+   },
+   "E3_vs_rewrite": null,
+   "E4_vs_remine": {
+    "outcome": "time-out",
+    "ot_arms": [
+     "Remine-PEAU"
+    ]
+   },
+   "eucs_on_vs_rebuild": null
+  },
+  "REES46_MULTI/W8/7.8125E-5": {
+   "arms": {
+    "HAUSP-UB[prefix+noEUCS]": {
+     "median_total_ms": 8624098.134,
+     "maintenance_share": 0.0001,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 728.3,
+     "heap_peak_max_mb": 831.6
+    },
+    "HAUSP-UB[rebuild+noEUCS]": {
+     "median_total_ms": 8366354.307,
+     "maintenance_share": 0.0002,
+     "time_outs": 0,
+     "heap_live_last_batch_mb": 835.7,
+     "heap_peak_max_mb": 1211.0
+    },
+    "Remine-PEAU": {
+     "median_total_ms": null,
+     "maintenance_share": null,
+     "time_outs": 3,
+     "heap_live_last_batch_mb": -0.0,
+     "heap_peak_max_mb": 2195.2
+    }
+   },
+   "E2_vs_rebuild": {
+    "ratio_of_medians": 1.0308,
+    "repetitions": 3,
+    "per_rep": [
+     1.0398,
+     1.0262,
+     1.0386
+    ],
+    "per_rep_sd": 0.0075,
+    "outcome": "loss",
+    "repetitions_above_1": 3
+   },
+   "E3_vs_rewrite": null,
+   "E4_vs_remine": {
+    "outcome": "time-out",
+    "ot_arms": [
+     "Remine-PEAU"
+    ]
+   },
+   "eucs_on_vs_rebuild": null
+  }
+ },
+ "counts": {
+  "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+   "tie": 2
+  },
+  "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+   "tie": 2
+  },
+  "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+   "win": 2
+  },
+  "search_full_vs_Remine-PEAU": {
+   "win": 1,
+   "time-out": 1
+  },
+  "E2_vs_rebuild": {
+   "tie": 3,
+   "loss": 1
+  },
+  "E3_vs_rewrite": {
+   "tie": 2
+  },
+  "E4_vs_remine": {
+   "win": 2,
+   "time-out": 2
+  },
+  "eucs_on_vs_rebuild": {
+   "win": 2
+  }
+ },
+ "e2_losses": [
+  {
+   "cell": "REES46_MULTI/W8/7.8125E-5",
+   "ratio_of_medians": 1.0308
+  }
+ ],
+ "tie_cells": {
+  "search_full_vs_HAUSP-UB[noL2+noEUCS]": [
+   "REES46_COSMETICS/ALL/1.1048543456039807E-4",
+   "REES46_MULTI/ALL/7.8125E-5"
+  ],
+  "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": [
+   "REES46_COSMETICS/ALL/1.1048543456039807E-4",
+   "REES46_MULTI/ALL/7.8125E-5"
+  ],
+  "E2_vs_rebuild": [
+   "REES46_COSMETICS/L5/1.1048543456039807E-4",
+   "REES46_COSMETICS/W8/1.1048543456039807E-4",
+   "REES46_MULTI/L5/7.8125E-5"
+  ],
+  "E3_vs_rewrite": [
+   "REES46_COSMETICS/L5/1.1048543456039807E-4",
+   "REES46_COSMETICS/W8/1.1048543456039807E-4"
+  ]
+ }
+}

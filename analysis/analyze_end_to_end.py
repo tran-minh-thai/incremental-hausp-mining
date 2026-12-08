@@ -17,8 +17,11 @@ analysis.md beside the first. Design approved by the author on 2026-11-22 (paper
 
 Comparisons of the proposed arm P = HAUSP-UB[prefix+noEUCS]:
   E2 against HAUSP-UB[rebuild+noEUCS] (re-mining with the same search). Both arms read the same structures, so the
-     search does the same work (checked: equal candidate counts); a loss outside the tie band contradicts the code and
-     is reported as a problem (exit 1);
+     search does the same work (checked: equal candidate counts). A loss outside the tie band is reported as a loss and
+     listed under "e2_losses"; it is not an integrity problem (amended 2026-12-08 by the author's decision: the layout
+     probe on PC-THAI, results-probe/layout-compaction/20261207-213603 on branch probe/locality-layout, reproduced a
+     3.8% search-phase loss of the prefix arm with equal counts, of which compacting the arrays removed about half, so
+     equal work does not imply equal time);
   E3 against HAUSP-UB[noEUCS] (rewrite of whole touched sequences);
   E4 against Remine-PEAU (independent re-miner);
   secondary: HAUSP-UB[prefix] against HAUSP-UB[rebuild] (EUCS on), where measured.
@@ -210,8 +213,7 @@ def main():
             if res["outcome"] == "tie":
                 tie_cells[name].append(key)
             if name == "E2_vs_rebuild" and res["outcome"] == "loss":
-                problems.append(f"{key}: the prefix arm is slower than re-mining with the same search beyond the tie "
-                                f"band (ratio {res['ratio_of_medians']}); the code does not allow it, find the cause")
+                out.setdefault("e2_losses", []).append({"cell": key, "ratio_of_medians": res["ratio_of_medians"]})
         out["cells_detail"][key] = d
     out["counts"] = {k: dict(v) for k, v in out["counts"].items()}
     out["tie_cells"] = dict(tie_cells)
@@ -234,6 +236,8 @@ def main():
             ratio = f"{res['ratio_of_medians']} ({res['per_rep_sd']})" if "ratio_of_medians" in res else "-"
             lines.append(f"| {key} | {name} | {ratio} | {res['outcome']} |")
     lines += ["", f"Counts: {json.dumps(out['counts'])}", f"Tied cells: {json.dumps(out['tie_cells'])}",
+              f"E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): "
+              f"{json.dumps(out.get('e2_losses', []))}",
               f"Integrity: {len(problems)} problems; {compared} values compared."]
     lines += [f"- {p}" for p in problems[:20]]
     (dst / "analysis.md").write_text("\n".join(lines) + "\n")
