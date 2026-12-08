@@ -6,9 +6,16 @@ No new measurement: the selector is composed from the per-batch times already me
 Backward-global (results-gen2/end-to-end-backward) and HAUSP-UB[prefix+noEUCS] (main campaign and its tie-rule batch).
 Integrity of both campaigns is checked by analysis/analyze_backward.py; run it first.
 
-Feature of batch b of a cell: its utility share s_b = (U_b - U_{b-1}) / U_b, where U_b is the total utility of the
-database after batch b, computed from datasets/maint/<dataset>-<schedule> (db_seq.txt, db_eui.txt, sizes.txt). The
-feature depends only on the data, so the choice is the same for every repetition.
+Feature of batch b of a cell (option --feature), computed from datasets/maint/<dataset>-<schedule> only, so the choice
+is the same for every repetition:
+  share       utility share s_b = (U_b - U_{b-1}) / U_b, U_b the total utility of the database after batch b;
+  root-scan   R_b / N_b. R_b = sum over the items i present in the parts of batch b of the total length (after the
+              append) of the sequences holding i: the positions the root scan of Backward-global reads, a lower bound
+              of its work in the batch (checked equal to its scanned counter when no node is extended, results-invariant/
+              backward-update/root-scan-check-*). N_b = total length of the database after batch b.
+Gate (author's approval 2026-12-08: the feature must predict the ranking of the two arms): per batch, the arm with the
+smaller median batch time is the truth; the leave-one-dataset-out rule must name it in more batches than the trivial
+rule "always the incremental arm".
 
 Policies (batch 0, the initial mining, is excluded from every total, as in the analyzers):
   incremental      always HAUSP-UB[prefix+noEUCS];
@@ -75,6 +82,40 @@ def shares(cells):
     return out
 
 
+def root_scan_ratio(cells):
+    out, cache = {}, {}
+    for ds, sch, xi in cells:
+        if (ds, sch) not in cache:
+            cache[(ds, sch)] = root_scan(ROOT / "datasets" / "maint" / f"{ds}-{sch}")
+        r, n = cache[(ds, sch)]
+        out[(ds, sch, xi)] = {b: r[b] / n[b] for b in r}
+    return out
+
+
+def root_scan(d: Path):
+    """({b: R_b} for b >= 1, [N_b] for every batch); see the module docstring."""
+    keys = [int(x) for x in (d / "keys.txt").read_text().split()]
+    sizes = [int(x) for x in (d / "sizes.txt").read_text().strip().split(",")]
+    length, items, r, n, j = {}, {}, {}, [], 0
+    with open(d / "db_seq.txt", encoding="utf-8") as f:
+        for b, size in enumerate(sizes):
+            batch_items = set()
+            for _ in range(size):
+                line = f.readline()
+                sid = keys[j]
+                j += 1
+                its = [int(t[:t.index("[")]) for t in line.split() if "[" in t]
+                length[sid] = length.get(sid, 0) + len(its)
+                items.setdefault(sid, set()).update(its)
+                batch_items.update(its)
+            if b >= 1:
+                r[b] = sum(ln * len(items[sid] & batch_items) for sid, ln in length.items())
+            n.append(sum(length.values()))
+    if j != len(keys):
+        raise SystemExit(f"{d}: {j} lines read, keys.txt has {len(keys)}")
+    return r, n
+
+
 def batch_ns(row):
     return None if row["status"] != "OK" else int(row["maint_ns"]) + int(row["search_ns"])
 
@@ -121,7 +162,7 @@ def log_gain(runs, cell, tau, s):
 
 def choose_tau(runs, cells, s):
     vals = sorted({v for c in cells for v in s[c].values()})
-    grid = [0.0] + [(a + b) / 2 for a, b in zip(vals, vals[1:])] + [1.0]
+    grid = [0.0] + [(a + b) / 2 for a, b in zip(vals, vals[1:])] + [math.inf]
     score = [(sum(log_gain(runs, c, t, s) for c in cells), t) for t in grid]
     best = min(x[0] for x in score)
     opt = [t for x, t in score if x <= best + 1e-12]
@@ -143,10 +184,11 @@ def outcomes(runs, cell, sel_tot):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--feature", choices=("share", "root-scan"), default="share")
     a = ap.parse_args()
     runs = load()
     cells = sorted({k[0] for k in runs if k[1] == BACK})
-    s = shares(cells)
+    s = shares(cells) if a.feature == "share" else root_scan_ratio(cells)
     datasets = sorted({c[0] for c in cells})
     policies = {"incremental": {c: (lambda b: INC) for c in cells},
                 "backward": {c: (lambda b: BACK) for c in cells}}
@@ -159,9 +201,18 @@ def main():
     policies["threshold-lodo"] = {c: (lambda b, c=c: BACK if s[c][b] < taus[c[0]][0] else INC) for c in cells}
     tau_in = choose_tau(runs, cells, s)
     policies["threshold-in"] = {c: (lambda b, c=c: BACK if s[c][b] < tau_in[0] else INC) for c in cells}
-    result = {"cells": len(cells), "datasets": datasets,
+    truth = {(c, b): policies["oracle"][c](b) for c in cells for b in s[c]}
+    gate = {"batches": len(truth),
+            "lodo_correct": sum(policies["threshold-lodo"][c](b) == t for (c, b), t in truth.items()),
+            "always_incremental_correct": sum(t == INC for t in truth.values()),
+            "in_sample_correct": sum(policies["threshold-in"][c](b) == t for (c, b), t in truth.items())}
+    gate["passed"] = gate["lodo_correct"] > gate["always_incremental_correct"]
+    batches = [{"cell": "/".join(c), "batch": b, "feature": round(s[c][b], 6), "winner": t,
+                "median_backward_over_incremental": round(median_batch(runs, c, BACK, b) / median_batch(runs, c, INC, b), 4),
+                "lodo_choice": policies["threshold-lodo"][c](b)} for (c, b), t in sorted(truth.items())]
+    result = {"feature": a.feature, "gate": gate, "cells": len(cells), "datasets": datasets,
               "tau_lodo": {d: {"tau": t, "train_log_sum": round(sc, 4), "grid": g} for d, (t, sc, g) in taus.items()},
-              "tau_in_sample": {"tau": tau_in[0], "log_sum": round(tau_in[1], 4)}, "policies": {}}
+              "tau_in_sample": {"tau": tau_in[0], "log_sum": round(tau_in[1], 4)}, "policies": {}, "batches": batches}
     for pname, ch in policies.items():
         for sur in (False, True):
             key = pname + ("+surcharge" if sur else "")
@@ -191,11 +242,15 @@ def main():
              median_batch(runs, c, policies["oracle"][c](b), b)]
     result["self_check"] = {"backward_vs_analyze_backward": {"compared": checked, "mismatches": mismatch},
                             "oracle_batches_checked": sum(len(s[c]) for c in cells), "oracle_worse": worse}
-    out = a.out or ROOT / "results-probe" / "selector-simulation" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = a.out or ROOT / "results-probe" / "selector-simulation" / (
+        datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + a.feature)
     out.mkdir(parents=True, exist_ok=True)
     (out / "selector.json").write_text(json.dumps(result, indent=1) + "\n")
     lines = ["# Per-batch selector, offline simulation (probe: composed from measured batch times, no new run)", "",
-             f"Cells {len(cells)}; datasets {', '.join(datasets)}.", "",
+             f"Feature {a.feature}. Cells {len(cells)}; datasets {', '.join(datasets)}.", "",
+             f"Gate (batch winner named): leave-one-dataset-out {gate['lodo_correct']}/{gate['batches']}, always "
+             f"incremental {gate['always_incremental_correct']}/{gate['batches']}, in sample {gate['in_sample_correct']}/"
+             f"{gate['batches']}: {'PASSED' if gate['passed'] else 'FAILED'}", "",
              "tau chosen leaving each dataset out: " + ", ".join(f"{d} {v[0]:.4g}" for d, v in taus.items()),
              f"tau in sample: {tau_in[0]:.4g}", "",
              "| policy | vs incremental (win/tie/loss) | vs rebuild | vs backward |", "|---|---|---|---|"]
@@ -204,7 +259,7 @@ def main():
             f" (+{c} {o})" for o, c in v["counts"][n].items() if o not in ("win", "tie", "loss"))
         lines.append(f"| {k} | {f('vs_incremental')} | {f('vs_rebuild')} | {f('vs_backward')} |")
     lines += ["", "Per cell, threshold-lodo (ratio selector / other arm; backward batches of all batches):", "",
-              "| cell | share range | backward batches | vs incremental | vs rebuild |", "|---|---|---|---|---|"]
+              "| cell | feature range | backward batches | vs incremental | vs rebuild |", "|---|---|---|---|---|"]
     for c in cells:
         k = "/".join(c)
         v = result["policies"]["threshold-lodo"]["cells"][k]
@@ -222,7 +277,7 @@ def main():
                        for p in ab.MAIN_CSV + [ab.BACK_CSV]},
             "python": platform.python_version(), "host": platform.node()}
     (out / "run_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
-    print("\n".join(lines[:len(result["policies"]) + 9]))
+    print("\n".join(lines[:len(result["policies"]) + 11]))
     print(f"self-check: always-backward vs analyze_backward {checked - len(mismatch)}/{checked} agree; "
           f"oracle worse than an arm on {len(worse)} of {result['self_check']['oracle_batches_checked']} batches")
     if mismatch or worse or not checked:

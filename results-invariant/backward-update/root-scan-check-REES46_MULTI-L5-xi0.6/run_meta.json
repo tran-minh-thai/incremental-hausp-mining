@@ -1,0 +1,18 @@
+{
+  "kind": "INVARIANT (counts and result sets; no times)",
+  "command": "python3 analysis/run_backward_check.py --label root-scan-check-REES46_MULTI-L5-xi0.6 -- --dataset datasets/maint/REES46_MULTI-L5 --xi 0.6 --pruning global",
+  "java_command": "java -Xmx16g -cp build/incremental-hausp-mining-1.0.0.jar BackwardUpdateCheck --dataset datasets/maint/REES46_MULTI-L5 --xi 0.6 --pruning global --out results-invariant/backward-update/root-scan-check-REES46_MULTI-L5-xi0.6",
+  "exit": 1,
+  "expect_fail": false,
+  "git_commit": "51ea011ecf0656e03631ae8d3af243de0de22502",
+  "tree": "clean",
+  "jar_sha256": "7e65c9c5d39a98b605f865f51d9ec6b1438c50d3328d40b74ce4f7bd8e849eb5",
+  "code_sha256": "acc8c2a5cd199948b2a54eacdfc7e7de9ea629481de751a55ffd4a473d8de7a9",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-08 07:17:39",
+  "wall_s": 6.5,
+  "last_line": "compared 6 batches, 0 result patterns; disagreements: 0"
+}

@@ -1,0 +1,9 @@
+TAFENG-L5 batch 0: result 0, reference 0, nodes 20396, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+TAFENG-L5 batch 1: result 0, reference 0, nodes 9909, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+TAFENG-L5 batch 2: result 0, reference 0, nodes 15054, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+TAFENG-L5 batch 3: result 0, reference 0, nodes 11557, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+TAFENG-L5 batch 4: result 0, reference 0, nodes 12354, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+TAFENG-L5 batch 5: result 0, reference 0, nodes 13575, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+compared 6 batches, 0 result patterns; disagreements: 0
+
+--- stderr ---

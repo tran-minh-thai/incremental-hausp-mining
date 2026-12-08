@@ -1,0 +1,9 @@
+REES46_MULTI-L5 batch 0: result 0, reference 0, nodes 45010, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+REES46_MULTI-L5 batch 1: result 0, reference 0, nodes 16662, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+REES46_MULTI-L5 batch 2: result 0, reference 0, nodes 16187, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+REES46_MULTI-L5 batch 3: result 0, reference 0, nodes 31546, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+REES46_MULTI-L5 batch 4: result 0, reference 0, nodes 16549, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+REES46_MULTI-L5 batch 5: result 0, reference 0, nodes 19490, C 0, promoted 0, demoted 0, problems 0, re-mining lists 0 recursed 0
+compared 6 batches, 0 result patterns; disagreements: 0
+
+--- stderr ---

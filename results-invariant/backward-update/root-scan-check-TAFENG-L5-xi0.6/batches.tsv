@@ -1,0 +1,7 @@
+case	batch	sequences_in_batch	u_delta	h_before	kept	kept_by_old_value	demoted	nodes	expanded	candidates	c_size	promoted	step4_reads	anchored_checks	result	reference	missing	extra	value_mismatch	definition_mismatch	pruning	scanned	scanned_untouched	untouched_entries	no_anchor_dropped	remine_lists_assembled	remine_nodes_recursed
+TAFENG-L5	0	23945	53697212	0	0	0	0	20396	0	0	0	0	0	0	0	0	0	0	0	0	global	15981640	0	0	0	0	0
+TAFENG-L5	1	5291	59105650	0	0	0	0	9909	0	0	0	0	0	0	0	0	0	0	0	0	global	15771944	7517774	243823	0	0	0
+TAFENG-L5	2	11478	77956488	0	0	0	0	15054	0	0	0	0	0	0	0	0	0	0	0	0	global	27404923	5509947	200552	0	0	0
+TAFENG-L5	3	6689	85339767	0	0	0	0	11557	0	0	0	0	0	0	0	0	0	0	0	0	global	29482360	12076523	330008	0	0	0
+TAFENG-L5	4	8766	94846001	0	0	0	0	12354	0	0	0	0	0	0	0	0	0	0	0	0	global	35949087	11607941	322385	0	0	0
+TAFENG-L5	5	11398	107840076	0	0	0	0	13575	0	0	0	0	0	0	0	0	0	0	0	0	global	45746377	11409024	316796	0	0	0
