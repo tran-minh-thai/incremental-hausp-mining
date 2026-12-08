@@ -9,7 +9,7 @@ absolute min_util, utility, no length factor). Every value below is stated in th
 One stated value is not reproduced, on purpose: LMTSU(<a>) at min_util = 50. Example 4.1 (p. 13) and Figure 3(b)
 (p. 14) give 21, the TSU of the i-extension [a, e], "the only low TSU extension sequence" of <a>. The s-extension
 <a, b> is also low: it occurs in s1 only, with utility 15 + 24 = 39 and nothing after it, so its TSU is 39 (and by
-Lemma 3 it cannot be below its utility). LMTSU is defined over all extension sequences, and Strategy 3 needs LMTSU at
+the paper's lemma that TSU bounds the utility from above, it cannot be below its utility). LMTSU is defined over all extension sequences, and Strategy 3 needs LMTSU at
 least the TSU of every low extension; the arm keeps 39. The check expects 39 and prints the paper's 21 beside it.
 
 Items a..f are 1..6; positions are 1-based as in the paper.
@@ -49,9 +49,9 @@ STATED = [
     (50, 0, "<(1)>", 3, {"seq_peu": 0, "seq_u": 6, "pos": "4:6"}, "Fig. 3(b)"),
     (50, 0, "<(1)>", 5, {"seq_peu": 21, "seq_u": 15, "pos": "1:3;2:15"}, "Fig. 3(b)"),
     # text
-    (50, 0, "<(3)>", 2, {"seq_tsu": 26}, "p. 8, after Definition 15"),
+    (50, 0, "<(3)>", 2, {"seq_tsu": 26}, "p. 8, after the definition of TSU"),
     (50, 0, "<(1)(3)>", 2, {"seq_peu": 19, "peu": 24, "u": 18, "seq_u": 14}, "pp. 4 and 8"),
-    (50, 0, "<(1,3)(3)>", 2, {"seq_tsu": 29, "tsu": 50}, "Example 3.1, p. 8; p. 10 after Definition 17"),
+    (50, 0, "<(1,3)(3)>", 2, {"seq_tsu": 29, "tsu": 50}, "Example 3.1, p. 8; p. 10, after the definition of the tree TSU"),
     (50, 0, "<(1)(4)>", 1, {"seq_tsu": 41}, "Example 3.1, p. 9"),
     (15, 0, "<(1,5)>", 5, {"tsu": 21}, "Example 4.1, p. 13 (low at min_util 50, so read at 15)"),
     (15, 0, "<(1)(3)(3)(5)>", 5, {"tsu": 16}, "Example 4.3, p. 16"),

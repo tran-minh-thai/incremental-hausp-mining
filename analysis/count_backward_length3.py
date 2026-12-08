@@ -7,17 +7,17 @@ batch (at or after a(S'), the first appended position). With U the utility of th
 theta' = theta + xi*U, per batch:
 
   nodes2      #{sigma of length 2 : B(sigma) > xi*U}: the length-2 nodes the backward search extends
-              (B(sigma) = sum over S' of the anchored bound b(sigma, S'), Definition 4; every such node also
+              (B(sigma) = sum over S' of the anchored bound b(sigma, S'); every such node also
               has its last item extended, since B is antimonotone under backward extension)
   c3_uhat     #{alpha of length 3 : sum over S' of uhat(alpha, S') > 3 xi U}: the search's candidate set
-              (Theorem 5: the candidates are generated only below extended nodes, which loses none)
+              (the candidates are generated only below extended nodes, which loses none: the completeness of the search)
   c3_du       #{alpha : du(alpha) > 3 xi U}
   c3_C        #{alpha in c3_du : alpha not a HAUSP of D}: c3', the set C at length 3
   h3, p3      length-3 HAUSPs after the batch, and those promoted at this batch
   anchored3   sum over S' of the number of distinct length-3 patterns with an anchored occurrence in S'
-  bound3      sum over S' of n_A(S') * C(|S'| - 1, 2) (Proposition 8), the bound on anchored3
+  bound3      sum over S' of n_A(S') * C(|S'| - 1, 2), the bound on anchored3
 
-Every promoted pattern must lie in c3_C (Theorem 2); the tool exits non-zero if one does not. Exact integer
+Every promoted pattern must lie in c3_C (only patterns of C can be promoted); the tool exits non-zero if one does not. Exact integer
 arithmetic throughout (the bound is compared as 6*b against 6*xi*U).
 
 u_D and u_{D'} are computed only for patterns whose items have SWU over D' at least 3 theta and whose three

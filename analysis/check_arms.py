@@ -38,7 +38,15 @@ EXCEPTIONS = {
         "HAUSP-UB^L1_EUCS -- rather than re-measure it. Re-measuring costs about 37 hours, of "
         "which nearly all is spent exhausting the time limit on cells that would time out again: "
         "without the pre-filter the search is larger, and the arm already exceeds the limit with "
-        "it. The verdict the paper draws from this arm is therefore conservative.")
+        "it. The verdict the paper draws from this arm is therefore conservative."),
+    "HAUSP-UB[prefix]": (
+        "Secondary row of experiments 15 and 16, EUCS on. Author decision 2026-11-22: the main "
+        "comparison switches EUCS off in every arm; a secondary row with EUCS on is measured for the "
+        "prefix encoding and for re-mining with the same search only, where the heap allows. It is "
+        "compared only with HAUSP-UB[rebuild] (the same option), never with an arm without EUCS."),
+    "HAUSP-UB[rebuild]": (
+        "The re-mining partner of the secondary row HAUSP-UB[prefix] in experiments 15 and 16, EUCS on, "
+        "by the same author decision of 2026-11-22; it is compared only with HAUSP-UB[prefix]."),
 }
 
 

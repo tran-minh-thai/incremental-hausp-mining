@@ -22,9 +22,9 @@ import java.util.Locale;
  * Inserted sequences and itemsets appended to stored sequences are both handled (the paper's appended sequences,
  * equation 16). Named by its behavior: it is an adaptation, not the published algorithm.
  *
- * <p>Implemented from the paper as written: the bounds PEU (Definition 14, 0 where the remaining utility is 0) and TSU
- * (Definitions 15 and 16), the node fields (Section 4.2.2: TSU, PEU, u, LMTSU, per sequence the extension positions with
- * u(t, p, s), and u, PEU, TSU of t in s), the node update by differences over the updated sequences (Section 4.3.1),
+ * <p>Implemented from the paper as written: the bounds PEU (0 where the remaining utility is 0) and TSU as the
+ * paper defines them, the node fields of its tree structure (TSU, PEU, u, LMTSU, per sequence the extension positions with
+ * u(t, p, s), and u, PEU, TSU of t in s), the node update by differences over the updated sequences (its maintenance step),
  * the skip of Strategy 1 and the scan scopes of Strategies 2 to 6.
  *
  * <p>Four changes, because the problem here is high average utility under a ratio threshold, minAU = xi times the
@@ -38,7 +38,7 @@ import java.util.Locale;
  *       children of t have the same length, so Strategies 3 and 5 compare LMTSU + PEU_LDB with one constant.</li>
  *   <li>An expanded flag on each node in place of the test PEU_D(t) &lt; min_util of Algorithm 2, line 6. With a
  *       growing threshold a node expanded earlier can fail line 4 later; its subtree is then dropped (it holds no
- *       result, by Theorem 1, and would no longer be updated) and the node is marked not expanded, so a later batch
+ *       result, by the paper's pruning theorem for PEU, and would no longer be updated) and the node is marked not expanded, so a later batch
  *       rebuilds it with USP-Miner. The paper's test would also rebuild it (its PEU_D is below the earlier, lower,
  *       threshold), so this change frees memory and is not meant to change the result; the fault paper_line6
  *       checks that.</li>
@@ -48,7 +48,7 @@ import java.util.Locale;
  *   <li>The result is the list of nodes marked as results, filtered after every batch by u(t) &gt;= minAU |t| at the
  *       current threshold (a node untouched by the batch keeps its utility while the threshold rises).</li>
  * </ol>
- * Section 4.3 of the paper ("all high TSU sequences are buffered") and the proofs of Strategies 2 to 6 need the
+ * The maintenance step of the paper ("all high TSU sequences are buffered") and the proofs of Strategies 2 to 6 need the
  * invariant: LMTSU(t) is at least the TSU of every extension of t that has an instance in the database and is not in
  * the tree. The four changes keep it (a dropped child is counted in LMTSU, or its parent is no longer expanded).
  *
@@ -56,8 +56,8 @@ import java.util.Locale;
  * as in the paper. On that example (Table 1, min_util = 50) every value of Figure 3 and of the text is reproduced
  * except LMTSU(&lt;a&gt;): the paper gives 21, the TSU of its only low i-extension [a, e] (Example 4.1, p. 13), but
  * the s-extension &lt;a, b&gt; is also low, with TSU 39 (s1 only: u(a, 1, s1) = 15, u(b, 3, s1) = 24, nothing after;
- * its utility is 39 too, so by Lemma 3 its TSU cannot be smaller). LMTSU is defined over all extension sequences
- * (Section 4.2.2, Definition 10), and Strategy 3 needs LMTSU(t) at least the TSU of every low extension, so this
+ * its utility is 39 too, so by the paper's lemma that TSU bounds the utility from above its TSU cannot be smaller). LMTSU is defined over all extension sequences
+ * (the paper's definition of LMTSU), and Strategy 3 needs LMTSU(t) at least the TSU of every low extension, so this
  * implementation keeps 39. Counting i-extensions only would give the paper's 21 and make Strategy 3 unsound.
  *
  * <p>Timing: {@link #lastMaintNanos} covers joining the parts of the batch into the stored sequences (the arm keeps
@@ -166,7 +166,7 @@ public class CandidateTreeAU {
     }
 
     /**
-     * t in one sequence s (Section 4.2.2): the sequence, the extension positions in ascending order with u(t, p, s),
+     * t in one sequence s (the paper's node structure): the sequence, the extension positions in ascending order with u(t, p, s),
      * and u(t, s), PEU(t, s), TSU(t, s).
      */
     static final class Occ {
@@ -188,7 +188,7 @@ public class CandidateTreeAU {
         final boolean sExt;
         final int len;
         Int2ObjectOpenHashMap<Node> iKids, sKids;
-        /** The node's Sid list with its per-sequence values, in ascending sequence id (Section 4.2.2). */
+        /** The node's Sid list with its per-sequence values, in ascending sequence id (the paper's node structure). */
         Occ[] occs = NONE;
         long u, peu, tsu, lmtsu, prevPeu;
         boolean expanded, isResult, dead;
@@ -652,7 +652,7 @@ public class CandidateTreeAU {
                 for (int j = 0; j < x.pos.length; j++) {
                     u = Math.max(u, x.up[j]);
                     long ru = rus[c].getLong(j);
-                    if (ru > 0) peu = Math.max(peu, x.up[j] + ru);     // Definition 14
+                    if (ru > 0) peu = Math.max(peu, x.up[j] + ru);     // PEU as the paper defines it
                 }
                 x.u = u;
                 x.peu = peu;
