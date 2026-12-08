@@ -1,0 +1,2231 @@
+{
+ "cells": 20,
+ "datasets": [
+  "HM",
+  "REES46_COSMETICS",
+  "REES46_MULTI",
+  "TAFENG"
+ ],
+ "tau_lodo": {
+  "HM": {
+   "tau": 0.0,
+   "train_log_sum": -0.0276,
+   "grid": 40
+  },
+  "REES46_COSMETICS": {
+   "tau": 0.03305610380472343,
+   "train_log_sum": -1.6112,
+   "grid": 40
+  },
+  "REES46_MULTI": {
+   "tau": 0.027545600315218296,
+   "train_log_sum": -1.5818,
+   "grid": 40
+  },
+  "TAFENG": {
+   "tau": 0.027545600315218296,
+   "train_log_sum": -1.6324,
+   "grid": 40
+  }
+ },
+ "tau_in_sample": {
+  "tau": 0.027545600315218296,
+  "log_sum": -1.6176
+ },
+ "policies": {
+  "incremental": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 20
+    },
+    "vs_rebuild": {
+     "tie": 9,
+     "win": 11
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9681,
+     "vs_backward": 2.0301,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9794,
+     "vs_backward": 1.7808,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9597,
+     "vs_backward": 1.4071,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9167,
+     "vs_backward": 0.9072,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7719,
+     "vs_backward": 0.8852,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7014,
+     "vs_backward": 0.7926,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "incremental+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 20
+    },
+    "vs_rebuild": {
+     "tie": 12,
+     "win": 8
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0059,
+     "vs_rebuild": 0.9738,
+     "vs_backward": 2.042,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0023,
+     "vs_rebuild": 0.9817,
+     "vs_backward": 1.7849,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0043,
+     "vs_rebuild": 0.9638,
+     "vs_backward": 1.4131,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.018,
+     "vs_rebuild": 0.9332,
+     "vs_backward": 0.9236,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.1066,
+     "vs_rebuild": 0.8542,
+     "vs_backward": 0.9796,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.1332,
+     "vs_rebuild": 0.7948,
+     "vs_backward": 0.8982,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "backward": {
+   "counts": {
+    "vs_incremental": {
+     "win": 4,
+     "loss": 15,
+     "tie": 1
+    },
+    "vs_rebuild": {
+     "win": 5,
+     "loss": 10,
+     "tie": 5
+    },
+    "vs_backward": {
+     "identical": 20
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 0.8374,
+     "vs_rebuild": 0.8103,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.0718,
+     "vs_rebuild": 1.0772,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2446,
+     "vs_rebuild": 1.2162,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.4926,
+     "vs_rebuild": 0.4769,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5615,
+     "vs_rebuild": 0.55,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7107,
+     "vs_rebuild": 0.682,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1023,
+     "vs_rebuild": 1.0104,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4653,
+     "vs_rebuild": 1.2024,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.0904,
+     "vs_rebuild": 1.0009,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3195,
+     "vs_rebuild": 1.1368,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.8162,
+     "vs_rebuild": 1.0437,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1296,
+     "vs_rebuild": 0.872,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.7678,
+     "vs_rebuild": 0.8918,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2617,
+     "vs_rebuild": 0.8849,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.3438,
+     "vs_rebuild": 1.2911,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4352,
+     "vs_rebuild": 1.2955,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4416,
+     "vs_rebuild": 1.3073,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2544,
+     "vs_rebuild": 1.1981,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3752,
+     "vs_rebuild": 1.2298,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3297,
+     "vs_rebuild": 1.2566,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    }
+   }
+  },
+  "backward+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "win": 4,
+     "loss": 16
+    },
+    "vs_rebuild": {
+     "win": 4,
+     "loss": 11,
+     "tie": 5
+    },
+    "vs_backward": {
+     "loss": 20
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 0.8806,
+     "vs_rebuild": 0.8521,
+     "vs_backward": 1.0516,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.0908,
+     "vs_rebuild": 1.0963,
+     "vs_backward": 1.0178,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2759,
+     "vs_rebuild": 1.2468,
+     "vs_backward": 1.0251,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5003,
+     "vs_rebuild": 0.4843,
+     "vs_backward": 1.0156,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5644,
+     "vs_rebuild": 0.5528,
+     "vs_backward": 1.0051,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7162,
+     "vs_rebuild": 0.6873,
+     "vs_backward": 1.0077,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1355,
+     "vs_rebuild": 1.0409,
+     "vs_backward": 1.0302,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.5146,
+     "vs_rebuild": 1.2429,
+     "vs_backward": 1.0337,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.1121,
+     "vs_rebuild": 1.0208,
+     "vs_backward": 1.0199,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3493,
+     "vs_rebuild": 1.1625,
+     "vs_backward": 1.0226,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 2.2595,
+     "vs_rebuild": 1.2985,
+     "vs_backward": 1.2441,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2671,
+     "vs_rebuild": 0.9781,
+     "vs_backward": 1.1217,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 2.3614,
+     "vs_rebuild": 1.1913,
+     "vs_backward": 1.3358,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.5071,
+     "vs_rebuild": 1.057,
+     "vs_backward": 1.1945,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.3928,
+     "vs_rebuild": 1.3382,
+     "vs_backward": 1.0365,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4942,
+     "vs_rebuild": 1.3487,
+     "vs_backward": 1.0411,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.5112,
+     "vs_rebuild": 1.3704,
+     "vs_backward": 1.0483,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2878,
+     "vs_rebuild": 1.23,
+     "vs_backward": 1.0266,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.4188,
+     "vs_rebuild": 1.2688,
+     "vs_backward": 1.0317,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3746,
+     "vs_rebuild": 1.299,
+     "vs_backward": 1.0337,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    }
+   }
+  },
+  "oracle": {
+   "counts": {
+    "vs_incremental": {
+     "win": 7,
+     "identical": 12,
+     "tie": 1
+    },
+    "vs_rebuild": {
+     "win": 16,
+     "tie": 4
+    },
+    "vs_backward": {
+     "win": 17,
+     "identical": 3
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 0.8206,
+     "vs_rebuild": 0.794,
+     "vs_backward": 0.9799,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9534,
+     "vs_rebuild": 0.9582,
+     "vs_backward": 0.8895,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.4926,
+     "vs_rebuild": 0.4769,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5615,
+     "vs_rebuild": 0.55,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7107,
+     "vs_rebuild": 0.682,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9494,
+     "vs_rebuild": 0.8703,
+     "vs_backward": 0.8613,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 2,
+     "batches": 5,
+     "vs_incremental": 0.9713,
+     "vs_rebuild": 0.7497,
+     "vs_backward": 0.8598,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 1,
+     "batches": 8,
+     "vs_incremental": 0.9981,
+     "vs_rebuild": 0.7,
+     "vs_backward": 0.791,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "oracle+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "win": 6,
+     "loss": 14
+    },
+    "vs_rebuild": {
+     "win": 13,
+     "tie": 7
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 0.8603,
+     "vs_rebuild": 0.8325,
+     "vs_backward": 1.0273,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.968,
+     "vs_rebuild": 0.9728,
+     "vs_backward": 0.9031,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5003,
+     "vs_rebuild": 0.4843,
+     "vs_backward": 1.0156,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5644,
+     "vs_rebuild": 0.5528,
+     "vs_backward": 1.0051,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7162,
+     "vs_rebuild": 0.6873,
+     "vs_backward": 1.0077,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9742,
+     "vs_rebuild": 0.893,
+     "vs_backward": 0.8838,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 2,
+     "batches": 5,
+     "vs_incremental": 1.0853,
+     "vs_rebuild": 0.8378,
+     "vs_backward": 0.9608,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 1,
+     "batches": 8,
+     "vs_incremental": 1.1402,
+     "vs_rebuild": 0.7997,
+     "vs_backward": 0.9037,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-lodo": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 20
+    },
+    "vs_rebuild": {
+     "tie": 9,
+     "win": 11
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9681,
+     "vs_backward": 2.0301,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9794,
+     "vs_backward": 1.7808,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9597,
+     "vs_backward": 1.4071,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9167,
+     "vs_backward": 0.9072,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7719,
+     "vs_backward": 0.8852,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7014,
+     "vs_backward": 0.7926,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-lodo+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 20
+    },
+    "vs_rebuild": {
+     "tie": 12,
+     "win": 8
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0059,
+     "vs_rebuild": 0.9738,
+     "vs_backward": 2.042,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0023,
+     "vs_rebuild": 0.9817,
+     "vs_backward": 1.7849,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0043,
+     "vs_rebuild": 0.9638,
+     "vs_backward": 1.4131,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.018,
+     "vs_rebuild": 0.9332,
+     "vs_backward": 0.9236,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.1066,
+     "vs_rebuild": 0.8542,
+     "vs_backward": 0.9796,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.1332,
+     "vs_rebuild": 0.7948,
+     "vs_backward": 0.8982,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-in": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 17,
+     "win": 3
+    },
+    "vs_rebuild": {
+     "tie": 6,
+     "win": 14
+    },
+    "vs_backward": {
+     "loss": 1,
+     "win": 15,
+     "identical": 3,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.4926,
+     "vs_rebuild": 0.4769,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5615,
+     "vs_rebuild": 0.55,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7107,
+     "vs_rebuild": 0.682,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9167,
+     "vs_backward": 0.9072,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7719,
+     "vs_backward": 0.8852,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7014,
+     "vs_backward": 0.7926,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-in+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 17,
+     "win": 3
+    },
+    "vs_rebuild": {
+     "tie": 9,
+     "win": 11
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5003,
+     "vs_rebuild": 0.4843,
+     "vs_backward": 1.0156,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5644,
+     "vs_rebuild": 0.5528,
+     "vs_backward": 1.0051,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7162,
+     "vs_rebuild": 0.6873,
+     "vs_backward": 1.0077,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.018,
+     "vs_rebuild": 0.9332,
+     "vs_backward": 0.9236,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.1066,
+     "vs_rebuild": 0.8542,
+     "vs_backward": 0.9796,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.1332,
+     "vs_rebuild": 0.7948,
+     "vs_backward": 0.8982,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  }
+ },
+ "self_check": {
+  "backward_vs_analyze_backward": {
+   "compared": 40,
+   "mismatches": []
+  },
+  "oracle_batches_checked": 130,
+  "oracle_worse": []
+ }
+}
