@@ -1,0 +1,3281 @@
+{
+ "feature": "root-scan",
+ "gate": {
+  "batches": 130,
+  "lodo_correct": 58,
+  "always_incremental_correct": 98,
+  "in_sample_correct": 98,
+  "passed": false
+ },
+ "cells": 20,
+ "datasets": [
+  "HM",
+  "REES46_COSMETICS",
+  "REES46_MULTI",
+  "TAFENG"
+ ],
+ "tau_lodo": {
+  "HM": {
+   "tau": 0.0,
+   "train_log_sum": -0.0276,
+   "grid": 40
+  },
+  "REES46_COSMETICS": {
+   "tau": 31.02895292613601,
+   "train_log_sum": -0.0904,
+   "grid": 40
+  },
+  "REES46_MULTI": {
+   "tau": 30.99349319828445,
+   "train_log_sum": -0.9843,
+   "grid": 40
+  },
+  "TAFENG": {
+   "tau": 0.0,
+   "train_log_sum": -0.0057,
+   "grid": 40
+  }
+ },
+ "tau_in_sample": {
+  "tau": 0.0,
+  "log_sum": 0.009
+ },
+ "policies": {
+  "incremental": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 20
+    },
+    "vs_rebuild": {
+     "tie": 9,
+     "win": 11
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9681,
+     "vs_backward": 2.0301,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9794,
+     "vs_backward": 1.7808,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9597,
+     "vs_backward": 1.4071,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9167,
+     "vs_backward": 0.9072,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7719,
+     "vs_backward": 0.8852,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7014,
+     "vs_backward": 0.7926,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "incremental+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 20
+    },
+    "vs_rebuild": {
+     "tie": 12,
+     "win": 8
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0059,
+     "vs_rebuild": 0.9738,
+     "vs_backward": 2.042,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0023,
+     "vs_rebuild": 0.9817,
+     "vs_backward": 1.7849,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0043,
+     "vs_rebuild": 0.9638,
+     "vs_backward": 1.4131,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.018,
+     "vs_rebuild": 0.9332,
+     "vs_backward": 0.9236,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.1066,
+     "vs_rebuild": 0.8542,
+     "vs_backward": 0.9796,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.1332,
+     "vs_rebuild": 0.7948,
+     "vs_backward": 0.8982,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "backward": {
+   "counts": {
+    "vs_incremental": {
+     "win": 4,
+     "loss": 15,
+     "tie": 1
+    },
+    "vs_rebuild": {
+     "win": 5,
+     "loss": 10,
+     "tie": 5
+    },
+    "vs_backward": {
+     "identical": 20
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 0.8374,
+     "vs_rebuild": 0.8103,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.0718,
+     "vs_rebuild": 1.0772,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2446,
+     "vs_rebuild": 1.2162,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.4926,
+     "vs_rebuild": 0.4769,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5615,
+     "vs_rebuild": 0.55,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7107,
+     "vs_rebuild": 0.682,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1023,
+     "vs_rebuild": 1.0104,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4653,
+     "vs_rebuild": 1.2024,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.0904,
+     "vs_rebuild": 1.0009,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3195,
+     "vs_rebuild": 1.1368,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.8162,
+     "vs_rebuild": 1.0437,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1296,
+     "vs_rebuild": 0.872,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.7678,
+     "vs_rebuild": 0.8918,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2617,
+     "vs_rebuild": 0.8849,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.3438,
+     "vs_rebuild": 1.2911,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4352,
+     "vs_rebuild": 1.2955,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4416,
+     "vs_rebuild": 1.3073,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2544,
+     "vs_rebuild": 1.1981,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3752,
+     "vs_rebuild": 1.2298,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3297,
+     "vs_rebuild": 1.2566,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    }
+   }
+  },
+  "backward+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "win": 4,
+     "loss": 16
+    },
+    "vs_rebuild": {
+     "win": 4,
+     "loss": 11,
+     "tie": 5
+    },
+    "vs_backward": {
+     "loss": 20
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 0.8806,
+     "vs_rebuild": 0.8521,
+     "vs_backward": 1.0516,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.0908,
+     "vs_rebuild": 1.0963,
+     "vs_backward": 1.0178,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2759,
+     "vs_rebuild": 1.2468,
+     "vs_backward": 1.0251,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5003,
+     "vs_rebuild": 0.4843,
+     "vs_backward": 1.0156,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5644,
+     "vs_rebuild": 0.5528,
+     "vs_backward": 1.0051,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7162,
+     "vs_rebuild": 0.6873,
+     "vs_backward": 1.0077,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1355,
+     "vs_rebuild": 1.0409,
+     "vs_backward": 1.0302,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.5146,
+     "vs_rebuild": 1.2429,
+     "vs_backward": 1.0337,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.1121,
+     "vs_rebuild": 1.0208,
+     "vs_backward": 1.0199,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3493,
+     "vs_rebuild": 1.1625,
+     "vs_backward": 1.0226,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 2.2595,
+     "vs_rebuild": 1.2985,
+     "vs_backward": 1.2441,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2671,
+     "vs_rebuild": 0.9781,
+     "vs_backward": 1.1217,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 2.3614,
+     "vs_rebuild": 1.1913,
+     "vs_backward": 1.3358,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.5071,
+     "vs_rebuild": 1.057,
+     "vs_backward": 1.1945,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.3928,
+     "vs_rebuild": 1.3382,
+     "vs_backward": 1.0365,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.4942,
+     "vs_rebuild": 1.3487,
+     "vs_backward": 1.0411,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.5112,
+     "vs_rebuild": 1.3704,
+     "vs_backward": 1.0483,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2878,
+     "vs_rebuild": 1.23,
+     "vs_backward": 1.0266,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.4188,
+     "vs_rebuild": 1.2688,
+     "vs_backward": 1.0317,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3746,
+     "vs_rebuild": 1.299,
+     "vs_backward": 1.0337,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    }
+   }
+  },
+  "oracle": {
+   "counts": {
+    "vs_incremental": {
+     "win": 7,
+     "identical": 12,
+     "tie": 1
+    },
+    "vs_rebuild": {
+     "win": 16,
+     "tie": 4
+    },
+    "vs_backward": {
+     "win": 17,
+     "identical": 3
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 0.8206,
+     "vs_rebuild": 0.794,
+     "vs_backward": 0.9799,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9534,
+     "vs_rebuild": 0.9582,
+     "vs_backward": 0.8895,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.4926,
+     "vs_rebuild": 0.4769,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5615,
+     "vs_rebuild": 0.55,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7107,
+     "vs_rebuild": 0.682,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9494,
+     "vs_rebuild": 0.8703,
+     "vs_backward": 0.8613,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 2,
+     "batches": 5,
+     "vs_incremental": 0.9713,
+     "vs_rebuild": 0.7497,
+     "vs_backward": 0.8598,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 1,
+     "batches": 8,
+     "vs_incremental": 0.9981,
+     "vs_rebuild": 0.7,
+     "vs_backward": 0.791,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "oracle+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "win": 6,
+     "loss": 14
+    },
+    "vs_rebuild": {
+     "win": 13,
+     "tie": 7
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 0.8603,
+     "vs_rebuild": 0.8325,
+     "vs_backward": 1.0273,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.968,
+     "vs_rebuild": 0.9728,
+     "vs_backward": 0.9031,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5003,
+     "vs_rebuild": 0.4843,
+     "vs_backward": 1.0156,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.5644,
+     "vs_rebuild": 0.5528,
+     "vs_backward": 1.0051,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 0.7162,
+     "vs_rebuild": 0.6873,
+     "vs_backward": 1.0077,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 1,
+     "batches": 5,
+     "vs_incremental": 0.9742,
+     "vs_rebuild": 0.893,
+     "vs_backward": 0.8838,
+     "vs_incremental_outcome": "win",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 2,
+     "batches": 5,
+     "vs_incremental": 1.0853,
+     "vs_rebuild": 0.8378,
+     "vs_backward": 0.9608,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 1,
+     "batches": 8,
+     "vs_incremental": 1.1402,
+     "vs_rebuild": 0.7997,
+     "vs_backward": 0.9037,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-lodo": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 12,
+     "tie": 2,
+     "loss": 6
+    },
+    "vs_rebuild": {
+     "tie": 15,
+     "loss": 1,
+     "win": 4
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 10,
+     "identical": 6
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9681,
+     "vs_backward": 2.0301,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9794,
+     "vs_backward": 1.7808,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9597,
+     "vs_backward": 1.4071,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 1.0119,
+     "vs_rebuild": 0.9276,
+     "vs_backward": 0.918,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 1.2485,
+     "vs_rebuild": 1.0245,
+     "vs_backward": 0.852,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.0904,
+     "vs_rebuild": 1.0009,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3195,
+     "vs_rebuild": 1.1368,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.8162,
+     "vs_rebuild": 1.0437,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.1296,
+     "vs_rebuild": 0.872,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "tie",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.7678,
+     "vs_rebuild": 0.8918,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "identical"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.2617,
+     "vs_rebuild": 0.8849,
+     "vs_backward": 1.0,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "identical"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-lodo+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 20
+    },
+    "vs_rebuild": {
+     "tie": 17,
+     "loss": 2,
+     "win": 1
+    },
+    "vs_backward": {
+     "loss": 10,
+     "win": 10
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0059,
+     "vs_rebuild": 0.9738,
+     "vs_backward": 2.042,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0023,
+     "vs_rebuild": 0.9817,
+     "vs_backward": 1.7849,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0043,
+     "vs_rebuild": 0.9638,
+     "vs_backward": 1.4131,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 1.0417,
+     "vs_rebuild": 0.9549,
+     "vs_backward": 0.9451,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 3,
+     "batches": 5,
+     "vs_incremental": 1.2918,
+     "vs_rebuild": 1.0601,
+     "vs_backward": 0.8816,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.1121,
+     "vs_rebuild": 1.0208,
+     "vs_backward": 1.0199,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.3493,
+     "vs_rebuild": 1.1625,
+     "vs_backward": 1.0226,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 2.2595,
+     "vs_rebuild": 1.2985,
+     "vs_backward": 1.2441,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "loss",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 5,
+     "batches": 5,
+     "vs_incremental": 1.2671,
+     "vs_rebuild": 0.9781,
+     "vs_backward": 1.1217,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 2.3614,
+     "vs_rebuild": 1.1913,
+     "vs_backward": 1.3358,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 8,
+     "batches": 8,
+     "vs_incremental": 1.5071,
+     "vs_rebuild": 1.057,
+     "vs_backward": 1.1945,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-in": {
+   "counts": {
+    "vs_incremental": {
+     "identical": 20
+    },
+    "vs_rebuild": {
+     "tie": 9,
+     "win": 11
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9677,
+     "vs_backward": 1.1942,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 1.005,
+     "vs_backward": 0.933,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9772,
+     "vs_backward": 0.8035,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9681,
+     "vs_backward": 2.0301,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9794,
+     "vs_backward": 1.7808,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9597,
+     "vs_backward": 1.4071,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9167,
+     "vs_backward": 0.9072,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8206,
+     "vs_backward": 0.6824,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9179,
+     "vs_backward": 0.9171,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8615,
+     "vs_backward": 0.7579,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5747,
+     "vs_backward": 0.5506,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7719,
+     "vs_backward": 0.8852,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.5045,
+     "vs_backward": 0.5657,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.7014,
+     "vs_backward": 0.7926,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9608,
+     "vs_backward": 0.7442,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9027,
+     "vs_backward": 0.6968,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9068,
+     "vs_backward": 0.6937,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.9551,
+     "vs_backward": 0.7972,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.8942,
+     "vs_backward": 0.7272,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0,
+     "vs_rebuild": 0.945,
+     "vs_backward": 0.752,
+     "vs_incremental_outcome": "identical",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  },
+  "threshold-in+surcharge": {
+   "counts": {
+    "vs_incremental": {
+     "loss": 20
+    },
+    "vs_rebuild": {
+     "tie": 12,
+     "win": 8
+    },
+    "vs_backward": {
+     "loss": 4,
+     "win": 15,
+     "tie": 1
+    }
+   },
+   "cells": {
+    "HM/L5/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0334,
+     "vs_rebuild": 1.0,
+     "vs_backward": 1.2341,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/L5/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0139,
+     "vs_rebuild": 1.019,
+     "vs_backward": 0.946,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/L5/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0252,
+     "vs_rebuild": 1.0018,
+     "vs_backward": 0.8237,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "HM/W8/2.627801297667858E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0059,
+     "vs_rebuild": 0.9738,
+     "vs_backward": 2.042,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/2.6450303651111185E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0023,
+     "vs_rebuild": 0.9817,
+     "vs_backward": 1.7849,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "HM/W8/9.702014156824094E-5": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0043,
+     "vs_rebuild": 0.9638,
+     "vs_backward": 1.4131,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "loss"
+    },
+    "REES46_COSMETICS/L5/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.018,
+     "vs_rebuild": 0.9332,
+     "vs_backward": 0.9236,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0326,
+     "vs_rebuild": 0.8474,
+     "vs_backward": 0.7047,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/1.5625E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0102,
+     "vs_rebuild": 0.9273,
+     "vs_backward": 0.9265,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0145,
+     "vs_rebuild": 0.874,
+     "vs_backward": 0.7689,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.2322,
+     "vs_rebuild": 0.7081,
+     "vs_backward": 0.6785,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/L5/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.1066,
+     "vs_rebuild": 0.8542,
+     "vs_backward": 0.9796,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "tie"
+    },
+    "REES46_MULTI/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.3059,
+     "vs_rebuild": 0.6588,
+     "vs_backward": 0.7387,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "REES46_MULTI/W8/2.51639114367071E-4": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.1332,
+     "vs_rebuild": 0.7948,
+     "vs_backward": 0.8982,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.029,
+     "vs_rebuild": 0.9886,
+     "vs_backward": 0.7657,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0398,
+     "vs_rebuild": 0.9386,
+     "vs_backward": 0.7245,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/L5/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 5,
+     "vs_incremental": 1.0411,
+     "vs_rebuild": 0.9441,
+     "vs_backward": 0.7222,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001006556457468284": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0211,
+     "vs_rebuild": 0.9753,
+     "vs_backward": 0.8141,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.001363134665831572": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.0288,
+     "vs_rebuild": 0.92,
+     "vs_backward": 0.7481,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "win",
+     "vs_backward_outcome": "win"
+    },
+    "TAFENG/W8/0.0014865088937534012": {
+     "backward_batches": 0,
+     "batches": 8,
+     "vs_incremental": 1.031,
+     "vs_rebuild": 0.9744,
+     "vs_backward": 0.7754,
+     "vs_incremental_outcome": "loss",
+     "vs_rebuild_outcome": "tie",
+     "vs_backward_outcome": "win"
+    }
+   }
+  }
+ },
+ "batches": [
+  {
+   "cell": "HM/L5/2.627801297667858E-4",
+   "batch": 1,
+   "feature": 40.087376,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0893,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.627801297667858E-4",
+   "batch": 2,
+   "feature": 42.752895,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0039,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.627801297667858E-4",
+   "batch": 3,
+   "feature": 44.195777,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.8403,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.627801297667858E-4",
+   "batch": 4,
+   "feature": 46.358312,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7883,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.627801297667858E-4",
+   "batch": 5,
+   "feature": 47.04948,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7172,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.6450303651111185E-5",
+   "batch": 1,
+   "feature": 40.087376,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5037,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.6450303651111185E-5",
+   "batch": 2,
+   "feature": 42.752895,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3133,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.6450303651111185E-5",
+   "batch": 3,
+   "feature": 44.195777,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1462,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.6450303651111185E-5",
+   "batch": 4,
+   "feature": 46.358312,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0183,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/2.6450303651111185E-5",
+   "batch": 5,
+   "feature": 47.04948,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.8566,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/9.702014156824094E-5",
+   "batch": 1,
+   "feature": 40.087376,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5198,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/9.702014156824094E-5",
+   "batch": 2,
+   "feature": 42.752895,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4057,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/9.702014156824094E-5",
+   "batch": 3,
+   "feature": 44.195777,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2596,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/9.702014156824094E-5",
+   "batch": 4,
+   "feature": 46.358312,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.194,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/L5/9.702014156824094E-5",
+   "batch": 5,
+   "feature": 47.04948,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0718,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 1,
+   "feature": 30.712911,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5866,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 2,
+   "feature": 29.916883,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5255,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 3,
+   "feature": 29.185899,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.51,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 4,
+   "feature": 29.524116,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5121,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 5,
+   "feature": 28.636529,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.503,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 6,
+   "feature": 27.735601,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.4819,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 7,
+   "feature": 27.134008,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.4665,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.627801297667858E-4",
+   "batch": 8,
+   "feature": 26.295282,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.4558,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 1,
+   "feature": 30.712911,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.6483,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 2,
+   "feature": 29.916883,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.6073,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 3,
+   "feature": 29.185899,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5875,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 4,
+   "feature": 29.524116,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5778,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 5,
+   "feature": 28.636529,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5563,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 6,
+   "feature": 27.735601,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5291,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 7,
+   "feature": 27.134008,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.5076,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/2.6450303651111185E-5",
+   "batch": 8,
+   "feature": 26.295282,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.4823,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 1,
+   "feature": 30.712911,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.8297,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 2,
+   "feature": 29.916883,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7578,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 3,
+   "feature": 29.185899,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7336,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 4,
+   "feature": 29.524116,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7304,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 5,
+   "feature": 28.636529,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.7068,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 6,
+   "feature": 27.735601,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.6793,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 7,
+   "feature": 27.134008,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.6543,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "HM/W8/9.702014156824094E-5",
+   "batch": 8,
+   "feature": 26.295282,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.6311,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/1.5625E-4",
+   "batch": 1,
+   "feature": 26.340031,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.79,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/1.5625E-4",
+   "batch": 2,
+   "feature": 26.107237,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0727,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/1.5625E-4",
+   "batch": 3,
+   "feature": 29.292286,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3059,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/1.5625E-4",
+   "batch": 4,
+   "feature": 31.274075,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2705,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/1.5625E-4",
+   "batch": 5,
+   "feature": 33.38579,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1486,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+   "batch": 1,
+   "feature": 26.340031,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5828,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+   "batch": 2,
+   "feature": 26.107237,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3312,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+   "batch": 3,
+   "feature": 29.292286,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4678,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+   "batch": 4,
+   "feature": 31.274075,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5455,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+   "batch": 5,
+   "feature": 33.38579,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3559,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 1,
+   "feature": 23.893995,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2038,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 2,
+   "feature": 25.452691,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0893,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 3,
+   "feature": 25.926653,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0724,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 4,
+   "feature": 27.591844,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1268,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 5,
+   "feature": 27.666672,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1275,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 6,
+   "feature": 28.259033,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0707,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 7,
+   "feature": 28.478747,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0726,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/1.5625E-4",
+   "batch": 8,
+   "feature": 29.503786,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.0386,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 1,
+   "feature": 23.893995,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4171,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 2,
+   "feature": 25.452691,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3053,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 3,
+   "feature": 25.926653,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4161,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 4,
+   "feature": 27.591844,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5279,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 5,
+   "feature": 27.666672,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3807,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 6,
+   "feature": 28.259033,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3055,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 7,
+   "feature": 28.478747,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2438,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+   "batch": 8,
+   "feature": 29.503786,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1551,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/0.0014865088937534012",
+   "batch": 1,
+   "feature": 3.377685,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 2.0196,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/0.0014865088937534012",
+   "batch": 2,
+   "feature": 3.509063,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3382,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/0.0014865088937534012",
+   "batch": 3,
+   "feature": 3.769879,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6332,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/0.0014865088937534012",
+   "batch": 4,
+   "feature": 3.636813,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.9805,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/0.0014865088937534012",
+   "batch": 5,
+   "feature": 3.904573,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.9984,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+   "batch": 1,
+   "feature": 3.377685,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6894,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+   "batch": 2,
+   "feature": 3.509063,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.9618,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+   "batch": 3,
+   "feature": 3.769879,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.244,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+   "batch": 4,
+   "feature": 3.636813,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.055,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+   "batch": 5,
+   "feature": 3.904573,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.9162,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 1,
+   "feature": 2.514132,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 2.1453,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 2,
+   "feature": 2.907216,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3863,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 3,
+   "feature": 3.107084,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6236,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 4,
+   "feature": 3.280266,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2634,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 5,
+   "feature": 3.462701,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4024,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 6,
+   "feature": 3.625583,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.8027,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 7,
+   "feature": 3.9347,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 2.0267,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/0.0014865088937534012",
+   "batch": 8,
+   "feature": 3.942062,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 2.3769,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 1,
+   "feature": 2.514132,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6845,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 2,
+   "feature": 2.907216,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2328,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 3,
+   "feature": 3.107084,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6741,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 4,
+   "feature": 3.280266,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3571,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 5,
+   "feature": 3.462701,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4025,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 6,
+   "feature": 3.625583,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2351,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 7,
+   "feature": 3.9347,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2956,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+   "batch": 8,
+   "feature": 3.942062,
+   "winner": "Backward-global",
+   "median_backward_over_incremental": 0.9951,
+   "lodo_choice": "Backward-global"
+  },
+  {
+   "cell": "TAFENG/L5/0.001006556457468284",
+   "batch": 1,
+   "feature": 34.789544,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6142,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001006556457468284",
+   "batch": 2,
+   "feature": 46.943199,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5035,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001006556457468284",
+   "batch": 3,
+   "feature": 46.203136,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2503,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001006556457468284",
+   "batch": 4,
+   "feature": 50.273381,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2565,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001006556457468284",
+   "batch": 5,
+   "feature": 55.942379,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3408,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001363134665831572",
+   "batch": 1,
+   "feature": 34.789544,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3941,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001363134665831572",
+   "batch": 2,
+   "feature": 46.943199,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6349,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001363134665831572",
+   "batch": 3,
+   "feature": 46.203136,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3693,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001363134665831572",
+   "batch": 4,
+   "feature": 50.273381,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.317,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.001363134665831572",
+   "batch": 5,
+   "feature": 55.942379,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4999,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.0014865088937534012",
+   "batch": 1,
+   "feature": 34.789544,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2342,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.0014865088937534012",
+   "batch": 2,
+   "feature": 46.943199,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6251,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.0014865088937534012",
+   "batch": 3,
+   "feature": 46.203136,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3449,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.0014865088937534012",
+   "batch": 4,
+   "feature": 50.273381,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3828,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/L5/0.0014865088937534012",
+   "batch": 5,
+   "feature": 55.942379,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4842,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 1,
+   "feature": 31.344994,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4461,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 2,
+   "feature": 38.514016,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6459,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 3,
+   "feature": 45.369352,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.48,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 4,
+   "feature": 42.040512,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1537,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 5,
+   "feature": 45.370919,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2152,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 6,
+   "feature": 47.457832,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2018,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 7,
+   "feature": 49.773226,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2038,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001006556457468284",
+   "batch": 8,
+   "feature": 52.334204,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2294,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 1,
+   "feature": 31.344994,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.23,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 2,
+   "feature": 38.514016,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.6207,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 3,
+   "feature": 45.369352,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4722,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 4,
+   "feature": 42.040512,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3191,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 5,
+   "feature": 45.370919,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.4544,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 6,
+   "feature": 47.457832,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3796,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 7,
+   "feature": 49.773226,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2874,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.001363134665831572",
+   "batch": 8,
+   "feature": 52.334204,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3019,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 1,
+   "feature": 31.344994,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3554,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 2,
+   "feature": 38.514016,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.1739,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 3,
+   "feature": 45.369352,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.5313,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 4,
+   "feature": 42.040512,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.27,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 5,
+   "feature": 45.370919,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.2947,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 6,
+   "feature": 47.457832,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3095,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 7,
+   "feature": 49.773226,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3021,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  },
+  {
+   "cell": "TAFENG/W8/0.0014865088937534012",
+   "batch": 8,
+   "feature": 52.334204,
+   "winner": "HAUSP-UB[prefix+noEUCS]",
+   "median_backward_over_incremental": 1.3638,
+   "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+  }
+ ],
+ "self_check": {
+  "backward_vs_analyze_backward": {
+   "compared": 40,
+   "mismatches": []
+  },
+  "oracle_batches_checked": 130,
+  "oracle_worse": []
+ }
+}
