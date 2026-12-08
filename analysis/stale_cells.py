@@ -76,6 +76,14 @@ FIXES = [
      "why": "EUCS no longer built for noEUCS arms (09-08), per-node timers removed (09-10), per-depth "
             "scratch arrays and EUCS caches re-sized (09-14), per-extension buffers sized by the "
             "promising set and started empty (09-15)"},
+    {"what": "Layer 2 as the coupled test before recursion",
+     "commit": "a0a0467",
+     "arms": lambda arm: arm.startswith("HAUSP-UB"), "datasets": None, "experiments": None,
+     "kinds": {"time", "mem", "count"},
+     "why": "the decoupled estimates were removed from every HAUSP-UB arm and Layer 2 became the coupled "
+            "filter on every child before recursion (author decision 2026-10-16); the eager control of "
+            "campaign 12 that ran this way was 8-22% faster on 8/8 datasets, so time, live heap and the "
+            "per-layer counts all move. Missing from this list until 2026-12-08"},
     {"what": "SYN batch composition",
      "commit": "098b4a9",
      "arms": lambda arm: True, "datasets": {"C8T1S5I8N5K"}, "experiments": {1, 4, 6, 9, 11},

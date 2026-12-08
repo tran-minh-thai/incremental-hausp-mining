@@ -335,10 +335,7 @@ python3 analysis/check_validation.py results-probe/windows-validation \
 python3 analysis/verify_definitions.py        # the miner against the paper's definitions, on boundary cases
 python3 analysis/verify_worked_example.py     # the miner on the worked example (analysis/worked_example.json)
 python3 analysis/verify_pattern_sets.py       # arms return the same pattern sets, not only the same counts
-python3 analysis/verify_tables.py             # published cells recomputed from the CSVs without common.py
-python3 analysis/audit_results.py             # consistency of the collected CSVs
-python3 analysis/check_coverage.py            # every declared (experiment, dataset) has rows
-python3 analysis/stale_cells.py               # every printed cell comes from the current code
+python3 analysis/check_analyze_end_to_end.py  # the experiment-16 analysis catches each injected fault
 python3 analysis/check_arms.py                # each experiment runs the arms the paper reports
 python3 analysis/check_provenance.py          # every recorded commit can still be found
 python3 analysis/check_language.py            # English only, no manuscript numbering in the code
@@ -349,9 +346,31 @@ python3 analysis/experiment_numbering.py --check # the experiment-number table a
 `check_inputs.py` also exists. It compares the generated tables with the manuscript, which is not
 in this repository, so from a clone it exits non-zero by design.
 
+### Experiments 1-14 (frozen)
+
+Experiments 1-14 (`results/`, campaigns `full` and `controls`) belong to an earlier version of the
+algorithm and are no longer extended. Four checks cover only them, so they are not in the list
+above. They still run, and on the committed trees they report:
+
+```bash
+python3 analysis/build_latex_tables.py && python3 analysis/verify_tables.py
+                                       # 220 published cells recomputed without common.py; all match
+python3 analysis/audit_results.py      # campaigns 13 and 14 have no rows; two warnings (B12, B16)
+python3 analysis/check_coverage.py     # 11 of 102 declared cells never run (campaigns 13 and 14)
+python3 analysis/stale_cells.py        # 185 of 379 printed cells predate the current code
+```
+
+Most of the stale cells predate commit a0a0467, which changed Layer 2 in every HAUSP-UB arm. The
+rest come from the change to the synthetic batch composition. Making these checks pass would
+take re-measuring every HAUSP-UB arm of experiments 1-14 and running campaigns 13 and 14.
+
 `verify_tables.py` reads the CSVs with its own code, because all other checks and the table
 generators share the loaders in `common.py`, and a fault there would move tables and checks
 together.
+
+`results-gen2/` replaces a file of `results/` only when it holds a CSV at the same relative path
+(`exp<N>/...` or `mem/exp<N>/...`). Campaigns 15 and 16 write into their own directories there
+(`maintenance/exp15`, `end-to-end/exp16`, ...) and do not affect what experiments 1-14 read.
 
 `verify_definitions.py` mines small databases built around boundary cases and compares the result,
 as sets, with an exhaustive reference written from the paper's definitions.

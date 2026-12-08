@@ -52,10 +52,14 @@ def _tree_path(tree: str) -> pathlib.Path:
 
 
 def gen2_active() -> bool:
+    """Written independently of common.py: generation 2 is active once it holds a CSV at a relative
+    path that also names a file of the campaign tree, i.e. a file it replaces. Campaigns that write
+    into the generation-2 tree under a directory of their own (maintenance/exp15, ...) replace
+    nothing and do not count."""
     if not _GEN2 or not pathlib.Path(_GEN2).is_dir():
         return False
-    g = pathlib.Path(_GEN2)
-    return any("calib" not in f.relative_to(g).parts for f in g.rglob("*.csv"))
+    g, base = pathlib.Path(_GEN2), _tree_path(TREES[0])
+    return any((base / f.relative_to(g)).is_file() for f in g.rglob("*.csv"))
 DONE = {"SUCCESS", "SUCCESS_MATCH"}
 #: Column heading in the .tex -> dataset name in the CSVs.
 DS = {"BIBLE": "BIBLE", "BMS1": "BMS1_SPMF", "FIFA": "FIFA", "KOSARAK": "KOSARAK",

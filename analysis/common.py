@@ -220,11 +220,26 @@ TIMING_LADDER: list[tuple[Path, bool]] = [(CAMPAIGN_RESULTS, False)] + ([(GEN2_R
 MEMORY_LADDER: list[Path] = [CAMPAIGN_RESULTS / "mem"] + ([GEN2_RESULTS / "mem"] if GEN2_RESULTS else [])
 
 
-def gen2_active() -> bool:
-    """True once the generation-2 tree holds a result file outside its calibration block."""
+def gen2_result_files() -> list[Path]:
+    """Files of the generation-2 tree that replace a generation-1 result file of this reader.
+
+    Generation 2 re-measures an experiment of RESULT_FILE at the same relative path it has in the
+    campaign tree (exp<N>/... or mem/exp<N>/...). Other campaigns also write into the generation-2
+    tree, each under a directory of its own (maintenance/exp15, end-to-end/exp16, ...); those are
+    read by their own analysis scripts and say nothing about experiments 1-14. Counting them, as the
+    earlier "any CSV outside calib/" rule did, switched generation 2 on with no row of experiments
+    1-14 in it, and every HAUSP-UB arm of those experiments vanished from the readers (2026-11-20).
+    """
     if GEN2_RESULTS is None or not GEN2_RESULTS.is_dir():
-        return False
-    return any("calib" not in f.relative_to(GEN2_RESULTS).parts for f in GEN2_RESULTS.rglob("*.csv"))
+        return []
+    wanted = set(RESULT_FILE.values()) | {"mem/" + v for v in RESULT_FILE.values()}
+    return sorted(f for f in GEN2_RESULTS.rglob("*.csv")
+                  if f.relative_to(GEN2_RESULTS).as_posix() in wanted)
+
+
+def gen2_active() -> bool:
+    """True once the generation-2 tree holds a result file of an experiment this reader loads."""
+    return bool(gen2_result_files())
 
 
 def pattern_set_record() -> Path:
