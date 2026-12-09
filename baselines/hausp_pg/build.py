@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +35,17 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw).stdout.strip()
 
 
+def remove_tree(path: Path) -> None:
+    """shutil.rmtree that also removes the read-only object files git leaves on Windows."""
+    def retry(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=retry)
+    else:
+        shutil.rmtree(path, onerror=retry)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, help="an existing clone to copy instead of cloning")
@@ -41,12 +54,16 @@ def main():
     dest = ROOT / "build" / "hausp-pg"
     src = dest / "src"
     if src.exists():
-        shutil.rmtree(src)
+        remove_tree(src)
     dest.mkdir(parents=True, exist_ok=True)
+    # core.autocrlf=false: Git for Windows converts line endings at checkout by default, which would change the
+    # bytes, hence the hashes, of the files compiled; with it the checkout holds the files exactly as committed
+    raw = ["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "clone", "-q",
+           "-c", "core.autocrlf=false", "-c", "core.eol=lf"]
     if a.source:
-        run(["git", "clone", "-q", "--no-local", str(a.source.resolve()), str(src)])
+        run([*raw, "--no-local", str(a.source.resolve()), str(src)])
     else:
-        run(["git", "clone", "-q", URL, str(src)])
+        run([*raw, URL, str(src)])
     run(["git", "-C", str(src), "checkout", "-q", COMMIT])
     head = run(["git", "-C", str(src), "rev-parse", "HEAD"])
     if head != COMMIT:
@@ -58,15 +75,19 @@ def main():
     text = "".join(f"{h}  {VARIANT}/HAUSP_PG/{n}\n" for n, h in got.items())
     if a.record_hashes:
         HASHES.write_text(text)
-    elif not HASHES.exists() or HASHES.read_text() != text:
+    elif not HASHES.exists() or HASHES.read_text(encoding="ascii") != text:
         sys.exit(f"source hashes differ from {HASHES.relative_to(ROOT)}; the upstream files changed")
     classes = dest / "classes"
     if classes.exists():
-        shutil.rmtree(classes)
+        remove_tree(classes)
     classes.mkdir()
     files = [str(pkg / n) for n in sorted(SOURCES)] + [str(HERE / "HauspPgDriver.java")]
-    run(["javac", "-encoding", "UTF-8", "-nowarn", "-d", str(classes), *files])
-    jv = run(["javac", "-version"])
+    # the javac of the JDK the campaign runs (JAVA_HOME, set by the measurement block), else the one on PATH
+    home = os.environ.get("JAVA_HOME")
+    javac = str(Path(home) / "bin" / "javac") if home and (Path(home) / "bin").is_dir() else "javac"
+    run([javac, "-encoding", "UTF-8", "-nowarn", "-d", str(classes), *files])
+    jv = run([javac, "-version"])
+    (dest / "BUILD.txt").write_bytes(f"hausp_pg_commit={COMMIT}\nvariant={VARIANT}\njavac={jv}\n".encode())
     print(f"built HAUSP-PG {VARIANT} at {COMMIT[:7]} with HauspPgDriver into {classes.relative_to(ROOT)} ({jv})")
 
 

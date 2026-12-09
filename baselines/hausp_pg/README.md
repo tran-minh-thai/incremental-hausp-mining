@@ -48,12 +48,27 @@ The other static arm of experiment 16 (`Remine-PEAU`) receives the accumulated d
 clock, so its `maint_ns` holds structure building only. HAUSP-PG has a single entry point that reads text, so its
 `maint_ns` also holds text parsing, which no other arm pays. `search_ns` alone is a lower bound of its time.
 
+Both readings are reported: `search_ns` alone (a lower bound of HAUSP-PG's time, the reading least favourable to the
+proposed algorithm) and `maint_ns + search_ns` (the sum used for every arm of experiment 16). Writing the output, which
+`runAlgo()` would time, does not run at all.
+
+## Measurement campaign
+
+`scripts/plans/end-to-end-hausp-pg.json` (written by `analysis/campaign_plan.py --end-to-end-hausp-pg`) runs the
+driver through `scripts/campaign.py` as `java_main` commands, with the JVM settings of every other run. Its `prepare`
+steps run `build.py` and `make_input.py` for the 10 cells on every start; each command pins the SHA-256 of its
+`manifest.json`, and the driver checks that hash and the hash of every cumulative file before the first batch, so the
+input measured is the input whose pattern counts were checked here. Every run of the driver appends a provenance line
+(`# run_id=... git=... jvm=... heap=... host=... tree=... hausp_pg=... input=... cmd=...`) to
+`results-gen2/end-to-end-hausp-pg/exp16/experiment16_hausp_pg.csv`.
+
 ## Commands
 
 ```
 python3 baselines/hausp_pg/build.py
 python3 baselines/hausp_pg/check_example.py
 python3 baselines/hausp_pg/make_input.py --cell datasets/maint/TAFENG-L5 --xi 0.0014865088937534012 --out build/hausp-pg-input/TAFENG-L5-0.0014865088937534012
-java -Xmx24g -cp build/hausp-pg/classes src.HAUSP_PG.HauspPgDriver --input build/hausp-pg-input/TAFENG-L5-0.0014865088937534012 --xi 0.0014865088937534012 --csv OUT.csv --dataset TAFENG --schedule L5 --rep 1 --limit-s 1800
-python3 baselines/hausp_pg/compare_counts.py --probe DIR_OF_OUT_CSVS
+java -Xmx24g -cp build/hausp-pg/classes src.HAUSP_PG.HauspPgDriver --input build/hausp-pg-input/TAFENG-L5-0.0014865088937534012 --xi 0.0014865088937534012 --csv OUT.csv --dataset TAFENG --schedule L5 --rep 1 --manifest-sha256 SHA256_OF_MANIFEST --limit-s 1800
+python3 baselines/hausp_pg/compare_counts.py --probe DIR_HOLDING_THE_CSVS
+python3 scripts/campaign.py scripts/plans/end-to-end-hausp-pg.json
 ```

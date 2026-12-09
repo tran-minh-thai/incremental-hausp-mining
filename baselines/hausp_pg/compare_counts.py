@@ -38,7 +38,7 @@ def main():
     for r in rows(a.reference):
         if r["arm"] == "Remine-PEAU" and r["rep"] == "1" and r["status"] == "OK":
             ref[(r["dataset"], r["schedule"], float(r["xi"]), int(r["batch"]))] = r
-    got = [r for f in sorted(a.probe.glob("*.csv")) for r in rows(f) if r["arm"] == "HAUSP-PG"]
+    got = [r for f in sorted(a.probe.rglob("*.csv")) for r in rows(f) if r["arm"] == "HAUSP-PG"]
     if a.fault and got:
         got[len(got) // 2]["patterns"] = str(int(got[len(got) // 2]["patterns"]) + 1)
     diffs, compared, cells, missing, not_ok = [], 0, set(), [], []

@@ -38,7 +38,7 @@ TOKEN = re.compile(r"^(\d+)\[(\d+(?:\.\d+)?)\]$")
 
 def read_eui(path: Path) -> dict[int, float]:
     eui = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         a, b = re.split(r"[:\s,]+", line.strip())[:2]
@@ -49,7 +49,7 @@ def read_eui(path: Path) -> dict[int, float]:
 def read_parts(path: Path, eui: dict[int, float]) -> list[list[list[tuple[int, int]]]]:
     """Each line is a list of itemsets; each itemset a list of (item, utility), items strictly increasing."""
     parts = []
-    for n, line in enumerate(path.read_text().splitlines(), 1):
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         seq, cur = [], []
@@ -92,8 +92,8 @@ def main():
     a = ap.parse_args()
     cell = a.cell.resolve()
     out = (a.out or ROOT / "build" / "hausp-pg-input" / cell.name).resolve()
-    keys = (cell / "keys.txt").read_text().split()
-    sizes = [int(t) for t in (cell / "sizes.txt").read_text().strip().split(",")]
+    keys = (cell / "keys.txt").read_text(encoding="utf-8").split()
+    sizes = [int(t) for t in (cell / "sizes.txt").read_text(encoding="utf-8").strip().split(",")]
     parts = read_parts(cell / "db_seq.txt", read_eui(cell / "db_eui.txt"))
     if not (len(parts) == len(keys) == sum(sizes)):
         raise SystemExit(f"{cell}: {len(parts)} lines, {len(keys)} keys, sizes add up to {sum(sizes)}")
@@ -144,7 +144,8 @@ def main():
                 "int_safe": safe,
                 "source_sha256": {n: hashlib.sha256((cell / n).read_bytes()).hexdigest()
                                   for n in ("db_seq.txt", "db_eui.txt", "keys.txt", "sizes.txt")}}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    # bytes, not text: the same manifest on Windows and macOS, so a plan can pin its SHA-256
+    (out / "manifest.json").write_bytes((json.dumps(manifest, indent=1) + "\n").encode("ascii"))
     shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
     print(f"{cell.name}: {len(sizes)} cumulative databases in {shown}")
 

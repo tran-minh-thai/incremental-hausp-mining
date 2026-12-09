@@ -20,7 +20,7 @@ depends on, instead of leaving them to a command line:
     (CSVLogger opens them with append=true), and the driver checks that after every command.
     It also means no runner's own --resume is relied on: four runners have none.
 
-Two other kinds of plan command exist besides a run of this working tree's JAR:
+Three other kinds of plan command exist besides a run of this working tree's JAR:
 
   * "jar_commit": <full commit id>  runs the JAR of an earlier commit, so that a measurement can
     stand beside code that has since changed. The commit is checked out in a worktree under
@@ -30,6 +30,14 @@ Two other kinds of plan command exist besides a run of this working tree's JAR:
   * "check": [script, args...]  runs a Python check of the standard library on this machine
     (for instance the pattern-set comparison, whose dumps exist only here) and keeps what it
     writes under the command's results directory, with the same atomicity as a run.
+  * "java_main": <class>, "classpath": <relative directory>  runs a main class compiled outside
+    Maven (a third-party baseline, built by a "prepare" step) under the same JVM invocation as a
+    run: -Xmx24g -XX:+UseG1GC -cp <classpath> <class> <args>. Its arguments must name, with
+    --csv, a result file inside the command's results directory.
+
+A plan may also list "prepare": [[script.py, args...], ...], Python scripts run in order after
+the git, dataset and machine checks and before any command, on every start (so they must be
+idempotent). Any failure refuses the campaign before anything is measured.
 
 Usage, from the repository root:
     python scripts/campaign.py scripts/plans/<plan>.json             run, or continue after a stop
@@ -73,7 +81,7 @@ TAIL = 4096             # bytes whose hash proves a file's old content was left 
 DRIVER_FLAGS = {"--timeout", "--resume", "--results-dir", "--exp", "--dataset", "--algo"}
 #: What a measurement depends on. Commits elsewhere (analysis, documentation) may land on origin
 #: while a campaign runs; they neither block it nor need pulling, so every row keeps one commit.
-MEASURED_PATHS = ["src", "pom.xml", "scripts/campaign.py", "scripts/plans", "datasets/MANIFEST.sha256",
+MEASURED_PATHS = ["src", "pom.xml", "baselines", "scripts/campaign.py", "scripts/plans", "datasets/MANIFEST.sha256",
                   "datasets/maint/MANIFEST.sha256"]
 CURRENT: list = []      # the running JVM, so an interruption of the driver never leaves it writing
 OPEN_LINE = [False]     # the JVM's last output line had no newline (it was killed mid-line)
@@ -135,7 +143,9 @@ def load_plan(path: Path) -> dict:
                       "measurements of this code go to results-gen2/ (analysis/campaign_plan.py --layer2)")
     seen = set()
     for c in plan["commands"]:
-        keys = ("id", "check", "results_dir") if "check" in c else ("id", "exp", "dataset", "algo", "args", "results_dir")
+        keys = (("id", "check", "results_dir") if "check" in c
+                else ("id", "exp", "dataset", "algo", "java_main", "classpath", "args", "results_dir") if "java_main" in c
+                else ("id", "exp", "dataset", "algo", "args", "results_dir"))
         for key in keys:
             if key not in c:
                 raise Refused(f"plan command {c.get('id')} has no '{key}'")
@@ -145,6 +155,16 @@ def load_plan(path: Path) -> dict:
         if "check" in c:
             if not c["check"] or not str(c["check"][0]).endswith(".py") or Path(c["check"][0]).is_absolute():
                 raise Refused(f"plan command {c['id']}: a check is [relative/path/to/script.py, args...]")
+        elif "java_main" in c:
+            cp = Path(c["classpath"])
+            if cp.is_absolute() or ".." in cp.parts:
+                raise Refused(f"plan command {c['id']}: classpath {cp} must be relative, inside the repository")
+            if "jar_commit" in c:
+                raise Refused(f"plan command {c['id']}: java_main and jar_commit do not combine")
+            out = c["args"][c["args"].index("--csv") + 1] if "--csv" in c["args"][:-1] else None
+            if out is None or Path(c["results_dir"]) not in Path(out).parents:
+                raise Refused(f"plan command {c['id']}: a java_main command names its result file with --csv, "
+                              f"inside its results_dir {c['results_dir']}")
         else:
             clash = DRIVER_FLAGS.intersection(c["args"])
             if clash:
@@ -159,6 +179,9 @@ def load_plan(path: Path) -> dict:
                           f"{plan['ledger_dir']}, where its ledger, checks and commit are confined")
         if "--mem-mode" in c.get("args", []) and "mem" not in c["results_dir"]:
             raise Refused(f"plan command {c['id']}: a live-heap run needs a results_dir containing 'mem'")
+    for step in plan.get("prepare", []):
+        if not step or not str(step[0]).endswith(".py") or Path(step[0]).is_absolute():
+            raise Refused(f"plan prepare step {step}: a step is [relative/path/to/script.py, args...]")
     return plan
 
 
@@ -178,6 +201,8 @@ def argv_of(c: dict, java: str, jar: Path, cwd: Path = ROOT) -> list[str]:
     in every row's provenance line)."""
     if "check" in c:
         return [sys.executable, *c["check"]]
+    if "java_main" in c:
+        return [java, f"-Xmx{HEAP}", *JVM_FLAGS, "-cp", c["classpath"], c["java_main"], *c["args"]]
     results = Path(os.path.relpath(ROOT / c["results_dir"], cwd)).as_posix() if cwd != ROOT else c["results_dir"]
     jar_s = Path(os.path.relpath(jar, cwd)).as_posix() if cwd != ROOT else jar_arg(jar)
     return ([java, f"-Xmx{HEAP}", *JVM_FLAGS, "-jar", jar_s,
@@ -189,6 +214,9 @@ def command_key(c: dict) -> str:
     """Identity of a command, independent of where java and the JAR live."""
     if "check" in c:
         body = json.dumps(["check", c["check"], c["results_dir"]])
+    elif "java_main" in c:
+        body = json.dumps(["java_main", c["java_main"], c["classpath"], c["exp"], c["dataset"], c["algo"], c["args"],
+                           c["results_dir"], HEAP, JVM_FLAGS])
     else:
         body = json.dumps([c["exp"], c["dataset"], c["algo"], c["args"], c["results_dir"], HEAP, TIMEOUT_MIN]
                           + ([c["jar_commit"]] if "jar_commit" in c else []))
@@ -586,6 +614,21 @@ def rollback(start: dict, log) -> None:
 
 # ------------------------------------------------------------------------------- running
 
+def prepare(plan: dict, log) -> list[dict]:
+    """Run the plan's prepare steps; refuse on the first failure. Returns what the ledger keeps of them."""
+    done = []
+    for step in plan.get("prepare", []):
+        say("prepare: " + " ".join(step), log)
+        code, out = run_quiet([sys.executable, *step])
+        for line in out.splitlines():
+            log.write(line + "\n")
+        print(out, flush=True)
+        if code != 0:
+            raise Refused(f"prepare step {' '.join(step)} exited {code}:\n  " + out[-1500:].replace("\n", "\n  "))
+        done.append({"step": step, "last_line": out.splitlines()[-1] if out else ""})
+    return done
+
+
 def run_command(c: dict, argv: list[str], ledger: Ledger, log, interrupt_after: float | None = None,
                 cwd: Path = ROOT) -> int:
     results_dir = ROOT / c["results_dir"]
@@ -768,12 +811,14 @@ def main() -> int:
         data = check_datasets()
         host = check_machine(plan, log)
         jar = ensure_jar(log)
+        prepared = prepare(plan, log)
         awake = Awake(required=not is_probe(plan), log=log)
         env = environment(log)
         check_java(plan, env, log)
         ledger.add({"event": "session", "git": git, "datasets": data, "jar": jar.name,
                     "jar_sha256": sha256_file(jar), "plan_sha256": sha256_file(plan_path),
-                    "heap": HEAP, "timeout_min": TIMEOUT_MIN, "jvm_flags": JVM_FLAGS, "environment": env})
+                    "heap": HEAP, "timeout_min": TIMEOUT_MIN, "jvm_flags": JVM_FLAGS, "environment": env,
+                    **({"prepare": prepared} if prepared else {})})
         say(f"commit {git['commit'][:7]}, {data['files_verified']} dataset files verified, host {host}, "
             f"java {env.get('java_version', '?').splitlines()[0] if env.get('java_version') else '?'}", log)
         say("before a long campaign, also make sure: on mains power; Windows Update paused for the whole "

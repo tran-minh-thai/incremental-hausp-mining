@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import hashlib
 import json
 import subprocess
 import sys
@@ -118,14 +119,19 @@ def main():
             body = " -1 ".join(" ".join(f"{IDS[i]}[{u}]" for i, u in sorted(iset.items(), key=lambda kv: IDS[kv[0]]))
                                for iset in seq)
             lines.append(f"{body} -1 -2  SUtility:{sum(sum(s.values()) for s in seq)}")
-        (d / "cumulative_0.txt").write_text("\n".join(lines) + "\n")
-        (d / "manifest.json").write_text(json.dumps({"xi": XI, "batches": [
-            {"batch": 0, "sequences": 3, "lines_in_batch": 3, "total_utility": total}], "int_safe": True}, indent=1))
+        cum = ("\n".join(lines) + "\n").encode()
+        (d / "cumulative_0.txt").write_bytes(cum)
+        manifest = (json.dumps({"xi": XI, "batches": [
+            {"batch": 0, "sequences": 3, "lines_in_batch": 3, "total_utility": total,
+             "sha256": hashlib.sha256(cum).hexdigest()}], "int_safe": True}, indent=1) + "\n").encode()
+        (d / "manifest.json").write_bytes(manifest)
         csv = d / "out.csv"
         p = subprocess.run(["java", "-cp", str(CLASSES), "src.HAUSP_PG.HauspPgDriver", "--input", str(d), "--xi",
-                            repr(XI), "--csv", str(csv), "--dataset", "EXAMPLE", "--schedule", "ALL", "--rep", "1"],
+                            repr(XI), "--csv", str(csv), "--dataset", "EXAMPLE", "--schedule", "ALL", "--rep", "1",
+                            "--manifest-sha256", hashlib.sha256(manifest).hexdigest()],
                            capture_output=True, text=True)
-        rows = [r.split(",") for r in csv.read_text().splitlines()[1:]] if csv.exists() else []
+        body = [r for r in csv.read_text().splitlines() if not r.startswith("#")] if csv.exists() else []
+        rows = [r.split(",") for r in body[1:]]
         got = int(rows[0][9]) if rows else None
         print(f"HAUSP-PG: {got} patterns (rc {p.returncode}); enumeration {len(hausps)}")
         ok &= p.returncode == 0 and got == len(hausps)

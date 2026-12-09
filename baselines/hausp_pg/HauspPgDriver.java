@@ -12,6 +12,10 @@ import java.lang.management.GarbageCollectorMXBean;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryPoolMXBean;
 import java.lang.management.MemoryType;
+import java.net.InetAddress;
+import java.security.MessageDigest;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,7 +40,12 @@ import java.util.regex.Pattern;
  * sequences differs from manifest.json, since getDBFromTxt_Reduce prints and swallows any exception while reading.
  *
  * <p>Usage: java -cp build/hausp-pg/classes src.HAUSP_PG.HauspPgDriver --input DIR --xi X --csv FILE
- * --dataset NAME --schedule L5|W8 --rep N [--limit-s 1800]
+ * --dataset NAME --schedule L5|W8 --rep N --manifest-sha256 HEX [--limit-s 1800]
+ *
+ * <p>Before the first batch, outside every clock, it checks that manifest.json has the SHA-256 the plan pins and that
+ * every cumulative file has the SHA-256 the manifest records, so the input that ran is the input verified on the
+ * development machine. Each run first appends a provenance line (# ...) to the CSV: commit and state of this
+ * repository, JVM, -Xmx, host, the HAUSP-PG commit of the build, the manifest hash and the arguments.
  */
 public final class HauspPgDriver {
     static final String HEADER = "dataset,schedule,xi,arm,rep,batch,lines,appended,sequences,patterns,candidates,"
@@ -45,7 +54,7 @@ public final class HauspPgDriver {
     static final Object LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
-        String input = null, csv = null, dataset = null, schedule = null;
+        String input = null, csv = null, dataset = null, schedule = null, manifestSha = null;
         double xi = Double.NaN, limitS = 1800;
         int rep = -1;
         for (int i = 0; i < args.length; i++) {
@@ -57,20 +66,41 @@ public final class HauspPgDriver {
                 case "--schedule": schedule = args[++i]; break;
                 case "--rep": rep = Integer.parseInt(args[++i]); break;
                 case "--limit-s": limitS = Double.parseDouble(args[++i]); break;
+                case "--manifest-sha256": manifestSha = args[++i]; break;
                 default: throw new IllegalArgumentException("unknown argument " + args[i]);
             }
         }
-        if (input == null || csv == null || dataset == null || schedule == null || rep < 1 || Double.isNaN(xi)) {
-            throw new IllegalArgumentException("give --input --xi --csv --dataset --schedule --rep");
+        if (input == null || csv == null || dataset == null || schedule == null || rep < 1 || Double.isNaN(xi)
+                || manifestSha == null) {
+            throw new IllegalArgumentException("give --input --xi --csv --dataset --schedule --rep --manifest-sha256");
         }
         Path dir = Paths.get(input);
-        String manifest = new String(Files.readAllBytes(dir.resolve("manifest.json")), StandardCharsets.UTF_8);
+        byte[] manifestBytes = Files.readAllBytes(dir.resolve("manifest.json"));
+        String gotSha = sha256(manifestBytes);
+        if (!gotSha.equals(manifestSha)) {
+            throw new IllegalStateException(dir.resolve("manifest.json") + " has SHA-256 " + gotSha + ", the plan pins "
+                    + manifestSha + "; rebuild the input with make_input.py from the verified datasets");
+        }
+        String manifest = new String(manifestBytes, StandardCharsets.UTF_8);
         if (!manifest.contains("\"int_safe\": true")) throw new IllegalStateException(dir + ": manifest is not int-safe");
         double manifestXi = Double.parseDouble(field(manifest, "\"xi\": ([^,\\s]+)").get(0));
         if (manifestXi != xi) throw new IllegalStateException("manifest xi " + manifestXi + " != --xi " + xi);
         List<String> seqs = field(manifest, "\"sequences\": (\\d+)");
         List<String> lines = field(manifest, "\"lines_in_batch\": (\\d+)");
         List<String> totals = field(manifest, "\"total_utility\": (\\d+)");
+        List<String> fileShas = field(manifest, "\"sha256\": \"([0-9a-f]{64})\"");
+        if (fileShas.size() != seqs.size() || lines.size() != seqs.size() || totals.size() != seqs.size()) {
+            throw new IllegalStateException("manifest lists " + seqs.size() + " batches but " + fileShas.size()
+                    + " file hashes, " + lines.size() + " batch sizes, " + totals.size() + " totals");
+        }
+        for (int b = 0; b < seqs.size(); b++) {
+            Path f = dir.resolve("cumulative_" + b + ".txt");
+            String h = sha256(Files.readAllBytes(f));
+            if (!h.equals(fileShas.get(b))) {
+                throw new IllegalStateException(f + " has SHA-256 " + h + ", the manifest records " + fileShas.get(b));
+            }
+        }
+        provenance(csv, args, gotSha);
 
         List<MemoryPoolMXBean> heapPools = new ArrayList<>();
         for (MemoryPoolMXBean p : ManagementFactory.getMemoryPoolMXBeans()) if (p.getType() == MemoryType.HEAP) heapPools.add(p);
@@ -110,6 +140,57 @@ public final class HauspPgDriver {
         }
     }
 
+    static String sha256(byte[] data) throws Exception {
+        StringBuilder sb = new StringBuilder();
+        for (byte x : MessageDigest.getInstance("SHA-256").digest(data)) sb.append(String.format("%02x", x));
+        return sb.toString();
+    }
+
+    static String git(String... args) {
+        try {
+            List<String> cmd = new ArrayList<>();
+            cmd.add("git");
+            for (String a : args) cmd.add(a);
+            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+            String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+            return p.waitFor() == 0 ? out : "?";
+        } catch (Exception e) {
+            return "?";
+        }
+    }
+
+    /** Appends "# run_id=... git=... tree=... jvm=... heap=... host=... hausp_pg=... input=... cmd=..." and,
+     *  for a new file, the header after it. */
+    static void provenance(String csv, String[] args, String manifestSha) throws Exception {
+        String heap = "?";
+        for (String a : ManagementFactory.getRuntimeMXBean().getInputArguments()) if (a.startsWith("-Xmx")) heap = a.substring(4);
+        String dirty = git("status", "--porcelain", "--untracked-files=no");
+        String tree = dirty.equals("?") ? "?" : dirty.isEmpty() ? "clean" : "MODIFIED(" + dirty.split("\n").length + ")";
+        String build = "?";
+        Path classes = Paths.get(HauspPgDriver.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        Path buildTxt = classes.getParent().resolve("BUILD.txt");
+        if (Files.exists(buildTxt)) {
+            for (String l : Files.readAllLines(buildTxt, StandardCharsets.UTF_8)) {
+                if (l.startsWith("hausp_pg_commit=")) build = l.substring(16, Math.min(l.length(), 23));
+            }
+        }
+        String line = "# run_id=" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"))
+                + " git=" + git("rev-parse", "--short=7", "HEAD") + " jvm=" + System.getProperty("java.runtime.version")
+                + " vendor=" + System.getProperty("java.vendor").replace(' ', '_') + " heap=" + heap
+                + " host=" + InetAddress.getLocalHost().getHostName() + " tree=" + tree + " hausp_pg=" + build
+                + " input=" + manifestSha.substring(0, 12) + " cmd=" + String.join(" ", args);
+        synchronized (LOCK) {
+            File f = new File(csv);
+            if (f.getAbsoluteFile().getParentFile() != null) f.getAbsoluteFile().getParentFile().mkdirs();
+            boolean fresh = !f.exists() || f.length() == 0;
+            try (BufferedWriter w = new BufferedWriter(new FileWriter(f, true))) {
+                w.write(line);
+                w.newLine();
+                if (fresh) { w.write(HEADER); w.newLine(); }
+            }
+        }
+    }
+
     static List<String> field(String json, String regex) {
         List<String> out = new ArrayList<>();
         Matcher m = Pattern.compile(regex).matcher(json);
@@ -126,9 +207,7 @@ public final class HauspPgDriver {
     static void write(String csv, String row) {
         synchronized (LOCK) {
             File f = new File(csv);
-            boolean fresh = !f.exists() || f.length() == 0;
             try (BufferedWriter w = new BufferedWriter(new FileWriter(f, true))) {
-                if (fresh) { w.write(HEADER); w.newLine(); }
                 w.write(row);
                 w.newLine();
             } catch (IOException e) {
