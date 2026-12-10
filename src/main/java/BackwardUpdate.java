@@ -26,8 +26,11 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
  *       (type I, the item precedes every item of that itemset) or as a new first itemset (type S). A node enters the
  *       candidate set when the sum of its anchored utilities exceeds xi * |sigma| * U_delta, and is extended only when
  *       the anchored bound B(sigma) exceeds xi * U_delta and xi * (|sigma| + 1) <= 1. B(sigma) is the sum over
- *       sequences of max over start positions k of min{(u + pre[k]) / (|sigma| + 1), max(u / |sigma|, Mx(k))}, with
- *       u the largest anchored utility starting at k and Mx(k) the largest single-position utility before k;</li>
+ *       sequences of max over start positions k of a term in u, the largest anchored utility starting at k, pre[k],
+ *       Mx(k), the largest single-position utility before k, and k. Bound "pair" (the earlier arm): the term is
+ *       min{(u + pre[k]) / (|sigma| + 1), max(u / |sigma|, Mx(k))}. Bound "least": the term is
+ *       {@link #leastBound}, max over 1 <= r <= k of (u + min(pre[k], r * Mx(k))) / (|sigma| + r), which never exceeds
+ *       the pair term;</li>
  *   <li>a candidate not in H whose exact increase exceeds xi * |alpha| * U_delta is promoted when its utility over the
  *       whole database, read from the single-item index on the untouched part, reaches the threshold.</li>
  * </ol>
@@ -54,6 +57,9 @@ public class BackwardUpdate {
      *  node carries the entries of untouched sequences too; a node with no anchored entry is dropped (its utility and
      *  that of every extension did not change). */
     public String pruning = "batch";
+    /** "pair": the two-component bound of the earlier arm; "least": {@link #leastBound}. */
+    public String bound = "pair";
+    private boolean least;
     /** Cross-check every candidate of the global pruning against the per-sequence dynamic programme (self-check only;
      *  off in timed runs). */
     public boolean selfCheck = true;
@@ -72,6 +78,7 @@ public class BackwardUpdate {
     private final List<long[]> uts = new ArrayList<>();
     private final List<int[]> tids = new ArrayList<>();
     private final List<long[]> pres = new ArrayList<>();
+    private final List<long[]> pmxs = new ArrayList<>();       // largest utility of a position before each position
     private final List<int[]> isetStart = new ArrayList<>();   // start position of each itemset
     private final IntArrayList lens = new IntArrayList();
     private final IntArrayList nIsets = new IntArrayList();
@@ -86,7 +93,6 @@ public class BackwardUpdate {
     private int[] aIset;
     private IntArrayList batchSeqs;
     private long uDelta;
-    private final Map<Integer, long[]> pmaxCache = new HashMap<>();
     private Set<String> visitedThisBatch;
 
     // ---- counters of the last batch ----
@@ -122,7 +128,8 @@ public class BackwardUpdate {
         nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = 0;
         anchoredChecks = scanned = scannedUntouched = untouchedEntries = noAnchorDropped = 0;
         hSizeBefore = H.size();
-        pmaxCache.clear();
+        if (!bound.equals("pair") && !bound.equals("least")) throw new IllegalArgumentException("bound pair|least: " + bound);
+        least = bound.equals("least");
         // 1. append
         Map<Integer, List<Sequence>> parts = new LinkedHashMap<>();
         for (Sequence s : batch) parts.computeIfAbsent(s.sid, k -> new ArrayList<>()).add(s);
@@ -134,7 +141,7 @@ public class BackwardUpdate {
             if (idx == null) {
                 idx = ids.size();
                 keyToIdx.put(e.getKey(), idx);
-                ids.add(new int[0]); uts.add(new long[0]); tids.add(new int[0]); pres.add(new long[0]);
+                ids.add(new int[0]); uts.add(new long[0]); tids.add(new int[0]); pres.add(new long[0]); pmxs.add(new long[0]);
                 isetStart.add(new int[0]); lens.add(0); nIsets.add(0);
             }
             firstNew.put(idx, new int[]{lens.getInt(idx), nIsets.getInt(idx)});
@@ -235,8 +242,10 @@ public class BackwardUpdate {
         long[] ut = Arrays.copyOf(uts.get(idx), oldLen + add);
         int[] td = Arrays.copyOf(tids.get(idx), oldLen + add);
         long[] pr = Arrays.copyOf(pres.get(idx), oldLen + add);
+        long[] pm = Arrays.copyOf(pmxs.get(idx), oldLen + add);
         int[] st = Arrays.copyOf(isetStart.get(idx), oldN + part.itemsets.size());
         long run = oldLen == 0 ? 0 : pr[oldLen - 1] + ut[oldLen - 1];
+        long runMax = oldLen == 0 ? 0 : Math.max(pm[oldLen - 1], ut[oldLen - 1]);
         Set<Integer> had = new HashSet<>();
         for (int p = 0; p < oldLen; p++) had.add(id[p]);
         int p = oldLen, t = oldN;
@@ -247,8 +256,8 @@ public class BackwardUpdate {
             for (ItemQ it : is.items) {
                 if (it.id <= prev) throw new IllegalStateException("itemset not sorted by item id: " + it.id + " after " + prev);
                 prev = it.id;
-                id[p] = it.id; ut[p] = it.utility; td[p] = t; pr[p] = run;
-                run += it.utility; added += it.utility;
+                id[p] = it.id; ut[p] = it.utility; td[p] = t; pr[p] = run; pm[p] = runMax;
+                run += it.utility; added += it.utility; runMax = Math.max(runMax, it.utility);
                 if (had.add(it.id)) {
                     while (itemSeqs.size() <= it.id) itemSeqs.add(null);
                     if (itemSeqs.get(it.id) == null) itemSeqs.set(it.id, new IntArrayList());
@@ -258,7 +267,7 @@ public class BackwardUpdate {
             }
             t++;
         }
-        ids.set(idx, id); uts.set(idx, ut); tids.set(idx, td); pres.set(idx, pr); isetStart.set(idx, st);
+        ids.set(idx, id); uts.set(idx, ut); tids.set(idx, td); pres.set(idx, pr); pmxs.set(idx, pm); isetStart.set(idx, st);
         lens.set(idx, oldLen + add); nIsets.set(idx, t);
         return added;
     }
@@ -304,13 +313,41 @@ public class BackwardUpdate {
         }
     }
 
-    private long[] pmax(int s) {
-        return pmaxCache.computeIfAbsent(s, k -> {
-            long[] ut = uts.get(k);
-            long[] m = new long[ut.length + 1];
-            for (int i = 0; i < ut.length; i++) m[i + 1] = Math.max(m[i], ut[i]);
-            return m;                         // m[k] = largest utility of a position before k
-        });
+    /**
+     * The least backward bound: max over 1 <= r <= c of (v + min(p, r * m)) / (n + r), 0 when c = 0, for v >= 0, n >= 1
+     * and 0 <= m <= p. The maximum is attained at r = 1, min(c, floor(p / m)) or min(c, ceil(p / m)): (v + r m) / (n + r)
+     * is monotone in r while r m <= p, and (v + p) / (n + r) decreases once r m >= p. For m = 0 it is v / (n + 1).
+     */
+    public static double leastBound(long v, int n, long p, long m, int c) {
+        int r = leastBoundR(v, n, p, m, c);
+        return r == 0 ? 0 : (double) (v + Math.min(p, r * m)) / (n + r);
+    }
+
+    /** The r at which {@link #leastBound} is attained (0 when c = 0); ties go to the smallest r. */
+    public static int leastBoundR(long v, int n, long p, long m, int c) {
+        if (c <= 0) return 0;
+        if (m == 0) return 1;
+        long fl = p / m, cl = (p + m - 1) / m;
+        int r2 = (int) Math.min(c, fl), r3 = (int) Math.min(c, cl);
+        int best = 1;
+        // compare (v + min(p, r m)) / (n + r) with the best so far exactly, by 128-bit cross-multiplication
+        if (greater128(v + Math.min(p, r2 * m), n + best, v + Math.min(p, best * m), n + r2)) best = r2;
+        if (greater128(v + Math.min(p, r3 * m), n + best, v + Math.min(p, best * m), n + r3)) best = r3;
+        return best;
+    }
+
+    /** a * x > b * y for nonnegative a, b, x, y, without overflow. */
+    static boolean greater128(long a, long x, long b, long y) {
+        long h1 = Math.multiplyHigh(a, x), h2 = Math.multiplyHigh(b, y);
+        if (h1 != h2) return h1 > h2;
+        return Long.compareUnsigned(a * x, b * y) > 0;
+    }
+
+    private double term(long v, int len, long[] pre, long[] mx, int k) {
+        if (least) return leastBound(v, len, pre[k], mx[k], k);
+        double c1 = (double) (v + pre[k]) / (len + 1);
+        double c2 = Math.max((double) v / len, (double) mx[k]);
+        return Math.min(c1, c2);
     }
 
     private void visit(int[][] pat, Node node, boolean first, double thr, double minDelta, Map<String, Object[]> next) {
@@ -324,15 +361,13 @@ public class BackwardUpdate {
             int s = node.seq[i];
             long best = 0;
             double b = 0;
-            long[] pre = pres.get(s), mx = pmax(s);
+            long[] pre = pres.get(s), mx = pmxs.get(s);
             int j = i;
             for (; j < n && node.seq[j] == s; j++) {
                 long v = node.u[j];
                 int k = node.start[j];
                 best = Math.max(best, v);
-                double c1 = (double) (v + pre[k]) / (len + 1);
-                double c2 = Math.max((double) v / len, (double) mx[k]);
-                b = Math.max(b, Math.min(c1, c2));
+                b = Math.max(b, term(v, len, pre, mx, k));
             }
             sumU += best;
             bound += b;
@@ -392,15 +427,13 @@ public class BackwardUpdate {
             int s = node.seq[i];
             long best = 0;
             double b = 0;
-            long[] pre = pres.get(s), mx = pmax(s);
+            long[] pre = pres.get(s), mx = pmxs.get(s);
             int j = i;
             for (; j < n && node.seq[j] == s; j++) {
                 long v = node.u[j];
                 int k = node.start[j];
                 best = Math.max(best, v);
-                double c1 = (double) (v + pre[k]) / (len + 1);
-                double c2 = Math.max((double) v / len, (double) mx[k]);
-                b = Math.max(b, Math.min(c1, c2));
+                b = Math.max(b, term(v, len, pre, mx, k));
             }
             if (aPos[s] == Integer.MAX_VALUE) untouchedEntries += j - i;
             sumAll += best;

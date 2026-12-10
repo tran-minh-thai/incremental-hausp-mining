@@ -24,6 +24,7 @@ import java.util.TreeSet;
  *   java -cp JAR BackwardUpdateCheck --random N [--seed S] [--fault F] --out DIR
  * </pre>
  * Option --pruning batch|global (global: the control pruned against the threshold of the whole database).
+ * Option --bound pair|least (least: {@link BackwardUpdate#leastBound}; default pair).
  * The per-batch counters of the reference re-mining (lists assembled, nodes recursed into) are the ones HAUSP-UB
  * already keeps in every arm; nothing is added to its timed code.
  * Faults (each must be caught): stale, noTypeI, noStep4 (batch pruning), noUntouched (global pruning). Writes DIR/batches.tsv (one row per batch: counters and the
@@ -31,7 +32,7 @@ import java.util.TreeSet;
  * zero patterns is visible as such.
  */
 public class BackwardUpdateCheck {
-    static String PRUNING = "batch";
+    static String PRUNING = "batch", BOUND = "pair";
 
     public static void main(String[] args) throws Exception {
         String dataset = null, fault = "", out = null, pruning = "batch";
@@ -49,6 +50,7 @@ public class BackwardUpdateCheck {
                 case "--seed": seed = Long.parseLong(args[i + 1]); break;
                 case "--max-nodes": maxNodes = Long.parseLong(args[i + 1]); break;
                 case "--pruning": pruning = args[i + 1]; break;
+                case "--bound": BOUND = args[i + 1]; break;
                 default:
             }
         }
@@ -106,6 +108,7 @@ public class BackwardUpdateCheck {
         bu.checkDuplicates = checkDuplicates;
         bu.maxNodes = maxNodes;
         bu.pruning = PRUNING;
+        bu.bound = BOUND;
         long bad = 0, compared = 0;
         for (int b = 0; b < batches.size(); b++) {
             List<Sequence> batch = batches.get(b);

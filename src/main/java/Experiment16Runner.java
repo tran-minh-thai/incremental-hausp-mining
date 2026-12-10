@@ -37,7 +37,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *       result set, pruned against the threshold of the whole database (global) or against xi * U_delta (batch). It
  *       keeps the result set and its own prefix-encoded copy of the accumulated database; appending the parts of the
  *       batch is the maintenance phase, updating the result set and the backward search the search phase
- *       (System.nanoTime, inside it). Self-checks off; the candidates column holds the nodes visited.</li>
+ *       (System.nanoTime, inside it). Self-checks off; the candidates column holds the nodes visited.
+ *       {@code Backward-global[least]}: the same, pruned by {@link BackwardUpdate#leastBound}.</li>
  *   <li>{@code Remine-PEAU}: {@link EHAUSM_Remining}, a re-miner with its own search (the PEAU bound), given the
  *       accumulated database at every batch. Joining a customer's stored and appended parts is done before the clock,
  *       as for the rebuild arm of HAUSP-UB: it stands for receiving the accumulated database, like reading a file.
@@ -62,6 +63,8 @@ public class Experiment16Runner {
     static final String REMINE = "Remine-PEAU";
     static final String TREE = "CandidateTree-AU";
     static final String BACK_GLOBAL = "Backward-global", BACK_BATCH = "Backward-batch";
+    /** Backward-global pruned by {@link BackwardUpdate#leastBound} instead of the two-component bound. */
+    static final String BACK_GLOBAL_LEAST = "Backward-global[least]";
     private static final Object WRITE_LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
@@ -118,10 +121,11 @@ public class Experiment16Runner {
         EHAUSM_Remining re = null;
         CandidateTreeAU ct = null;
         BackwardUpdate bu = null;
-        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH)) {
+        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH) || arm.equals(BACK_GLOBAL_LEAST)) {
             if (whole) throw new IllegalArgumentException(arm + " is not part of the search-organization study (--whole)");
             bu = new BackwardUpdate(xi, "");
-            bu.pruning = arm.equals(BACK_GLOBAL) ? "global" : "batch";
+            bu.pruning = arm.equals(BACK_BATCH) ? "batch" : "global";
+            bu.bound = arm.equals(BACK_GLOBAL_LEAST) ? "least" : "pair";
             bu.selfCheck = false;
         } else if (arm.equals(TREE)) {
             if (whole) throw new IllegalArgumentException(TREE + " is not part of the search-organization study (--whole)");
