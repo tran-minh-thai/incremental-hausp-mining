@@ -56,6 +56,9 @@ ALLOWED_DIFF = {
     "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision "
                                    "of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
     "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign",
+    "src/main/java/CandidateTreeAU.java": "comments only (bbe43c0); an arm no backward campaign runs",
+    "scripts/campaign.py": "driver: java_main commands and prepare steps for the HAUSP-PG plan (c772a76); the command "
+                           "line of a run of the repository JAR is unchanged",
 }
 MAIN_CSV = [ROOT / "results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
             ROOT / "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv"]

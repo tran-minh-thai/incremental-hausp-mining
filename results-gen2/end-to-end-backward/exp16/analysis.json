@@ -35,7 +35,9 @@
   "src/main/java/Experiment16Runner.java": "the new arm added to the runner",
   "src/main/java/ExperimentConfig.java": "the new arm added to the arm list",
   "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
-  "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign"
+  "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign",
+  "src/main/java/CandidateTreeAU.java": "comments only (bbe43c0); an arm no backward campaign runs",
+  "scripts/campaign.py": "driver: java_main commands and prepare steps for the HAUSP-PG plan (c772a76); the command line of a run of the repository JAR is unchanged"
  },
  "cells": 20,
  "values_compared": 3810,

@@ -1,0 +1,204 @@
+{
+ "arm": "Backward-global[least]",
+ "pair_arm": "Backward-global",
+ "source": [
+  "results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
+  "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv",
+  "results-probe/end-to-end-backward-least-probe/exp16/experiment16_end_to_end.csv"
+ ],
+ "commits_main": [
+  "34acd08",
+  "f07bcc3"
+ ],
+ "commits_backward": [
+  "5299d2c"
+ ],
+ "measured_code_diff": {
+  "34acd08..5299d2c": [
+   "scripts/campaign.py",
+   "src/main/java/BackwardBoundCheck.java",
+   "src/main/java/BackwardUpdate.java",
+   "src/main/java/BackwardUpdateCheck.java",
+   "src/main/java/CandidateTreeAU.java",
+   "src/main/java/Experiment16Runner.java",
+   "src/main/java/ExperimentConfig.java",
+   "src/main/java/HAUSP_UB.java"
+  ],
+  "f07bcc3..5299d2c": [
+   "scripts/campaign.py",
+   "src/main/java/BackwardBoundCheck.java",
+   "src/main/java/BackwardUpdate.java",
+   "src/main/java/BackwardUpdateCheck.java",
+   "src/main/java/CandidateTreeAU.java",
+   "src/main/java/Experiment16Runner.java",
+   "src/main/java/ExperimentConfig.java",
+   "src/main/java/HAUSP_UB.java"
+  ]
+ },
+ "allowed_diff": {
+  "src/main/java/BackwardUpdate.java": "the new arm",
+  "src/main/java/BackwardUpdateCheck.java": "self-check of the new arm, never run by a campaign",
+  "src/main/java/Experiment16Runner.java": "the new arm added to the runner",
+  "src/main/java/ExperimentConfig.java": "the new arm added to the arm list",
+  "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
+  "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign",
+  "src/main/java/CandidateTreeAU.java": "comments only (bbe43c0); an arm no backward campaign runs",
+  "scripts/campaign.py": "driver: java_main commands and prepare steps for the HAUSP-PG plan (c772a76); the command line of a run of the repository JAR is unchanged"
+ },
+ "cells": 2,
+ "values_compared": 84,
+ "problems": [
+  "provenance is not one clean environment: [('25.0.4.1', '24g', 'PC-THAI', 'clean', '51a0304d3d57'), ('25.0.4.1', '24g', 'ThaiTMs-MacBook-Pro.local', 'clean', '51a0304d3d57')]"
+ ],
+ "counts": {
+  "B1_vs_incremental": {
+   "tie": 1
+  },
+  "B2_vs_rebuild": {
+   "tie": 1
+  },
+  "B3_vs_remine": {
+   "tie": 1
+  },
+  "L1_pair_vs_least": {
+   "tie": 2
+  }
+ },
+ "cells_detail": {
+  "REES46_MULTI/L5/0.0014865088937534012": {
+   "backward_median_total_ms": 1787.253,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.7593,
+    "repetitions": 1,
+    "per_rep": [
+     1.7593
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.0325,
+    "repetitions": 1,
+    "per_rep": [
+     1.0325
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.7566,
+    "repetitions": 1,
+    "per_rep": [
+     0.7566
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9016,
+    "repetitions": 1,
+    "per_rep": [
+     0.9016
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.1959,
+   "nodes_pair": 383825,
+   "nodes_least": 320940,
+   "held": false
+  },
+  "TAFENG/L5/0.0014865088937534012": {
+   "backward_median_total_ms": 2289.885,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.1524,
+    "repetitions": 1,
+    "per_rep": [
+     1.1524
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1121,
+    "repetitions": 1,
+    "per_rep": [
+     1.1121
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3532,
+    "repetitions": 1,
+    "per_rep": [
+     0.3532
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.1813,
+    "repetitions": 1,
+    "per_rep": [
+     1.1813
+    ],
+    "per_rep_sd": Infinity,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "node_ratio_pair_over_least": 1.3098,
+   "nodes_pair": 3804223,
+   "nodes_least": 2904502,
+   "held": true
+  }
+ },
+ "session_check": {
+  "HM/L5/2.627801297667858E-4": {
+   "check_over_main_median": 1.3846,
+   "main_repetitions": 10,
+   "main_range_over_median": [
+    0.9762,
+    1.0229
+   ],
+   "passed": false
+  },
+  "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+   "check_over_main_median": 1.2487,
+   "main_repetitions": 8,
+   "main_range_over_median": [
+    0.9874,
+    1.0531
+   ],
+   "passed": false
+  },
+  "REES46_MULTI/L5/0.0014865088937534012": {
+   "check_over_main_median": 0.9715,
+   "main_repetitions": 5,
+   "main_range_over_median": [
+    0.9702,
+    1.0571
+   ],
+   "passed": true
+  },
+  "TAFENG/L5/0.0014865088937534012": {
+   "check_over_main_median": 1.2774,
+   "main_repetitions": 10,
+   "main_range_over_median": [
+    0.9685,
+    1.0627
+   ],
+   "passed": false
+  }
+ },
+ "held_datasets": [
+  "TAFENG"
+ ]
+}
