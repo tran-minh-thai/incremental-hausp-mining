@@ -23,7 +23,13 @@ both campaigns; the measured code differs between the two campaigns only in the 
 registered; repetitions 1..n without a gap; deterministic columns equal across repetitions of the backward arm;
 pattern counts of the backward arm equal to those of every arm of the main campaign at every batch of the cell.
 
-Usage: python3 analysis/analyze_backward.py [--main CSV ...] [--backward CSV]
+Least bound (--arm Backward-global[least] --pair-arm Backward-global): the campaign holds both bounds, measured in one
+session, the order of the two arms alternating by repetition. B1-B3 are then computed for --arm, and per cell L1 sets
+the pair arm over the least arm (ratio of medians of the total time, tie rule as above) and the node ratio, the nodes
+visited over batches 1..k by the pair arm over those of the least arm (deterministic, read from repetition 1). The node
+ratio is at least 1 in theory, since the least bound never exceeds the pair bound; a ratio below 1 is a problem.
+
+Usage: python3 analysis/analyze_backward.py [--main CSV ...] [--backward CSV] [--arm A] [--pair-arm A]
 """
 from __future__ import annotations
 
@@ -49,6 +55,7 @@ ALLOWED_DIFF = {
     "src/main/java/ExperimentConfig.java": "the new arm added to the arm list",
     "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision "
                                    "of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
+    "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign",
 }
 MAIN_CSV = [ROOT / "results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
             ROOT / "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv"]
@@ -77,10 +84,16 @@ def index(rows, problems, tag):
 
 
 def main():
+    global BACK, COMPARISONS
     ap = argparse.ArgumentParser()
     ap.add_argument("--main", type=Path, nargs="+", default=MAIN_CSV)
     ap.add_argument("--backward", type=Path, default=BACK_CSV)
+    ap.add_argument("--arm", default=BACK)
+    ap.add_argument("--pair-arm", default=None)
     a = ap.parse_args()
+    BACK = a.arm
+    COMPARISONS = (("B1_vs_incremental", BACK, ae.P), ("B2_vs_rebuild", BACK, ae.REBUILD), ("B3_vs_remine", BACK, ae.REMINE))
+    PAIR = a.pair_arm
     problems = []
     prov_m, rows_m = collections.Counter(), []
     for p in a.main:
@@ -117,9 +130,11 @@ def main():
     runs_m = index(rows_m, problems, "main")
     check_rows = [r for r in rows_b if r["arm"] == ae.P]
     runs_b = index([r for r in rows_b if r["arm"] == BACK], problems, "backward")
+    runs_p = index([r for r in rows_b if r["arm"] == PAIR], problems, "pair") if PAIR else {}
     runs_c = index(check_rows, problems, "session check")
-    if any(r["arm"] not in (BACK, ae.P) for r in rows_b):
-        problems.append("the backward campaign holds an arm other than " + BACK + " and the session check")
+    if any(r["arm"] not in (BACK, ae.P, PAIR) for r in rows_b):
+        problems.append("the backward campaign holds an arm other than " + BACK + (", " + PAIR if PAIR else "")
+                        + " and the session check")
     compared = 0
     cells = sorted({k[0] for k in runs_b})
     reps_b = {c: sorted(rp for cc, _, rp in runs_b if cc == c) for c in cells}
@@ -135,6 +150,20 @@ def main():
                         compared += 1
                         if ref[b][k] != cur[b][k]:
                             problems.append(f"{c} {BACK} rep {rp} batch {b}: {k} differs across repetitions")
+        if PAIR:
+            reps_p = sorted(rp for cc, _, rp in runs_p if cc == c)
+            if reps_p != reps_b[c]:
+                problems.append(f"{c}: repetitions of {PAIR} {reps_p} differ from those of {BACK} {reps_b[c]}")
+            for rp in reps_p:
+                cur = runs_p[(c, PAIR, rp)]
+                for b in set(ref) & set(cur):
+                    if ref[b]["status"] == cur[b]["status"] == "OK":
+                        compared += 1
+                        if ref[b]["patterns"] != cur[b]["patterns"]:
+                            problems.append(f"{c} rep {rp} batch {b}: {PAIR} finds {cur[b]['patterns']} patterns, {BACK} "
+                                            f"{ref[b]['patterns']}")
+                        if PAIR and rp == reps_p[0] and int(cur[b]["candidates"]) < int(ref[b]["candidates"]):
+                            problems.append(f"{c} batch {b}: {PAIR} visits fewer nodes than {BACK}")
         main_arms = sorted({aa for cc, aa, _ in runs_m if cc == c})
         if not main_arms:
             problems.append(f"{c}: no arm of the main campaign")
@@ -148,7 +177,8 @@ def main():
                                         f"{other[b]['patterns']}")
     tot = totals(runs_m)
     tot.update(totals(runs_b))
-    out = {"source": [(p.resolve().relative_to(ROOT).as_posix() if p.resolve().is_relative_to(ROOT) else p.name) for p in list(a.main) + [a.backward]],
+    tot.update(totals(runs_p))
+    out = {"arm": BACK, "pair_arm": PAIR, "source": [(p.resolve().relative_to(ROOT).as_posix() if p.resolve().is_relative_to(ROOT) else p.name) for p in list(a.main) + [a.backward]],
            "commits_main": commits_m, "commits_backward": commits_b, "measured_code_diff": diff,
            "allowed_diff": ALLOWED_DIFF, "cells": len(cells), "values_compared": compared, "problems": problems,
            "counts": {}, "cells_detail": {}, "session_check": {}}
@@ -164,6 +194,17 @@ def main():
             d[name] = res
             if res is not None:
                 counts[name][res["outcome"]] += 1
+        if PAIR:
+            d["L1_pair_vs_least"] = ae.compare(tot, c, PAIR, BACK)
+            r1p, r1b = runs_p.get((c, PAIR, 1), {}), runs_b.get((c, BACK, 1), {})
+            bs = [b for b in sorted(r1b) if b >= 1]
+            if bs and all(b in r1p and r1p[b]["status"] == r1b[b]["status"] == "OK" for b in bs):
+                np_, nb = sum(int(r1p[b]["candidates"]) for b in bs), sum(int(r1b[b]["candidates"]) for b in bs)
+                d["node_ratio_pair_over_least"] = round(np_ / nb, 4) if nb else None
+                d["nodes_pair"], d["nodes_least"] = np_, nb
+            else:
+                d["node_ratio_pair_over_least"] = None
+                d["node_ratio_note"] = "a batch of repetition 1 timed out in one arm"
         out["cells_detail"][key] = d
     out["counts"] = {k: dict(v) for k, v in counts.items()}
     tot_c = totals(runs_c)
@@ -187,15 +228,15 @@ def main():
     counts = collections.defaultdict(collections.Counter)
     for key, d in out["cells_detail"].items():
         d["held"] = key.split("/")[0] in held
-        for name, _, _ in COMPARISONS:
-            if d.get(name) is not None and not d["held"]:
+        for name in [x[0] for x in COMPARISONS] + (["L1_pair_vs_least"] if PAIR else []):
+            if d.get(name) is not None and (not d["held"] or name == "L1_pair_vs_least"):
                 counts[name][d[name]["outcome"]] += 1
     out["counts"] = {k: dict(v) for k, v in counts.items()}
     out["held_datasets"] = held
     dst = a.backward.resolve().parent
     (dst / "analysis.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     lines = ["# Experiment 16, backward update (generated by analysis/analyze_backward.py)", "",
-             "Ratio = Backward-global over the other arm (below 1: the backward update is faster); median over repetitions "
+             f"Ratio = {BACK} over the other arm (below 1: the backward update is faster); median over repetitions "
              "of the total time of batches 1..k.", "",
              "| cell | backward median ms | B1 vs incremental | B2 vs rebuild | B3 vs remine | held |", "|---|---|---|---|---|---|"]
     for key, d in out["cells_detail"].items():

@@ -1,4 +1,6 @@
 {
+ "arm": "Backward-global",
+ "pair_arm": null,
  "source": [
   "results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
   "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv",
@@ -32,7 +34,8 @@
   "src/main/java/BackwardUpdateCheck.java": "self-check of the new arm, never run by a campaign",
   "src/main/java/Experiment16Runner.java": "the new arm added to the runner",
   "src/main/java/ExperimentConfig.java": "the new arm added to the arm list",
-  "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells"
+  "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
+  "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign"
  },
  "cells": 20,
  "values_compared": 3810,
