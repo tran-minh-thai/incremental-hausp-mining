@@ -1,0 +1,12 @@
+TAFENG-W8 batch 0: result 57, reference 57, nodes 764737, C 57, promoted 57, demoted 0, problems 0, re-mining lists 2250339 recursed 3264
+TAFENG-W8 batch 1: result 55, reference 55, nodes 139696, C 1, promoted 1, demoted 3, problems 0, re-mining lists 2583677 recursed 3487
+TAFENG-W8 batch 2: result 50, reference 50, nodes 283045, C 4, promoted 4, demoted 9, problems 0, re-mining lists 3297881 recursed 3854
+TAFENG-W8 batch 3: result 44, reference 44, nodes 579594, C 3, promoted 3, demoted 9, problems 0, re-mining lists 4947630 recursed 4628
+TAFENG-W8 batch 4: result 48, reference 48, nodes 253985, C 4, promoted 4, demoted 0, problems 0, re-mining lists 5550805 recursed 4876
+TAFENG-W8 batch 5: result 45, reference 45, nodes 383493, C 1, promoted 1, demoted 4, problems 0, re-mining lists 6356548 recursed 5155
+TAFENG-W8 batch 6: result 45, reference 45, nodes 417255, C 1, promoted 1, demoted 1, problems 0, re-mining lists 7303252 recursed 5467
+TAFENG-W8 batch 7: result 100, reference 100, nodes 495797, C 60, promoted 60, demoted 5, problems 0, re-mining lists 8693865 recursed 7004
+TAFENG-W8 batch 8: result 100, reference 100, nodes 599680, C 4, promoted 4, demoted 4, problems 0, re-mining lists 9914729 recursed 6589
+compared 9 batches, 544 result patterns; disagreements: 0
+
+--- stderr ---

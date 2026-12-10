@@ -1,0 +1,12 @@
+REES46_MULTI-W8 batch 0: result 95, reference 95, nodes 19857, C 95, promoted 95, demoted 0, problems 0, re-mining lists 4869 recursed 134
+REES46_MULTI-W8 batch 1: result 92, reference 92, nodes 33005, C 6, promoted 6, demoted 9, problems 0, re-mining lists 11138 recursed 179
+REES46_MULTI-W8 batch 2: result 93, reference 93, nodes 44656, C 6, promoted 6, demoted 5, problems 0, re-mining lists 19375 recursed 231
+REES46_MULTI-W8 batch 3: result 94, reference 94, nodes 46835, C 5, promoted 5, demoted 4, problems 0, re-mining lists 27389 recursed 274
+REES46_MULTI-W8 batch 4: result 92, reference 92, nodes 49939, C 1, promoted 1, demoted 3, problems 0, re-mining lists 35974 recursed 318
+REES46_MULTI-W8 batch 5: result 95, reference 95, nodes 58323, C 5, promoted 5, demoted 2, problems 0, re-mining lists 44967 recursed 356
+REES46_MULTI-W8 batch 6: result 98, reference 98, nodes 65708, C 4, promoted 4, demoted 1, problems 0, re-mining lists 50625 recursed 372
+REES46_MULTI-W8 batch 7: result 98, reference 98, nodes 98774, C 4, promoted 4, demoted 4, problems 0, re-mining lists 58291 recursed 378
+REES46_MULTI-W8 batch 8: result 102, reference 102, nodes 85229, C 5, promoted 5, demoted 1, problems 0, re-mining lists 69383 recursed 425
+compared 9 batches, 859 result patterns; disagreements: 0
+
+--- stderr ---

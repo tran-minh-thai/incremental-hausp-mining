@@ -1,0 +1,12 @@
+HM-W8 batch 0: result 107, reference 107, nodes 29572016, C 107, promoted 107, demoted 0, problems 0, re-mining lists 250206597 recursed 31515
+HM-W8 batch 1: result 106, reference 106, nodes 1602095, C 1, promoted 1, demoted 2, problems 0, re-mining lists 254713201 recursed 31810
+HM-W8 batch 2: result 104, reference 104, nodes 1538983, C 0, promoted 0, demoted 2, problems 0, re-mining lists 258702879 recursed 32051
+HM-W8 batch 3: result 102, reference 102, nodes 1432765, C 0, promoted 0, demoted 2, problems 0, re-mining lists 262959245 recursed 32332
+HM-W8 batch 4: result 101, reference 101, nodes 1435294, C 0, promoted 0, demoted 1, problems 0, re-mining lists 266946887 recursed 32571
+HM-W8 batch 5: result 103, reference 103, nodes 1519623, C 3, promoted 3, demoted 1, problems 0, re-mining lists 271550087 recursed 32858
+HM-W8 batch 6: result 103, reference 103, nodes 1352297, C 0, promoted 0, demoted 0, problems 0, re-mining lists 275873119 recursed 33118
+HM-W8 batch 7: result 99, reference 99, nodes 1281833, C 0, promoted 0, demoted 4, problems 0, re-mining lists 280314251 recursed 33405
+HM-W8 batch 8: result 100, reference 100, nodes 1168499, C 1, promoted 1, demoted 0, problems 0, re-mining lists 283817451 recursed 33600
+compared 9 batches, 925 result patterns; disagreements: 0
+
+--- stderr ---

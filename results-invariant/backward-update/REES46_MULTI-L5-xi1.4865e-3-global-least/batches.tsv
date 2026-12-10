@@ -1,0 +1,7 @@
+case	batch	sequences_in_batch	u_delta	h_before	kept	kept_by_old_value	demoted	nodes	expanded	candidates	c_size	promoted	step4_reads	anchored_checks	result	reference	missing	extra	value_mismatch	definition_mismatch	pruning	scanned	scanned_untouched	untouched_entries	no_anchor_dropped	remine_lists_assembled	remine_nodes_recursed
+REES46_MULTI-L5	0	384302	25803499945	0	0	0	0	113365	71	91	91	91	0	217609	91	91	0	0	0	0	global	3401083	0	0	0	38190	327
+REES46_MULTI-L5	1	78042	29412519859	91	90	86	1	47912	73	95	5	5	0	776	95	95	0	0	0	0	global	3648861	1890847	799431	50303	44967	356
+REES46_MULTI-L5	2	72504	32854090096	95	94	86	1	51599	75	96	2	2	0	499	96	96	0	0	0	0	global	4274092	2325426	956765	60454	51345	382
+REES46_MULTI-L5	3	178376	42529825807	96	93	76	3	84225	73	99	6	6	0	3261	99	99	0	0	0	0	global	5772905	2715033	1087272	63847	53242	361
+REES46_MULTI-L5	4	72382	45915311833	99	98	92	1	57826	78	99	1	1	0	420	99	99	0	0	0	0	global	6167928	3678224	1418621	95029	59067	381
+REES46_MULTI-L5	5	93403	50515239277	99	98	90	1	79378	85	102	4	4	0	1174	102	102	0	0	0	0	global	7402033	4045376	1573815	106910	69383	425

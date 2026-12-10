@@ -1,0 +1,18 @@
+{
+  "kind": "INVARIANT (counts and result sets; no times)",
+  "command": "python3 analysis/run_backward_check.py --heap 24g --label REES46_COSMETICS-W8-xi2.2097e-04-global-least -- --dataset datasets/maint/REES46_COSMETICS-W8 --xi 2.2097086912079613E-4 --max-nodes 3000000000 --pruning global --bound least",
+  "java_command": "java -Xmx24g -cp build/incremental-hausp-mining-1.0.0.jar BackwardUpdateCheck --dataset datasets/maint/REES46_COSMETICS-W8 --xi 2.2097086912079613E-4 --max-nodes 3000000000 --pruning global --bound least --out results-invariant/backward-update/REES46_COSMETICS-W8-xi2.2097e-04-global-least",
+  "exit": 0,
+  "expect_fail": false,
+  "git_commit": "1a6727d9d98e28ced0c1416a6fdaf814578e4c16",
+  "tree": "clean",
+  "jar_sha256": "c35d64e1ad650757a9f2956b116a5e1585caa0db343a4459988476f1f6683407",
+  "code_sha256": "acc8c2a5cd199948b2a54eacdfc7e7de9ea629481de751a55ffd4a473d8de7a9",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-10 21:31:20",
+  "wall_s": 26.4,
+  "last_line": "compared 9 batches, 6004 result patterns; disagreements: 0"
+}

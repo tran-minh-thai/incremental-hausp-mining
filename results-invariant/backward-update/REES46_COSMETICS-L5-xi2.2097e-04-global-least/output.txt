@@ -1,0 +1,9 @@
+REES46_COSMETICS-L5 batch 0: result 672, reference 672, nodes 2508995, C 672, promoted 672, demoted 0, problems 0, re-mining lists 10981951 recursed 24320
+REES46_COSMETICS-L5 batch 1: result 669, reference 669, nodes 594124, C 31, promoted 31, demoted 34, problems 0, re-mining lists 10549119 recursed 20576
+REES46_COSMETICS-L5 batch 2: result 680, reference 680, nodes 682921, C 32, promoted 32, demoted 21, problems 0, re-mining lists 11419648 recursed 20011
+REES46_COSMETICS-L5 batch 3: result 671, reference 671, nodes 1090442, C 23, promoted 23, demoted 32, problems 0, re-mining lists 13575139 recursed 20057
+REES46_COSMETICS-L5 batch 4: result 661, reference 661, nodes 1164700, C 14, promoted 14, demoted 24, problems 0, re-mining lists 16845072 recursed 21620
+REES46_COSMETICS-L5 batch 5: result 646, reference 646, nodes 1397099, C 19, promoted 19, demoted 34, problems 0, re-mining lists 21089618 recursed 23660
+compared 6 batches, 3999 result patterns; disagreements: 0
+
+--- stderr ---

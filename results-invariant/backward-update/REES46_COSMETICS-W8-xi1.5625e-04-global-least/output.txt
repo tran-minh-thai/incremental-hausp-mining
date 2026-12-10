@@ -1,0 +1,12 @@
+REES46_COSMETICS-W8 batch 0: result 1097, reference 1097, nodes 4069915, C 1097, promoted 1097, demoted 0, problems 0, re-mining lists 26588092 recursed 63195
+REES46_COSMETICS-W8 batch 1: result 1093, reference 1093, nodes 528253, C 25, promoted 25, demoted 29, problems 0, re-mining lists 20374909 recursed 44004
+REES46_COSMETICS-W8 batch 2: result 1085, reference 1085, nodes 664861, C 23, promoted 23, demoted 31, problems 0, re-mining lists 22009524 recursed 45784
+REES46_COSMETICS-W8 batch 3: result 1084, reference 1084, nodes 634201, C 26, promoted 26, demoted 27, problems 0, re-mining lists 22885340 recursed 43633
+REES46_COSMETICS-W8 batch 4: result 1079, reference 1079, nodes 872734, C 33, promoted 33, demoted 38, problems 0, re-mining lists 23451643 recursed 39575
+REES46_COSMETICS-W8 batch 5: result 1079, reference 1079, nodes 728398, C 29, promoted 29, demoted 29, problems 0, re-mining lists 25272395 recursed 40364
+REES46_COSMETICS-W8 batch 6: result 1073, reference 1073, nodes 711735, C 14, promoted 14, demoted 20, problems 0, re-mining lists 28563907 recursed 42840
+REES46_COSMETICS-W8 batch 7: result 1077, reference 1077, nodes 775470, C 21, promoted 21, demoted 17, problems 0, re-mining lists 30691226 recursed 43846
+REES46_COSMETICS-W8 batch 8: result 1082, reference 1082, nodes 821026, C 22, promoted 22, demoted 17, problems 0, re-mining lists 34625434 recursed 46672
+compared 9 batches, 9749 result patterns; disagreements: 0
+
+--- stderr ---
