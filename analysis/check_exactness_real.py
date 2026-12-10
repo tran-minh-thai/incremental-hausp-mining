@@ -16,12 +16,19 @@ support) must be the same set at every batch.
              (analysis/update_profile.py), one line per customer and batch, baskets never split across batches.
              The total utility of the accumulated database is also recomputed here from the raw rows, so a parse or
              schedule error shows up even where both miners would agree on it.
+  maint      --maint CELL ... (CELL = NAME-L5 or NAME-W8, a directory of datasets/maint): the batch inputs the timed
+             runs read, checked against datasets/maint/MANIFEST.sha256 before use, with the basket-split check of
+             their export (datasets/maint/EXPORT_REPORT.json). Needs no numpy or pandas, so it runs on the measurement
+             machine. The total utility after every batch is recomputed from db_seq.txt itself.
+  --arms     the arms compared with re-mining in the real and maint modes (default: HAUSP-UB[prefix], HAUSP-UB).
 
 The check is refutable only if it compares something: the report gives, per case, the number of batches, of
 batches with appended itemsets, and of patterns compared, and a case with no pattern at any batch fails.
 
 Usage:
   python3 analysis/check_exactness_real.py [--data TAFENG=DIR ...] [--schedule L5 W8] [--xi TAFENG=X,Y ...] [--out DIR]
+  python3 analysis/check_exactness_real.py --skip-generated --maint HM-W8 --xi HM=2.6278e-04 \
+      --arms "HAUSP-UB[prefix+noEUCS]" --heap 40g --out DIR
 """
 from __future__ import annotations
 
@@ -79,6 +86,8 @@ def main():
     ap.add_argument("--xi", nargs="*", default=[], help="NAME=X,Y,Z: the registered thresholds of one dataset")
     ap.add_argument("--heap", default="16g")
     ap.add_argument("--skip-generated", action="store_true")
+    ap.add_argument("--maint", nargs="*", default=[], help="NAME-SCHEDULE directories of datasets/maint")
+    ap.add_argument("--arms", nargs="*", default=[ARMS[0], ARMS[2]])
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
     if not JAR.exists() or any(p.stat().st_mtime > JAR.stat().st_mtime for p in (ROOT / "src").rglob("*.java")):
@@ -87,7 +96,15 @@ def main():
     for spec in args.xi:
         n, v = spec.split("=", 1)
         xis[n] = v.split(",")
+    bad_arms = [a for a in args.arms if a not in ARMS]
+    if bad_arms:
+        sys.exit(f"refusing: unknown arm(s) {bad_arms}; known: {list(ARMS)}")
+    maint = [(c, c.rsplit("-", 1)[0]) for c in args.maint]
+    bad_cells = [c for c, _ in maint if not re.fullmatch(r".+-(L5|W8)", c) or not (MAINT / c).is_dir()]
+    if bad_cells:
+        sys.exit(f"refusing: {bad_cells} not NAME-L5/NAME-W8 directories under {MAINT}")
     missing = [s.split("=", 1)[0] for s in args.data if s.split("=", 1)[0] not in xis]
+    missing += [n for _, n in maint if n not in xis]
     if missing:
         sys.exit(f"refusing: no --xi NAME=... for {missing}")
     report = {"generated": {}, "faults": {}, "real": {}}
@@ -164,7 +181,7 @@ def main():
                     expect.append(acc)
                     start += n
                 for xi in xis[name]:
-                    for arm in (ARMS[0], ARMS[2]):
+                    for arm in args.arms:
                         r = probe(d, sizes, xi, arm, None, heap=args.heap)
                         s = summary(r)
                         totals_ok = [x["total_utility"] for x in r["batches"]] == expect
@@ -174,11 +191,27 @@ def main():
                         report["real"][f"{name}/{sched}/xi={xi}/{arm}"] = case
                         ok &= (r["rc"] == 0 and s["batches"] == len(sizes) and s["batches_differing"] == 0
                                and s["patterns_compared"] > 0 and totals_ok)
+        for cell, name in maint:
+            d = t / cell
+            d.mkdir()
+            sizes, expect, split_check = maint_input(cell, d)
+            ok &= split_check["baskets_split"] == 0 and split_check["baskets_compared"] > 0
+            for xi in xis[name]:
+                for arm in args.arms:
+                    r = probe(d, sizes, xi, arm, None, heap=args.heap)
+                    s = summary(r)
+                    totals_ok = [x["total_utility"] for x in r["batches"]] == expect
+                    case = {"input": f"datasets/maint/{cell}", "sizes": sizes, "basket_split": split_check, **s,
+                            "total_utility_matches_input": totals_ok, "rc": r["rc"],
+                            "per_batch": r["batches"], "diffs": r["diffs"], "stderr": r["stderr"]}
+                    report["real"][f"{cell}/xi={xi}/{arm}"] = case
+                    ok &= (r["rc"] == 0 and s["batches"] == len(sizes) and s["batches_differing"] == 0
+                           and s["patterns_compared"] > 0 and totals_ok)
     report["verdict"] = "PASS" if ok else "FAIL"
     print(json.dumps({k: v for k, v in report.items() if k != "real"}, indent=1))
     for k, v in report["real"].items():
-        print(k, {x: v[x] for x in ("batches", "batches_with_appends", "patterns_compared", "batches_differing",
-                                     "total_utility_matches_raw_rows", "rc")})
+        print(k, {x: v.get(x) for x in ("batches", "batches_with_appends", "patterns_compared", "batches_differing",
+                                         "total_utility_matches_raw_rows", "total_utility_matches_input", "rc")})
     print("verdict", report["verdict"])
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
@@ -195,6 +228,46 @@ def main():
                 "python": platform.python_version(), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
         (args.out / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     sys.exit(0 if ok else 1)
+
+
+MAINT = ROOT / "datasets" / "maint"
+MAINT_FILES = ("db_eui.txt", "db_seq.txt", "keys.txt", "sizes.txt")
+SEQ_UTIL = re.compile(r"\[(\d+)\]")
+
+
+def maint_input(cell: str, d: Path):
+    """Copy one datasets/maint cell into d after checking its bytes against the manifest; return the batch sizes,
+    the total utility after every batch summed from db_seq.txt, and the basket-split check of its export."""
+    manifest = {}
+    for line in (MAINT / "MANIFEST.sha256").read_text(encoding="ascii").splitlines():
+        if line.strip() and not line.startswith("#"):
+            h, f = line.split(None, 1)
+            manifest[f.strip()] = h
+    for f in MAINT_FILES:
+        rel = f"{cell}/{f}"
+        if rel not in manifest:
+            sys.exit(f"refusing: {rel} is not in {MAINT / 'MANIFEST.sha256'}")
+        data = (MAINT / rel).read_bytes()
+        if hashlib.sha256(data).hexdigest() != manifest[rel]:
+            sys.exit(f"refusing: {MAINT / rel} differs from its manifest hash {manifest[rel][:12]}")
+        if f != "sizes.txt":
+            (d / f).write_bytes(data)
+    sizes = [int(x) for x in (MAINT / cell / "sizes.txt").read_text(encoding="ascii").strip().split(",")]
+    seq = (d / "db_seq.txt").read_text(encoding="ascii").splitlines()
+    keys = (d / "keys.txt").read_text(encoding="ascii").splitlines()
+    if len(seq) != sum(sizes) or len(keys) != len(seq):
+        sys.exit(f"refusing: {cell}: {len(seq)} sequence lines, {len(keys)} keys, sizes sum to {sum(sizes)}")
+    expect, acc, start = [], 0, 0
+    for n in sizes:
+        acc += sum(int(u) for line in seq[start:start + n] for u in SEQ_UTIL.findall(line))
+        expect.append(acc)
+        start += n
+    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    export = json.loads((MAINT / "EXPORT_REPORT.json").read_text(encoding="utf-8")).get(cell, {})
+    split_check = {k: export.get(k, 0) for k in ("baskets_compared", "baskets_split", "injected_split_detected")}
+    if export.get("sizes") != sizes:
+        sys.exit(f"refusing: {cell}: sizes.txt {sizes} differs from EXPORT_REPORT.json {export.get('sizes')}")
+    return sizes, expect, split_check
 
 
 def write_lines(d: Path, lines):
