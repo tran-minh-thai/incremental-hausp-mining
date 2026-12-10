@@ -1,0 +1,667 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "TAFENG-L5/xi=0.0014865088937534012/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-L5",
+   "sizes": [
+    23945,
+    5291,
+    11478,
+    6689,
+    8766,
+    11398
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 344,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 23945,
+     "appended": 0,
+     "sequences": 23945,
+     "total_utility": 53697212,
+     "arm": 57,
+     "reference": 57,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 5291,
+     "appended": 4199,
+     "sequences": 25037,
+     "total_utility": 59105650,
+     "arm": 53,
+     "reference": 53,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 11478,
+     "appended": 8706,
+     "sequences": 27809,
+     "total_utility": 77956488,
+     "arm": 44,
+     "reference": 44,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6689,
+     "appended": 5512,
+     "sequences": 28986,
+     "total_utility": 85339767,
+     "arm": 45,
+     "reference": 45,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8766,
+     "appended": 7317,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 45,
+     "reference": 45,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 11398,
+     "appended": 9567,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 100,
+     "reference": 100,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "TAFENG-L5/xi=0.001363134665831572/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-L5",
+   "sizes": [
+    23945,
+    5291,
+    11478,
+    6689,
+    8766,
+    11398
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 2163,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 23945,
+     "appended": 0,
+     "sequences": 23945,
+     "total_utility": 53697212,
+     "arm": 70,
+     "reference": 70,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 5291,
+     "appended": 4199,
+     "sequences": 25037,
+     "total_utility": 59105650,
+     "arm": 64,
+     "reference": 64,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 11478,
+     "appended": 8706,
+     "sequences": 27809,
+     "total_utility": 77956488,
+     "arm": 50,
+     "reference": 50,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6689,
+     "appended": 5512,
+     "sequences": 28986,
+     "total_utility": 85339767,
+     "arm": 50,
+     "reference": 50,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8766,
+     "appended": 7317,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 49,
+     "reference": 49,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 11398,
+     "appended": 9567,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 1880,
+     "reference": 1880,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "TAFENG-L5/xi=0.001006556457468284/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-L5",
+   "sizes": [
+    23945,
+    5291,
+    11478,
+    6689,
+    8766,
+    11398
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 39327,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 23945,
+     "appended": 0,
+     "sequences": 23945,
+     "total_utility": 53697212,
+     "arm": 123,
+     "reference": 123,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 5291,
+     "appended": 4199,
+     "sequences": 25037,
+     "total_utility": 59105650,
+     "arm": 109,
+     "reference": 109,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 11478,
+     "appended": 8706,
+     "sequences": 27809,
+     "total_utility": 77956488,
+     "arm": 90,
+     "reference": 90,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6689,
+     "appended": 5512,
+     "sequences": 28986,
+     "total_utility": 85339767,
+     "arm": 91,
+     "reference": 91,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8766,
+     "appended": 7317,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 85,
+     "reference": 85,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 11398,
+     "appended": 9567,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 38829,
+     "reference": 38829,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "TAFENG-W8/xi=0.0014865088937534012/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-W8",
+   "sizes": [
+    24168,
+    3329,
+    6278,
+    8324,
+    4450,
+    5966,
+    6138,
+    6503,
+    7038
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 544,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 24168,
+     "appended": 0,
+     "sequences": 24168,
+     "total_utility": 54575746,
+     "arm": 57,
+     "reference": 57,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 3329,
+     "appended": 2676,
+     "sequences": 24821,
+     "total_utility": 57796387,
+     "arm": 55,
+     "reference": 55,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 6278,
+     "appended": 5019,
+     "sequences": 26080,
+     "total_utility": 66081449,
+     "arm": 50,
+     "reference": 50,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 8324,
+     "appended": 6530,
+     "sequences": 27874,
+     "total_utility": 78329171,
+     "arm": 44,
+     "reference": 44,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 4450,
+     "appended": 3714,
+     "sequences": 28610,
+     "total_utility": 83002125,
+     "arm": 48,
+     "reference": 48,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 5966,
+     "appended": 5026,
+     "sequences": 29550,
+     "total_utility": 88742455,
+     "arm": 45,
+     "reference": 45,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6138,
+     "appended": 5253,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 45,
+     "reference": 45,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6503,
+     "appended": 5663,
+     "sequences": 31275,
+     "total_utility": 101190125,
+     "arm": 100,
+     "reference": 100,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 7038,
+     "appended": 6047,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 100,
+     "reference": 100,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "TAFENG-W8/xi=0.001363134665831572/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-W8",
+   "sizes": [
+    24168,
+    3329,
+    6278,
+    8324,
+    4450,
+    5966,
+    6138,
+    6503,
+    7038
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 4158,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 24168,
+     "appended": 0,
+     "sequences": 24168,
+     "total_utility": 54575746,
+     "arm": 68,
+     "reference": 68,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 3329,
+     "appended": 2676,
+     "sequences": 24821,
+     "total_utility": 57796387,
+     "arm": 66,
+     "reference": 66,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 6278,
+     "appended": 5019,
+     "sequences": 26080,
+     "total_utility": 66081449,
+     "arm": 59,
+     "reference": 59,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 8324,
+     "appended": 6530,
+     "sequences": 27874,
+     "total_utility": 78329171,
+     "arm": 50,
+     "reference": 50,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 4450,
+     "appended": 3714,
+     "sequences": 28610,
+     "total_utility": 83002125,
+     "arm": 55,
+     "reference": 55,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 5966,
+     "appended": 5026,
+     "sequences": 29550,
+     "total_utility": 88742455,
+     "arm": 51,
+     "reference": 51,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6138,
+     "appended": 5253,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 49,
+     "reference": 49,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6503,
+     "appended": 5663,
+     "sequences": 31275,
+     "total_utility": 101190125,
+     "arm": 1880,
+     "reference": 1880,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 7038,
+     "appended": 6047,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 1880,
+     "reference": 1880,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "TAFENG-W8/xi=0.001006556457468284/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/TAFENG-W8",
+   "sizes": [
+    24168,
+    3329,
+    6278,
+    8324,
+    4450,
+    5966,
+    6138,
+    6503,
+    7038
+   ],
+   "basket_split": {
+    "baskets_compared": 119578,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 78351,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 24168,
+     "appended": 0,
+     "sequences": 24168,
+     "total_utility": 54575746,
+     "arm": 120,
+     "reference": 120,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 3329,
+     "appended": 2676,
+     "sequences": 24821,
+     "total_utility": 57796387,
+     "arm": 115,
+     "reference": 115,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 6278,
+     "appended": 5019,
+     "sequences": 26080,
+     "total_utility": 66081449,
+     "arm": 106,
+     "reference": 106,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 8324,
+     "appended": 6530,
+     "sequences": 27874,
+     "total_utility": 78329171,
+     "arm": 89,
+     "reference": 89,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 4450,
+     "appended": 3714,
+     "sequences": 28610,
+     "total_utility": 83002125,
+     "arm": 93,
+     "reference": 93,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 5966,
+     "appended": 5026,
+     "sequences": 29550,
+     "total_utility": 88742455,
+     "arm": 89,
+     "reference": 89,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6138,
+     "appended": 5253,
+     "sequences": 30435,
+     "total_utility": 94846001,
+     "arm": 85,
+     "reference": 85,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6503,
+     "appended": 5663,
+     "sequences": 31275,
+     "total_utility": 101190125,
+     "arm": 38825,
+     "reference": 38825,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 7038,
+     "appended": 6047,
+     "sequences": 32266,
+     "total_utility": 107840076,
+     "arm": 38829,
+     "reference": 38829,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}

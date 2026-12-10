@@ -5154,17 +5154,113 @@
     "patterns": 8393,
     "report": "maint-HM-L5-xi2.6278e-04-9.7020e-05"
    },
+   "HM/W8/xi=2.627801297667858E-4": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 925,
+    "report": "maint-HM-W8-xi2.6278e-04-9.7020e-05"
+   },
+   "HM/W8/xi=9.702014156824094E-5": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 9622,
+    "report": "maint-HM-W8-xi2.6278e-04-9.7020e-05"
+   },
+   "REES46_COSMETICS/L5/xi=1.1048543456039807E-4": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 10782,
+    "report": "maint-REES46_COSMETICS-xi1.5625e-04-1.1049e-04"
+   },
+   "REES46_COSMETICS/L5/xi=1.5625E-4": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 6563,
+    "report": "maint-REES46_COSMETICS-xi1.5625e-04-1.1049e-04"
+   },
    "REES46_COSMETICS/L5/xi=2.2097086912079613E-4": {
     "batches": 6,
     "ok": true,
     "patterns": 3999,
     "report": "maint-REES46_COSMETICS-xi2.2097e-04"
    },
+   "REES46_COSMETICS/W8/xi=1.1048543456039807E-4": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 16026,
+    "report": "maint-REES46_COSMETICS-xi1.5625e-04-1.1049e-04"
+   },
+   "REES46_COSMETICS/W8/xi=1.5625E-4": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 9749,
+    "report": "maint-REES46_COSMETICS-xi1.5625e-04-1.1049e-04"
+   },
    "REES46_COSMETICS/W8/xi=2.2097086912079613E-4": {
     "batches": 9,
     "ok": true,
     "patterns": 6004,
     "report": "maint-REES46_COSMETICS-xi2.2097e-04"
+   },
+   "REES46_MULTI/L5/xi=0.0014865088937534012": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 582,
+    "report": "maint-REES46_MULTI-xi1.4865e-03-2.5164e-04"
+   },
+   "REES46_MULTI/L5/xi=2.51639114367071E-4": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 5680,
+    "report": "maint-REES46_MULTI-xi1.4865e-03-2.5164e-04"
+   },
+   "REES46_MULTI/W8/xi=0.0014865088937534012": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 859,
+    "report": "maint-REES46_MULTI-xi1.4865e-03-2.5164e-04"
+   },
+   "REES46_MULTI/W8/xi=2.51639114367071E-4": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 7578,
+    "report": "maint-REES46_MULTI-xi1.4865e-03-2.5164e-04"
+   },
+   "TAFENG/L5/xi=0.001006556457468284": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 39327,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
+   },
+   "TAFENG/L5/xi=0.001363134665831572": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 2163,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
+   },
+   "TAFENG/L5/xi=0.0014865088937534012": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 344,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
+   },
+   "TAFENG/W8/xi=0.001006556457468284": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 78351,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
+   },
+   "TAFENG/W8/xi=0.001363134665831572": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 4158,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
+   },
+   "TAFENG/W8/xi=0.0014865088937534012": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 544,
+    "report": "maint-TAFENG-xi1.4865e-03-1.3631e-03-1.0066e-03"
    }
   }
  },

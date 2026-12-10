@@ -1,0 +1,447 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "REES46_MULTI-L5/xi=0.0014865088937534012/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_MULTI-L5",
+   "sizes": [
+    384302,
+    78042,
+    72504,
+    178376,
+    72382,
+    93403
+   ],
+   "basket_split": {
+    "baskets_compared": 1402758,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 582,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 384302,
+     "appended": 0,
+     "sequences": 384302,
+     "total_utility": 25803499945,
+     "arm": 91,
+     "reference": 91,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 78042,
+     "appended": 29608,
+     "sequences": 432736,
+     "total_utility": 29412519859,
+     "arm": 95,
+     "reference": 95,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 72504,
+     "appended": 28961,
+     "sequences": 476279,
+     "total_utility": 32854090096,
+     "arm": 96,
+     "reference": 96,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 178376,
+     "appended": 48907,
+     "sequences": 605748,
+     "total_utility": 42529825807,
+     "arm": 99,
+     "reference": 99,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 72382,
+     "appended": 32330,
+     "sequences": 645800,
+     "total_utility": 45915311833,
+     "arm": 99,
+     "reference": 99,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 93403,
+     "appended": 41733,
+     "sequences": 697470,
+     "total_utility": 50515239277,
+     "arm": 102,
+     "reference": 102,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_MULTI-L5/xi=2.51639114367071E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_MULTI-L5",
+   "sizes": [
+    384302,
+    78042,
+    72504,
+    178376,
+    72382,
+    93403
+   ],
+   "basket_split": {
+    "baskets_compared": 1402758,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 5680,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 384302,
+     "appended": 0,
+     "sequences": 384302,
+     "total_utility": 25803499945,
+     "arm": 881,
+     "reference": 881,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 78042,
+     "appended": 29608,
+     "sequences": 432736,
+     "total_utility": 29412519859,
+     "arm": 925,
+     "reference": 925,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 72504,
+     "appended": 28961,
+     "sequences": 476279,
+     "total_utility": 32854090096,
+     "arm": 966,
+     "reference": 966,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 178376,
+     "appended": 48907,
+     "sequences": 605748,
+     "total_utility": 42529825807,
+     "arm": 934,
+     "reference": 934,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 72382,
+     "appended": 32330,
+     "sequences": 645800,
+     "total_utility": 45915311833,
+     "arm": 967,
+     "reference": 967,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 93403,
+     "appended": 41733,
+     "sequences": 697470,
+     "total_utility": 50515239277,
+     "arm": 1007,
+     "reference": 1007,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_MULTI-W8/xi=0.0014865088937534012/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_MULTI-W8",
+   "sizes": [
+    66467,
+    96926,
+    111178,
+    101777,
+    90592,
+    105139,
+    115005,
+    189945,
+    105025
+   ],
+   "basket_split": {
+    "baskets_compared": 1402758,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 859,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 66467,
+     "appended": 0,
+     "sequences": 66467,
+     "total_utility": 3469300943,
+     "arm": 95,
+     "reference": 95,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 96926,
+     "appended": 14175,
+     "sequences": 149218,
+     "total_utility": 8315576010,
+     "arm": 92,
+     "reference": 92,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 111178,
+     "appended": 26488,
+     "sequences": 233908,
+     "total_utility": 14412993256,
+     "arm": 93,
+     "reference": 93,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 101777,
+     "appended": 30582,
+     "sequences": 305103,
+     "total_utility": 19669691747,
+     "arm": 94,
+     "reference": 94,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 90592,
+     "appended": 31103,
+     "sequences": 364592,
+     "total_utility": 24334753867,
+     "arm": 92,
+     "reference": 92,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 105139,
+     "appended": 36995,
+     "sequences": 432736,
+     "total_utility": 29412519859,
+     "arm": 95,
+     "reference": 95,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 115005,
+     "appended": 39063,
+     "sequences": 508678,
+     "total_utility": 35198452054,
+     "arm": 98,
+     "reference": 98,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 189945,
+     "appended": 60506,
+     "sequences": 638117,
+     "total_utility": 45268027635,
+     "arm": 98,
+     "reference": 98,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 105025,
+     "appended": 45672,
+     "sequences": 697470,
+     "total_utility": 50515239277,
+     "arm": 102,
+     "reference": 102,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_MULTI-W8/xi=2.51639114367071E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_MULTI-W8",
+   "sizes": [
+    66467,
+    96926,
+    111178,
+    101777,
+    90592,
+    105139,
+    115005,
+    189945,
+    105025
+   ],
+   "basket_split": {
+    "baskets_compared": 1402758,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 7578,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 66467,
+     "appended": 0,
+     "sequences": 66467,
+     "total_utility": 3469300943,
+     "arm": 615,
+     "reference": 615,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 96926,
+     "appended": 14175,
+     "sequences": 149218,
+     "total_utility": 8315576010,
+     "arm": 677,
+     "reference": 677,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 111178,
+     "appended": 26488,
+     "sequences": 233908,
+     "total_utility": 14412993256,
+     "arm": 774,
+     "reference": 774,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 101777,
+     "appended": 30582,
+     "sequences": 305103,
+     "total_utility": 19669691747,
+     "arm": 806,
+     "reference": 806,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 90592,
+     "appended": 31103,
+     "sequences": 364592,
+     "total_utility": 24334753867,
+     "arm": 871,
+     "reference": 871,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 105139,
+     "appended": 36995,
+     "sequences": 432736,
+     "total_utility": 29412519859,
+     "arm": 925,
+     "reference": 925,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 115005,
+     "appended": 39063,
+     "sequences": 508678,
+     "total_utility": 35198452054,
+     "arm": 947,
+     "reference": 947,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 189945,
+     "appended": 60506,
+     "sequences": 638117,
+     "total_utility": 45268027635,
+     "arm": 956,
+     "reference": 956,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 105025,
+     "appended": 45672,
+     "sequences": 697470,
+     "total_utility": 50515239277,
+     "arm": 1007,
+     "reference": 1007,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}

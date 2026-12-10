@@ -1,0 +1,447 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "REES46_COSMETICS-L5/xi=1.5625E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-L5",
+   "sizes": [
+    61432,
+    13469,
+    10563,
+    15574,
+    15195,
+    15989
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 6563,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 61432,
+     "appended": 0,
+     "sequences": 61432,
+     "total_utility": 329502047,
+     "arm": 1119,
+     "reference": 1119,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 13469,
+     "appended": 3431,
+     "sequences": 71470,
+     "total_utility": 381398654,
+     "arm": 1102,
+     "reference": 1102,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 10563,
+     "appended": 3258,
+     "sequences": 78775,
+     "total_utility": 427630481,
+     "arm": 1096,
+     "reference": 1096,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 15574,
+     "appended": 4812,
+     "sequences": 89537,
+     "total_utility": 496463721,
+     "arm": 1087,
+     "reference": 1087,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 15195,
+     "appended": 4852,
+     "sequences": 99880,
+     "total_utility": 563256382,
+     "arm": 1077,
+     "reference": 1077,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 15989,
+     "appended": 5351,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 1082,
+     "reference": 1082,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_COSMETICS-L5/xi=1.1048543456039807E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-L5",
+   "sizes": [
+    61432,
+    13469,
+    10563,
+    15574,
+    15195,
+    15989
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 10782,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 61432,
+     "appended": 0,
+     "sequences": 61432,
+     "total_utility": 329502047,
+     "arm": 1855,
+     "reference": 1855,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 13469,
+     "appended": 3431,
+     "sequences": 71470,
+     "total_utility": 381398654,
+     "arm": 1803,
+     "reference": 1803,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 10563,
+     "appended": 3258,
+     "sequences": 78775,
+     "total_utility": 427630481,
+     "arm": 1793,
+     "reference": 1793,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 15574,
+     "appended": 4812,
+     "sequences": 89537,
+     "total_utility": 496463721,
+     "arm": 1785,
+     "reference": 1785,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 15195,
+     "appended": 4852,
+     "sequences": 99880,
+     "total_utility": 563256382,
+     "arm": 1782,
+     "reference": 1782,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 15989,
+     "appended": 5351,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 1764,
+     "reference": 1764,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_COSMETICS-W8/xi=1.5625E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-W8",
+   "sizes": [
+    73837,
+    6279,
+    7333,
+    6972,
+    8368,
+    6992,
+    6830,
+    6474,
+    6565
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 9749,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 73837,
+     "appended": 0,
+     "sequences": 73837,
+     "total_utility": 396241714,
+     "arm": 1097,
+     "reference": 1097,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 6279,
+     "appended": 2019,
+     "sequences": 78097,
+     "total_utility": 423508937,
+     "arm": 1093,
+     "reference": 1093,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 7333,
+     "appended": 2366,
+     "sequences": 83064,
+     "total_utility": 453973109,
+     "arm": 1085,
+     "reference": 1085,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6972,
+     "appended": 2285,
+     "sequences": 87751,
+     "total_utility": 483512265,
+     "arm": 1084,
+     "reference": 1084,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8368,
+     "appended": 2918,
+     "sequences": 93201,
+     "total_utility": 520066325,
+     "arm": 1079,
+     "reference": 1079,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 6992,
+     "appended": 2367,
+     "sequences": 97826,
+     "total_utility": 550092491,
+     "arm": 1079,
+     "reference": 1079,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6830,
+     "appended": 2394,
+     "sequences": 102262,
+     "total_utility": 578666496,
+     "arm": 1073,
+     "reference": 1073,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6474,
+     "appended": 2327,
+     "sequences": 106409,
+     "total_utility": 606788500,
+     "arm": 1077,
+     "reference": 1077,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 6565,
+     "appended": 2456,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 1082,
+     "reference": 1082,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_COSMETICS-W8/xi=1.1048543456039807E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-W8",
+   "sizes": [
+    73837,
+    6279,
+    7333,
+    6972,
+    8368,
+    6992,
+    6830,
+    6474,
+    6565
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 16026,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 73837,
+     "appended": 0,
+     "sequences": 73837,
+     "total_utility": 396241714,
+     "arm": 1797,
+     "reference": 1797,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 6279,
+     "appended": 2019,
+     "sequences": 78097,
+     "total_utility": 423508937,
+     "arm": 1788,
+     "reference": 1788,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 7333,
+     "appended": 2366,
+     "sequences": 83064,
+     "total_utility": 453973109,
+     "arm": 1773,
+     "reference": 1773,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6972,
+     "appended": 2285,
+     "sequences": 87751,
+     "total_utility": 483512265,
+     "arm": 1779,
+     "reference": 1779,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8368,
+     "appended": 2918,
+     "sequences": 93201,
+     "total_utility": 520066325,
+     "arm": 1795,
+     "reference": 1795,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 6992,
+     "appended": 2367,
+     "sequences": 97826,
+     "total_utility": 550092491,
+     "arm": 1774,
+     "reference": 1774,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6830,
+     "appended": 2394,
+     "sequences": 102262,
+     "total_utility": 578666496,
+     "arm": 1774,
+     "reference": 1774,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6474,
+     "appended": 2327,
+     "sequences": 106409,
+     "total_utility": 606788500,
+     "arm": 1782,
+     "reference": 1782,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 6565,
+     "appended": 2456,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 1764,
+     "reference": 1764,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}

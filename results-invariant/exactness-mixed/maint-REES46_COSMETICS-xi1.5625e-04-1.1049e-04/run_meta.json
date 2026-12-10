@@ -1,0 +1,10 @@
+{
+  "kind": "INVARIANT (pattern-set comparison; no timing)",
+  "command": "python3 analysis/check_exactness_real.py --skip-generated --maint REES46_COSMETICS-L5 REES46_COSMETICS-W8 --xi REES46_COSMETICS=1.5625E-4,1.1048543456039807E-4 --arms HAUSP-UB[prefix+noEUCS] --heap 26g --out results-invariant/exactness-mixed/maint-REES46_COSMETICS-xi1.5625e-04-1.1049e-04",
+  "git_commit": "13bc48e293d6732542a8d8256317283abebedc66",
+  "tree": "MODIFIED",
+  "jar_sha256": "5291bc0281154436848d39e3fb88ca1835c510a72441f723cfc2b98d63e42ef8",
+  "code_sha256": "d78fd0f33da1e98a12516e3b89145180178b199d98ad98e231207d648ce80b3d",
+  "python": "3.9.6",
+  "date": "2026-12-10 15:06:59"
+}
