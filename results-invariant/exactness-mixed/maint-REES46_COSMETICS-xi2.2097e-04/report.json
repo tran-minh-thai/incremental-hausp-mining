@@ -1,0 +1,227 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "REES46_COSMETICS-L5/xi=2.2097086912079613E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-L5",
+   "sizes": [
+    61432,
+    13469,
+    10563,
+    15574,
+    15195,
+    15989
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 3999,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 61432,
+     "appended": 0,
+     "sequences": 61432,
+     "total_utility": 329502047,
+     "arm": 672,
+     "reference": 672,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 13469,
+     "appended": 3431,
+     "sequences": 71470,
+     "total_utility": 381398654,
+     "arm": 669,
+     "reference": 669,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 10563,
+     "appended": 3258,
+     "sequences": 78775,
+     "total_utility": 427630481,
+     "arm": 680,
+     "reference": 680,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 15574,
+     "appended": 4812,
+     "sequences": 89537,
+     "total_utility": 496463721,
+     "arm": 671,
+     "reference": 671,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 15195,
+     "appended": 4852,
+     "sequences": 99880,
+     "total_utility": 563256382,
+     "arm": 661,
+     "reference": 661,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 15989,
+     "appended": 5351,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 646,
+     "reference": 646,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "REES46_COSMETICS-W8/xi=2.2097086912079613E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_COSMETICS-W8",
+   "sizes": [
+    73837,
+    6279,
+    7333,
+    6972,
+    8368,
+    6992,
+    6830,
+    6474,
+    6565
+   ],
+   "basket_split": {
+    "baskets_compared": 155617,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 6004,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 73837,
+     "appended": 0,
+     "sequences": 73837,
+     "total_utility": 396241714,
+     "arm": 669,
+     "reference": 669,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 6279,
+     "appended": 2019,
+     "sequences": 78097,
+     "total_utility": 423508937,
+     "arm": 682,
+     "reference": 682,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 7333,
+     "appended": 2366,
+     "sequences": 83064,
+     "total_utility": 453973109,
+     "arm": 672,
+     "reference": 672,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 6972,
+     "appended": 2285,
+     "sequences": 87751,
+     "total_utility": 483512265,
+     "arm": 677,
+     "reference": 677,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 8368,
+     "appended": 2918,
+     "sequences": 93201,
+     "total_utility": 520066325,
+     "arm": 674,
+     "reference": 674,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 6992,
+     "appended": 2367,
+     "sequences": 97826,
+     "total_utility": 550092491,
+     "arm": 669,
+     "reference": 669,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 6830,
+     "appended": 2394,
+     "sequences": 102262,
+     "total_utility": 578666496,
+     "arm": 659,
+     "reference": 659,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 6474,
+     "appended": 2327,
+     "sequences": 106409,
+     "total_utility": 606788500,
+     "arm": 656,
+     "reference": 656,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 6565,
+     "appended": 2456,
+     "sequences": 110518,
+     "total_utility": 635183029,
+     "arm": 646,
+     "reference": 646,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}

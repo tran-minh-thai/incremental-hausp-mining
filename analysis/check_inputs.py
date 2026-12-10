@@ -17,7 +17,7 @@ Prints the ratio "tables input / tables generated" and exits non-zero when it
 is below 100% or any other check fails. ``--self-test`` injects the four
 faults into a temporary copy and verifies that each one is caught.
 
-Usage: python3 analysis/check_inputs.py [--tex ../paper/HAUSP-UB.tex] [--self-test]
+Usage: python3 analysis/check_inputs.py [--tex ../paper/IncHAUSP-PU.tex] [--self-test]
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from common import ANALYSIS_OUT, ROOT  # noqa: E402
 
 LATEX_DIR = ANALYSIS_OUT / "latex"
 MANIFEST = LATEX_DIR / "tables_manifest.json"
-DEFAULT_TEX = ROOT.parent / "paper" / "HAUSP-UB.tex"
+DEFAULT_TEX = ROOT.parent / "paper" / "IncHAUSP-PU.tex"
 
 
 def strip_comments(tex: str) -> str:

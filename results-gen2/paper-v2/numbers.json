@@ -1,0 +1,7534 @@
+{
+ "backward": {
+  "budget": {
+   "REES46_MULTI-L5-xi1.4865e-3": [
+    {
+     "label": "REES46_MULTI-L5-xi1.4865e-3",
+     "over": []
+    }
+   ],
+   "REES46_MULTI-L5-xi2.516e-4": [
+    {
+     "label": "REES46_MULTI-L5-xi2.516e-4",
+     "over": [
+      {
+       "batch": 1,
+       "budget": 2000000000
+      }
+     ]
+    }
+   ],
+   "REES46_MULTI-W8-xi1.4865e-3": [
+    {
+     "label": "REES46_MULTI-W8-xi1.4865e-3",
+     "over": []
+    }
+   ],
+   "REES46_MULTI-W8-xi2.516e-4": [
+    {
+     "label": "REES46_MULTI-W8-xi2.516e-4",
+     "over": [
+      {
+       "batch": 8,
+       "budget": 2000000000
+      }
+     ]
+    }
+   ],
+   "TAFENG-L5-xi1.4865e-3": [
+    {
+     "label": "TAFENG-L5-xi1.4865e-3",
+     "over": [
+      {
+       "batch": 1,
+       "budget": 200000000
+      }
+     ]
+    },
+    {
+     "label": "TAFENG-L5-xi1.4865e-3-budget3e9",
+     "over": [
+      {
+       "batch": 1,
+       "budget": 3000000000
+      }
+     ]
+    }
+   ],
+   "root-scan-check-REES46_MULTI-L5-xi0.6": [
+    {
+     "label": "root-scan-check-REES46_MULTI-L5-xi0.6",
+     "over": []
+    }
+   ],
+   "root-scan-check-TAFENG-L5-xi0.6": [
+    {
+     "label": "root-scan-check-TAFENG-L5-xi0.6",
+     "over": []
+    }
+   ]
+  },
+  "cells": {
+   "HM/L5/2.627801297667858E-4": {
+    "B1_vs_incremental": {
+     "outcome": "win",
+     "per_rep": [
+      0.8287,
+      0.8552,
+      0.86,
+      0.8359,
+      0.8478
+     ],
+     "per_rep_sd": 0.0131,
+     "ratio_of_medians": 0.8374,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8173,
+      0.8093,
+      0.7661,
+      0.816,
+      0.8197
+     ],
+     "per_rep_sd": 0.0225,
+     "ratio_of_medians": 0.8103,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2781,
+      0.2745,
+      0.2804
+     ],
+     "per_rep_sd": 0.003,
+     "ratio_of_medians": 0.2791,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 87377.121,
+    "held": false
+   },
+   "HM/L5/2.6450303651111185E-5": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.0911,
+      1.0603,
+      1.0517,
+      1.0771,
+      1.0772
+     ],
+     "per_rep_sd": 0.0155,
+     "ratio_of_medians": 1.0718,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.0719,
+      1.0719,
+      1.0762,
+      1.0772,
+      1.0851
+     ],
+     "per_rep_sd": 0.0054,
+     "ratio_of_medians": 1.0772,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.301,
+      0.2943,
+      0.2981
+     ],
+     "per_rep_sd": 0.0034,
+     "ratio_of_medians": 0.2986,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 264809.269,
+    "held": false
+   },
+   "HM/L5/9.702014156824094E-5": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1846,
+      1.2598,
+      1.2209,
+      1.2737,
+      1.2415
+     ],
+     "per_rep_sd": 0.035,
+     "ratio_of_medians": 1.2446,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1873,
+      1.2186,
+      1.2137,
+      1.2424,
+      1.2138
+     ],
+     "per_rep_sd": 0.0196,
+     "ratio_of_medians": 1.2162,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3774,
+      0.3983,
+      0.3894
+     ],
+     "per_rep_sd": 0.0105,
+     "ratio_of_medians": 0.3894,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 171632.999,
+    "held": false
+   },
+   "HM/W8/2.627801297667858E-4": {
+    "B1_vs_incremental": {
+     "outcome": "win",
+     "per_rep": [
+      0.4853,
+      0.4899,
+      0.5028,
+      0.4936,
+      0.5174
+     ],
+     "per_rep_sd": 0.0127,
+     "ratio_of_medians": 0.4926,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.4784,
+      0.4728,
+      0.4776,
+      0.4792,
+      0.4832
+     ],
+     "per_rep_sd": 0.0037,
+     "ratio_of_medians": 0.4769,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.1819,
+      0.1824,
+      0.1815
+     ],
+     "per_rep_sd": 0.0004,
+     "ratio_of_medians": 0.1815,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 110485.408,
+    "held": false
+   },
+   "HM/W8/2.6450303651111185E-5": {
+    "B1_vs_incremental": {
+     "outcome": "win",
+     "per_rep": [
+      0.5506,
+      0.5691,
+      0.5502,
+      0.5837,
+      0.5517
+     ],
+     "per_rep_sd": 0.0149,
+     "ratio_of_medians": 0.5615,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.5366,
+      0.5525,
+      0.5585,
+      0.5643,
+      0.5481
+     ],
+     "per_rep_sd": 0.0106,
+     "ratio_of_medians": 0.55,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.1597,
+      0.1631,
+      0.1642
+     ],
+     "per_rep_sd": 0.0023,
+     "ratio_of_medians": 0.1631,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 320956.642,
+    "held": false
+   },
+   "HM/W8/9.702014156824094E-5": {
+    "B1_vs_incremental": {
+     "outcome": "win",
+     "per_rep": [
+      0.7135,
+      0.7091,
+      0.7375,
+      0.7386,
+      0.7031
+     ],
+     "per_rep_sd": 0.0165,
+     "ratio_of_medians": 0.7107,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.681,
+      0.7093,
+      0.6993,
+      0.6998,
+      0.7
+     ],
+     "per_rep_sd": 0.0103,
+     "ratio_of_medians": 0.682,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2462,
+      0.2447,
+      0.254
+     ],
+     "per_rep_sd": 0.005,
+     "ratio_of_medians": 0.2448,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 214150.277,
+    "held": false
+   },
+   "REES46_COSMETICS/L5/1.5625E-4": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1026,
+      1.0957,
+      1.1197,
+      1.1008,
+      1.0936
+     ],
+     "per_rep_sd": 0.0103,
+     "ratio_of_medians": 1.1023,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0024,
+      0.9518,
+      1.0294,
+      0.9651,
+      1.0118
+     ],
+     "per_rep_sd": 0.0325,
+     "ratio_of_medians": 1.0104,
+     "repetitions": 5,
+     "repetitions_above_1": 3
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2825,
+      0.2863,
+      0.2895
+     ],
+     "per_rep_sd": 0.0035,
+     "ratio_of_medians": 0.2862,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 4839.302,
+    "held": false
+   },
+   "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.4565,
+      1.4653,
+      1.3706,
+      1.4811,
+      1.4584
+     ],
+     "per_rep_sd": 0.0435,
+     "ratio_of_medians": 1.4653,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.28,
+      1.2007,
+      1.1926,
+      1.2524,
+      1.1188
+     ],
+     "per_rep_sd": 0.0621,
+     "ratio_of_medians": 1.2024,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3776,
+      0.3865,
+      0.3867
+     ],
+     "per_rep_sd": 0.0052,
+     "ratio_of_medians": 0.3836,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 4242.18,
+    "held": false
+   },
+   "REES46_COSMETICS/W8/1.5625E-4": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.0992,
+      1.1063,
+      1.0809,
+      1.0773,
+      1.0904
+     ],
+     "per_rep_sd": 0.0122,
+     "ratio_of_medians": 1.0904,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0032,
+      0.9942,
+      0.9952,
+      0.9711,
+      1.0091
+     ],
+     "per_rep_sd": 0.0145,
+     "ratio_of_medians": 1.0009,
+     "repetitions": 5,
+     "repetitions_above_1": 2
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2697,
+      0.2672,
+      0.2688
+     ],
+     "per_rep_sd": 0.0013,
+     "ratio_of_medians": 0.2688,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 7124.289,
+    "held": false
+   },
+   "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3327,
+      1.2845,
+      1.3114,
+      1.3403,
+      1.3099
+     ],
+     "per_rep_sd": 0.0219,
+     "ratio_of_medians": 1.3195,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1451,
+      1.1476,
+      1.1121,
+      1.1656,
+      1.1089
+     ],
+     "per_rep_sd": 0.0245,
+     "ratio_of_medians": 1.1368,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3296,
+      0.3315,
+      0.3283
+     ],
+     "per_rep_sd": 0.0016,
+     "ratio_of_medians": 0.3285,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 6211.151,
+    "held": false
+   },
+   "REES46_MULTI/L5/0.0014865088937534012": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.8162,
+      1.988,
+      1.8917,
+      1.6736,
+      1.826
+     ],
+     "per_rep_sd": 0.1151,
+     "ratio_of_medians": 1.8162,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0659,
+      1.1084,
+      1.1624,
+      0.992,
+      1.0312
+     ],
+     "per_rep_sd": 0.0663,
+     "ratio_of_medians": 1.0437,
+     "repetitions": 5,
+     "repetitions_above_1": 4
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.7811,
+      0.8594,
+      0.8408
+     ],
+     "per_rep_sd": 0.0409,
+     "ratio_of_medians": 0.8314,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 1845.07,
+    "held": false
+   },
+   "REES46_MULTI/L5/2.51639114367071E-4": {
+    "B1_vs_incremental": {
+     "outcome": "tie",
+     "per_rep": [
+      1.102,
+      1.0376,
+      1.1094,
+      1.1701,
+      1.1296
+     ],
+     "per_rep_sd": 0.0482,
+     "ratio_of_medians": 1.1296,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.848,
+      0.7544,
+      0.8937,
+      0.8289,
+      0.8738
+     ],
+     "per_rep_sd": 0.0537,
+     "ratio_of_medians": 0.872,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3769,
+      0.3936,
+      0.4032
+     ],
+     "per_rep_sd": 0.0133,
+     "ratio_of_medians": 0.3896,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 3452.563,
+    "held": false
+   },
+   "REES46_MULTI/W8/0.0014865088937534012": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.8106,
+      1.7242,
+      1.9233,
+      1.73,
+      1.6474
+     ],
+     "per_rep_sd": 0.1047,
+     "ratio_of_medians": 1.7678,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9629,
+      0.9577,
+      0.8771,
+      0.8727,
+      0.8639
+     ],
+     "per_rep_sd": 0.049,
+     "ratio_of_medians": 0.8918,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.7925,
+      0.8763,
+      0.7905
+     ],
+     "per_rep_sd": 0.049,
+     "ratio_of_medians": 0.8044,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 2323.304,
+    "held": false
+   },
+   "REES46_MULTI/W8/2.51639114367071E-4": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.2617,
+      1.2859,
+      1.27,
+      1.2138,
+      1.2643
+     ],
+     "per_rep_sd": 0.027,
+     "ratio_of_medians": 1.2617,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8849,
+      0.9607,
+      0.8925,
+      0.9197,
+      0.8732
+     ],
+     "per_rep_sd": 0.0349,
+     "ratio_of_medians": 0.8849,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.443,
+      0.4655,
+      0.453
+     ],
+     "per_rep_sd": 0.0113,
+     "ratio_of_medians": 0.447,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 3930.081,
+    "held": false
+   },
+   "TAFENG/L5/0.001006556457468284": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3488,
+      1.3675,
+      1.3452,
+      1.3268,
+      1.3276
+     ],
+     "per_rep_sd": 0.0169,
+     "ratio_of_medians": 1.3438,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.296,
+      1.2081,
+      1.2924,
+      1.296,
+      1.2155
+     ],
+     "per_rep_sd": 0.0456,
+     "ratio_of_medians": 1.2911,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3569,
+      0.3565,
+      0.3567
+     ],
+     "per_rep_sd": 0.0002,
+     "ratio_of_medians": 0.3565,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 3503.968,
+    "held": false
+   },
+   "TAFENG/L5/0.001363134665831572": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.4352,
+      1.4325,
+      1.4687,
+      1.4179,
+      1.3765
+     ],
+     "per_rep_sd": 0.0334,
+     "ratio_of_medians": 1.4352,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.353,
+      1.249,
+      1.3607,
+      1.297,
+      1.2613
+     ],
+     "per_rep_sd": 0.0513,
+     "ratio_of_medians": 1.2955,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.4138,
+      0.4083,
+      0.4121
+     ],
+     "per_rep_sd": 0.0028,
+     "ratio_of_medians": 0.4121,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 2891.309,
+    "held": false
+   },
+   "TAFENG/L5/0.0014865088937534012": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3611,
+      1.4656,
+      1.4821,
+      1.4327,
+      1.4494
+     ],
+     "per_rep_sd": 0.0469,
+     "ratio_of_medians": 1.4416,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3135,
+      1.3447,
+      1.282,
+      1.2992,
+      1.3474
+     ],
+     "per_rep_sd": 0.0285,
+     "ratio_of_medians": 1.3073,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.4172,
+      0.4175,
+      0.4179
+     ],
+     "per_rep_sd": 0.0004,
+     "ratio_of_medians": 0.4175,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 2688.059,
+    "held": false
+   },
+   "TAFENG/W8/0.001006556457468284": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.2494,
+      1.2448,
+      1.2579,
+      1.2602,
+      1.2986
+     ],
+     "per_rep_sd": 0.0213,
+     "ratio_of_medians": 1.2544,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1882,
+      1.1534,
+      1.2099,
+      1.1823,
+      1.2169
+     ],
+     "per_rep_sd": 0.0251,
+     "ratio_of_medians": 1.1981,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3091,
+      0.3181,
+      0.3247
+     ],
+     "per_rep_sd": 0.0079,
+     "ratio_of_medians": 0.3205,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 4990.252,
+    "held": false
+   },
+   "TAFENG/W8/0.001363134665831572": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3655,
+      1.3402,
+      1.3297,
+      1.4131,
+      1.4047
+     ],
+     "per_rep_sd": 0.0374,
+     "ratio_of_medians": 1.3752,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.1942,
+      1.1898,
+      1.2407,
+      1.2718,
+      1.2309
+     ],
+     "per_rep_sd": 0.0341,
+     "ratio_of_medians": 1.2298,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3673,
+      0.372,
+      0.3731
+     ],
+     "per_rep_sd": 0.0031,
+     "ratio_of_medians": 0.3709,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 4094.025,
+    "held": false
+   },
+   "TAFENG/W8/0.0014865088937534012": {
+    "B1_vs_incremental": {
+     "outcome": "loss",
+     "per_rep": [
+      1.3772,
+      1.3002,
+      1.4101,
+      1.3297,
+      1.2854
+     ],
+     "per_rep_sd": 0.0524,
+     "ratio_of_medians": 1.3297,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.2385,
+      1.2664,
+      1.2065,
+      1.2601,
+      1.244
+     ],
+     "per_rep_sd": 0.0234,
+     "ratio_of_medians": 1.2566,
+     "repetitions": 5,
+     "repetitions_above_1": 5
+    },
+    "B3_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3895,
+      0.3682,
+      0.3873
+     ],
+     "per_rep_sd": 0.0117,
+     "ratio_of_medians": 0.3866,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "backward_median_total_ms": 3860.048,
+    "held": false
+   }
+  },
+  "checks": {
+   "HM-L5-xi2.6278e-04-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 753
+   },
+   "HM-L5-xi2.6450e-05-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 63068
+   },
+   "HM-L5-xi9.7020e-05-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 8393
+   },
+   "HM-W8-xi2.6278e-04-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 925
+   },
+   "HM-W8-xi2.6450e-05-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 92302
+   },
+   "HM-W8-xi9.7020e-05-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 9622
+   },
+   "REES46_COSMETICS-L5-xi1.5625e-04-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 6563
+   },
+   "REES46_COSMETICS-L5-xi2.2097e-04-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 3999
+   },
+   "REES46_COSMETICS-W8-xi1.5625e-04-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 9749
+   },
+   "REES46_COSMETICS-W8-xi2.2097e-04-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 6004
+   },
+   "REES46_MULTI-L5-xi1.4865e-3-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 582
+   },
+   "REES46_MULTI-L5-xi2.516e-4-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 5680
+   },
+   "REES46_MULTI-W8-xi1.4865e-3-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 859
+   },
+   "REES46_MULTI-W8-xi2.516e-4-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 7578
+   },
+   "TAFENG-L5-xi1.0066e-03-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 39327
+   },
+   "TAFENG-L5-xi1.3631e-03-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 2163
+   },
+   "TAFENG-L5-xi1.4865e-3-global": {
+    "batches": 6,
+    "disagreements": 0,
+    "patterns": 344
+   },
+   "TAFENG-W8-xi1.0066e-03-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 78351
+   },
+   "TAFENG-W8-xi1.3631e-03-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 4158
+   },
+   "TAFENG-W8-xi1.4865e-03-global": {
+    "batches": 9,
+    "disagreements": 0,
+    "patterns": 544
+   }
+  },
+  "commits": [
+   "0735863"
+  ],
+  "counts": {
+   "B1_vs_incremental": {
+    "loss": 15,
+    "tie": 1,
+    "win": 4
+   },
+   "B2_vs_rebuild": {
+    "loss": 10,
+    "tie": 5,
+    "win": 5
+   },
+   "B3_vs_remine": {
+    "win": 20
+   }
+  }
+ },
+ "datasets": {
+  "DUNNHUMBY": {
+   "L5": {
+    "base_lines": 2497,
+    "base_positions": 1275219,
+    "baskets": 275542,
+    "batch_lines": [
+     2237,
+     2250,
+     2229,
+     2259,
+     2273
+    ],
+    "batch_positions": [
+     256960,
+     254865,
+     248669,
+     259048,
+     282092
+    ],
+    "customers": 2500,
+    "items": 91907,
+    "positions": 2576853,
+    "returning_share_median": 0.9999259478672986,
+    "returning_share_per_batch": [
+     0.9998200985859749,
+     1.0,
+     1.0,
+     0.9999259478672986,
+     0.9998922104052889
+    ]
+   },
+   "W8": {
+    "base_lines": 2499,
+    "base_positions": 2344854,
+    "baskets": 275542,
+    "batch_lines": [
+     1352,
+     1336,
+     1316,
+     1358,
+     1328,
+     1359,
+     1232,
+     1322
+    ],
+    "batch_positions": [
+     29125,
+     29088,
+     28168,
+     29582,
+     31328,
+     31053,
+     26183,
+     27472
+    ],
+    "customers": 2500,
+    "items": 91907,
+    "positions": 2576853,
+    "returning_share_median": 1.0,
+    "returning_share_per_batch": [
+     1.0,
+     1.0,
+     0.9996467679265277,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "HM": {
+   "L5": {
+    "base_lines": 995083,
+    "base_positions": 14688739,
+    "baskets": 9080179,
+    "batch_lines": [
+     445171,
+     466720,
+     431695,
+     492594,
+     462436
+    ],
+    "batch_positions": [
+     2534241,
+     2602513,
+     2531100,
+     3441706,
+     2777096
+    ],
+    "customers": 1362281,
+    "items": 104547,
+    "positions": 28575395,
+    "returning_share_median": 0.8916821060795381,
+    "returning_share_per_batch": [
+     0.8914104039905717,
+     0.8916821060795381,
+     0.8736327433223504,
+     0.8949720374819233,
+     0.9208844349001829
+    ]
+   },
+   "W8": {
+    "base_lines": 1319403,
+    "base_positions": 26601134,
+    "baskets": 9080179,
+    "batch_lines": [
+     82802,
+     74833,
+     71094,
+     72035,
+     80253,
+     75822,
+     72019,
+     68984
+    ],
+    "batch_positions": [
+     291354,
+     262544,
+     240262,
+     233455,
+     258029,
+     240845,
+     230980,
+     216792
+    ],
+    "customers": 1362281,
+    "items": 104547,
+    "positions": 28575395,
+    "returning_share_median": 0.9329647753239507,
+    "returning_share_per_batch": [
+     0.9377845696521839,
+     0.9348790393370864,
+     0.9414865250337959,
+     0.9362590016618453,
+     0.931050511310815,
+     0.9296863090002931,
+     0.9301010349926072,
+     0.923907548319355
+    ]
+   }
+  },
+  "ONLINE_RETAIL_II": {
+   "L5": {
+    "base_lines": 4272,
+    "base_positions": 382872,
+    "baskets": 36969,
+    "batch_lines": [
+     1424,
+     1745,
+     1773,
+     1845,
+     2704
+    ],
+    "batch_positions": [
+     51959,
+     60654,
+     62741,
+     73616,
+     137023
+    ],
+    "customers": 5878,
+    "items": 4631,
+    "positions": 768865,
+    "returning_share_median": 0.8784912179671753,
+    "returning_share_per_batch": [
+     0.9163554891710232,
+     0.8428805237315876,
+     0.8962348058108509,
+     0.8784912179671753,
+     0.8556241426611797
+    ]
+   },
+   "W8": {
+    "base_lines": 5553,
+    "base_positions": 664266,
+    "baskets": 36969,
+    "batch_lines": [
+     362,
+     376,
+     442,
+     527,
+     559,
+     529,
+     513,
+     464
+    ],
+    "batch_positions": [
+     10773,
+     10688,
+     12163,
+     14620,
+     15132,
+     14947,
+     13585,
+     12691
+    ],
+    "customers": 5878,
+    "items": 4631,
+    "positions": 768865,
+    "returning_share_median": 0.9167621114393072,
+    "returning_share_per_batch": [
+     0.8909952606635071,
+     0.8928571428571429,
+     0.899009900990099,
+     0.9121405750798722,
+     0.9357798165137615,
+     0.9213836477987422,
+     0.9425837320574163,
+     0.9615384615384616
+    ]
+   }
+  },
+  "REES46_COSMETICS": {
+   "L5": {
+    "base_lines": 61432,
+    "base_positions": 675814,
+    "baskets": 155617,
+    "batch_lines": [
+     13469,
+     10563,
+     15574,
+     15195,
+     15989
+    ],
+    "batch_positions": [
+     97992,
+     88238,
+     138593,
+     132812,
+     142723
+    ],
+    "customers": 110518,
+    "items": 40772,
+    "positions": 1276172,
+    "returning_share_median": 0.3284585446396981,
+    "returning_share_per_batch": [
+     0.2724083373460824,
+     0.3196917353175658,
+     0.3284585446396981,
+     0.3369229838465727,
+     0.358163904550373
+    ]
+   },
+   "W8": {
+    "base_lines": 73837,
+    "base_positions": 801442,
+    "baskets": 155617,
+    "batch_lines": [
+     6279,
+     7333,
+     6972,
+     8368,
+     6992,
+     6830,
+     6474,
+     6565
+    ],
+    "batch_positions": [
+     52648,
+     62085,
+     58717,
+     72015,
+     59869,
+     57576,
+     54938,
+     56882
+    ],
+    "customers": 110518,
+    "items": 40772,
+    "positions": 1276172,
+    "returning_share_median": 0.3510590429776262,
+    "returning_share_per_batch": [
+     0.3278266141254926,
+     0.3279520895716704,
+     0.33534246575342463,
+     0.3562309343576997,
+     0.3458871515975527,
+     0.35837747421243377,
+     0.3703976435935199,
+     0.38388076978729563
+    ]
+   }
+  },
+  "REES46_MULTI": {
+   "L5": {
+    "base_lines": 384302,
+    "base_positions": 777789,
+    "baskets": 1402758,
+    "batch_lines": [
+     78042,
+     72504,
+     178376,
+     72382,
+     93403
+    ],
+    "batch_positions": [
+     115395,
+     107745,
+     288024,
+     111505,
+     147786
+    ],
+    "customers": 697470,
+    "items": 68076,
+    "positions": 1548244,
+    "returning_share_median": 0.45917930964260256,
+    "returning_share_per_batch": [
+     0.4364065078990804,
+     0.45917930964260256,
+     0.31231832543443916,
+     0.5066168918385083,
+     0.5110543836863869
+    ]
+   },
+   "W8": {
+    "base_lines": 66467,
+    "base_positions": 100812,
+    "baskets": 1402758,
+    "batch_lines": [
+     96926,
+     111178,
+     101777,
+     90592,
+     105139,
+     115005,
+     189945,
+     105025
+    ],
+    "batch_positions": [
+     151390,
+     181043,
+     158728,
+     139813,
+     161398,
+     171778,
+     313886,
+     169396
+    ],
+    "customers": 697470,
+    "items": 68076,
+    "positions": 1548244,
+    "returning_share_median": 0.3886019185470502,
+    "returning_share_per_batch": [
+     0.2165114781614684,
+     0.3200497301231124,
+     0.3760869565217391,
+     0.41450951021236093,
+     0.4181007783253885,
+     0.3977038658479102,
+     0.3794999712461901,
+     0.5037154747406332
+    ]
+   }
+  },
+  "TAFENG": {
+   "L5": {
+    "base_lines": 23945,
+    "base_positions": 413159,
+    "baskets": 119578,
+    "batch_lines": [
+     5291,
+     11478,
+     6689,
+     8766,
+     11398
+    ],
+    "batch_positions": [
+     40194,
+     130436,
+     54314,
+     76969,
+     102669
+    ],
+    "customers": 32266,
+    "items": 23812,
+    "positions": 817741,
+    "returning_share_median": 0.8564476885644768,
+    "returning_share_per_batch": [
+     0.8255173440524044,
+     0.8072402150806552,
+     0.8564476885644768,
+     0.8661674842929684,
+     0.8784633998790079
+    ]
+   },
+   "W8": {
+    "base_lines": 24168,
+    "base_positions": 419988,
+    "baskets": 119578,
+    "batch_lines": [
+     3329,
+     6278,
+     8324,
+     4450,
+     5966,
+     6138,
+     6503,
+     7038
+    ],
+    "batch_positions": [
+     23967,
+     55452,
+     86842,
+     32453,
+     47414,
+     48956,
+     49064,
+     53605
+    ],
+    "customers": 32266,
+    "items": 23812,
+    "positions": 817741,
+    "returning_share_median": 0.8604384416214312,
+    "returning_share_per_batch": [
+     0.823266806722689,
+     0.8268090154211151,
+     0.8141729250914693,
+     0.8580524344569288,
+     0.8628244487859336,
+     0.874643099932019,
+     0.8909661229611041,
+     0.8768691588785047
+    ]
+   }
+  }
+ },
+ "end_to_end": {
+  "cells": {
+   "HM/L5/2.627801297667858E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9863,
+      0.9463,
+      0.8908,
+      0.9762,
+      0.9668,
+      0.9642,
+      0.9712,
+      0.9171,
+      0.937,
+      0.9455
+     ],
+     "per_rep_sd": 0.0293,
+     "ratio_of_medians": 0.954,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.9052,
+      0.8816,
+      0.8769
+     ],
+     "per_rep_sd": 0.0152,
+     "ratio_of_medians": 0.8816,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3356,
+      0.3209,
+      0.3261
+     ],
+     "per_rep_sd": 0.0074,
+     "ratio_of_medians": 0.3263,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 6172.0,
+      "heap_peak_max_mb": 7610.5,
+      "maintenance_share": 0.1519,
+      "median_total_ms": 115330.192,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4396.4,
+      "heap_peak_max_mb": 5517.0,
+      "maintenance_share": 0.0438,
+      "median_total_ms": 102907.646,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 5528.4,
+      "heap_peak_max_mb": 8039.6,
+      "maintenance_share": 0.0937,
+      "median_total_ms": 107874.427,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3439.0,
+      "heap_peak_max_mb": 11473.1,
+      "maintenance_share": 0.0456,
+      "median_total_ms": 311596.688,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "L5",
+    "xi": "2.627801297667858E-4"
+   },
+   "HM/L5/2.6450303651111185E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9824,
+      1.0109,
+      1.0233,
+      1.0001,
+      1.0073,
+      1.0228,
+      0.9973,
+      1.0323,
+      0.9824,
+      0.9784
+     ],
+     "per_rep_sd": 0.0189,
+     "ratio_of_medians": 1.0037,
+     "repetitions": 10,
+     "repetitions_above_1": 6
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9707,
+      0.9962,
+      1.0111,
+      0.9791,
+      0.9836,
+      0.9855,
+      0.9725,
+      0.9831
+     ],
+     "per_rep_sd": 0.0131,
+     "ratio_of_medians": 0.9877,
+     "repetitions": 8,
+     "repetitions_above_1": 1
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2759,
+      0.2775,
+      0.2834
+     ],
+     "per_rep_sd": 0.004,
+     "ratio_of_medians": 0.2816,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 6257.3,
+      "heap_peak_max_mb": 7714.8,
+      "maintenance_share": 0.0696,
+      "median_total_ms": 251140.853,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4478.7,
+      "heap_peak_max_mb": 5540.5,
+      "maintenance_share": 0.0184,
+      "median_total_ms": 246460.56,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 5612.8,
+      "heap_peak_max_mb": 7308.6,
+      "maintenance_share": 0.0408,
+      "median_total_ms": 245554.282,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3457.7,
+      "heap_peak_max_mb": 11038.2,
+      "maintenance_share": 0.0174,
+      "median_total_ms": 884182.184,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "L5",
+    "xi": "2.6450303651111185E-5"
+   },
+   "HM/L5/9.702014156824094E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0023,
+      0.9673,
+      0.9942,
+      0.9754,
+      0.9777,
+      0.9911,
+      0.9932,
+      0.9663,
+      0.9769,
+      0.9651
+     ],
+     "per_rep_sd": 0.0133,
+     "ratio_of_medians": 0.9783,
+     "repetitions": 10,
+     "repetitions_above_1": 1
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.9325,
+      0.9151,
+      0.9377
+     ],
+     "per_rep_sd": 0.0118,
+     "ratio_of_medians": 0.9377,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3186,
+      0.3162,
+      0.319
+     ],
+     "per_rep_sd": 0.0015,
+     "ratio_of_medians": 0.319,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 6218.5,
+      "heap_peak_max_mb": 7670.9,
+      "maintenance_share": 0.1149,
+      "median_total_ms": 149916.377,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4445.8,
+      "heap_peak_max_mb": 5544.9,
+      "maintenance_share": 0.0327,
+      "median_total_ms": 138030.809,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 5576.9,
+      "heap_peak_max_mb": 7358.5,
+      "maintenance_share": 0.0727,
+      "median_total_ms": 141087.943,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3448.2,
+      "heap_peak_max_mb": 10576.4,
+      "maintenance_share": 0.034,
+      "median_total_ms": 440737.338,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "L5",
+    "xi": "9.702014156824094E-5"
+   },
+   "HM/W8/2.627801297667858E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9859,
+      0.9651,
+      0.9499,
+      0.9707,
+      0.934,
+      0.9316,
+      0.923,
+      0.9465,
+      0.9425,
+      0.9399
+     ],
+     "per_rep_sd": 0.0195,
+     "ratio_of_medians": 0.9446,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      1.026,
+      1.005,
+      0.9847,
+      0.9995,
+      0.9644,
+      0.9773,
+      0.9697,
+      0.9667
+     ],
+     "per_rep_sd": 0.0218,
+     "ratio_of_medians": 0.9822,
+     "repetitions": 8,
+     "repetitions_above_1": 2
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3748,
+      0.3722,
+      0.361
+     ],
+     "per_rep_sd": 0.0074,
+     "ratio_of_medians": 0.3693,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 5799.5,
+      "heap_peak_max_mb": 6789.3,
+      "maintenance_share": 0.0506,
+      "median_total_ms": 224163.139,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4400.5,
+      "heap_peak_max_mb": 6428.2,
+      "maintenance_share": 0.0076,
+      "median_total_ms": 219258.576,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 6580.9,
+      "heap_peak_max_mb": 8197.6,
+      "maintenance_share": 0.0788,
+      "median_total_ms": 232105.775,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3299.4,
+      "heap_peak_max_mb": 11029.0,
+      "maintenance_share": 0.0401,
+      "median_total_ms": 607389.042,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "W8",
+    "xi": "2.627801297667858E-4"
+   },
+   "HM/W8/2.6450303651111185E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9745,
+      0.9707,
+      1.015,
+      0.9667,
+      0.9936,
+      0.9741,
+      0.9608,
+      0.97,
+      0.9702,
+      0.9792
+     ],
+     "per_rep_sd": 0.0158,
+     "ratio_of_medians": 0.9767,
+     "repetitions": 10,
+     "repetitions_above_1": 1
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.9743,
+      0.9765,
+      0.9662
+     ],
+     "per_rep_sd": 0.0054,
+     "ratio_of_medians": 0.9743,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2901,
+      0.2866,
+      0.2984
+     ],
+     "per_rep_sd": 0.006,
+     "ratio_of_medians": 0.287,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 5936.9,
+      "heap_peak_max_mb": 6941.1,
+      "maintenance_share": 0.0194,
+      "median_total_ms": 579666.983,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4537.8,
+      "heap_peak_max_mb": 5693.6,
+      "maintenance_share": 0.0029,
+      "median_total_ms": 574111.911,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 6719.2,
+      "heap_peak_max_mb": 8346.5,
+      "maintenance_share": 0.0315,
+      "median_total_ms": 587783.611,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3317.3,
+      "heap_peak_max_mb": 11967.2,
+      "maintenance_share": 0.0135,
+      "median_total_ms": 1967642.353,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "W8",
+    "xi": "2.6450303651111185E-5"
+   },
+   "HM/W8/9.702014156824094E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9545,
+      1.0003,
+      0.9483,
+      0.9475,
+      0.9955,
+      0.9608,
+      0.9653,
+      0.9475,
+      0.9203,
+      0.9401
+     ],
+     "per_rep_sd": 0.0243,
+     "ratio_of_medians": 0.9537,
+     "repetitions": 10,
+     "repetitions_above_1": 1
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9068,
+      0.9779,
+      0.9951,
+      0.9903,
+      1.0117,
+      0.9895,
+      0.984,
+      0.9936
+     ],
+     "per_rep_sd": 0.0316,
+     "ratio_of_medians": 0.9917,
+     "repetitions": 8,
+     "repetitions_above_1": 1
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.345,
+      0.3451,
+      0.3444
+     ],
+     "per_rep_sd": 0.0004,
+     "ratio_of_medians": 0.3449,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 5882.7,
+      "heap_peak_max_mb": 6887.5,
+      "maintenance_share": 0.0376,
+      "median_total_ms": 302959.601,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 4486.5,
+      "heap_peak_max_mb": 5017.6,
+      "maintenance_share": 0.0055,
+      "median_total_ms": 300446.142,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 6666.0,
+      "heap_peak_max_mb": 8297.2,
+      "maintenance_share": 0.0581,
+      "median_total_ms": 315029.018,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3312.4,
+      "heap_peak_max_mb": 11814.1,
+      "maintenance_share": 0.0296,
+      "median_total_ms": 873528.778,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "W8",
+    "xi": "9.702014156824094E-5"
+   },
+   "REES46_COSMETICS/L5/1.1048543456039807E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9871,
+      1.0011,
+      0.9814,
+      0.988,
+      0.9811
+     ],
+     "per_rep_sd": 0.0081,
+     "ratio_of_medians": 0.9866,
+     "repetitions": 5,
+     "repetitions_above_1": 1
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9921,
+      1.042,
+      0.9911
+     ],
+     "per_rep_sd": 0.0291,
+     "ratio_of_medians": 1.0025,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2928,
+      0.3036,
+      0.2895
+     ],
+     "per_rep_sd": 0.0074,
+     "ratio_of_medians": 0.2929,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 225.1,
+      "heap_peak_max_mb": 254.2,
+      "maintenance_share": 0.0044,
+      "median_total_ms": 46548.378,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 209.2,
+      "heap_peak_max_mb": 224.9,
+      "maintenance_share": 0.0035,
+      "median_total_ms": 46640.96,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 778.8,
+      "heap_peak_max_mb": 948.3,
+      "maintenance_share": 0.0153,
+      "median_total_ms": 143275.778,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 266.0,
+      "heap_peak_max_mb": 365.6,
+      "maintenance_share": 0.0108,
+      "median_total_ms": 47274.265,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 834.6,
+      "heap_peak_max_mb": 2243.4,
+      "maintenance_share": 0.052,
+      "median_total_ms": 158901.372,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 156.1,
+      "heap_peak_max_mb": 1590.7,
+      "maintenance_share": 0.0035,
+      "median_total_ms": 159342.723,
+      "time_outs": 0
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.9216,
+      0.8948,
+      0.9082
+     ],
+     "per_rep_sd": 0.0134,
+     "ratio_of_medians": 0.9017,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "1.1048543456039807E-4"
+   },
+   "REES46_COSMETICS/L5/1.5625E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.9091,
+      0.8687,
+      0.9194,
+      0.8767,
+      0.9252
+     ],
+     "per_rep_sd": 0.0256,
+     "ratio_of_medians": 0.9167,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9759,
+      0.9559,
+      0.9804,
+      0.971,
+      0.993,
+      0.9748,
+      0.9785,
+      0.9436
+     ],
+     "per_rep_sd": 0.0153,
+     "ratio_of_medians": 0.9791,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2563,
+      0.2613,
+      0.2585
+     ],
+     "per_rep_sd": 0.0025,
+     "ratio_of_medians": 0.259,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 223.2,
+      "heap_peak_max_mb": 252.9,
+      "maintenance_share": 0.0461,
+      "median_total_ms": 4484.622,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 207.1,
+      "heap_peak_max_mb": 222.2,
+      "maintenance_share": 0.0329,
+      "median_total_ms": 4391.008,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 774.9,
+      "heap_peak_max_mb": 960.8,
+      "maintenance_share": 0.1307,
+      "median_total_ms": 17261.574,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 262.8,
+      "heap_peak_max_mb": 362.9,
+      "maintenance_share": 0.1047,
+      "median_total_ms": 4789.308,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 838.2,
+      "heap_peak_max_mb": 2175.0,
+      "maintenance_share": 0.3511,
+      "median_total_ms": 23341.418,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 154.9,
+      "heap_peak_max_mb": 1398.9,
+      "maintenance_share": 0.0317,
+      "median_total_ms": 16808.387,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7393,
+      0.751,
+      0.7363
+     ],
+     "per_rep_sd": 0.0078,
+     "ratio_of_medians": 0.7395,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "1.5625E-4"
+   },
+   "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8788,
+      0.8194,
+      0.8701,
+      0.8455,
+      0.7671
+     ],
+     "per_rep_sd": 0.045,
+     "ratio_of_medians": 0.8206,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.972,
+      0.9619,
+      0.9921,
+      0.9358,
+      0.9335,
+      0.9436,
+      0.9766,
+      0.9562
+     ],
+     "per_rep_sd": 0.0208,
+     "ratio_of_medians": 0.9476,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2593,
+      0.2638,
+      0.2821
+     ],
+     "per_rep_sd": 0.0121,
+     "ratio_of_medians": 0.2638,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 220.7,
+      "heap_peak_max_mb": 251.6,
+      "maintenance_share": 0.0766,
+      "median_total_ms": 3076.183,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 204.8,
+      "heap_peak_max_mb": 221.0,
+      "maintenance_share": 0.0553,
+      "median_total_ms": 2915.013,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 771.2,
+      "heap_peak_max_mb": 958.0,
+      "maintenance_share": 0.2077,
+      "median_total_ms": 10899.854,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 260.5,
+      "heap_peak_max_mb": 419.0,
+      "maintenance_share": 0.2151,
+      "median_total_ms": 3527.952,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 826.1,
+      "heap_peak_max_mb": 2251.5,
+      "maintenance_share": 0.4869,
+      "median_total_ms": 16700.409,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 153.7,
+      "heap_peak_max_mb": 1384.7,
+      "maintenance_share": 0.0532,
+      "median_total_ms": 10976.072,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.6582,
+      0.6499,
+      0.6494
+     ],
+     "per_rep_sd": 0.005,
+     "ratio_of_medians": 0.6527,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "2.2097086912079613E-4"
+   },
+   "REES46_COSMETICS/W8/1.1048543456039807E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9818,
+      1.0462,
+      0.9509,
+      0.9804,
+      0.9688
+     ],
+     "per_rep_sd": 0.0361,
+     "ratio_of_medians": 0.9749,
+     "repetitions": 5,
+     "repetitions_above_1": 1
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0057,
+      1.0778,
+      0.9998
+     ],
+     "per_rep_sd": 0.0434,
+     "ratio_of_medians": 1.0258,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2886,
+      0.3019,
+      0.2757
+     ],
+     "per_rep_sd": 0.0131,
+     "ratio_of_medians": 0.2877,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 235.1,
+      "heap_peak_max_mb": 258.4,
+      "maintenance_share": 0.0054,
+      "median_total_ms": 34827.858,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 217.6,
+      "heap_peak_max_mb": 252.7,
+      "maintenance_share": 0.004,
+      "median_total_ms": 35105.702,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 783.8,
+      "heap_peak_max_mb": 1096.1,
+      "maintenance_share": 0.0167,
+      "median_total_ms": 124503.846,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 305.9,
+      "heap_peak_max_mb": 368.8,
+      "maintenance_share": 0.023,
+      "median_total_ms": 36008.906,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 877.3,
+      "heap_peak_max_mb": 2335.1,
+      "maintenance_share": 0.1037,
+      "median_total_ms": 137901.844,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 155.5,
+      "heap_peak_max_mb": 1511.7,
+      "maintenance_share": 0.0077,
+      "median_total_ms": 124181.458,
+      "time_outs": 0
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8986,
+      0.905,
+      0.9084
+     ],
+     "per_rep_sd": 0.005,
+     "ratio_of_medians": 0.9028,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "1.1048543456039807E-4"
+   },
+   "REES46_COSMETICS/W8/1.5625E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.9127,
+      0.8987,
+      0.9207,
+      0.9015,
+      0.9255
+     ],
+     "per_rep_sd": 0.0117,
+     "ratio_of_medians": 0.9179,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9602,
+      0.986,
+      1.0089,
+      1.012,
+      1.0045,
+      0.9526,
+      0.9806,
+      0.9414
+     ],
+     "per_rep_sd": 0.0271,
+     "ratio_of_medians": 0.9853,
+     "repetitions": 8,
+     "repetitions_above_1": 3
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2454,
+      0.2415,
+      0.2487
+     ],
+     "per_rep_sd": 0.0036,
+     "ratio_of_medians": 0.2458,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 233.2,
+      "heap_peak_max_mb": 257.3,
+      "maintenance_share": 0.0297,
+      "median_total_ms": 6612.309,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 215.8,
+      "heap_peak_max_mb": 236.7,
+      "maintenance_share": 0.022,
+      "median_total_ms": 6515.326,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 778.7,
+      "heap_peak_max_mb": 1092.7,
+      "maintenance_share": 0.0813,
+      "median_total_ms": 25393.856,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 303.7,
+      "heap_peak_max_mb": 398.3,
+      "maintenance_share": 0.1116,
+      "median_total_ms": 7118.127,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 866.2,
+      "heap_peak_max_mb": 2292.9,
+      "maintenance_share": 0.3732,
+      "median_total_ms": 37479.37,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 154.7,
+      "heap_peak_max_mb": 1393.4,
+      "maintenance_share": 0.032,
+      "median_total_ms": 26433.429,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.6829,
+      0.6736,
+      0.6811
+     ],
+     "per_rep_sd": 0.005,
+     "ratio_of_medians": 0.6775,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "1.5625E-4"
+   },
+   "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8592,
+      0.8934,
+      0.848,
+      0.8697,
+      0.8465
+     ],
+     "per_rep_sd": 0.0192,
+     "ratio_of_medians": 0.8615,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9897,
+      0.9848,
+      0.9637,
+      0.9916,
+      0.9917,
+      0.9838,
+      0.9558,
+      0.9739
+     ],
+     "per_rep_sd": 0.0136,
+     "ratio_of_medians": 0.9742,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2473,
+      0.2581,
+      0.2504
+     ],
+     "per_rep_sd": 0.0056,
+     "ratio_of_medians": 0.2504,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 229.9,
+      "heap_peak_max_mb": 254.2,
+      "maintenance_share": 0.0397,
+      "median_total_ms": 4842.747,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 213.5,
+      "heap_peak_max_mb": 236.5,
+      "maintenance_share": 0.0288,
+      "median_total_ms": 4717.739,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 775.0,
+      "heap_peak_max_mb": 1089.3,
+      "maintenance_share": 0.1248,
+      "median_total_ms": 16608.145,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 300.9,
+      "heap_peak_max_mb": 395.6,
+      "maintenance_share": 0.1561,
+      "median_total_ms": 5463.879,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 860.7,
+      "heap_peak_max_mb": 2308.7,
+      "maintenance_share": 0.4899,
+      "median_total_ms": 28244.878,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 153.4,
+      "heap_peak_max_mb": 1553.0,
+      "maintenance_share": 0.0454,
+      "median_total_ms": 18904.931,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.5911,
+      0.5794,
+      0.5914
+     ],
+     "per_rep_sd": 0.0069,
+     "ratio_of_medians": 0.588,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "2.2097086912079613E-4"
+   },
+   "REES46_MULTI/L5/0.0014865088937534012": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.5869,
+      0.5575,
+      0.6145,
+      0.5927,
+      0.5647
+     ],
+     "per_rep_sd": 0.0228,
+     "ratio_of_medians": 0.5747,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.8511,
+      0.7131,
+      0.8062
+     ],
+     "per_rep_sd": 0.0704,
+     "ratio_of_medians": 0.7819,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.4301,
+      0.4323,
+      0.4445
+     ],
+     "per_rep_sd": 0.0077,
+     "ratio_of_medians": 0.4311,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 645.4,
+      "heap_peak_max_mb": 867.8,
+      "maintenance_share": 0.4781,
+      "median_total_ms": 1299.266,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 609.0,
+      "heap_peak_max_mb": 874.5,
+      "maintenance_share": 0.443,
+      "median_total_ms": 1015.908,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 657.8,
+      "heap_peak_max_mb": 910.0,
+      "maintenance_share": 0.5183,
+      "median_total_ms": 1278.815,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 719.7,
+      "heap_peak_max_mb": 999.8,
+      "maintenance_share": 0.7022,
+      "median_total_ms": 1767.774,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 767.9,
+      "heap_peak_max_mb": 1368.7,
+      "maintenance_share": 0.7427,
+      "median_total_ms": 2270.738,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 542.6,
+      "heap_peak_max_mb": 901.2,
+      "maintenance_share": 0.468,
+      "median_total_ms": 2356.611,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.556,
+      0.5816,
+      0.4175
+     ],
+     "per_rep_sd": 0.0883,
+     "ratio_of_medians": 0.5632,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "0.0014865088937534012"
+   },
+   "REES46_MULTI/L5/2.51639114367071E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7695,
+      0.727,
+      0.8056,
+      0.7084,
+      0.7735
+     ],
+     "per_rep_sd": 0.0389,
+     "ratio_of_medians": 0.7719,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8522,
+      0.9921,
+      0.8492,
+      0.8946,
+      0.8491,
+      0.8899,
+      0.9481,
+      0.9522
+     ],
+     "per_rep_sd": 0.0548,
+     "ratio_of_medians": 0.9261,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.342,
+      0.3794,
+      0.3634
+     ],
+     "per_rep_sd": 0.0187,
+     "ratio_of_medians": 0.3634,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 715.0,
+      "heap_peak_max_mb": 880.7,
+      "maintenance_share": 0.1696,
+      "median_total_ms": 3336.869,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 677.0,
+      "heap_peak_max_mb": 869.2,
+      "maintenance_share": 0.1403,
+      "median_total_ms": 3090.253,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 690.2,
+      "heap_peak_max_mb": 901.8,
+      "maintenance_share": 0.1755,
+      "median_total_ms": 3542.369,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 786.9,
+      "heap_peak_max_mb": 1081.4,
+      "maintenance_share": 0.3104,
+      "median_total_ms": 3959.505,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 801.0,
+      "heap_peak_max_mb": 1391.4,
+      "maintenance_share": 0.3885,
+      "median_total_ms": 4976.689,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 546.6,
+      "heap_peak_max_mb": 2103.4,
+      "maintenance_share": 0.1672,
+      "median_total_ms": 8618.664,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.706,
+      0.7206,
+      0.7184
+     ],
+     "per_rep_sd": 0.0078,
+     "ratio_of_medians": 0.7118,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "2.51639114367071E-4"
+   },
+   "REES46_MULTI/L5/7.8125E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      1.021,
+      1.0016,
+      1.0175
+     ],
+     "per_rep_sd": 0.0103,
+     "ratio_of_medians": 1.0139,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    },
+    "E3_vs_rewrite": null,
+    "E4_vs_remine": {
+     "ot_arms": [
+      "Remine-PEAU"
+     ],
+     "outcome": "time-out"
+    },
+    "arms": {
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 730.1,
+      "heap_peak_max_mb": 880.0,
+      "maintenance_share": 0.0001,
+      "median_total_ms": 4999522.933,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 836.7,
+      "heap_peak_max_mb": 1165.3,
+      "maintenance_share": 0.0003,
+      "median_total_ms": 4930829.139,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": -0.0,
+      "heap_peak_max_mb": 2191.9,
+      "maintenance_share": null,
+      "median_total_ms": null,
+      "time_outs": 3
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "L5",
+    "xi": "7.8125E-5"
+   },
+   "REES46_MULTI/W8/0.0014865088937534012": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.5318,
+      0.5555,
+      0.456,
+      0.5045,
+      0.5244
+     ],
+     "per_rep_sd": 0.0374,
+     "ratio_of_medians": 0.5045,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8507,
+      0.9074,
+      0.7488,
+      0.8,
+      0.8808,
+      0.9299,
+      0.8087,
+      0.8077
+     ],
+     "per_rep_sd": 0.0613,
+     "ratio_of_medians": 0.8511,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.4377,
+      0.5082,
+      0.411
+     ],
+     "per_rep_sd": 0.0502,
+     "ratio_of_medians": 0.4444,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 665.2,
+      "heap_peak_max_mb": 767.7,
+      "maintenance_share": 0.6286,
+      "median_total_ms": 1585.48,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 620.0,
+      "heap_peak_max_mb": 808.5,
+      "maintenance_share": 0.5969,
+      "median_total_ms": 1349.46,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 669.5,
+      "heap_peak_max_mb": 834.1,
+      "maintenance_share": 0.679,
+      "median_total_ms": 1620.935,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 732.6,
+      "heap_peak_max_mb": 1076.1,
+      "maintenance_share": 0.7776,
+      "median_total_ms": 2605.117,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 784.8,
+      "heap_peak_max_mb": 1340.6,
+      "maintenance_share": 0.826,
+      "median_total_ms": 2984.124,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 552.0,
+      "heap_peak_max_mb": 906.1,
+      "maintenance_share": 0.5334,
+      "median_total_ms": 2939.023,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.5358,
+      0.5667,
+      0.5501
+     ],
+     "per_rep_sd": 0.0155,
+     "ratio_of_medians": 0.5432,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "0.0014865088937534012"
+   },
+   "REES46_MULTI/W8/2.51639114367071E-4": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7014,
+      0.7471,
+      0.7028,
+      0.7577,
+      0.6907
+     ],
+     "per_rep_sd": 0.0303,
+     "ratio_of_medians": 0.7014,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9516,
+      0.8134,
+      0.9722,
+      0.9432,
+      0.9097,
+      0.8729,
+      0.9176,
+      0.9519
+     ],
+     "per_rep_sd": 0.0519,
+     "ratio_of_medians": 0.9184,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3511,
+      0.362,
+      0.3567
+     ],
+     "per_rep_sd": 0.0054,
+     "ratio_of_medians": 0.3511,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 725.6,
+      "heap_peak_max_mb": 841.6,
+      "maintenance_share": 0.2739,
+      "median_total_ms": 3386.082,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 680.7,
+      "heap_peak_max_mb": 753.2,
+      "maintenance_share": 0.2396,
+      "median_total_ms": 3109.884,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 700.7,
+      "heap_peak_max_mb": 845.1,
+      "maintenance_share": 0.2652,
+      "median_total_ms": 3864.833,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 792.1,
+      "heap_peak_max_mb": 1282.4,
+      "maintenance_share": 0.4493,
+      "median_total_ms": 4441.145,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 813.0,
+      "heap_peak_max_mb": 1280.3,
+      "maintenance_share": 0.4657,
+      "median_total_ms": 5164.112,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 555.4,
+      "heap_peak_max_mb": 2078.1,
+      "maintenance_share": 0.1823,
+      "median_total_ms": 8871.927,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7477,
+      0.7484,
+      0.7484
+     ],
+     "per_rep_sd": 0.0004,
+     "ratio_of_medians": 0.7484,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "2.51639114367071E-4"
+   },
+   "REES46_MULTI/W8/7.8125E-5": {
+    "E2_vs_rebuild": {
+     "outcome": "loss",
+     "per_rep": [
+      1.0398,
+      1.0262,
+      1.0386
+     ],
+     "per_rep_sd": 0.0075,
+     "ratio_of_medians": 1.0308,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    },
+    "E3_vs_rewrite": null,
+    "E4_vs_remine": {
+     "ot_arms": [
+      "Remine-PEAU"
+     ],
+     "outcome": "time-out"
+    },
+    "arms": {
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 728.3,
+      "heap_peak_max_mb": 831.6,
+      "maintenance_share": 0.0001,
+      "median_total_ms": 8624098.134,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 835.7,
+      "heap_peak_max_mb": 1211.0,
+      "maintenance_share": 0.0002,
+      "median_total_ms": 8366354.307,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": -0.0,
+      "heap_peak_max_mb": 2195.2,
+      "maintenance_share": null,
+      "median_total_ms": null,
+      "time_outs": 3
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_MULTI",
+    "eucs_on_vs_rebuild": null,
+    "schedule": "W8",
+    "xi": "7.8125E-5"
+   },
+   "TAFENG/L5/0.001006556457468284": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9608,
+      0.8834,
+      0.9608,
+      0.9768,
+      0.9155,
+      0.9552,
+      0.9186,
+      0.9076,
+      0.923,
+      0.9193
+     ],
+     "per_rep_sd": 0.0295,
+     "ratio_of_medians": 0.938,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.9363,
+      0.8993,
+      0.8981
+     ],
+     "per_rep_sd": 0.0217,
+     "ratio_of_medians": 0.9122,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2646,
+      0.2607,
+      0.2652
+     ],
+     "per_rep_sd": 0.0024,
+     "ratio_of_medians": 0.2644,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 170.1,
+      "heap_peak_max_mb": 329.0,
+      "maintenance_share": 0.1179,
+      "median_total_ms": 2855.523,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 131.7,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.047,
+      "median_total_ms": 2578.406,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 828.5,
+      "heap_peak_max_mb": 1138.9,
+      "maintenance_share": 0.314,
+      "median_total_ms": 9679.124,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 165.6,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.0799,
+      "median_total_ms": 2748.956,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 861.3,
+      "heap_peak_max_mb": 2219.1,
+      "maintenance_share": 0.4598,
+      "median_total_ms": 12236.626,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 84.6,
+      "heap_peak_max_mb": 716.5,
+      "maintenance_share": 0.0358,
+      "median_total_ms": 9850.739,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8035,
+      0.7958,
+      0.7755
+     ],
+     "per_rep_sd": 0.0144,
+     "ratio_of_medians": 0.791,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "0.001006556457468284"
+   },
+   "TAFENG/L5/0.001363134665831572": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.9427,
+      0.8719,
+      0.9264,
+      0.9147,
+      0.9163
+     ],
+     "per_rep_sd": 0.0263,
+     "ratio_of_medians": 0.9027,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "win",
+     "per_rep": [
+      0.938,
+      0.8918,
+      0.9049
+     ],
+     "per_rep_sd": 0.0238,
+     "ratio_of_medians": 0.9178,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2883,
+      0.285,
+      0.2806
+     ],
+     "per_rep_sd": 0.0039,
+     "ratio_of_medians": 0.285,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 166.8,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.1451,
+      "median_total_ms": 2179.027,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 129.3,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.0614,
+      "median_total_ms": 2014.555,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 827.0,
+      "heap_peak_max_mb": 1137.4,
+      "maintenance_share": 0.4141,
+      "median_total_ms": 7380.883,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 162.7,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.1324,
+      "median_total_ms": 2231.795,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 859.0,
+      "heap_peak_max_mb": 2158.7,
+      "maintenance_share": 0.5771,
+      "median_total_ms": 10045.955,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 84.0,
+      "heap_peak_max_mb": 753.4,
+      "maintenance_share": 0.048,
+      "median_total_ms": 7016.609,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7357,
+      0.7312,
+      0.7322
+     ],
+     "per_rep_sd": 0.0024,
+     "ratio_of_medians": 0.7347,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "0.001363134665831572"
+   },
+   "TAFENG/L5/0.0014865088937534012": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9651,
+      0.9175,
+      0.865,
+      0.9068,
+      0.9296,
+      0.9153,
+      0.9139,
+      0.9753,
+      0.9963,
+      0.8934
+     ],
+     "per_rep_sd": 0.0399,
+     "ratio_of_medians": 0.9224,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9665,
+      0.8666,
+      0.819,
+      0.8724,
+      0.8844,
+      0.9015,
+      0.8769,
+      0.9377
+     ],
+     "per_rep_sd": 0.0453,
+     "ratio_of_medians": 0.8898,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.3065,
+      0.2848,
+      0.2819
+     ],
+     "per_rep_sd": 0.0134,
+     "ratio_of_medians": 0.2848,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 166.0,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.1487,
+      "median_total_ms": 2098.063,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 128.4,
+      "heap_peak_max_mb": 329.1,
+      "maintenance_share": 0.0672,
+      "median_total_ms": 1869.824,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 825.9,
+      "heap_peak_max_mb": 1137.0,
+      "maintenance_share": 0.4435,
+      "median_total_ms": 6822.446,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 161.6,
+      "heap_peak_max_mb": 329.2,
+      "maintenance_share": 0.1077,
+      "median_total_ms": 2027.159,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 858.2,
+      "heap_peak_max_mb": 2156.4,
+      "maintenance_share": 0.5989,
+      "median_total_ms": 9445.177,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 83.9,
+      "heap_peak_max_mb": 720.3,
+      "maintenance_share": 0.0445,
+      "median_total_ms": 6438.725,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7541,
+      0.7196,
+      0.721
+     ],
+     "per_rep_sd": 0.0195,
+     "ratio_of_medians": 0.7223,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "L5",
+    "xi": "0.0014865088937534012"
+   },
+   "TAFENG/W8/0.001006556457468284": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.951,
+      0.9265,
+      0.9619,
+      0.9382,
+      0.9371
+     ],
+     "per_rep_sd": 0.0137,
+     "ratio_of_medians": 0.9551,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8461,
+      0.9581,
+      0.9264,
+      0.9224,
+      0.9168,
+      0.9006,
+      0.8967,
+      0.944
+     ],
+     "per_rep_sd": 0.0342,
+     "ratio_of_medians": 0.9203,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2474,
+      0.2555,
+      0.2582
+     ],
+     "per_rep_sd": 0.0056,
+     "ratio_of_medians": 0.2565,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 183.2,
+      "heap_peak_max_mb": 329.4,
+      "maintenance_share": 0.0905,
+      "median_total_ms": 4269.43,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 138.1,
+      "heap_peak_max_mb": 329.4,
+      "maintenance_share": 0.0332,
+      "median_total_ms": 3929.067,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 833.3,
+      "heap_peak_max_mb": 1138.9,
+      "maintenance_share": 0.2611,
+      "median_total_ms": 14190.058,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 187.7,
+      "heap_peak_max_mb": 329.3,
+      "maintenance_share": 0.0811,
+      "median_total_ms": 4165.126,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 881.8,
+      "heap_peak_max_mb": 1881.6,
+      "maintenance_share": 0.4556,
+      "median_total_ms": 19214.574,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 85.6,
+      "heap_peak_max_mb": 822.4,
+      "maintenance_share": 0.0278,
+      "median_total_ms": 15568.979,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.7663,
+      0.7466,
+      0.7277
+     ],
+     "per_rep_sd": 0.0193,
+     "ratio_of_medians": 0.7385,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "0.001006556457468284"
+   },
+   "TAFENG/W8/0.001363134665831572": {
+    "E2_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.8745,
+      0.8878,
+      0.933,
+      0.9,
+      0.8762
+     ],
+     "per_rep_sd": 0.0239,
+     "ratio_of_medians": 0.8942,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.896,
+      0.9613,
+      0.961,
+      0.9039,
+      0.9136,
+      0.8814,
+      0.9472,
+      0.8792
+     ],
+     "per_rep_sd": 0.0341,
+     "ratio_of_medians": 0.9188,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.269,
+      0.2776,
+      0.2806
+     ],
+     "per_rep_sd": 0.006,
+     "ratio_of_medians": 0.2767,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 179.2,
+      "heap_peak_max_mb": 329.3,
+      "maintenance_share": 0.1197,
+      "median_total_ms": 3268.544,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 134.4,
+      "heap_peak_max_mb": 329.4,
+      "maintenance_share": 0.0434,
+      "median_total_ms": 3003.017,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 830.8,
+      "heap_peak_max_mb": 1137.3,
+      "maintenance_share": 0.3546,
+      "median_total_ms": 10443.504,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 184.7,
+      "heap_peak_max_mb": 329.3,
+      "maintenance_share": 0.1332,
+      "median_total_ms": 3329.139,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 879.5,
+      "heap_peak_max_mb": 1924.0,
+      "maintenance_share": 0.5664,
+      "median_total_ms": 15748.307,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 84.6,
+      "heap_peak_max_mb": 797.3,
+      "maintenance_share": 0.0374,
+      "median_total_ms": 10972.871,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.6765,
+      0.6632,
+      0.6624
+     ],
+     "per_rep_sd": 0.0079,
+     "ratio_of_medians": 0.6632,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "0.001363134665831572"
+   },
+   "TAFENG/W8/0.0014865088937534012": {
+    "E2_vs_rebuild": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8993,
+      0.974,
+      0.8556,
+      0.9476,
+      0.9678,
+      0.8999,
+      0.9129,
+      0.9795,
+      0.9458,
+      0.9474
+     ],
+     "per_rep_sd": 0.0398,
+     "ratio_of_medians": 0.944,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "E3_vs_rewrite": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9361,
+      0.9872,
+      0.8577,
+      0.9532,
+      0.9848,
+      0.9773,
+      0.9276,
+      0.9488
+     ],
+     "per_rep_sd": 0.0422,
+     "ratio_of_medians": 0.9573,
+     "repetitions": 8,
+     "repetitions_above_1": 0
+    },
+    "E4_vs_remine": {
+     "outcome": "win",
+     "per_rep": [
+      0.2828,
+      0.2832,
+      0.2747
+     ],
+     "per_rep_sd": 0.0048,
+     "ratio_of_medians": 0.2828,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 178.2,
+      "heap_peak_max_mb": 329.4,
+      "maintenance_share": 0.1263,
+      "median_total_ms": 3024.93,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix+noEUCS]": {
+      "heap_live_last_batch_mb": 133.1,
+      "heap_peak_max_mb": 329.3,
+      "maintenance_share": 0.0452,
+      "median_total_ms": 2895.716,
+      "time_outs": 0
+     },
+     "HAUSP-UB[prefix]": {
+      "heap_live_last_batch_mb": 830.1,
+      "heap_peak_max_mb": 1136.0,
+      "maintenance_share": 0.3807,
+      "median_total_ms": 9652.502,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild+noEUCS]": {
+      "heap_live_last_batch_mb": 184.3,
+      "heap_peak_max_mb": 329.4,
+      "maintenance_share": 0.1471,
+      "median_total_ms": 3067.577,
+      "time_outs": 0
+     },
+     "HAUSP-UB[rebuild]": {
+      "heap_live_last_batch_mb": 878.2,
+      "heap_peak_max_mb": 2180.9,
+      "maintenance_share": 0.6022,
+      "median_total_ms": 14863.511,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 84.6,
+      "heap_peak_max_mb": 802.5,
+      "maintenance_share": 0.0414,
+      "median_total_ms": 10031.156,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "eucs_on_vs_rebuild": {
+     "outcome": "win",
+     "per_rep": [
+      0.6484,
+      0.6651,
+      0.6512
+     ],
+     "per_rep_sd": 0.0089,
+     "ratio_of_medians": 0.6494,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "schedule": "W8",
+    "xi": "0.0014865088937534012"
+   }
+  },
+  "provenance": {
+   "dear": [
+    [
+     "8d20798",
+     "25.0.4.1",
+     "24g",
+     "PC-THAI",
+     "clean",
+     "51a0304d3d57",
+     102
+    ]
+   ],
+   "main": [
+    [
+     "34acd08",
+     "25.0.4.1",
+     "24g",
+     "PC-THAI",
+     "clean",
+     "51a0304d3d57",
+     654
+    ],
+    [
+     "f07bcc3",
+     "25.0.4.1",
+     "24g",
+     "PC-THAI",
+     "clean",
+     "51a0304d3d57",
+     327
+    ]
+   ]
+  },
+  "values_compared": 5590,
+  "whole": {
+   "HM/ALL/2.627801297667858E-4": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 3790.1,
+      "heap_peak_max_mb": 8384.0,
+      "maintenance_share": 0.0846,
+      "median_total_ms": 29834.707,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 3830.7,
+      "heap_peak_max_mb": 8351.8,
+      "maintenance_share": 0.0756,
+      "median_total_ms": 33276.193,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 3832.1,
+      "heap_peak_max_mb": 8340.9,
+      "maintenance_share": 0.0812,
+      "median_total_ms": 32070.731,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 3617.6,
+      "heap_peak_max_mb": 9472.9,
+      "maintenance_share": 0.0825,
+      "median_total_ms": 30266.966,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3236.4,
+      "heap_peak_max_mb": 9261.8,
+      "maintenance_share": 0.0401,
+      "median_total_ms": 90373.702,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.9373,
+      0.8899,
+      0.8826,
+      0.9283,
+      0.8482
+     ],
+     "per_rep_sd": 0.0362,
+     "ratio_of_medians": 0.8899,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0579,
+      0.86,
+      0.9224,
+      0.9393,
+      0.889,
+      0.9212,
+      0.9681,
+      0.9701,
+      0.9096,
+      0.9683
+     ],
+     "per_rep_sd": 0.0548,
+     "ratio_of_medians": 0.9303,
+     "repetitions": 10,
+     "repetitions_above_1": 1
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0164,
+      0.9699,
+      0.9603,
+      0.9974,
+      0.9745,
+      0.9646,
+      0.9995,
+      1.0353,
+      0.9637,
+      1.0284
+     ],
+     "per_rep_sd": 0.0283,
+     "ratio_of_medians": 0.9857,
+     "repetitions": 10,
+     "repetitions_above_1": 3
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.3447,
+      0.3292,
+      0.3211,
+      0.3345,
+      0.3218
+     ],
+     "per_rep_sd": 0.0098,
+     "ratio_of_medians": 0.3277,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "2.627801297667858E-4"
+   },
+   "HM/ALL/2.6450303651111185E-5": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 3844.5,
+      "heap_peak_max_mb": 8414.5,
+      "maintenance_share": 0.0339,
+      "median_total_ms": 81164.305,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 3901.7,
+      "heap_peak_max_mb": 8546.2,
+      "maintenance_share": 0.0276,
+      "median_total_ms": 99678.938,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 3901.3,
+      "heap_peak_max_mb": 8480.0,
+      "maintenance_share": 0.0305,
+      "median_total_ms": 88585.734,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 3624.6,
+      "heap_peak_max_mb": 9425.1,
+      "maintenance_share": 0.0308,
+      "median_total_ms": 86474.804,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3252.5,
+      "heap_peak_max_mb": 9281.1,
+      "maintenance_share": 0.0131,
+      "median_total_ms": 296026.37,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.814,
+      0.8691,
+      0.888,
+      0.8167,
+      0.7894
+     ],
+     "per_rep_sd": 0.0413,
+     "ratio_of_medians": 0.8145,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.7827,
+      0.9544,
+      0.9816,
+      0.9411,
+      0.9368,
+      0.9238,
+      0.8383,
+      0.867,
+      0.9053,
+      0.9138
+     ],
+     "per_rep_sd": 0.0595,
+     "ratio_of_medians": 0.9162,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.9342,
+      0.9519,
+      0.9519,
+      0.9501,
+      0.9076
+     ],
+     "per_rep_sd": 0.0191,
+     "ratio_of_medians": 0.9389,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.272,
+      0.2716,
+      0.2784,
+      0.2756,
+      0.2708
+     ],
+     "per_rep_sd": 0.0032,
+     "ratio_of_medians": 0.2743,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "2.6450303651111185E-5"
+   },
+   "HM/ALL/9.702014156824094E-5": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 3821.9,
+      "heap_peak_max_mb": 8260.2,
+      "maintenance_share": 0.062,
+      "median_total_ms": 41654.928,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 3876.2,
+      "heap_peak_max_mb": 8448.0,
+      "maintenance_share": 0.0567,
+      "median_total_ms": 47380.18,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 3874.0,
+      "heap_peak_max_mb": 8408.0,
+      "maintenance_share": 0.0577,
+      "median_total_ms": 44825.221,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 3622.1,
+      "heap_peak_max_mb": 9504.2,
+      "maintenance_share": 0.0644,
+      "median_total_ms": 41639.505,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 3246.3,
+      "heap_peak_max_mb": 9079.0,
+      "maintenance_share": 0.0297,
+      "median_total_ms": 128684.103,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "HM",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.8445,
+      0.8655,
+      0.9177,
+      0.8612,
+      0.9225
+     ],
+     "per_rep_sd": 0.0355,
+     "ratio_of_medians": 0.8684,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8619,
+      0.9449,
+      0.9509,
+      0.9052,
+      0.9551,
+      0.9499,
+      0.8766,
+      0.9908,
+      0.9316,
+      0.9141
+     ],
+     "per_rep_sd": 0.039,
+     "ratio_of_medians": 0.9293,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9627,
+      0.997,
+      1.0586,
+      0.97,
+      1.0453,
+      1.0363,
+      0.9799,
+      1.0185,
+      0.988,
+      1.0041
+     ],
+     "per_rep_sd": 0.0327,
+     "ratio_of_medians": 1.0004,
+     "repetitions": 10,
+     "repetitions_above_1": 5
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.309,
+      0.3197,
+      0.3399,
+      0.314,
+      0.3286
+     ],
+     "per_rep_sd": 0.0123,
+     "ratio_of_medians": 0.3197,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "9.702014156824094E-5"
+   },
+   "REES46_COSMETICS/ALL/1.1048543456039807E-4": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 185.3,
+      "heap_peak_max_mb": 348.5,
+      "maintenance_share": 0.0582,
+      "median_total_ms": 3352.031,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 191.5,
+      "heap_peak_max_mb": 348.6,
+      "maintenance_share": 0.0432,
+      "median_total_ms": 4051.824,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 191.5,
+      "heap_peak_max_mb": 348.5,
+      "maintenance_share": 0.0542,
+      "median_total_ms": 3374.193,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 166.9,
+      "heap_peak_max_mb": 1140.8,
+      "maintenance_share": 0.0429,
+      "median_total_ms": 4239.376,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 153.2,
+      "heap_peak_max_mb": 1117.1,
+      "maintenance_share": 0.0146,
+      "median_total_ms": 12327.872,
+      "time_outs": 0
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_COSMETICS",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.7751,
+      0.8487,
+      0.7133,
+      0.9282,
+      0.7556
+     ],
+     "per_rep_sd": 0.0849,
+     "ratio_of_medians": 0.8273,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8324,
+      0.9999,
+      1.0011,
+      1.0804,
+      0.9251
+     ],
+     "per_rep_sd": 0.0935,
+     "ratio_of_medians": 0.9934,
+     "repetitions": 5,
+     "repetitions_above_1": 2
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.7408,
+      0.7832,
+      0.782,
+      0.8726,
+      0.7927
+     ],
+     "per_rep_sd": 0.0481,
+     "ratio_of_medians": 0.7907,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.2578,
+      0.2693,
+      0.2684,
+      0.2964,
+      0.2795
+     ],
+     "per_rep_sd": 0.0145,
+     "ratio_of_medians": 0.2719,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "1.1048543456039807E-4"
+   },
+   "REES46_COSMETICS/ALL/1.5625E-4": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 183.8,
+      "heap_peak_max_mb": 332.7,
+      "maintenance_share": 0.1414,
+      "median_total_ms": 1286.936,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 189.5,
+      "heap_peak_max_mb": 348.8,
+      "maintenance_share": 0.1235,
+      "median_total_ms": 1403.026,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 189.5,
+      "heap_peak_max_mb": 348.7,
+      "maintenance_share": 0.1326,
+      "median_total_ms": 1319.293,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 166.4,
+      "heap_peak_max_mb": 1111.4,
+      "maintenance_share": 0.1074,
+      "median_total_ms": 1534.23,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 151.9,
+      "heap_peak_max_mb": 1053.2,
+      "maintenance_share": 0.0372,
+      "median_total_ms": 4785.722,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8693,
+      0.9413,
+      0.8552,
+      1.0316,
+      0.9786,
+      0.8838,
+      0.8224,
+      0.8416,
+      0.9334,
+      0.8624
+     ],
+     "per_rep_sd": 0.067,
+     "ratio_of_medians": 0.9173,
+     "repetitions": 10,
+     "repetitions_above_1": 1
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0761,
+      0.9769,
+      1.0021,
+      1.0555,
+      0.9838,
+      0.9245,
+      0.8646,
+      0.8056,
+      0.959,
+      1.0252
+     ],
+     "per_rep_sd": 0.0838,
+     "ratio_of_medians": 0.9755,
+     "repetitions": 10,
+     "repetitions_above_1": 4
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.884,
+      0.841,
+      0.8236,
+      0.8806,
+      0.8536
+     ],
+     "per_rep_sd": 0.0258,
+     "ratio_of_medians": 0.8533,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.2772,
+      0.2694,
+      0.2728,
+      0.282,
+      0.2818
+     ],
+     "per_rep_sd": 0.0055,
+     "ratio_of_medians": 0.2736,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "1.5625E-4"
+   },
+   "REES46_COSMETICS/ALL/2.2097086912079613E-4": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 182.3,
+      "heap_peak_max_mb": 332.7,
+      "maintenance_share": 0.1689,
+      "median_total_ms": 981.918,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 187.5,
+      "heap_peak_max_mb": 348.6,
+      "maintenance_share": 0.1571,
+      "median_total_ms": 1089.202,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 187.3,
+      "heap_peak_max_mb": 348.8,
+      "maintenance_share": 0.1708,
+      "median_total_ms": 978.89,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 166.4,
+      "heap_peak_max_mb": 1111.0,
+      "maintenance_share": 0.1419,
+      "median_total_ms": 1169.3,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 150.9,
+      "heap_peak_max_mb": 1078.6,
+      "maintenance_share": 0.0521,
+      "median_total_ms": 3261.911,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_COSMETICS",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9774,
+      1.0085,
+      0.8377,
+      0.8136,
+      0.871,
+      0.7888,
+      0.9982,
+      0.7989,
+      1.0085,
+      0.9194
+     ],
+     "per_rep_sd": 0.0908,
+     "ratio_of_medians": 0.9015,
+     "repetitions": 10,
+     "repetitions_above_1": 2
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0677,
+      1.1108,
+      0.9761,
+      0.9227,
+      1.0094,
+      0.8342,
+      1.0583,
+      0.8855,
+      1.0031,
+      1.0037
+     ],
+     "per_rep_sd": 0.0856,
+     "ratio_of_medians": 1.0031,
+     "repetitions": 10,
+     "repetitions_above_1": 6
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8956,
+      0.9255,
+      0.8361,
+      0.786,
+      0.8512,
+      0.7438,
+      0.8242,
+      0.8145,
+      0.8905,
+      0.8237
+     ],
+     "per_rep_sd": 0.0542,
+     "ratio_of_medians": 0.8397,
+     "repetitions": 10,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.3227,
+      0.3141,
+      0.2884,
+      0.2717,
+      0.2898
+     ],
+     "per_rep_sd": 0.0207,
+     "ratio_of_medians": 0.2951,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "2.2097086912079613E-4"
+   },
+   "REES46_MULTI/ALL/0.0014865088937534012": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 532.0,
+      "heap_peak_max_mb": 905.2,
+      "maintenance_share": 0.6037,
+      "median_total_ms": 210.553,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 535.0,
+      "heap_peak_max_mb": 913.1,
+      "maintenance_share": 0.5785,
+      "median_total_ms": 225.889,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 534.9,
+      "heap_peak_max_mb": 909.2,
+      "maintenance_share": 0.6093,
+      "median_total_ms": 219.641,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 520.6,
+      "heap_peak_max_mb": 995.8,
+      "maintenance_share": 0.605,
+      "median_total_ms": 215.655,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 520.0,
+      "heap_peak_max_mb": 1069.2,
+      "maintenance_share": 0.4042,
+      "median_total_ms": 465.686,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8821,
+      0.7656,
+      1.1785,
+      0.7655,
+      0.7934,
+      0.679,
+      0.8961,
+      0.9648,
+      0.994,
+      1.043
+     ],
+     "per_rep_sd": 0.1519,
+     "ratio_of_medians": 0.9321,
+     "repetitions": 10,
+     "repetitions_above_1": 2
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8665,
+      0.7912,
+      1.0239,
+      1.0026,
+      0.9305,
+      0.9374,
+      0.8764,
+      0.897,
+      1.0445,
+      0.9784
+     ],
+     "per_rep_sd": 0.0793,
+     "ratio_of_medians": 0.9586,
+     "repetitions": 10,
+     "repetitions_above_1": 3
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.8132,
+      0.8133,
+      1.1245,
+      1.005,
+      0.9397,
+      1.0083,
+      0.9568,
+      0.9919,
+      0.9657,
+      1.0732
+     ],
+     "per_rep_sd": 0.0988,
+     "ratio_of_medians": 0.9763,
+     "repetitions": 10,
+     "repetitions_above_1": 4
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.3995,
+      0.3913,
+      0.4752,
+      0.457,
+      0.4462
+     ],
+     "per_rep_sd": 0.0367,
+     "ratio_of_medians": 0.4521,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "0.0014865088937534012"
+   },
+   "REES46_MULTI/ALL/2.51639114367071E-4": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 550.4,
+      "heap_peak_max_mb": 957.9,
+      "maintenance_share": 0.2391,
+      "median_total_ms": 1078.654,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 571.5,
+      "heap_peak_max_mb": 986.5,
+      "maintenance_share": 0.2511,
+      "median_total_ms": 1031.4,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 571.2,
+      "heap_peak_max_mb": 979.8,
+      "maintenance_share": 0.2373,
+      "median_total_ms": 1029.891,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 521.2,
+      "heap_peak_max_mb": 1678.6,
+      "maintenance_share": 0.2104,
+      "median_total_ms": 1245.728,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 525.2,
+      "heap_peak_max_mb": 1839.3,
+      "maintenance_share": 0.1072,
+      "median_total_ms": 2685.284,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "REES46_MULTI",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0063,
+      1.0447,
+      1.0627,
+      0.9976,
+      1.0874,
+      0.9809,
+      1.1472,
+      0.9101,
+      1.0334,
+      1.116
+     ],
+     "per_rep_sd": 0.0694,
+     "ratio_of_medians": 1.0458,
+     "repetitions": 10,
+     "repetitions_above_1": 7
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0701,
+      1.1173,
+      0.9469,
+      1.0339,
+      0.9891,
+      1.0005,
+      0.9979,
+      0.9294,
+      1.0378,
+      1.1424
+     ],
+     "per_rep_sd": 0.0687,
+     "ratio_of_medians": 1.0473,
+     "repetitions": 10,
+     "repetitions_above_1": 6
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.9153,
+      0.8875,
+      0.8519,
+      0.8556,
+      0.9019
+     ],
+     "per_rep_sd": 0.028,
+     "ratio_of_medians": 0.8709,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.3994,
+      0.4111,
+      0.3942,
+      0.4047,
+      0.4219
+     ],
+     "per_rep_sd": 0.0107,
+     "ratio_of_medians": 0.404,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "2.51639114367071E-4"
+   },
+   "REES46_MULTI/ALL/7.8125E-5": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 565.7,
+      "heap_peak_max_mb": 931.2,
+      "maintenance_share": 0.0003,
+      "median_total_ms": 1080270.656,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 613.4,
+      "heap_peak_max_mb": 1022.0,
+      "maintenance_share": 0.0003,
+      "median_total_ms": 1172344.433,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 613.4,
+      "heap_peak_max_mb": 1031.9,
+      "maintenance_share": 0.0003,
+      "median_total_ms": 1136659.571,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 521.6,
+      "heap_peak_max_mb": 2362.5,
+      "maintenance_share": 0.0002,
+      "median_total_ms": 1332927.31,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": -0.0,
+      "heap_peak_max_mb": -0.0,
+      "maintenance_share": null,
+      "median_total_ms": null,
+      "time_outs": 3
+     }
+    },
+    "campaign": "dear",
+    "dataset": "REES46_MULTI",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0043,
+      0.9105,
+      0.9193
+     ],
+     "per_rep_sd": 0.0518,
+     "ratio_of_medians": 0.9215,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9874,
+      0.9905,
+      0.9477
+     ],
+     "per_rep_sd": 0.0239,
+     "ratio_of_medians": 0.9504,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.847,
+      0.8069,
+      0.8085
+     ],
+     "per_rep_sd": 0.0227,
+     "ratio_of_medians": 0.8104,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "ot_arms": [
+      "Remine-PEAU"
+     ],
+     "outcome": "time-out"
+    },
+    "xi": "7.8125E-5"
+   },
+   "TAFENG/ALL/0.001006556457468284": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 112.3,
+      "heap_peak_max_mb": 393.1,
+      "maintenance_share": 0.1261,
+      "median_total_ms": 991.254,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 117.6,
+      "heap_peak_max_mb": 408.9,
+      "maintenance_share": 0.1219,
+      "median_total_ms": 1097.381,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 117.6,
+      "heap_peak_max_mb": 409.0,
+      "maintenance_share": 0.1352,
+      "median_total_ms": 1067.105,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 95.5,
+      "heap_peak_max_mb": 886.4,
+      "maintenance_share": 0.1138,
+      "median_total_ms": 1127.844,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 80.5,
+      "heap_peak_max_mb": 855.9,
+      "maintenance_share": 0.0319,
+      "median_total_ms": 3564.513,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.8868,
+      0.8848,
+      0.9142,
+      0.9341,
+      0.8692
+     ],
+     "per_rep_sd": 0.0259,
+     "ratio_of_medians": 0.9033,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.9169,
+      0.9099,
+      0.8983,
+      0.9509,
+      0.9258
+     ],
+     "per_rep_sd": 0.0198,
+     "ratio_of_medians": 0.9289,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.878,
+      0.8351,
+      0.8876,
+      0.8863,
+      0.8629
+     ],
+     "per_rep_sd": 0.0218,
+     "ratio_of_medians": 0.8789,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.2836,
+      0.2743,
+      0.2781,
+      0.2808,
+      0.2707
+     ],
+     "per_rep_sd": 0.0051,
+     "ratio_of_medians": 0.2781,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "0.001006556457468284"
+   },
+   "TAFENG/ALL/0.001363134665831572": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 110.1,
+      "heap_peak_max_mb": 393.1,
+      "maintenance_share": 0.1665,
+      "median_total_ms": 742.255,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 115.0,
+      "heap_peak_max_mb": 409.1,
+      "maintenance_share": 0.1697,
+      "median_total_ms": 768.273,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 115.0,
+      "heap_peak_max_mb": 409.1,
+      "maintenance_share": 0.1701,
+      "median_total_ms": 747.219,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 95.6,
+      "heap_peak_max_mb": 742.8,
+      "maintenance_share": 0.1636,
+      "median_total_ms": 816.972,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 80.3,
+      "heap_peak_max_mb": 728.4,
+      "maintenance_share": 0.0442,
+      "median_total_ms": 2427.276,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9771,
+      0.9311,
+      0.8588,
+      0.9715,
+      0.873,
+      1.0819,
+      0.9467,
+      0.9748,
+      1.0456,
+      1.0196
+     ],
+     "per_rep_sd": 0.0704,
+     "ratio_of_medians": 0.9661,
+     "repetitions": 10,
+     "repetitions_above_1": 3
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9942,
+      0.8388,
+      0.9376,
+      0.9924,
+      0.9134,
+      1.076,
+      1.0146,
+      1.0331,
+      1.0975,
+      1.0168
+     ],
+     "per_rep_sd": 0.0772,
+     "ratio_of_medians": 0.9934,
+     "repetitions": 10,
+     "repetitions_above_1": 5
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.9119,
+      0.8677,
+      0.8483,
+      0.8359,
+      0.8465
+     ],
+     "per_rep_sd": 0.0301,
+     "ratio_of_medians": 0.8651,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.2981,
+      0.2759,
+      0.2968,
+      0.3025,
+      0.2849
+     ],
+     "per_rep_sd": 0.0109,
+     "ratio_of_medians": 0.2912,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "0.001363134665831572"
+   },
+   "TAFENG/ALL/0.0014865088937534012": {
+    "arms": {
+     "HAUSP-UB[noEUCS]": {
+      "heap_live_last_batch_mb": 109.4,
+      "heap_peak_max_mb": 393.0,
+      "maintenance_share": 0.1843,
+      "median_total_ms": 692.41,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+L3@node+noEUCS]": {
+      "heap_live_last_batch_mb": 114.2,
+      "heap_peak_max_mb": 409.1,
+      "maintenance_share": 0.1629,
+      "median_total_ms": 722.383,
+      "time_outs": 0
+     },
+     "HAUSP-UB[noL2+noEUCS]": {
+      "heap_live_last_batch_mb": 114.2,
+      "heap_peak_max_mb": 409.0,
+      "maintenance_share": 0.1855,
+      "median_total_ms": 690.237,
+      "time_outs": 0
+     },
+     "HAUSP-UB[nopool+noEUCS]": {
+      "heap_live_last_batch_mb": 95.5,
+      "heap_peak_max_mb": 743.0,
+      "maintenance_share": 0.1682,
+      "median_total_ms": 816.127,
+      "time_outs": 0
+     },
+     "Remine-PEAU": {
+      "heap_live_last_batch_mb": 79.9,
+      "heap_peak_max_mb": 728.0,
+      "maintenance_share": 0.0502,
+      "median_total_ms": 2148.734,
+      "time_outs": 0
+     }
+    },
+    "campaign": "main",
+    "dataset": "TAFENG",
+    "schedule": "ALL",
+    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      0.9153,
+      0.9837,
+      0.9073,
+      0.8857,
+      0.8921,
+      1.0752,
+      0.8571,
+      0.9398,
+      1.0865,
+      0.9361
+     ],
+     "per_rep_sd": 0.0781,
+     "ratio_of_medians": 0.9585,
+     "repetitions": 10,
+     "repetitions_above_1": 2
+    },
+    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
+     "outcome": "tie",
+     "per_rep": [
+      1.0356,
+      1.0264,
+      0.9687,
+      0.8429,
+      0.9301,
+      1.0891,
+      0.8827,
+      1.0529,
+      1.1373,
+      1.0213
+     ],
+     "per_rep_sd": 0.0921,
+     "ratio_of_medians": 1.0031,
+     "repetitions": 10,
+     "repetitions_above_1": 6
+    },
+    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
+     "outcome": "win",
+     "per_rep": [
+      0.8714,
+      0.9311,
+      0.8613,
+      0.7812,
+      0.7771
+     ],
+     "per_rep_sd": 0.0653,
+     "ratio_of_medians": 0.7885,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "search_full_vs_Remine-PEAU": {
+     "outcome": "win",
+     "per_rep": [
+      0.3341,
+      0.326,
+      0.2984,
+      0.2962,
+      0.3007
+     ],
+     "per_rep_sd": 0.0176,
+     "ratio_of_medians": 0.2995,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "xi": "0.0014865088937534012"
+   }
+  }
+ },
+ "exactness": {
+  "generated": {
+   "faults": {
+    "eucs_full": {
+     "as_expected": true,
+     "batches_differing": 0,
+     "crashed_runs": 0,
+     "expected": "unchanged"
+    },
+    "merge_last": {
+     "as_expected": true,
+     "batches_differing": 212,
+     "crashed_runs": 0,
+     "expected": "changed"
+    },
+    "no_run": {
+     "as_expected": true,
+     "batches_differing": 178,
+     "crashed_runs": 0,
+     "expected": "changed"
+    },
+    "no_useq": {
+     "as_expected": true,
+     "batches_differing": 186,
+     "crashed_runs": 0,
+     "expected": "changed"
+    },
+    "pre_from_zero": {
+     "as_expected": true,
+     "batches_differing": 0,
+     "crashed_runs": 0,
+     "expected": "unchanged"
+    },
+    "stale_root": {
+     "as_expected": true,
+     "batches_differing": 199,
+     "crashed_runs": 0,
+     "expected": "changed"
+    },
+    "swu_full": {
+     "as_expected": true,
+     "batches_differing": 0,
+     "crashed_runs": 0,
+     "expected": "unchanged"
+    },
+    "touch_old": {
+     "as_expected": true,
+     "batches_differing": 5,
+     "crashed_runs": 0,
+     "expected": "changed"
+    }
+   },
+   "generated": {
+    "HAUSP-UB[prefix+noEUCS] xi=0.02": {
+     "batches": 150,
+     "batches_differing": 0,
+     "batches_with_appends": 121,
+     "failed_runs": 0,
+     "patterns_compared": 693046
+    },
+    "HAUSP-UB[prefix+noEUCS] xi=0.05": {
+     "batches": 150,
+     "batches_differing": 0,
+     "batches_with_appends": 121,
+     "failed_runs": 0,
+     "patterns_compared": 8569
+    }
+   },
+   "report": "20261120-212605"
+  },
+  "real": {
+   "HM/L5/xi=2.627801297667858E-4": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 753,
+    "report": "maint-HM-L5-xi2.6278e-04-9.7020e-05"
+   },
+   "HM/L5/xi=9.702014156824094E-5": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 8393,
+    "report": "maint-HM-L5-xi2.6278e-04-9.7020e-05"
+   },
+   "REES46_COSMETICS/L5/xi=2.2097086912079613E-4": {
+    "batches": 6,
+    "ok": true,
+    "patterns": 3999,
+    "report": "maint-REES46_COSMETICS-xi2.2097e-04"
+   },
+   "REES46_COSMETICS/W8/xi=2.2097086912079613E-4": {
+    "batches": 9,
+    "ok": true,
+    "patterns": 6004,
+    "report": "maint-REES46_COSMETICS-xi2.2097e-04"
+   }
+  }
+ },
+ "excluded": {
+  "VALUED_SHOPPERS_S2": "left out of the paper by the author on 2026-12-10"
+ },
+ "maintenance": {
+  "cells": {
+   "DUNNHUMBY/L5": {
+    "adverse_fail": false,
+    "batches": 5,
+    "dataset": "DUNNHUMBY",
+    "ms": {
+     "proposed": 348.692,
+     "rebuild": 801.57,
+     "rewrite": 1326.228
+    },
+    "positions": {
+     "proposed": 1301634,
+     "rebuild": 10226550,
+     "rewrite": 9966567
+    },
+    "positions_ratio_rewrite": 0.1306,
+    "ratio_rebuild": 0.435,
+    "ratio_rebuild_eucs_on": 0.6347,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0766,
+    "ratio_rewrite": 0.2629,
+    "schedule": "L5",
+    "within_three_sd_of_half": true
+   },
+   "DUNNHUMBY/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "DUNNHUMBY",
+    "ms": {
+     "proposed": 335.037,
+     "rebuild": 1297.778,
+     "rewrite": 1971.49
+    },
+    "positions": {
+     "proposed": 231999,
+     "rebuild": 19810675,
+     "rewrite": 14344377
+    },
+    "positions_ratio_rewrite": 0.0162,
+    "ratio_rebuild": 0.2582,
+    "ratio_rebuild_eucs_on": 0.4868,
+    "ratio_rebuild_reps": 5,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0321,
+    "ratio_rewrite": 0.1699,
+    "schedule": "W8",
+    "within_three_sd_of_half": false
+   },
+   "HM/L5": {
+    "adverse_fail": false,
+    "batches": 5,
+    "dataset": "HM",
+    "ms": {
+     "proposed": 4728.615,
+     "rebuild": 10204.18,
+     "rewrite": 17844.2
+    },
+    "positions": {
+     "proposed": 13886656,
+     "rebuild": 113778760,
+     "rewrite": 75682220
+    },
+    "positions_ratio_rewrite": 0.1835,
+    "ratio_rebuild": 0.4634,
+    "ratio_rebuild_eucs_on": null,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 1,
+    "ratio_rebuild_sd": 0.0379,
+    "ratio_rewrite": 0.265,
+    "schedule": "L5",
+    "within_three_sd_of_half": true
+   },
+   "HM/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "HM",
+    "ms": {
+     "proposed": 1695.356,
+     "rebuild": 18533.775,
+     "rewrite": 11350.111
+    },
+    "positions": {
+     "proposed": 1974261,
+     "rebuild": 222019962,
+     "rewrite": 33059462
+    },
+    "positions_ratio_rewrite": 0.0597,
+    "ratio_rebuild": 0.0915,
+    "ratio_rebuild_eucs_on": null,
+    "ratio_rebuild_reps": 5,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0024,
+    "ratio_rewrite": 0.1494,
+    "schedule": "W8",
+    "within_three_sd_of_half": false
+   },
+   "ONLINE_RETAIL_II/L5": {
+    "adverse_fail": false,
+    "batches": 5,
+    "dataset": "ONLINE_RETAIL_II",
+    "ms": {
+     "proposed": 90.396,
+     "rebuild": 331.473,
+     "rewrite": 249.556
+    },
+    "positions": {
+     "proposed": 385993,
+     "rebuild": 2889249,
+     "rewrite": 1921849
+    },
+    "positions_ratio_rewrite": 0.2008,
+    "ratio_rebuild": 0.2727,
+    "ratio_rebuild_eucs_on": 0.7641,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 3,
+    "ratio_rebuild_sd": 0.1465,
+    "ratio_rewrite": 0.3622,
+    "schedule": "L5",
+    "within_three_sd_of_half": true
+   },
+   "ONLINE_RETAIL_II/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "ONLINE_RETAIL_II",
+    "ms": {
+     "proposed": 55.384,
+     "rebuild": 541.531,
+     "rewrite": 191.618
+    },
+    "positions": {
+     "proposed": 104599,
+     "rebuild": 5766436,
+     "rewrite": 1399892
+    },
+    "positions_ratio_rewrite": 0.0747,
+    "ratio_rebuild": 0.1023,
+    "ratio_rebuild_eucs_on": 0.3604,
+    "ratio_rebuild_reps": 5,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0148,
+    "ratio_rewrite": 0.289,
+    "schedule": "W8",
+    "within_three_sd_of_half": false
+   },
+   "REES46_MULTI/L5": {
+    "adverse_fail": false,
+    "batches": 5,
+    "dataset": "REES46_MULTI",
+    "ms": {
+     "proposed": 488.121,
+     "rebuild": 1374.721,
+     "rewrite": 679.269
+    },
+    "positions": {
+     "proposed": 770455,
+     "rebuild": 6131768,
+     "rewrite": 1611067
+    },
+    "positions_ratio_rewrite": 0.4782,
+    "ratio_rebuild": 0.3551,
+    "ratio_rebuild_eucs_on": 0.407,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0431,
+    "ratio_rewrite": 0.7186,
+    "schedule": "L5",
+    "within_three_sd_of_half": false
+   },
+   "REES46_MULTI/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "REES46_MULTI",
+    "ms": {
+     "proposed": 833.725,
+     "rebuild": 2029.396,
+     "rewrite": 1014.388
+    },
+    "positions": {
+     "proposed": 1447432,
+     "rebuild": 6894444,
+     "rewrite": 2563770
+    },
+    "positions_ratio_rewrite": 0.5646,
+    "ratio_rebuild": 0.4108,
+    "ratio_rebuild_eucs_on": 0.4617,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 1,
+    "ratio_rebuild_sd": 0.0809,
+    "ratio_rewrite": 0.8219,
+    "schedule": "W8",
+    "within_three_sd_of_half": true
+   },
+   "TAFENG/L5": {
+    "adverse_fail": true,
+    "batches": 5,
+    "dataset": "TAFENG",
+    "ms": {
+     "proposed": 161.71,
+     "rebuild": 323.583,
+     "rewrite": 395.248
+    },
+    "positions": {
+     "proposed": 404582,
+     "rebuild": 3208058,
+     "rewrite": 1576193
+    },
+    "positions_ratio_rewrite": 0.2567,
+    "ratio_rebuild": 0.4997,
+    "ratio_rebuild_eucs_on": 0.5294,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 6,
+    "ratio_rebuild_sd": 0.1233,
+    "ratio_rewrite": 0.4091,
+    "schedule": "L5",
+    "within_three_sd_of_half": true
+   },
+   "TAFENG/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "TAFENG",
+    "ms": {
+     "proposed": 151.529,
+     "rebuild": 535.431,
+     "rewrite": 418.579
+    },
+    "positions": {
+     "proposed": 397753,
+     "rebuild": 5111378,
+     "rewrite": 1880628
+    },
+    "positions_ratio_rewrite": 0.2115,
+    "ratio_rebuild": 0.283,
+    "ratio_rebuild_eucs_on": 0.4246,
+    "ratio_rebuild_reps": 10,
+    "ratio_rebuild_reps_above_half": 1,
+    "ratio_rebuild_sd": 0.1059,
+    "ratio_rewrite": 0.362,
+    "schedule": "W8",
+    "within_three_sd_of_half": true
+   }
+  },
+  "datasets_both_schedules_adverse": [
+   "DUNNHUMBY",
+   "HM",
+   "ONLINE_RETAIL_II",
+   "REES46_MULTI"
+  ],
+  "datasets_one_schedule_adverse": [
+   "TAFENG"
+  ],
+  "provenance": [
+   [
+    "b3a81cd",
+    "25.0.4.1",
+    "24g",
+    "PC-THAI",
+    "clean",
+    "51a0304d3d57",
+    260
+   ],
+   [
+    "60200f9",
+    "25.0.4.1",
+    "24g",
+    "PC-THAI",
+    "clean",
+    "51a0304d3d57",
+    70
+   ]
+  ],
+  "source": [
+   "results-gen2/maintenance-v2/exp15/experiment15_maintenance.csv",
+   "results-gen2/maintenance-v2-ties/exp15/experiment15_maintenance.csv"
+  ]
+ },
+ "protocol": {
+  "limits_s": {
+   "end-to-end": {
+    "HAUSP-UB[noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[noL2+L3@node+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[noL2+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[nopool+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[prefix+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[prefix]": [
+     1800
+    ],
+    "HAUSP-UB[rebuild+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[rebuild]": [
+     1800
+    ],
+    "Remine-PEAU": [
+     1800
+    ]
+   },
+   "end-to-end-backward": {
+    "Backward-global": [
+     3600
+    ],
+    "HAUSP-UB[prefix+noEUCS]": [
+     3600
+    ]
+   },
+   "end-to-end-dear": {
+    "HAUSP-UB[noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[noL2+L3@node+noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[noL2+noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[nopool+noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[prefix+noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[prefix]": [
+     3600
+    ],
+    "HAUSP-UB[rebuild+noEUCS]": [
+     3600
+    ],
+    "HAUSP-UB[rebuild]": [
+     3600
+    ],
+    "Remine-PEAU": [
+     1800
+    ]
+   },
+   "end-to-end-ties": {
+    "HAUSP-UB[noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[noL2+L3@node+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[noL2+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[nopool+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[prefix+noEUCS]": [
+     1800
+    ],
+    "HAUSP-UB[rebuild+noEUCS]": [
+     1800
+    ]
+   }
+  },
+  "machine": {
+   "cpu": "AMD Ryzen 9 9950X (32 logical processors)",
+   "heap": "24g   (-Xmx of every run, fixed in scripts/campaign.py; part of what an OOM means).",
+   "host": "PC-THAI",
+   "jvm": "Eclipse Temurin 25.0.4.1+1 LTS (OpenJDK 64-Bit Server VM)",
+   "maven": "Apache Maven 3.9.16",
+   "memory": "64 GB (61.6 GB visible to the operating system)",
+   "os": "Windows 11, version 10.0.26200",
+   "python": "3.13.15 (campaign driver only)"
+  },
+  "repetitions": {
+   "end-to-end": [
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001006556457468284",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001006556457468284",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001006556457468284",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001006556457468284",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001006556457468284",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "Remine-PEAU",
+     3
+    ]
+   ],
+   "end-to-end-backward": [
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "Backward-global",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[prefix+noEUCS]",
+     1
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "Backward-global",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "Backward-global",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "Backward-global",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "Backward-global",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix+noEUCS]",
+     1
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     1
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "Backward-global",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001363134665831572",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     1
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "Backward-global",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "Backward-global",
+     5
+    ]
+   ],
+   "end-to-end-dear": [
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00011048543456039807",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00011048543456039807",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00011048543456039807",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00011048543456039807",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00011048543456039807",
+     "Remine-PEAU",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00011048543456039807",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "HAUSP-UB[prefix]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "HAUSP-UB[rebuild]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00011048543456039807",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "7.8125e-05",
+     "HAUSP-UB[noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "7.8125e-05",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "7.8125e-05",
+     "HAUSP-UB[noL2+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "7.8125e-05",
+     "HAUSP-UB[nopool+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "7.8125e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "7.8125e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "7.8125e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "7.8125e-05",
+     "Remine-PEAU",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "7.8125e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "7.8125e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "7.8125e-05",
+     "Remine-PEAU",
+     3
+    ]
+   ],
+   "end-to-end-ties": [
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "0.0002627801297667858",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "ALL",
+     "9.702014156824094e-05",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "0.0002627801297667858",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "L5",
+     "9.702014156824094e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "0.0002627801297667858",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "2.6450303651111185e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "HM",
+     "W8",
+     "9.702014156824094e-05",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00015625",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "ALL",
+     "0.00022097086912079613",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00015625",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "L5",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00015625",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_COSMETICS",
+     "W8",
+     "0.00022097086912079613",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.000251639114367071",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[nopool+noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "L5",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.000251639114367071",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "REES46_MULTI",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.001363134665831572",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+L3@node+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "ALL",
+     "0.0014865088937534012",
+     "HAUSP-UB[noL2+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.001006556457468284",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "L5",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001006556457468284",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.001363134665831572",
+     "HAUSP-UB[prefix+noEUCS]",
+     3
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[prefix+noEUCS]",
+     5
+    ],
+    [
+     "TAFENG",
+     "W8",
+     "0.0014865088937534012",
+     "HAUSP-UB[rebuild+noEUCS]",
+     5
+    ]
+   ]
+  },
+  "rewrite_compact_at": 0.25
+ },
+ "thresholds": {
+  "cosmetics_accepted": [
+   {
+    "patterns": 1764,
+    "xi": 0.00011048543456039807
+   },
+   {
+    "patterns": 1082,
+    "xi": 0.00015625
+   },
+   {
+    "patterns": 646,
+    "xi": 0.00022097086912079613
+   }
+  ],
+  "cosmetics_grid_start": 0.02,
+  "cosmetics_min_patterns": 10,
+  "cosmetics_rule": "sqrt2+first-batch"
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "INVARIANT (pattern-set comparison; no timing)",
+  "command": "python3 analysis/check_exactness_real.py --skip-generated --maint HM-W8 --xi HM=2.627801297667858E-4,9.702014156824094E-5 --arms HAUSP-UB[prefix+noEUCS] --heap 26g --out results-invariant/exactness-mixed/maint-HM-W8-xi2.6278e-04-9.7020e-05",
+  "git_commit": "2b857e4660045e068eacd26c6f70326157b3ce37",
+  "tree": "clean",
+  "jar_sha256": "5291bc0281154436848d39e3fb88ca1835c510a72441f723cfc2b98d63e42ef8",
+  "code_sha256": "d78fd0f33da1e98a12516e3b89145180178b199d98ad98e231207d648ce80b3d",
+  "python": "3.9.6",
+  "date": "2026-12-10 14:28:01"
+}

@@ -1,0 +1,191 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "HM-L5/xi=2.627801297667858E-4/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/HM-L5",
+   "sizes": [
+    995083,
+    445171,
+    466720,
+    431695,
+    492594,
+    462436
+   ],
+   "basket_split": {
+    "baskets_compared": 9080179,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 753,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 995083,
+     "appended": 0,
+     "sequences": 995083,
+     "total_utility": 447243283550,
+     "arm": 164,
+     "reference": 164,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 445171,
+     "appended": 370650,
+     "sequences": 1069604,
+     "total_utility": 540308878071,
+     "arm": 139,
+     "reference": 139,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 466720,
+     "appended": 389241,
+     "sequences": 1147083,
+     "total_utility": 621204363986,
+     "arm": 124,
+     "reference": 124,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 431695,
+     "appended": 352920,
+     "sequences": 1225858,
+     "total_utility": 702765473471,
+     "arm": 117,
+     "reference": 117,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 492594,
+     "appended": 414328,
+     "sequences": 1304124,
+     "total_utility": 800327648165,
+     "arm": 109,
+     "reference": 109,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 462436,
+     "appended": 404279,
+     "sequences": 1362281,
+     "total_utility": 884646511241,
+     "arm": 100,
+     "reference": 100,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  },
+  "HM-L5/xi=9.702014156824094E-5/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/HM-L5",
+   "sizes": [
+    995083,
+    445171,
+    466720,
+    431695,
+    492594,
+    462436
+   ],
+   "basket_split": {
+    "baskets_compared": 9080179,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 8393,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 995083,
+     "appended": 0,
+     "sequences": 995083,
+     "total_utility": 447243283550,
+     "arm": 1825,
+     "reference": 1825,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 445171,
+     "appended": 370650,
+     "sequences": 1069604,
+     "total_utility": 540308878071,
+     "arm": 1625,
+     "reference": 1625,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 466720,
+     "appended": 389241,
+     "sequences": 1147083,
+     "total_utility": 621204363986,
+     "arm": 1495,
+     "reference": 1495,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 431695,
+     "appended": 352920,
+     "sequences": 1225858,
+     "total_utility": 702765473471,
+     "arm": 1294,
+     "reference": 1294,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 492594,
+     "appended": 414328,
+     "sequences": 1304124,
+     "total_utility": 800327648165,
+     "arm": 1139,
+     "reference": 1139,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 462436,
+     "appended": 404279,
+     "sequences": 1362281,
+     "total_utility": 884646511241,
+     "arm": 1015,
+     "reference": 1015,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}
