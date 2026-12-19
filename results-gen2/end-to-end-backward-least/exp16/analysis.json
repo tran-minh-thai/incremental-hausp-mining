@@ -1,0 +1,1332 @@
+{
+ "arm": "Backward-global[least]",
+ "pair_arm": "Backward-global",
+ "source": [
+  "results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
+  "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv",
+  "results-gen2/end-to-end-backward-least/exp16/experiment16_end_to_end.csv"
+ ],
+ "commits_main": [
+  "34acd08",
+  "f07bcc3"
+ ],
+ "commits_backward": [
+  "c20cc01"
+ ],
+ "measured_code_diff": {
+  "34acd08..c20cc01": [
+   "scripts/campaign.py",
+   "src/main/java/BackwardBoundCheck.java",
+   "src/main/java/BackwardUpdate.java",
+   "src/main/java/BackwardUpdateCheck.java",
+   "src/main/java/CandidateTreeAU.java",
+   "src/main/java/Experiment16Runner.java",
+   "src/main/java/ExperimentConfig.java",
+   "src/main/java/HAUSP_UB.java"
+  ],
+  "f07bcc3..c20cc01": [
+   "scripts/campaign.py",
+   "src/main/java/BackwardBoundCheck.java",
+   "src/main/java/BackwardUpdate.java",
+   "src/main/java/BackwardUpdateCheck.java",
+   "src/main/java/CandidateTreeAU.java",
+   "src/main/java/Experiment16Runner.java",
+   "src/main/java/ExperimentConfig.java",
+   "src/main/java/HAUSP_UB.java"
+  ]
+ },
+ "allowed_diff": {
+  "src/main/java/BackwardUpdate.java": "the new arm",
+  "src/main/java/BackwardUpdateCheck.java": "self-check of the new arm, never run by a campaign",
+  "src/main/java/Experiment16Runner.java": "the new arm added to the runner",
+  "src/main/java/ExperimentConfig.java": "the new arm added to the arm list",
+  "src/main/java/HAUSP_UB.java": "threshold rounding fix (b392cfb), kept without re-measurement by the author's decision of 2026-12-07: it can change only patterns of length >= 2560 on the measured cells",
+  "src/main/java/BackwardBoundCheck.java": "exact check of the least backward bound, never run by a campaign",
+  "src/main/java/CandidateTreeAU.java": "comments only (bbe43c0); an arm no backward campaign runs",
+  "scripts/campaign.py": "driver: java_main commands and prepare steps for the HAUSP-PG plan (c772a76); the command line of a run of the repository JAR is unchanged"
+ },
+ "cells": 20,
+ "values_compared": 4560,
+ "problems": [],
+ "counts": {
+  "B1_vs_incremental": {
+   "win": 4,
+   "loss": 14,
+   "tie": 2
+  },
+  "B2_vs_rebuild": {
+   "win": 7,
+   "loss": 8,
+   "tie": 5
+  },
+  "B3_vs_remine": {
+   "win": 20
+  },
+  "L1_pair_vs_least": {
+   "win": 6,
+   "tie": 8,
+   "loss": 6
+  }
+ },
+ "cells_detail": {
+  "HM/L5/2.627801297667858E-4": {
+   "backward_median_total_ms": 87532.321,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 0.8389,
+    "repetitions": 5,
+    "per_rep": [
+     0.8384,
+     0.8653,
+     0.8608,
+     0.8283,
+     0.8483
+    ],
+    "per_rep_sd": 0.0153,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.8118,
+    "repetitions": 5,
+    "per_rep": [
+     0.8269,
+     0.8188,
+     0.7668,
+     0.8086,
+     0.8201
+    ],
+    "per_rep_sd": 0.0241,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.2809,
+    "repetitions": 3,
+    "per_rep": [
+     0.2814,
+     0.2777,
+     0.2807
+    ],
+    "per_rep_sd": 0.0019,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.8696,
+    "repetitions": 5,
+    "per_rep": [
+     0.8503,
+     0.8626,
+     0.8793,
+     0.8816,
+     0.86
+    ],
+    "per_rep_sd": 0.0133,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.1605,
+   "nodes_pair": 52999148,
+   "nodes_least": 45667746,
+   "held": false
+  },
+  "HM/L5/2.6450303651111185E-5": {
+   "backward_median_total_ms": 271322.079,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.0982,
+    "repetitions": 5,
+    "per_rep": [
+     1.1125,
+     1.0885,
+     1.0545,
+     1.1107,
+     1.1009
+    ],
+    "per_rep_sd": 0.0238,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1037,
+    "repetitions": 5,
+    "per_rep": [
+     1.0929,
+     1.1004,
+     1.0791,
+     1.1108,
+     1.109
+    ],
+    "per_rep_sd": 0.013,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3066,
+    "repetitions": 3,
+    "per_rep": [
+     0.3069,
+     0.3021,
+     0.2989
+    ],
+    "per_rep_sd": 0.004,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.899,
+    "repetitions": 5,
+    "per_rep": [
+     0.8874,
+     0.9022,
+     0.9327,
+     0.8933,
+     0.8723
+    ],
+    "per_rep_sd": 0.0225,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.0386,
+   "nodes_pair": 394336448,
+   "nodes_least": 379691780,
+   "held": false
+  },
+  "HM/L5/9.702014156824094E-5": {
+   "backward_median_total_ms": 174529.162,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2656,
+    "repetitions": 5,
+    "per_rep": [
+     1.2353,
+     1.278,
+     1.2415,
+     1.2812,
+     1.2593
+    ],
+    "per_rep_sd": 0.0207,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.2367,
+    "repetitions": 5,
+    "per_rep": [
+     1.2381,
+     1.2362,
+     1.2342,
+     1.2496,
+     1.2312
+    ],
+    "per_rep_sd": 0.0071,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.396,
+    "repetitions": 3,
+    "per_rep": [
+     0.3936,
+     0.4041,
+     0.396
+    ],
+    "per_rep_sd": 0.0055,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.8714,
+    "repetitions": 5,
+    "per_rep": [
+     0.8749,
+     0.8718,
+     0.8638,
+     0.8919,
+     0.8695
+    ],
+    "per_rep_sd": 0.0106,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.0816,
+   "nodes_pair": 181937716,
+   "nodes_least": 168209587,
+   "held": false
+  },
+  "HM/W8/2.627801297667858E-4": {
+   "backward_median_total_ms": 109209.497,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 0.4869,
+    "repetitions": 5,
+    "per_rep": [
+     0.4784,
+     0.4888,
+     0.4956,
+     0.4868,
+     0.5044
+    ],
+    "per_rep_sd": 0.0098,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.4714,
+    "repetitions": 5,
+    "per_rep": [
+     0.4717,
+     0.4718,
+     0.4708,
+     0.4725,
+     0.4711
+    ],
+    "per_rep_sd": 0.0007,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.1793,
+    "repetitions": 3,
+    "per_rep": [
+     0.1793,
+     0.182,
+     0.1789
+    ],
+    "per_rep_sd": 0.0017,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.8973,
+    "repetitions": 5,
+    "per_rep": [
+     0.8842,
+     0.905,
+     0.8823,
+     0.899,
+     0.8973
+    ],
+    "per_rep_sd": 0.0099,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.1188,
+   "nodes_pair": 12677413,
+   "nodes_least": 11331389,
+   "held": false
+  },
+  "HM/W8/2.6450303651111185E-5": {
+   "backward_median_total_ms": 316398.444,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 0.5536,
+    "repetitions": 5,
+    "per_rep": [
+     0.5675,
+     0.5605,
+     0.5169,
+     0.5624,
+     0.5448
+    ],
+    "per_rep_sd": 0.0206,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.5422,
+    "repetitions": 5,
+    "per_rep": [
+     0.553,
+     0.5441,
+     0.5247,
+     0.5437,
+     0.5413
+    ],
+    "per_rep_sd": 0.0103,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.1607,
+    "repetitions": 3,
+    "per_rep": [
+     0.1646,
+     0.1607,
+     0.1542
+    ],
+    "per_rep_sd": 0.0052,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9248,
+    "repetitions": 5,
+    "per_rep": [
+     0.913,
+     0.9281,
+     0.95,
+     0.9125,
+     0.9242
+    ],
+    "per_rep_sd": 0.0153,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.0406,
+   "nodes_pair": 83422515,
+   "nodes_least": 80169603,
+   "held": false
+  },
+  "HM/W8/9.702014156824094E-5": {
+   "backward_median_total_ms": 215234.83,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 0.7143,
+    "repetitions": 5,
+    "per_rep": [
+     0.7224,
+     0.7169,
+     0.7143,
+     0.6929,
+     0.6963
+    ],
+    "per_rep_sd": 0.0131,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.6855,
+    "repetitions": 5,
+    "per_rep": [
+     0.6895,
+     0.7171,
+     0.6773,
+     0.6566,
+     0.6932
+    ],
+    "per_rep_sd": 0.0222,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.2474,
+    "repetitions": 3,
+    "per_rep": [
+     0.2492,
+     0.2474,
+     0.246
+    ],
+    "per_rep_sd": 0.0016,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9014,
+    "repetitions": 5,
+    "per_rep": [
+     0.8895,
+     0.9019,
+     0.9014,
+     0.9001,
+     0.9191
+    ],
+    "per_rep_sd": 0.0106,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.0629,
+   "nodes_pair": 36119647,
+   "nodes_least": 33982030,
+   "held": false
+  },
+  "REES46_COSMETICS/L5/1.5625E-4": {
+   "backward_median_total_ms": 4573.09,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.0416,
+    "repetitions": 5,
+    "per_rep": [
+     1.0503,
+     1.0521,
+     1.0516,
+     1.0313,
+     1.0389
+    ],
+    "per_rep_sd": 0.0093,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.9549,
+    "repetitions": 5,
+    "per_rep": [
+     0.9549,
+     0.9139,
+     0.9668,
+     0.9042,
+     0.9612
+    ],
+    "per_rep_sd": 0.029,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.2721,
+    "repetitions": 3,
+    "per_rep": [
+     0.2691,
+     0.2749,
+     0.2719
+    ],
+    "per_rep_sd": 0.0029,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9896,
+    "repetitions": 5,
+    "per_rep": [
+     0.9845,
+     0.9891,
+     0.9903,
+     0.9963,
+     0.9989
+    ],
+    "per_rep_sd": 0.0058,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.1744,
+   "nodes_pair": 7603552,
+   "nodes_least": 6474604,
+   "held": false
+  },
+  "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+   "backward_median_total_ms": 3893.59,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.3449,
+    "repetitions": 5,
+    "per_rep": [
+     1.3623,
+     1.3597,
+     1.2683,
+     1.3264,
+     1.3312
+    ],
+    "per_rep_sd": 0.0379,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1036,
+    "repetitions": 5,
+    "per_rep": [
+     1.1972,
+     1.1141,
+     1.1036,
+     1.1216,
+     1.0212
+    ],
+    "per_rep_sd": 0.0626,
+    "outcome": "tie",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3586,
+    "repetitions": 3,
+    "per_rep": [
+     0.3532,
+     0.3586,
+     0.3579
+    ],
+    "per_rep_sd": 0.0029,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9925,
+    "repetitions": 5,
+    "per_rep": [
+     0.9831,
+     0.989,
+     0.9917,
+     1.0053,
+     0.997
+    ],
+    "per_rep_sd": 0.0084,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "node_ratio_pair_over_least": 1.1888,
+   "nodes_pair": 5859898,
+   "nodes_least": 4929286,
+   "held": false
+  },
+  "REES46_COSMETICS/W8/1.5625E-4": {
+   "backward_median_total_ms": 6814.607,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.043,
+    "repetitions": 5,
+    "per_rep": [
+     1.0535,
+     1.079,
+     1.0302,
+     1.0275,
+     1.0357
+    ],
+    "per_rep_sd": 0.0214,
+    "outcome": "tie",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.9574,
+    "repetitions": 5,
+    "per_rep": [
+     0.9615,
+     0.9696,
+     0.9486,
+     0.9263,
+     0.9585
+    ],
+    "per_rep_sd": 0.0167,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.2589,
+    "repetitions": 3,
+    "per_rep": [
+     0.2585,
+     0.2606,
+     0.2562
+    ],
+    "per_rep_sd": 0.0022,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9916,
+    "repetitions": 5,
+    "per_rep": [
+     0.9903,
+     0.9891,
+     0.9893,
+     0.9847,
+     0.9986
+    ],
+    "per_rep_sd": 0.0051,
+    "outcome": "tie",
+    "repetitions_above_1": 0
+   },
+   "node_ratio_pair_over_least": 1.1697,
+   "nodes_pair": 6710155,
+   "nodes_least": 5736678,
+   "held": false
+  },
+  "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+   "backward_median_total_ms": 5810.685,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2344,
+    "repetitions": 5,
+    "per_rep": [
+     1.2483,
+     1.2093,
+     1.2277,
+     1.2322,
+     1.2273
+    ],
+    "per_rep_sd": 0.0139,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.0635,
+    "repetitions": 5,
+    "per_rep": [
+     1.0726,
+     1.0804,
+     1.0411,
+     1.0716,
+     1.039
+    ],
+    "per_rep_sd": 0.0194,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3093,
+    "repetitions": 3,
+    "per_rep": [
+     0.3087,
+     0.3121,
+     0.3074
+    ],
+    "per_rep_sd": 0.0024,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0131,
+    "repetitions": 5,
+    "per_rep": [
+     1.0283,
+     1.0202,
+     1.0131,
+     1.0004,
+     1.0151
+    ],
+    "per_rep_sd": 0.0102,
+    "outcome": "tie",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.1827,
+   "nodes_pair": 5196960,
+   "nodes_least": 4394324,
+   "held": false
+  },
+  "REES46_MULTI/L5/0.0014865088937534012": {
+   "backward_median_total_ms": 1677.128,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.6509,
+    "repetitions": 5,
+    "per_rep": [
+     1.5918,
+     1.7233,
+     1.698,
+     1.5617,
+     1.5768
+    ],
+    "per_rep_sd": 0.0746,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.9487,
+    "repetitions": 5,
+    "per_rep": [
+     0.9342,
+     0.9608,
+     1.0434,
+     0.9257,
+     0.8904
+    ],
+    "per_rep_sd": 0.0575,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.7207,
+    "repetitions": 3,
+    "per_rep": [
+     0.6846,
+     0.745,
+     0.7547
+    ],
+    "per_rep_sd": 0.038,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9473,
+    "repetitions": 5,
+    "per_rep": [
+     0.9574,
+     0.9354,
+     0.9133,
+     0.913,
+     1.0369
+    ],
+    "per_rep_sd": 0.0513,
+    "outcome": "tie",
+    "repetitions_above_1": 1
+   },
+   "node_ratio_pair_over_least": 1.1959,
+   "nodes_pair": 383825,
+   "nodes_least": 320940,
+   "held": false
+  },
+  "REES46_MULTI/L5/2.51639114367071E-4": {
+   "backward_median_total_ms": 3108.704,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.0171,
+    "repetitions": 5,
+    "per_rep": [
+     1.0053,
+     0.9981,
+     0.9617,
+     1.0659,
+     1.0171
+    ],
+    "per_rep_sd": 0.0377,
+    "outcome": "tie",
+    "repetitions_above_1": 3
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.7851,
+    "repetitions": 5,
+    "per_rep": [
+     0.7735,
+     0.7257,
+     0.7747,
+     0.7551,
+     0.7868
+    ],
+    "per_rep_sd": 0.0238,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3554,
+    "repetitions": 3,
+    "per_rep": [
+     0.3438,
+     0.3786,
+     0.3495
+    ],
+    "per_rep_sd": 0.0187,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9948,
+    "repetitions": 5,
+    "per_rep": [
+     1.0097,
+     0.954,
+     1.0102,
+     0.9995,
+     1.0098
+    ],
+    "per_rep_sd": 0.0243,
+    "outcome": "tie",
+    "repetitions_above_1": 3
+   },
+   "node_ratio_pair_over_least": 1.3166,
+   "nodes_pair": 1516085,
+   "nodes_least": 1151472,
+   "held": false
+  },
+  "REES46_MULTI/W8/0.0014865088937534012": {
+   "backward_median_total_ms": 2054.375,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.5632,
+    "repetitions": 5,
+    "per_rep": [
+     1.5569,
+     1.4462,
+     1.7007,
+     1.5759,
+     1.4977
+    ],
+    "per_rep_sd": 0.0959,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.7886,
+    "repetitions": 5,
+    "per_rep": [
+     0.828,
+     0.8033,
+     0.7756,
+     0.795,
+     0.7854
+    ],
+    "per_rep_sd": 0.02,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.6918,
+    "repetitions": 3,
+    "per_rep": [
+     0.6814,
+     0.735,
+     0.699
+    ],
+    "per_rep_sd": 0.0273,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 0.9674,
+    "repetitions": 5,
+    "per_rep": [
+     0.9623,
+     1.017,
+     1.0188,
+     0.9382,
+     0.9672
+    ],
+    "per_rep_sd": 0.0357,
+    "outcome": "tie",
+    "repetitions_above_1": 2
+   },
+   "node_ratio_pair_over_least": 1.1857,
+   "nodes_pair": 572059,
+   "nodes_least": 482469,
+   "held": false
+  },
+  "REES46_MULTI/W8/2.51639114367071E-4": {
+   "backward_median_total_ms": 3539.827,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.1364,
+    "repetitions": 5,
+    "per_rep": [
+     1.1201,
+     1.1479,
+     1.079,
+     1.0933,
+     1.1488
+    ],
+    "per_rep_sd": 0.0315,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 0.7971,
+    "repetitions": 5,
+    "per_rep": [
+     0.7856,
+     0.8576,
+     0.7583,
+     0.8284,
+     0.7935
+    ],
+    "per_rep_sd": 0.0388,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3932,
+    "repetitions": 3,
+    "per_rep": [
+     0.3932,
+     0.4155,
+     0.3848
+    ],
+    "per_rep_sd": 0.0159,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0048,
+    "repetitions": 5,
+    "per_rep": [
+     1.0126,
+     0.9859,
+     1.0379,
+     1.0048,
+     1.0135
+    ],
+    "per_rep_sd": 0.0187,
+    "outcome": "tie",
+    "repetitions_above_1": 4
+   },
+   "node_ratio_pair_over_least": 1.2972,
+   "nodes_pair": 1997697,
+   "nodes_least": 1539985,
+   "held": false
+  },
+  "TAFENG/L5/0.001006556457468284": {
+   "backward_median_total_ms": 3139.123,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2038,
+    "repetitions": 5,
+    "per_rep": [
+     1.2056,
+     1.2456,
+     1.2051,
+     1.188,
+     1.1878
+    ],
+    "per_rep_sd": 0.0236,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1567,
+    "repetitions": 5,
+    "per_rep": [
+     1.1584,
+     1.1004,
+     1.1579,
+     1.1604,
+     1.0874
+    ],
+    "per_rep_sd": 0.0359,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3191,
+    "repetitions": 3,
+    "per_rep": [
+     0.319,
+     0.3247,
+     0.3195
+    ],
+    "per_rep_sd": 0.0032,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.043,
+    "repetitions": 5,
+    "per_rep": [
+     1.0304,
+     1.0235,
+     1.0465,
+     1.0456,
+     1.0437
+    ],
+    "per_rep_sd": 0.0104,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.2941,
+   "nodes_pair": 6016817,
+   "nodes_least": 4649290,
+   "held": false
+  },
+  "TAFENG/L5/0.001363134665831572": {
+   "backward_median_total_ms": 2543.209,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2624,
+    "repetitions": 5,
+    "per_rep": [
+     1.2607,
+     1.29,
+     1.2898,
+     1.2266,
+     1.2341
+    ],
+    "per_rep_sd": 0.0299,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1395,
+    "repetitions": 5,
+    "per_rep": [
+     1.1884,
+     1.1247,
+     1.1949,
+     1.1219,
+     1.1308
+    ],
+    "per_rep_sd": 0.0363,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3625,
+    "repetitions": 3,
+    "per_rep": [
+     0.3635,
+     0.3677,
+     0.3619
+    ],
+    "per_rep_sd": 0.003,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0458,
+    "repetitions": 5,
+    "per_rep": [
+     1.0473,
+     1.0417,
+     1.0473,
+     1.0578,
+     1.0324
+    ],
+    "per_rep_sd": 0.0093,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.3076,
+   "nodes_pair": 4217498,
+   "nodes_least": 3225371,
+   "held": false
+  },
+  "TAFENG/L5/0.0014865088937534012": {
+   "backward_median_total_ms": 2349.677,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2601,
+    "repetitions": 5,
+    "per_rep": [
+     1.1971,
+     1.2811,
+     1.2889,
+     1.2504,
+     1.2621
+    ],
+    "per_rep_sd": 0.0362,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.1427,
+    "repetitions": 5,
+    "per_rep": [
+     1.1553,
+     1.1754,
+     1.115,
+     1.1339,
+     1.1733
+    ],
+    "per_rep_sd": 0.026,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3649,
+    "repetitions": 3,
+    "per_rep": [
+     0.3669,
+     0.3649,
+     0.3634
+    ],
+    "per_rep_sd": 0.0018,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0752,
+    "repetitions": 5,
+    "per_rep": [
+     1.0718,
+     1.0752,
+     1.0625,
+     1.0636,
+     1.0719
+    ],
+    "per_rep_sd": 0.0056,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.3098,
+   "nodes_pair": 3804223,
+   "nodes_least": 2904502,
+   "held": false
+  },
+  "TAFENG/W8/0.001006556457468284": {
+   "backward_median_total_ms": 4539.471,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.1411,
+    "repetitions": 5,
+    "per_rep": [
+     1.1334,
+     1.1411,
+     1.1342,
+     1.174,
+     1.1646
+    ],
+    "per_rep_sd": 0.0187,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.0899,
+    "repetitions": 5,
+    "per_rep": [
+     1.0778,
+     1.0573,
+     1.091,
+     1.1015,
+     1.0914
+    ],
+    "per_rep_sd": 0.017,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.291,
+    "repetitions": 3,
+    "per_rep": [
+     0.2804,
+     0.2916,
+     0.2928
+    ],
+    "per_rep_sd": 0.0069,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.018,
+    "repetitions": 5,
+    "per_rep": [
+     1.0209,
+     1.0095,
+     1.0063,
+     1.0127,
+     1.0169
+    ],
+    "per_rep_sd": 0.0058,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.2804,
+   "nodes_pair": 6357938,
+   "nodes_least": 4965765,
+   "held": false
+  },
+  "TAFENG/W8/0.001363134665831572": {
+   "backward_median_total_ms": 3632.814,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.2203,
+    "repetitions": 5,
+    "per_rep": [
+     1.2221,
+     1.2009,
+     1.1585,
+     1.2325,
+     1.2453
+    ],
+    "per_rep_sd": 0.034,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.0912,
+    "repetitions": 5,
+    "per_rep": [
+     1.0688,
+     1.0662,
+     1.0809,
+     1.1092,
+     1.0912
+    ],
+    "per_rep_sd": 0.0176,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3316,
+    "repetitions": 3,
+    "per_rep": [
+     0.3287,
+     0.3333,
+     0.3251
+    ],
+    "per_rep_sd": 0.0041,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0352,
+    "repetitions": 5,
+    "per_rep": [
+     1.047,
+     1.0375,
+     1.0431,
+     1.0501,
+     1.0279
+    ],
+    "per_rep_sd": 0.0088,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.2862,
+   "nodes_pair": 4486061,
+   "nodes_least": 3487843,
+   "held": false
+  },
+  "TAFENG/W8/0.0014865088937534012": {
+   "backward_median_total_ms": 3338.14,
+   "B1_vs_incremental": {
+    "ratio_of_medians": 1.1499,
+    "repetitions": 5,
+    "per_rep": [
+     1.1794,
+     1.1483,
+     1.2072,
+     1.1436,
+     1.1229
+    ],
+    "per_rep_sd": 0.0331,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "B2_vs_rebuild": {
+    "ratio_of_medians": 1.0867,
+    "repetitions": 5,
+    "per_rep": [
+     1.0606,
+     1.1185,
+     1.0329,
+     1.0837,
+     1.0867
+    ],
+    "per_rep_sd": 0.0319,
+    "outcome": "tie",
+    "repetitions_above_1": 5
+   },
+   "B3_vs_remine": {
+    "ratio_of_medians": 0.3336,
+    "repetitions": 3,
+    "per_rep": [
+     0.3336,
+     0.3252,
+     0.3316
+    ],
+    "per_rep_sd": 0.0044,
+    "outcome": "win",
+    "repetitions_above_1": 0
+   },
+   "L1_pair_vs_least": {
+    "ratio_of_medians": 1.0808,
+    "repetitions": 5,
+    "per_rep": [
+     1.0781,
+     1.0771,
+     1.0831,
+     1.0865,
+     1.0822
+    ],
+    "per_rep_sd": 0.0039,
+    "outcome": "loss",
+    "repetitions_above_1": 5
+   },
+   "node_ratio_pair_over_least": 1.2877,
+   "nodes_pair": 4059622,
+   "nodes_least": 3152545,
+   "held": false
+  }
+ },
+ "session_check": {
+  "HM/L5/2.627801297667858E-4": {
+   "check_over_main_median": 1.0228,
+   "main_repetitions": 10,
+   "main_range_over_median": [
+    0.9762,
+    1.0229
+   ],
+   "passed": true
+  },
+  "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+   "check_over_main_median": 1.0023,
+   "main_repetitions": 8,
+   "main_range_over_median": [
+    0.9874,
+    1.0531
+   ],
+   "passed": true
+  },
+  "REES46_MULTI/L5/0.0014865088937534012": {
+   "check_over_main_median": 0.9826,
+   "main_repetitions": 5,
+   "main_range_over_median": [
+    0.9702,
+    1.0571
+   ],
+   "passed": true
+  },
+  "TAFENG/L5/0.0014865088937534012": {
+   "check_over_main_median": 1.0433,
+   "main_repetitions": 10,
+   "main_range_over_median": [
+    0.9685,
+    1.0627
+   ],
+   "passed": true
+  }
+ },
+ "held_datasets": []
+}
