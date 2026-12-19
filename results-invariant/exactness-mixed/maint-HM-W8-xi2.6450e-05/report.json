@@ -1,0 +1,35 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "HM-W8/xi=2.6450303651111185E-5/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/HM-W8",
+   "sizes": [
+    1319403,
+    82802,
+    74833,
+    71094,
+    72035,
+    80253,
+    75822,
+    72019,
+    68984
+   ],
+   "basket_split": {
+    "baskets_compared": 9080179,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 0,
+   "batches_with_appends": 0,
+   "patterns_compared": 0,
+   "batches_differing": 0,
+   "total_utility_matches_input": false,
+   "rc": 1,
+   "per_batch": [],
+   "diffs": [],
+   "stderr": "Stream.<init>(FileOutputStream.java:120)\n\tat java.base/java.io.FileWriter.<init>(FileWriter.java:67)\n\tat EHAUSM_Remining.processBatch(EHAUSM_Remining.java:307)\n\tat ExactnessProbe.main(ExactnessProbe.java:113)\nException in thread \"main\" java.lang.IllegalStateException: 0 dump files HAUSP_*_B0_* in out\n\tat ExactnessProbe.dump(ExactnessProbe.java:165)\n\tat ExactnessProbe.main(ExactnessProbe.java:116)\n"
+  }
+ },
+ "verdict": "FAIL"
+}
