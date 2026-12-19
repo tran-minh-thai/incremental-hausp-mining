@@ -25,6 +25,31 @@ Ratio = Backward-global[least] over the other arm (below 1: the backward update 
 | TAFENG/W8/0.001363134665831572 | 3632.814 | 1.2203 (0.034) loss | 1.0912 (0.0176) loss | 0.3316 (0.0041) win |  |
 | TAFENG/W8/0.0014865088937534012 | 3338.14 | 1.1499 (0.0331) loss | 1.0867 (0.0319) tie | 0.3336 (0.0044) win |  |
 
+Backward-global[least] over Backward-global (L1; below 1: Backward-global[least] is faster), and nodes visited by Backward-global over Backward-global[least] in repetition 1:
+
+| cell | time ratio | node ratio |
+|---|---|---|
+| HM/L5/2.627801297667858E-4 | 1.1499 (0.0178) loss | 1.1605 |
+| HM/L5/2.6450303651111185E-5 | 1.1123 (0.0275) loss | 1.0386 |
+| HM/L5/9.702014156824094E-5 | 1.1476 (0.0137) loss | 1.0816 |
+| HM/W8/2.627801297667858E-4 | 1.1144 (0.0124) loss | 1.1188 |
+| HM/W8/2.6450303651111185E-5 | 1.0813 (0.0176) loss | 1.0406 |
+| HM/W8/9.702014156824094E-5 | 1.1094 (0.013) loss | 1.0629 |
+| REES46_COSMETICS/L5/1.5625E-4 | 1.0105 (0.0059) tie | 1.1744 |
+| REES46_COSMETICS/L5/2.2097086912079613E-4 | 1.0076 (0.0085) tie | 1.1888 |
+| REES46_COSMETICS/W8/1.5625E-4 | 1.0085 (0.0051) tie | 1.1697 |
+| REES46_COSMETICS/W8/2.2097086912079613E-4 | 0.9871 (0.01) tie | 1.1827 |
+| REES46_MULTI/L5/0.0014865088937534012 | 1.0556 (0.0541) tie | 1.1959 |
+| REES46_MULTI/L5/2.51639114367071E-4 | 1.0052 (0.0252) tie | 1.3166 |
+| REES46_MULTI/W8/0.0014865088937534012 | 1.0337 (0.0371) tie | 1.1857 |
+| REES46_MULTI/W8/2.51639114367071E-4 | 0.9953 (0.0183) tie | 1.2972 |
+| TAFENG/L5/0.001006556457468284 | 0.9588 (0.0097) win | 1.2941 |
+| TAFENG/L5/0.001363134665831572 | 0.9562 (0.0085) win | 1.3076 |
+| TAFENG/L5/0.0014865088937534012 | 0.93 (0.0049) win | 1.3098 |
+| TAFENG/W8/0.001006556457468284 | 0.9823 (0.0056) win | 1.2804 |
+| TAFENG/W8/0.001363134665831572 | 0.966 (0.0081) win | 1.2862 |
+| TAFENG/W8/0.0014865088937534012 | 0.9253 (0.0033) win | 1.2877 |
+
 Session check (HAUSP-UB[prefix+noEUCS], one repetition, over the median of the main campaign):
 
 | cell | check / main median | main repetitions | main range / median | passed |
@@ -34,6 +59,6 @@ Session check (HAUSP-UB[prefix+noEUCS], one repetition, over the median of the m
 | REES46_MULTI/L5/0.0014865088937534012 | 0.9826 | 5 | [0.9702, 1.0571] | True |
 | TAFENG/L5/0.0014865088937534012 | 1.0433 | 10 | [0.9685, 1.0627] | True |
 
-Counts (held datasets excluded): {"B1_vs_incremental": {"win": 4, "loss": 14, "tie": 2}, "B2_vs_rebuild": {"win": 7, "loss": 8, "tie": 5}, "B3_vs_remine": {"win": 20}, "L1_pair_vs_least": {"win": 6, "tie": 8, "loss": 6}}
+Counts (held datasets excluded): {"B1_vs_incremental": {"win": 4, "loss": 14, "tie": 2}, "B2_vs_rebuild": {"win": 7, "loss": 8, "tie": 5}, "B3_vs_remine": {"win": 20}, "L1_least_vs_pair": {"loss": 6, "tie": 8, "win": 6}}
 Held datasets (session check failed or missing): []
 Integrity: 0 problems; 4560 values compared.

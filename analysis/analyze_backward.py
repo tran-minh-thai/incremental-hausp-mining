@@ -198,7 +198,7 @@ def main():
             if res is not None:
                 counts[name][res["outcome"]] += 1
         if PAIR:
-            d["L1_pair_vs_least"] = ae.compare(tot, c, PAIR, BACK)
+            d["L1_least_vs_pair"] = ae.compare(tot, c, BACK, PAIR)  # ratio = BACK over PAIR, as in the table header
             r1p, r1b = runs_p.get((c, PAIR, 1), {}), runs_b.get((c, BACK, 1), {})
             bs = [b for b in sorted(r1b) if b >= 1]
             if bs and all(b in r1p and r1p[b]["status"] == r1b[b]["status"] == "OK" for b in bs):
@@ -231,8 +231,8 @@ def main():
     counts = collections.defaultdict(collections.Counter)
     for key, d in out["cells_detail"].items():
         d["held"] = key.split("/")[0] in held
-        for name in [x[0] for x in COMPARISONS] + (["L1_pair_vs_least"] if PAIR else []):
-            if d.get(name) is not None and (not d["held"] or name == "L1_pair_vs_least"):
+        for name in [x[0] for x in COMPARISONS] + (["L1_least_vs_pair"] if PAIR else []):
+            if d.get(name) is not None and (not d["held"] or name == "L1_least_vs_pair"):
                 counts[name][d[name]["outcome"]] += 1
     out["counts"] = {k: dict(v) for k, v in counts.items()}
     out["held_datasets"] = held
@@ -247,6 +247,13 @@ def main():
                                              if "ratio_of_medians" in r else r["outcome"])
         lines.append(f"| {key} | {d['backward_median_total_ms']} | {f(d['B1_vs_incremental'])} | {f(d['B2_vs_rebuild'])} | "
                      f"{f(d['B3_vs_remine'])} | {'yes' if d['held'] else ''} |")
+    if PAIR:
+        lines += ["", f"{BACK} over {PAIR} (L1; below 1: {BACK} is faster), and nodes visited by {PAIR} over {BACK} "
+                  "in repetition 1:", "", "| cell | time ratio | node ratio |", "|---|---|---|"]
+        for key, d in out["cells_detail"].items():
+            r = d.get("L1_least_vs_pair")
+            lines.append(f"| {key} | {'-' if r is None else str(r['ratio_of_medians']) + ' (' + str(r['per_rep_sd']) + ') ' + r['outcome']} "
+                         f"| {d.get('node_ratio_pair_over_least', '-')} |")
     lines += ["", "Session check (HAUSP-UB[prefix+noEUCS], one repetition, over the median of the main campaign):", "",
               "| cell | check / main median | main repetitions | main range / median | passed |", "|---|---|---|---|---|"]
     for key, v in out["session_check"].items():

@@ -62,10 +62,10 @@
   "B3_vs_remine": {
    "win": 20
   },
-  "L1_pair_vs_least": {
-   "win": 6,
+  "L1_least_vs_pair": {
+   "loss": 6,
    "tie": 8,
-   "loss": 6
+   "win": 6
   }
  },
  "cells_detail": {
@@ -111,19 +111,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.8696,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.1499,
     "repetitions": 5,
     "per_rep": [
-     0.8503,
-     0.8626,
-     0.8793,
-     0.8816,
-     0.86
+     1.176,
+     1.1593,
+     1.1372,
+     1.1343,
+     1.1628
     ],
-    "per_rep_sd": 0.0133,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.0178,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.1605,
    "nodes_pair": 52999148,
@@ -172,19 +172,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.899,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.1123,
     "repetitions": 5,
     "per_rep": [
-     0.8874,
-     0.9022,
-     0.9327,
-     0.8933,
-     0.8723
+     1.1269,
+     1.1083,
+     1.0722,
+     1.1195,
+     1.1464
     ],
-    "per_rep_sd": 0.0225,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.0275,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.0386,
    "nodes_pair": 394336448,
@@ -233,19 +233,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.8714,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.1476,
     "repetitions": 5,
     "per_rep": [
-     0.8749,
-     0.8718,
-     0.8638,
-     0.8919,
-     0.8695
+     1.1429,
+     1.147,
+     1.1577,
+     1.1212,
+     1.1501
     ],
-    "per_rep_sd": 0.0106,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.0137,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.0816,
    "nodes_pair": 181937716,
@@ -294,19 +294,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.8973,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.1144,
     "repetitions": 5,
     "per_rep": [
-     0.8842,
-     0.905,
-     0.8823,
-     0.899,
-     0.8973
+     1.1309,
+     1.1049,
+     1.1334,
+     1.1124,
+     1.1144
     ],
-    "per_rep_sd": 0.0099,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.0124,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.1188,
    "nodes_pair": 12677413,
@@ -355,19 +355,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9248,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0813,
     "repetitions": 5,
     "per_rep": [
-     0.913,
-     0.9281,
-     0.95,
-     0.9125,
-     0.9242
+     1.0953,
+     1.0775,
+     1.0527,
+     1.0959,
+     1.082
     ],
-    "per_rep_sd": 0.0153,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.0176,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.0406,
    "nodes_pair": 83422515,
@@ -416,19 +416,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9014,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.1094,
     "repetitions": 5,
     "per_rep": [
-     0.8895,
-     0.9019,
-     0.9014,
-     0.9001,
-     0.9191
+     1.1242,
+     1.1088,
+     1.1094,
+     1.111,
+     1.088
     ],
-    "per_rep_sd": 0.0106,
-    "outcome": "win",
-    "repetitions_above_1": 0
+    "per_rep_sd": 0.013,
+    "outcome": "loss",
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.0629,
    "nodes_pair": 36119647,
@@ -477,19 +477,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9896,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0105,
     "repetitions": 5,
     "per_rep": [
-     0.9845,
-     0.9891,
-     0.9903,
-     0.9963,
-     0.9989
+     1.0157,
+     1.011,
+     1.0098,
+     1.0037,
+     1.0011
     ],
-    "per_rep_sd": 0.0058,
+    "per_rep_sd": 0.0059,
     "outcome": "tie",
-    "repetitions_above_1": 0
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.1744,
    "nodes_pair": 7603552,
@@ -538,19 +538,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9925,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0076,
     "repetitions": 5,
     "per_rep": [
-     0.9831,
-     0.989,
-     0.9917,
-     1.0053,
-     0.997
+     1.0172,
+     1.0111,
+     1.0084,
+     0.9948,
+     1.003
     ],
-    "per_rep_sd": 0.0084,
+    "per_rep_sd": 0.0085,
     "outcome": "tie",
-    "repetitions_above_1": 1
+    "repetitions_above_1": 4
    },
    "node_ratio_pair_over_least": 1.1888,
    "nodes_pair": 5859898,
@@ -599,19 +599,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9916,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0085,
     "repetitions": 5,
     "per_rep": [
-     0.9903,
-     0.9891,
-     0.9893,
-     0.9847,
-     0.9986
+     1.0098,
+     1.0111,
+     1.0108,
+     1.0155,
+     1.0014
     ],
     "per_rep_sd": 0.0051,
     "outcome": "tie",
-    "repetitions_above_1": 0
+    "repetitions_above_1": 5
    },
    "node_ratio_pair_over_least": 1.1697,
    "nodes_pair": 6710155,
@@ -660,19 +660,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0131,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9871,
     "repetitions": 5,
     "per_rep": [
-     1.0283,
-     1.0202,
-     1.0131,
-     1.0004,
-     1.0151
+     0.9725,
+     0.9802,
+     0.9871,
+     0.9996,
+     0.9851
     ],
-    "per_rep_sd": 0.0102,
+    "per_rep_sd": 0.01,
     "outcome": "tie",
-    "repetitions_above_1": 5
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1827,
    "nodes_pair": 5196960,
@@ -721,19 +721,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9473,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0556,
     "repetitions": 5,
     "per_rep": [
-     0.9574,
-     0.9354,
-     0.9133,
-     0.913,
-     1.0369
+     1.0445,
+     1.069,
+     1.0949,
+     1.0953,
+     0.9644
     ],
-    "per_rep_sd": 0.0513,
+    "per_rep_sd": 0.0541,
     "outcome": "tie",
-    "repetitions_above_1": 1
+    "repetitions_above_1": 4
    },
    "node_ratio_pair_over_least": 1.1959,
    "nodes_pair": 383825,
@@ -782,19 +782,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9948,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0052,
     "repetitions": 5,
     "per_rep": [
-     1.0097,
-     0.954,
-     1.0102,
-     0.9995,
-     1.0098
+     0.9904,
+     1.0482,
+     0.9899,
+     1.0005,
+     0.9903
     ],
-    "per_rep_sd": 0.0243,
+    "per_rep_sd": 0.0252,
     "outcome": "tie",
-    "repetitions_above_1": 3
+    "repetitions_above_1": 2
    },
    "node_ratio_pair_over_least": 1.3166,
    "nodes_pair": 1516085,
@@ -843,19 +843,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 0.9674,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 1.0337,
     "repetitions": 5,
     "per_rep": [
-     0.9623,
-     1.017,
-     1.0188,
-     0.9382,
-     0.9672
+     1.0392,
+     0.9833,
+     0.9815,
+     1.0659,
+     1.0339
     ],
-    "per_rep_sd": 0.0357,
+    "per_rep_sd": 0.0371,
     "outcome": "tie",
-    "repetitions_above_1": 2
+    "repetitions_above_1": 3
    },
    "node_ratio_pair_over_least": 1.1857,
    "nodes_pair": 572059,
@@ -904,19 +904,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0048,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9953,
     "repetitions": 5,
     "per_rep": [
-     1.0126,
-     0.9859,
-     1.0379,
-     1.0048,
-     1.0135
+     0.9876,
+     1.0143,
+     0.9635,
+     0.9953,
+     0.9866
     ],
-    "per_rep_sd": 0.0187,
+    "per_rep_sd": 0.0183,
     "outcome": "tie",
-    "repetitions_above_1": 4
+    "repetitions_above_1": 1
    },
    "node_ratio_pair_over_least": 1.2972,
    "nodes_pair": 1997697,
@@ -965,19 +965,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.043,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9588,
     "repetitions": 5,
     "per_rep": [
-     1.0304,
-     1.0235,
-     1.0465,
-     1.0456,
-     1.0437
+     0.9705,
+     0.977,
+     0.9556,
+     0.9564,
+     0.9582
     ],
-    "per_rep_sd": 0.0104,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0097,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2941,
    "nodes_pair": 6016817,
@@ -1026,19 +1026,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0458,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9562,
     "repetitions": 5,
     "per_rep": [
-     1.0473,
-     1.0417,
-     1.0473,
-     1.0578,
-     1.0324
+     0.9548,
+     0.96,
+     0.9549,
+     0.9453,
+     0.9687
     ],
-    "per_rep_sd": 0.0093,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0085,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.3076,
    "nodes_pair": 4217498,
@@ -1087,19 +1087,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0752,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.93,
     "repetitions": 5,
     "per_rep": [
-     1.0718,
-     1.0752,
-     1.0625,
-     1.0636,
-     1.0719
+     0.933,
+     0.93,
+     0.9412,
+     0.9402,
+     0.933
     ],
-    "per_rep_sd": 0.0056,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0049,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.3098,
    "nodes_pair": 3804223,
@@ -1148,19 +1148,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.018,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9823,
     "repetitions": 5,
     "per_rep": [
-     1.0209,
-     1.0095,
-     1.0063,
-     1.0127,
-     1.0169
+     0.9795,
+     0.9906,
+     0.9937,
+     0.9875,
+     0.9834
     ],
-    "per_rep_sd": 0.0058,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0056,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2804,
    "nodes_pair": 6357938,
@@ -1209,19 +1209,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0352,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.966,
     "repetitions": 5,
     "per_rep": [
-     1.047,
-     1.0375,
-     1.0431,
-     1.0501,
-     1.0279
+     0.9551,
+     0.9638,
+     0.9587,
+     0.9523,
+     0.9729
     ],
-    "per_rep_sd": 0.0088,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0081,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2862,
    "nodes_pair": 4486061,
@@ -1270,19 +1270,19 @@
     "outcome": "win",
     "repetitions_above_1": 0
    },
-   "L1_pair_vs_least": {
-    "ratio_of_medians": 1.0808,
+   "L1_least_vs_pair": {
+    "ratio_of_medians": 0.9253,
     "repetitions": 5,
     "per_rep": [
-     1.0781,
-     1.0771,
-     1.0831,
-     1.0865,
-     1.0822
+     0.9275,
+     0.9285,
+     0.9233,
+     0.9203,
+     0.924
     ],
-    "per_rep_sd": 0.0039,
-    "outcome": "loss",
-    "repetitions_above_1": 5
+    "per_rep_sd": 0.0033,
+    "outcome": "win",
+    "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2877,
    "nodes_pair": 4059622,
