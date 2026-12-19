@@ -56,7 +56,7 @@ def write_db(d: Path, profits, lines):
             toks += [f"{i}[{q}]" for i, q in sorted(iset)] + ["-1"]
         out.append(" ".join(toks + ["-2"]))
     (d / "db_seq.txt").write_text("\n".join(out) + "\n")
-    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
     (d / "keys.txt").write_text("\n".join(str(k) for k, _ in lines) + "\n")
 
 
@@ -220,7 +220,7 @@ def main():
                     toks += [f"{i}[{q}]" for i, q in iset] + ["-1"]
                 out.append(" ".join(toks + ["-2"]))
             (d / "db_seq.txt").write_text("\n".join(out) + "\n")
-            (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+            (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
             (d / "keys.txt").write_text("\n".join(str(k) for k, _ in lines) + "\n")
             for arm in ARMS:
                 r = run(d, sizes, arm, None, mu=args.mu)

@@ -51,7 +51,7 @@ def write(d: Path) -> int:
     (d / "db_seq.txt").write_text("\n".join(lines) + "\n")
     (d / "db_eui.txt").write_text("".join(f"{i}:1\n" for i in range(1, 8)))
     (d / "keys.txt").write_text("1\n2\n3\n4\n")
-    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
     return total
 
 

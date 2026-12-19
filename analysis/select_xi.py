@@ -59,7 +59,7 @@ def count(name, d, xi, limit, heap, log_dir):
     n = sum(1 for _ in open(seq))
     with tempfile.TemporaryDirectory() as t:
         props = Path(t) / "db.properties"
-        props.write_text(f"dataset.path={seq}\nminUtil.percentage=0.0\n")
+        props.write_text(f"dataset.path={Path(seq).as_posix()}\nminUtil.percentage=0.0\n")
         argv = ["java", f"-Xmx{heap}", "-cp", str(JAR), "TopKProbe", str(eui), str(seq), str(props), "1",
                 f"mu={xi!r}", str(n)]
         t0 = time.time()

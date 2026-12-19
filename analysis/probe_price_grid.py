@@ -248,7 +248,7 @@ def mine(scratch: Path, ds: str, eui: Path, mu: float, n: int, timeout: int):
     """Run the threshold mode on the whole database; (status, patterns, reported count, text, argv)."""
     seq = ROOT / "datasets" / f"{FILES[ds]}_seq.txt"
     props = scratch / f"{ds}.properties"
-    props.write_text(f"dataset.path={seq}\nminUtil.percentage={mu}\n", encoding="utf-8")
+    props.write_text(f"dataset.path={Path(seq).as_posix()}\nminUtil.percentage={mu}\n", encoding="utf-8")
     for _ in range(2):
         cwd = Path(tempfile.mkdtemp(dir=scratch))      # fresh: no dump of an earlier price can be read
         argv = ["java", "-Xmx8g", "-XX:+UseG1GC", "-cp", str(JAR), "TopKProbe", str(eui), str(seq), str(props),

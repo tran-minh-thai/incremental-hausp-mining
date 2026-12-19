@@ -97,7 +97,7 @@ def write_db(d: Path, profits, sequences):
             toks += [f"{i}[{q}]" for i, q in sorted(iset)] + ["-1"]
         lines.append(" ".join(toks + ["-2"]))
     (d / "db_seq.txt").write_text("\n".join(lines) + "\n")
-    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
 
 
 def mixed(rng: random.Random, sequences):

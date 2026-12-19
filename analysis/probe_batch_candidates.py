@@ -143,7 +143,7 @@ def main() -> int:
             for k in a.ks:
                 m = mu[(ds, k)]
                 props = Path(scratch) / f"{ds}.properties"
-                props.write_text(f"dataset.path={ROOT / 'datasets' / FILES[ds]}_seq.txt\nminUtil.percentage={m}\n",
+                props.write_text(f"dataset.path={(ROOT / 'datasets' / FILES[ds]).as_posix()}_seq.txt\nminUtil.percentage={m}\n",
                                  encoding="utf-8")
                 for b in SAMPLE[k]:
                     argv = ["java", "-Xmx24g", "-XX:+UseG1GC", "-cp", str(JAR), "BatchCandidateProbe",

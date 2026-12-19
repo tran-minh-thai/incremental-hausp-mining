@@ -262,7 +262,7 @@ def maint_input(cell: str, d: Path):
         acc += sum(int(u) for line in seq[start:start + n] for u in SEQ_UTIL.findall(line))
         expect.append(acc)
         start += n
-    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
     export = json.loads((MAINT / "EXPORT_REPORT.json").read_text(encoding="utf-8")).get(cell, {})
     split_check = {k: export.get(k, 0) for k in ("baskets_compared", "baskets_split", "injected_split_detected")}
     if export.get("sizes") != sizes:
@@ -278,7 +278,7 @@ def write_lines(d: Path, lines):
             toks += [f"{i}[{q}]" for i, q in iset] + ["-1"]
         out.append(" ".join(toks + ["-2"]))
     (d / "db_seq.txt").write_text("\n".join(out) + "\n")
-    (d / "db.properties").write_text(f"dataset.path={d / 'db_seq.txt'}\nminUtil.percentage=0.0\n")
+    (d / "db.properties").write_text(f"dataset.path={(d / 'db_seq.txt').as_posix()}\nminUtil.percentage=0.0\n")
     (d / "keys.txt").write_text("\n".join(str(k) for k, _ in lines) + "\n")
 
 
