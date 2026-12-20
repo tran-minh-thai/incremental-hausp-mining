@@ -24,7 +24,11 @@ import java.util.Random;
  *       M in floor(P / M) of them, the remainder in one more and 0 in the rest, then sigma) has a backward extension of
  *       sigma whose average utility equals g, and none above it;</li>
  *   <li>fault injection: the same checks on four wrong bounds (r = 1 only; floor candidate only; ceiling candidate
- *       only; r M not capped by P); each must be caught.</li>
+ *       only; r M not capped by P); each must be caught;</li>
+ *   <li>as computed: the double {@link BackwardUpdate#leastBound} never exceeds the double
+ *       {@link BackwardUpdate#pairBound} on random tuples up to 2^50 (the least arm skips the least term wherever the
+ *       pair term cannot raise the maximum, which is exact only under this inequality); a pair term with n + 2 in
+ *       place of n + 1 must violate it.</li>
  * </ol>
  * Usage: java -cp JAR BackwardBoundCheck --seed S --dbs N --out DIR. Writes DIR/summary.tsv; exits 1 when the real
  * bound fails a check or a wrong bound passes all of them. Every count is printed with its denominator.
@@ -104,11 +108,39 @@ public class BackwardBoundCheck {
             System.out.println("fault " + f + ": " + t.row(f) + (t.failed() ? "  -> caught" : "  -> NOT CAUGHT"));
             if (t.failed()) caught++;
         }
+        long[] asComputed = asComputed(seed, false), asComputedFault = asComputed(seed, true);
+        tsv.append("as_computed\tcases ").append(asComputed[0]).append("\tleast_above_pair ").append(asComputed[1])
+                .append("\tfault_n_plus_2_violations ").append(asComputedFault[1]).append('\n');
+        System.out.println("as computed: least above pair in " + asComputed[1] + " of " + asComputed[0]
+                + " tuples; fault n + 2: " + asComputedFault[1] + " of " + asComputedFault[0]
+                + (asComputedFault[1] > 0 ? "  -> caught" : "  -> NOT CAUGHT"));
         Files.write(new File(out, "summary.tsv").toPath(), tsv.toString().getBytes(StandardCharsets.UTF_8));
-        boolean ok = !real.failed() && caught == FAULTS.length && real.pairs > 0 && real.tightCases > 0;
+        boolean ok = !real.failed() && caught == FAULTS.length && real.pairs > 0 && real.tightCases > 0
+                && asComputed[0] > 0 && asComputed[1] == 0 && asComputedFault[1] > 0;
         System.out.println("BackwardBoundCheck: real bound " + (real.failed() ? "FAILED" : "passed") + "; faults caught "
                 + caught + "/" + FAULTS.length + " -> " + (ok ? "PASS" : "FAIL"));
         System.exit(ok ? 0 : 1);
+    }
+
+    /** {tuples, tuples where the double least term exceeds the double pair term}. */
+    static long[] asComputed(long seed, boolean fault) {
+        Random rnd = new Random(seed ^ 0x5DEECE66DL);
+        long cases = 0, bad = 0;
+        for (int i = 0; i < 2_000_000; i++) {
+            long scale = 1L << (1 + rnd.nextInt(50));
+            int n = 1 + rnd.nextInt(i % 3 == 0 ? 4 : 200);
+            int c = rnd.nextInt(i % 4 == 0 ? 3 : 400);
+            long m = c == 0 || i % 11 == 0 ? 0 : 1 + (long) (rnd.nextDouble() * scale);
+            long p = c == 0 ? 0 : (i % 5 == 0 ? m : Math.min(m * c, m + (long) (rnd.nextDouble() * (double) m * c)));
+            if (m > 0 && p > m * c) p = m * c;
+            long v = (long) (rnd.nextDouble() * scale * n);
+            double least = BackwardUpdate.leastBound(v, n, p, m, c);
+            double pair = fault ? Math.min((double) (v + p) / (n + 2), Math.max((double) v / n, (double) m))
+                    : BackwardUpdate.pairBound(v, n, p, m);
+            cases++;
+            if (least > pair) bad++;
+        }
+        return new long[]{cases, bad};
     }
 
     static Tally run(Term g, boolean checkDouble, long seed, int dbs) {
