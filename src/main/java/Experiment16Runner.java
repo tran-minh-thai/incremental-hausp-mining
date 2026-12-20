@@ -65,6 +65,8 @@ public class Experiment16Runner {
     static final String BACK_GLOBAL = "Backward-global", BACK_BATCH = "Backward-batch";
     /** Backward-global pruned by {@link BackwardUpdate#leastBound} instead of the two-component bound. */
     static final String BACK_GLOBAL_LEAST = "Backward-global[least]";
+    /** The same, with the least term evaluated at every occurrence (the evaluation before the pair-term skip); probes only. */
+    static final String BACK_GLOBAL_LEAST_EAGER = "Backward-global[least-eager]";
     private static final Object WRITE_LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
@@ -121,11 +123,11 @@ public class Experiment16Runner {
         EHAUSM_Remining re = null;
         CandidateTreeAU ct = null;
         BackwardUpdate bu = null;
-        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH) || arm.equals(BACK_GLOBAL_LEAST)) {
+        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH) || arm.equals(BACK_GLOBAL_LEAST) || arm.equals(BACK_GLOBAL_LEAST_EAGER)) {
             if (whole) throw new IllegalArgumentException(arm + " is not part of the search-organization study (--whole)");
             bu = new BackwardUpdate(xi, "");
             bu.pruning = arm.equals(BACK_BATCH) ? "batch" : "global";
-            bu.bound = arm.equals(BACK_GLOBAL_LEAST) ? "least" : "pair";
+            bu.bound = arm.equals(BACK_GLOBAL_LEAST) ? "least" : arm.equals(BACK_GLOBAL_LEAST_EAGER) ? "least-eager" : "pair";
             bu.selfCheck = false;
         } else if (arm.equals(TREE)) {
             if (whole) throw new IllegalArgumentException(TREE + " is not part of the search-organization study (--whole)");

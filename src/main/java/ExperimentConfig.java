@@ -715,6 +715,8 @@ public final class ExperimentConfig {
                     "Backward-global", "Backward-batch",
                     // the backward update pruned by the least backward bound
                     "Backward-global[least]",
+                    // the same with the least term evaluated at every occurrence (probes only)
+                    "Backward-global[least-eager]",
                     // the search-organization study (--whole): one design decision changed each
                     "HAUSP-UB[noL2+noEUCS]", "HAUSP-UB[noL2+L3@node+noEUCS]", "HAUSP-UB[nopool+noEUCS]"},
             endToEndRuns());
