@@ -24,8 +24,8 @@ import java.util.TreeSet;
  *   java -cp JAR BackwardUpdateCheck --random N [--seed S] [--fault F] --out DIR
  * </pre>
  * Option --pruning batch|global (global: the control pruned against the threshold of the whole database).
- * Option --bound pair|least|least-eager (least: {@link BackwardUpdate#leastBound}, evaluated only where the pair term
- * could raise the maximum; least-eager: at every occurrence; default pair).
+ * Option --bound pair|least|least-eager (least: {@link BackwardUpdate#leastBound}, evaluated only at nodes where the
+ * pair bound passes the extension test; least-eager: at every node; default pair).
  * The per-batch counters of the reference re-mining (lists assembled, nodes recursed into) are the ones HAUSP-UB
  * already keeps in every arm; nothing is added to its timed code.
  * Faults (each must be caught): stale, noTypeI, noStep4 (batch pruning), noUntouched (global pruning). Writes DIR/batches.tsv (one row per batch: counters and the

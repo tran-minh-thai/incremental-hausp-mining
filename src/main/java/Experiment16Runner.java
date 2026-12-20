@@ -65,7 +65,7 @@ public class Experiment16Runner {
     static final String BACK_GLOBAL = "Backward-global", BACK_BATCH = "Backward-batch";
     /** Backward-global pruned by {@link BackwardUpdate#leastBound} instead of the two-component bound. */
     static final String BACK_GLOBAL_LEAST = "Backward-global[least]";
-    /** The same, with the least term evaluated at every occurrence (the evaluation before the pair-term skip); probes only. */
+    /** The same, with the least term evaluated at every node (no pair-bound test first); probes only. */
     static final String BACK_GLOBAL_LEAST_EAGER = "Backward-global[least-eager]";
     private static final Object WRITE_LOCK = new Object();
 

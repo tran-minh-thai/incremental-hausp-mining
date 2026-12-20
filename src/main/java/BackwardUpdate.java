@@ -57,8 +57,9 @@ public class BackwardUpdate {
      *  node carries the entries of untouched sequences too; a node with no anchored entry is dropped (its utility and
      *  that of every extension did not change). */
     public String pruning = "batch";
-    /** "pair": the two-component bound of the earlier arm; "least": {@link #leastBound}, evaluated only where the
-     *  pair term could raise the maximum; "least-eager": {@link #leastBound} at every occurrence (checks only). */
+    /** "pair": the two-component bound of the earlier arm; "least": {@link #leastBound}, evaluated only at nodes
+     *  where the pair bound passes the extension test; "least-eager": {@link #leastBound} at every node (checks and
+     *  probes only). */
     public String bound = "pair";
     private boolean least, eager;
     /** Cross-check every candidate of the global pruning against the per-sequence dynamic programme (self-check only;
@@ -98,6 +99,8 @@ public class BackwardUpdate {
 
     // ---- counters of the last batch ----
     public long nodes, expanded, candidates, cSize, promoted, demoted, kept, keptByOldValue, step4Reads, hSizeBefore;
+    /** Nodes at which the least sum was computed (bound "least"). */
+    public long leastNodes;
     public long anchoredChecks;        // anchored values cross-checked against the per-sequence dynamic programme
     public long scanned, scannedUntouched; // positions read by the extension scans (and root scans), all / untouched
     public long untouchedEntries;      // node entries in sequences outside the batch (global pruning only)
@@ -126,7 +129,7 @@ public class BackwardUpdate {
     }
 
     private void processBatchPhases(List<Sequence> batch, int batchId) {
-        nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = 0;
+        nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = leastNodes = 0;
         anchoredChecks = scanned = scannedUntouched = untouchedEntries = noAnchorDropped = 0;
         hSizeBefore = H.size();
         if (!bound.equals("pair") && !bound.equals("least") && !bound.equals("least-eager"))
@@ -352,17 +355,32 @@ public class BackwardUpdate {
     }
 
     /**
-     * The largest of {@code b} and the bound term of one occurrence. With bound "least" the pair term is computed
-     * first and the least term only when the pair term exceeds {@code b}: the least term never exceeds the pair term
-     * (both in exact arithmetic and as computed here, since every division is correctly rounded and so monotone in
-     * each argument), so a pair term at most {@code b} leaves the maximum unchanged. "least-eager" computes the least
-     * term at every occurrence; the two give the same bound, nodes and result, which BackwardUpdateCheck verifies.
+     * The bound term of one occurrence in the first pass over a node: the least term with "least-eager", the pair
+     * term otherwise. With "least" the pair sum of a node decides the extension test unless it passes; only then is
+     * the least sum computed ({@link #leastSum}). This is exact as computed: every division is correctly rounded and
+     * so monotone in each argument, the least term never exceeds the pair term (BackwardBoundCheck, part 5), and the
+     * per-sequence maxima and their sum, added in the same order, keep that order; a pair sum failing the test
+     * therefore leaves the least sum failing it. BackwardUpdateCheck compares "least" with "least-eager".
      */
-    private double term(double b, long v, int len, long[] pre, long[] mx, int k) {
-        if (eager) return Math.max(b, leastBound(v, len, pre[k], mx[k], k));
-        double t = pairBound(v, len, pre[k], mx[k]);
-        if (t <= b) return b;
-        return least ? Math.max(b, leastBound(v, len, pre[k], mx[k], k)) : t;
+    private double term(long v, int len, long[] pre, long[] mx, int k) {
+        return eager ? leastBound(v, len, pre[k], mx[k], k) : pairBound(v, len, pre[k], mx[k]);
+    }
+
+    /** The anchored bound of a node with the least term at every occurrence. */
+    private double leastSum(Node node, int len) {
+        double bound = 0;
+        int n = node.seq.length;
+        for (int i = 0; i < n; ) {
+            int s = node.seq[i];
+            double b = 0;
+            long[] pre = pres.get(s), mx = pmxs.get(s);
+            int j = i;
+            for (; j < n && node.seq[j] == s; j++) b = Math.max(b, leastBound(node.u[j], len, pre[node.start[j]], mx[node.start[j]], node.start[j]));
+            bound += b;
+            i = j;
+        }
+        leastNodes++;
+        return bound;
     }
 
     private void visit(int[][] pat, Node node, boolean first, double thr, double minDelta, Map<String, Object[]> next) {
@@ -382,7 +400,7 @@ public class BackwardUpdate {
                 long v = node.u[j];
                 int k = node.start[j];
                 best = Math.max(best, v);
-                b = term(b, v, len, pre, mx, k);
+                b = Math.max(b, term(v, len, pre, mx, k));
             }
             sumU += best;
             bound += b;
@@ -393,8 +411,10 @@ public class BackwardUpdate {
             candidates++;
             consider(pat, key, len, node, first, thr, minDelta, next);
         }
-        boolean extend = (first ? bound >= minDelta * (1 - SLACK) : bound > minDelta * (1 - SLACK))
-                && xi * (len + 1) <= 1 + SLACK;
+        boolean lenOk = xi * (len + 1) <= 1 + SLACK;
+        if (least && lenOk && (first ? bound >= minDelta * (1 - SLACK) : bound > minDelta * (1 - SLACK)))
+            bound = leastSum(node, len);
+        boolean extend = (first ? bound >= minDelta * (1 - SLACK) : bound > minDelta * (1 - SLACK)) && lenOk;
         if (!extend) return;
         expanded++;
         Map<Long, NodeBuilder> children = new LinkedHashMap<>();
@@ -448,7 +468,7 @@ public class BackwardUpdate {
                 long v = node.u[j];
                 int k = node.start[j];
                 best = Math.max(best, v);
-                b = term(b, v, len, pre, mx, k);
+                b = Math.max(b, term(v, len, pre, mx, k));
             }
             if (aPos[s] == Integer.MAX_VALUE) untouchedEntries += j - i;
             sumAll += best;
@@ -459,7 +479,9 @@ public class BackwardUpdate {
             candidates++;
             considerGlobal(pat, key, len, node, sumAll, thr, next);
         }
-        boolean extend = bound >= thr * (1 - SLACK) && xi * (len + 1) <= 1 + SLACK;
+        boolean lenOk = xi * (len + 1) <= 1 + SLACK;
+        if (least && lenOk && bound >= thr * (1 - SLACK)) bound = leastSum(node, len);
+        boolean extend = bound >= thr * (1 - SLACK) && lenOk;
         if (!extend) return;
         expanded++;
         Map<Long, NodeBuilder> children = new LinkedHashMap<>();
