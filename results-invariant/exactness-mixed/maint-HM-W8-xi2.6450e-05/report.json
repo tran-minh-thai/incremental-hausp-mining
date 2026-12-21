@@ -1,0 +1,135 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "HM-W8/xi=2.6450303651111185E-5/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/HM-W8",
+   "sizes": [
+    1319403,
+    82802,
+    74833,
+    71094,
+    72035,
+    80253,
+    75822,
+    72019,
+    68984
+   ],
+   "basket_split": {
+    "baskets_compared": 9080179,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 9,
+   "batches_with_appends": 8,
+   "patterns_compared": 92302,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 1319403,
+     "appended": 0,
+     "sequences": 1319403,
+     "total_utility": 821410663084,
+     "arm": 10358,
+     "reference": 10358,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 1,
+     "lines": 82802,
+     "appended": 77213,
+     "sequences": 1324992,
+     "total_utility": 828999324688,
+     "arm": 10322,
+     "reference": 10322,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 2,
+     "lines": 74833,
+     "appended": 69558,
+     "sequences": 1330267,
+     "total_utility": 835990603690,
+     "arm": 10301,
+     "reference": 10301,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 3,
+     "lines": 71094,
+     "appended": 66648,
+     "sequences": 1334713,
+     "total_utility": 842788094067,
+     "arm": 10272,
+     "reference": 10272,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 4,
+     "lines": 72035,
+     "appended": 67088,
+     "sequences": 1339660,
+     "total_utility": 850147431369,
+     "arm": 10243,
+     "reference": 10243,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 5,
+     "lines": 80253,
+     "appended": 74313,
+     "sequences": 1345600,
+     "total_utility": 859071719113,
+     "arm": 10220,
+     "reference": 10220,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 6,
+     "lines": 75822,
+     "appended": 70108,
+     "sequences": 1351314,
+     "total_utility": 867682280380,
+     "arm": 10212,
+     "reference": 10212,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 7,
+     "lines": 72019,
+     "appended": 66624,
+     "sequences": 1356709,
+     "total_utility": 876357603066,
+     "arm": 10191,
+     "reference": 10191,
+     "only_arm": 0,
+     "only_reference": 0
+    },
+    {
+     "batch": 8,
+     "lines": 68984,
+     "appended": 63412,
+     "sequences": 1362281,
+     "total_utility": 884646511241,
+     "arm": 10183,
+     "reference": 10183,
+     "only_arm": 0,
+     "only_reference": 0
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}
