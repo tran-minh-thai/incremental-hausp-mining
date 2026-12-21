@@ -8,6 +8,7 @@ CSV names; no wording, no markup. Turning them into sentences and tables is done
 
 Sources, all inside the repository:
   results-gen2/maintenance-v2/exp15/analysis.json     maintenance (analysis/analyze_maintenance.py)
+  results-gen2/maintenance-v2-cosmetics/exp15/analysis.json   maintenance of REES46 cosmetics (same tool)
   results-gen2/end-to-end/exp16/analysis.json          end to end, main campaign and tie rule
   results-gen2/end-to-end-dear/exp16/analysis.json     end to end, the expensive thresholds
   results-gen2/end-to-end-backward-least/exp16/analysis.json
@@ -51,7 +52,15 @@ REWRITE = "HAUSP-UB[noEUCS]"
 REBUILD = "HAUSP-UB[rebuild+noEUCS]"
 EXCLUDED = {"VALUED_SHOPPERS_S2": "left out of the paper by the author on 2026-12-10"}
 E2E_DATASETS = ["TAFENG", "REES46_MULTI", "HM", "REES46_COSMETICS"]
-MAINT_DATASETS = ["TAFENG", "REES46_MULTI", "HM", "ONLINE_RETAIL_II", "DUNNHUMBY"]
+MAINT_DATASETS = ["TAFENG", "REES46_MULTI", "HM", "REES46_COSMETICS", "ONLINE_RETAIL_II", "DUNNHUMBY"]
+#: Maintenance analyses, each from one campaign: the five datasets of maintenance-v2 (commits b3a81cd, 60200f9) and
+#: REES46 cosmetics (author's decision 2026-12-21), measured at a later commit. Between them src/ changed only in code
+#: that maintenance-only runs do not execute (the search after the maintenance-only return of processBatch, the backward
+#: update, experiment 16); the review is logged in EXPERIMENT_CHANGELOG.md, 2026-12-21. Every ratio compares two arms of
+#: one cell, measured in the same campaign; the environment (JVM, heap, host) must be equal across the analyses.
+MAINT_ANALYSES = {"results-gen2/maintenance-v2/exp15/analysis.json": ["TAFENG", "REES46_MULTI", "HM", "ONLINE_RETAIL_II",
+                                                                     "DUNNHUMBY", "VALUED_SHOPPERS_S2"],
+                  "results-gen2/maintenance-v2-cosmetics/exp15/analysis.json": ["REES46_COSMETICS"]}
 SCHEDULES = ["L5", "W8"]
 
 
@@ -66,11 +75,22 @@ def fail(msg):
 
 # ------------------------------------------------------------------ maintenance
 def maintenance():
-    a = load("results-gen2/maintenance-v2/exp15/analysis.json")
-    if a["problems"]:
-        fail(f"maintenance analysis reports problems: {a['problems']}")
+    details, sources, provenance, envs = {}, [], [], set()
+    for rel, want in MAINT_ANALYSES.items():
+        a = load(rel)
+        if a["problems"]:
+            fail(f"maintenance analysis {rel} reports problems: {a['problems']}")
+        got = sorted({k.split("/")[0] for k in a["cells_detail"]})
+        if got != sorted(want):
+            fail(f"{rel} holds the datasets {got}, not {sorted(want)}")
+        details.update(a["cells_detail"])
+        sources += a["source"]
+        provenance += a["provenance"]
+        envs |= {tuple(p[1:4]) for p in a["provenance"]}          # jvm, heap, host
+    if len(envs) != 1:
+        fail(f"maintenance campaigns ran in different environments: {sorted(envs)}")
     cells = {}
-    for key, c in a["cells_detail"].items():
+    for key, c in details.items():
         ds, sched = key.split("/")
         if ds in EXCLUDED:
             continue
@@ -103,7 +123,7 @@ def maintenance():
     per_ds = {}
     for v in cells.values():
         per_ds.setdefault(v["dataset"], []).append(not v["adverse_fail"])
-    return {"cells": cells, "source": a["source"], "provenance": a["provenance"],
+    return {"cells": cells, "source": sources, "provenance": provenance,
             "datasets_both_schedules_adverse": sorted(d for d, ok in per_ds.items() if all(ok)),
             "datasets_one_schedule_adverse": sorted(d for d, ok in per_ds.items() if any(ok) and not all(ok))}
 

@@ -28,7 +28,8 @@ positions_written, root_entries) equal across repetitions; lines, appended and s
 
 With several --csv files (a campaign and its tie-rule batch) the rows are read together; a cell and arm then has
 repetitions 1..5, or 1..10 where the tie batch added 6..10, and the statistics use every repetition it has. The
-outputs go beside the first file.
+outputs go beside the first file. With --later-files-cells, the rows of the files after the first are read only for the
+cells listed (a tie round registered in advance counts only for a cell tied after repetitions 1..5).
 
 Usage: python3 analysis/analyze_maintenance.py [--csv PATH [PATH ...]]
 """
@@ -68,11 +69,19 @@ def read(path: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", type=Path, nargs="+", default=[CSV])
+    ap.add_argument("--later-files-cells", nargs="*", metavar="DATASET/SCHEDULE",
+                    help="read the rows of every file after the first only for these cells (a tie round registered in "
+                         "advance: its rows count only for a cell tied after the first file); default: every cell")
     args = ap.parse_args()
     paths = [c.resolve() for c in args.csv]
+    keep = None if args.later_files_cells is None else set(args.later_files_cells)
     prov, rows = collections.Counter(), []
-    for c in paths:
+    for i, c in enumerate(paths):
         p_, r_ = read(c)
+        if i and keep is not None:
+            r_ = [r for r in r_ if f"{r['dataset']}/{r['schedule']}" in keep]
+            if not r_:
+                continue          # nothing of this file is read, so neither is its provenance
         prov.update(p_)
         rows += r_
     args.csv = paths[0]
@@ -135,6 +144,8 @@ def main():
     out = {"source": [str(c.relative_to(ROOT)) for c in paths], "provenance": [list(k) + [v] for k, v in prov.items()],
            "rows": len(rows), "runs": len(runs), "cells": len(cells),
            "deterministic_values_compared": det_compared, "commits": commits, "measured_code_diff": code_diff, "problems": problems, "cells_detail": {}}
+    if keep is not None:
+        out["later_files_cells"] = sorted(keep)
     tie_cells = []
     for c in cells:
         key = f"{c[0]}/{c[1]}"
