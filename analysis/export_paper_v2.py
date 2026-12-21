@@ -17,6 +17,8 @@ Sources, all inside the repository:
                                                         least bound against the pair bound, both timed in one session
                                                         (nodes expanded and time per batch)
   results-invariant/backward-update/*/output.txt        exactness of the backward update; budget of the batch-local variant
+  results-gen2/end-to-end{,-ties,-backward-least}/exp16/experiment16_end_to_end.csv
+                                                        per-batch time series (median over repetitions) for the figures
   results-invariant/exactness-mixed/*/report.json       exactness of the proposed arm against re-mining
   datasets/maint/<NAME>-<SCHED>/                        the inputs every campaign reads (checked against MANIFEST.sha256)
   scripts/plans/*.json                                  repetitions and per-batch limits
@@ -34,6 +36,7 @@ claim the export encodes (for instance a deterministic count) does not hold.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -182,6 +185,54 @@ def backward():
             "commits": a["commits_backward"], "commits_least_vs_pair": n["commits_backward"]}
 
 
+SERIES_CSV = {"main": ["results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
+                         "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv"],
+              "backward": ["results-gen2/end-to-end-backward-least/exp16/experiment16_end_to_end.csv"]}
+SERIES_ARMS = {"main": {PROPOSED, "HAUSP-UB[rebuild+noEUCS]", "HAUSP-UB[noEUCS]", "Remine-PEAU"},
+               "backward": {BACKWARD_ARM}}
+
+
+def series():
+    """Per cell, arm and batch 1..k: the median over repetitions of maintenance plus search time, in ms.
+
+    A batch that ran over its limit in some repetition has no median (None) and its count of time-outs is kept, so a
+    figure can mark it instead of drawing a shorter curve. The same rows feed the registered analyses."""
+    out = {}
+    for src, paths in SERIES_CSV.items():
+        per = {}
+        for rel in paths:
+            lines = [l for l in (ROOT / rel).read_text(encoding="utf-8").splitlines() if not l.startswith("#")]
+            for r in csv.DictReader(lines):
+                if r["schedule"] == "ALL" or r["arm"] not in SERIES_ARMS[src] or r["dataset"] in EXCLUDED:
+                    continue
+                b = int(r["batch"])
+                if b < 1:
+                    continue
+                key = (r["dataset"], r["schedule"], r["xi"], r["arm"])
+                cell = per.setdefault(key, {}).setdefault(b, {"ms": [], "time_outs": 0, "reps": set()})
+                if r["rep"] in cell["reps"]:
+                    fail(f"series: repetition {r['rep']} of {key} batch {b} appears twice")
+                cell["reps"].add(r["rep"])
+                if r["status"] == "OK":
+                    cell["ms"].append((int(r["maint_ns"]) + int(r["search_ns"])) / 1e6)
+                elif r["status"] == "OT":
+                    cell["time_outs"] += 1
+                else:
+                    fail(f"series: status {r['status']} in {key} batch {b}")
+        for (ds, sched, xi, arm), batches in per.items():
+            rec = []
+            for b in sorted(batches):
+                c = batches[b]
+                rec.append({"batch": b, "repetitions": len(c["reps"]), "time_outs": c["time_outs"],
+                            "median_ms": None if c["time_outs"] else round(statistics.median(c["ms"]), 3),
+                            "min_ms": None if c["time_outs"] else round(min(c["ms"]), 3),
+                            "max_ms": None if c["time_outs"] else round(max(c["ms"]), 3)})
+            if [x["batch"] for x in rec] != list(range(1, len(rec) + 1)):
+                fail(f"series: batches of {ds}/{sched}/{xi}/{arm} are not 1..k")
+            out.setdefault(f"{ds}/{sched}/{xi}", {})[arm] = {"campaign": src, "batches": rec}
+    return out
+
+
 # ------------------------------------------------------------------ exactness
 def exactness():
     real, generated = {}, None
@@ -310,7 +361,8 @@ def main():
     if a.self_test:
         return self_test()
     data = {"excluded": EXCLUDED, "maintenance": maintenance(), "end_to_end": end_to_end(), "backward": backward(),
-            "exactness": exactness(), "datasets": datasets(), "protocol": protocol(), "thresholds": thresholds()}
+            "exactness": exactness(), "datasets": datasets(), "protocol": protocol(), "thresholds": thresholds(),
+            "series": series()}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"export_paper_v2: wrote {a.out}")
