@@ -5593,6 +5593,54 @@
     "schedule": "W8",
     "within_three_sd_of_half": false
    },
+   "REES46_COSMETICS/L5": {
+    "adverse_fail": false,
+    "batches": 5,
+    "dataset": "REES46_COSMETICS",
+    "ms": {
+     "proposed": 171.242,
+     "rebuild": 700.722,
+     "rewrite": 243.012
+    },
+    "positions": {
+     "proposed": 600358,
+     "rebuild": 5046108,
+     "rewrite": 1125057
+    },
+    "positions_ratio_rewrite": 0.5336,
+    "ratio_rebuild": 0.2444,
+    "ratio_rebuild_eucs_on": 0.2676,
+    "ratio_rebuild_reps": 5,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0822,
+    "ratio_rewrite": 0.7047,
+    "schedule": "L5",
+    "within_three_sd_of_half": false
+   },
+   "REES46_COSMETICS/W8": {
+    "adverse_fail": false,
+    "batches": 8,
+    "dataset": "REES46_COSMETICS",
+    "ms": {
+     "proposed": 173.174,
+     "rebuild": 1106.987,
+     "rewrite": 325.136
+    },
+    "positions": {
+     "proposed": 474730,
+     "rebuild": 8558654,
+     "rewrite": 984067
+    },
+    "positions_ratio_rewrite": 0.4824,
+    "ratio_rebuild": 0.1564,
+    "ratio_rebuild_eucs_on": 0.1501,
+    "ratio_rebuild_reps": 5,
+    "ratio_rebuild_reps_above_half": 0,
+    "ratio_rebuild_sd": 0.0344,
+    "ratio_rewrite": 0.5326,
+    "schedule": "W8",
+    "within_three_sd_of_half": false
+   },
    "REES46_MULTI/L5": {
     "adverse_fail": false,
     "batches": 5,
@@ -5694,6 +5742,7 @@
    "DUNNHUMBY",
    "HM",
    "ONLINE_RETAIL_II",
+   "REES46_COSMETICS",
    "REES46_MULTI"
   ],
   "datasets_one_schedule_adverse": [
@@ -5717,11 +5766,22 @@
     "clean",
     "51a0304d3d57",
     70
+   ],
+   [
+    "ffa8b5a",
+    "25.0.4.1",
+    "24g",
+    "PC-THAI",
+    "clean",
+    "51a0304d3d57",
+    50
    ]
   ],
   "source": [
    "results-gen2/maintenance-v2/exp15/experiment15_maintenance.csv",
-   "results-gen2/maintenance-v2-ties/exp15/experiment15_maintenance.csv"
+   "results-gen2/maintenance-v2-ties/exp15/experiment15_maintenance.csv",
+   "results-gen2/maintenance-v2-cosmetics/exp15/experiment15_maintenance.csv",
+   "results-gen2/maintenance-v2-cosmetics/ties/exp15/experiment15_maintenance.csv"
   ]
  },
  "protocol": {

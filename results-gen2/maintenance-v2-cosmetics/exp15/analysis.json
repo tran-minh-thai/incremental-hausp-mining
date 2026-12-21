@@ -1,0 +1,187 @@
+{
+ "source": [
+  "results-gen2/maintenance-v2-cosmetics/exp15/experiment15_maintenance.csv",
+  "results-gen2/maintenance-v2-cosmetics/ties/exp15/experiment15_maintenance.csv"
+ ],
+ "provenance": [
+  [
+   "ffa8b5a",
+   "25.0.4.1",
+   "24g",
+   "PC-THAI",
+   "clean",
+   "51a0304d3d57",
+   50
+  ]
+ ],
+ "rows": 375,
+ "runs": 50,
+ "cells": 2,
+ "deterministic_values_compared": 360,
+ "commits": [
+  "ffa8b5a"
+ ],
+ "measured_code_diff": {},
+ "problems": [],
+ "cells_detail": {
+  "REES46_COSMETICS/L5": {
+   "batches": 5,
+   "HAUSP-UB[noEUCS]": {
+    "median_total_ms": 243.012,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 136.935,
+    "positions_written": 1125057
+   },
+   "HAUSP-UB[prefix+noEUCS]": {
+    "median_total_ms": 171.242,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 153.806,
+    "positions_written": 600358
+   },
+   "HAUSP-UB[prefix]": {
+    "median_total_ms": 2301.938,
+    "median_gc_ms": 9,
+    "batch0_median_ms": 1054.289,
+    "positions_written": 600358
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "median_total_ms": 700.722,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 108.903,
+    "positions_written": 5046108
+   },
+   "HAUSP-UB[rebuild]": {
+    "median_total_ms": 8601.917,
+    "median_gc_ms": 61,
+    "batch0_median_ms": 1027.863,
+    "positions_written": 5046108
+   },
+   "prefix_over_rebuild": {
+    "ratio_of_medians": 0.2444,
+    "repetitions": 5,
+    "per_rep": [
+     0.3553,
+     0.3304,
+     0.1673,
+     0.1941,
+     0.2686
+    ],
+    "per_rep_sd": 0.0822,
+    "passes_0_5": true,
+    "within_three_sd_of_0_5": false,
+    "repetitions_above_0_5": 0
+   },
+   "prefix_over_rewrite": {
+    "ratio_of_medians": 0.7047,
+    "repetitions": 5,
+    "per_rep": [
+     1.0581,
+     0.7994,
+     0.7158,
+     0.3586,
+     0.7037
+    ],
+    "per_rep_sd": 0.2506
+   },
+   "prefix_over_rebuild_eucs_on": {
+    "ratio_of_medians": 0.2676,
+    "repetitions": 5,
+    "per_rep": [
+     0.2676,
+     0.2571,
+     0.2701,
+     0.259,
+     0.2744
+    ],
+    "per_rep_sd": 0.0074
+   },
+   "positions_prefix_over_rewrite": 0.5336
+  },
+  "REES46_COSMETICS/W8": {
+   "batches": 8,
+   "HAUSP-UB[noEUCS]": {
+    "median_total_ms": 325.136,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 151.585,
+    "positions_written": 984067
+   },
+   "HAUSP-UB[prefix+noEUCS]": {
+    "median_total_ms": 173.174,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 156.948,
+    "positions_written": 474730
+   },
+   "HAUSP-UB[prefix]": {
+    "median_total_ms": 2199.499,
+    "median_gc_ms": 4,
+    "batch0_median_ms": 1191.176,
+    "positions_written": 474730
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "median_total_ms": 1106.987,
+    "median_gc_ms": 0,
+    "batch0_median_ms": 110.085,
+    "positions_written": 8558654
+   },
+   "HAUSP-UB[rebuild]": {
+    "median_total_ms": 14657.595,
+    "median_gc_ms": 110,
+    "batch0_median_ms": 1155.643,
+    "positions_written": 8558654
+   },
+   "prefix_over_rebuild": {
+    "ratio_of_medians": 0.1564,
+    "repetitions": 5,
+    "per_rep": [
+     0.192,
+     0.1108,
+     0.1947,
+     0.1518,
+     0.1564
+    ],
+    "per_rep_sd": 0.0344,
+    "passes_0_5": true,
+    "within_three_sd_of_0_5": false,
+    "repetitions_above_0_5": 0
+   },
+   "prefix_over_rewrite": {
+    "ratio_of_medians": 0.5326,
+    "repetitions": 5,
+    "per_rep": [
+     0.7223,
+     0.6926,
+     0.5246,
+     0.4634,
+     0.6393
+    ],
+    "per_rep_sd": 0.1107
+   },
+   "prefix_over_rebuild_eucs_on": {
+    "ratio_of_medians": 0.1501,
+    "repetitions": 5,
+    "per_rep": [
+     0.1483,
+     0.1492,
+     0.1486,
+     0.151,
+     0.1531
+    ],
+    "per_rep_sd": 0.002
+   },
+   "positions_prefix_over_rewrite": 0.4824
+  }
+ },
+ "later_files_cells": [],
+ "claim1": {
+  "strict_datasets_both_schedules": [
+   "REES46_COSMETICS"
+  ],
+  "loose_datasets_one_schedule": [
+   "REES46_COSMETICS"
+  ],
+  "registered_minimum": 3
+ },
+ "claim2_cells_prefix_writes_fewer": 2,
+ "claim3_cells_prefix_faster_than_rewrite": 2,
+ "tie_cells": []
+}
