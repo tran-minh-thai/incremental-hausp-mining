@@ -28,8 +28,7 @@ E15 = "exp15/experiment15_maintenance.csv"
 STEPS = [
     ["analysis/analyze_end_to_end.py", "--csv", f"{G}/end-to-end/{E16}", f"{G}/end-to-end-ties/{E16}"],
     ["analysis/analyze_end_to_end.py", "--csv", f"{G}/end-to-end-dear/{E16}"],
-    ["analysis/analyze_backward.py", "--backward", f"{G}/end-to-end-backward-least/{E16}",
-     "--arm", "Backward-global[least]", "--pair-arm", "Backward-global"],
+    ["analysis/analyze_backward_paired.py"],
     ["analysis/analyze_backward.py", "--backward", f"{G}/end-to-end-backward-least-node/{E16}",
      "--arm", "Backward-global[least]", "--pair-arm", "Backward-global"],
     ["analysis/analyze_maintenance.py", "--csv", f"{G}/maintenance-v2/{E15}", f"{G}/maintenance-v2-ties/{E15}"],
@@ -38,7 +37,7 @@ STEPS = [
     ["analysis/export_paper_v2.py"],
 ]
 OUTPUTS = [f"{G}/{c}/{e}/analysis.{x}" for c, e in (("end-to-end", "exp16"), ("end-to-end-dear", "exp16"),
-                                                     ("end-to-end-backward-least", "exp16"),
+                                                     ("end-to-end-backward-paired", "exp16"),
                                                      ("end-to-end-backward-least-node", "exp16"),
                                                      ("maintenance-v2", "exp15"), ("maintenance-v2-cosmetics", "exp15"))
            for x in ("json", "md")] + [f"{G}/paper-v2/numbers.json"]

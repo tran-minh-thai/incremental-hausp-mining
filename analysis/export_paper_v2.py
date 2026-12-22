@@ -11,14 +11,14 @@ Sources, all inside the repository:
   results-gen2/maintenance-v2-cosmetics/exp15/analysis.json   maintenance of REES46 cosmetics (same tool)
   results-gen2/end-to-end/exp16/analysis.json          end to end, main campaign and tie rule
   results-gen2/end-to-end-dear/exp16/analysis.json     end to end, the expensive thresholds
-  results-gen2/end-to-end-backward-least/exp16/analysis.json
-                                                        backward update (least bound) against the other arms; its session
-                                                        check passed on every dataset
+  results-gen2/end-to-end-backward-paired/exp16/analysis.json
+                                                        backward update (least bound) against the incremental arm, run
+                                                        back to back in one campaign (analysis/analyze_backward_paired.py)
   results-gen2/end-to-end-backward-least-node/exp16/analysis.json
                                                         least bound against the pair bound, both timed in one session
                                                         (nodes expanded and time per batch)
   results-invariant/backward-update/*/output.txt        exactness of the backward update; budget of the batch-local variant
-  results-gen2/end-to-end{,-ties,-backward-least}/exp16/experiment16_end_to_end.csv
+  results-gen2/end-to-end{,-ties,-backward-paired{,/ties}}/exp16/experiment16_end_to_end.csv
                                                         per-batch time series (median over repetitions) for the figures
   results-invariant/exactness-mixed/*/report.json       exactness of the proposed arm against re-mining
   datasets/maint/<NAME>-<SCHED>/                        the inputs every campaign reads (checked against MANIFEST.sha256)
@@ -160,19 +160,18 @@ def end_to_end():
 
 BACKWARD_ARM = "Backward-global[least]"
 BACKWARD_PAIR_ARM = "Backward-global"
-BACKWARD_VS_OTHERS = "results-gen2/end-to-end-backward-least/exp16/analysis.json"
+BACKWARD_PAIRED = "results-gen2/end-to-end-backward-paired/exp16/analysis.json"
 BACKWARD_LEAST_VS_PAIR = "results-gen2/end-to-end-backward-least-node/exp16/analysis.json"
 
 
 def backward():
-    # Comparisons with the other arms come from the campaign whose session check passed on every dataset. It ran the
-    # least bound evaluated at every occurrence; the code now evaluates it only where the pair bound passes, which
-    # expands the same nodes (checked byte for byte on the H&M cells at the lowest threshold) and can only be faster.
-    a = load(BACKWARD_VS_OTHERS)
+    # The comparison with the incremental arm comes from the campaign that ran the two arms back to back in every
+    # repetition, both on the code that evaluates the least bound only where the pair bound passes.
+    a = load(BACKWARD_PAIRED)
     if a["problems"]:
-        fail(f"backward analysis reports problems: {a['problems']}")
-    if a["arm"] != BACKWARD_ARM or a.get("held_datasets"):
-        fail(f"{BACKWARD_VS_OTHERS}: arm {a['arm']}, held {a.get('held_datasets')}")
+        fail(f"paired backward analysis reports problems: {a['problems']}")
+    if a["arm"] != BACKWARD_ARM or a["against"] != PROPOSED:
+        fail(f"{BACKWARD_PAIRED}: arms {a['arm']}, {a['against']}")
     # The least-versus-pair ratios are taken within one session, so the session check of the other arms does not apply.
     n = load(BACKWARD_LEAST_VS_PAIR)
     if n["problems"]:
@@ -202,30 +201,31 @@ def backward():
         cell = re.sub(r"-budget[0-9e]+$", "", d.name)
         run = {"label": d.name, "over": [{"batch": int(x), "budget": int(n_)} for x, n_ in over]}
         budget.setdefault(cell, []).append(run)
-    # The least-versus-pair fields of the first campaign measured the evaluation at every occurrence; drop them so
-    # nothing downstream can quote them.
-    stale = ("L1_least_vs_pair", "node_ratio_pair_over_least", "nodes_pair", "nodes_least")
-    cells = {k: {f: x for f, x in v.items() if f not in stale} for k, v in a["cells_detail"].items()}
-    counts = {k: v for k, v in a["counts"].items() if k != "L1_least_vs_pair"}
+    cells, counts = a["cells_detail"], a["counts"]
     return {"arm": BACKWARD_ARM, "cells": cells, "counts": counts,
             "least_vs_pair": least_vs_pair, "checks": checks, "budget": budget,
-            "commits": a["commits_backward"], "commits_least_vs_pair": n["commits_backward"]}
+            "commits": a["commits"], "commits_least_vs_pair": n["commits_backward"]}
 
 
 SERIES_CSV = {"main": ["results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
                          "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv"],
-              "backward": ["results-gen2/end-to-end-backward-least/exp16/experiment16_end_to_end.csv"]}
+              "backward": ["results-gen2/end-to-end-backward-paired/exp16/experiment16_end_to_end.csv",
+                           "results-gen2/end-to-end-backward-paired/ties/exp16/experiment16_end_to_end.csv"]}
 SERIES_ARMS = {"main": {PROPOSED, "HAUSP-UB[rebuild+noEUCS]", "HAUSP-UB[noEUCS]", "Remine-PEAU"},
-               "backward": {BACKWARD_ARM}}
+               "backward": {BACKWARD_ARM, PROPOSED}}
 
 
-def series():
+def series(src):
     """Per cell, arm and batch 1..k: the median over repetitions of maintenance plus search time, in ms.
 
     A batch that ran over its limit in some repetition has no median (None) and its count of time-outs is kept, so a
-    figure can mark it instead of drawing a shorter curve. The same rows feed the registered analyses."""
+    figure can mark it instead of drawing a shorter curve. The same rows feed the registered analyses: in the paired
+    backward campaign, repetitions above five are read only for a cell whose tie round the analysis reads."""
     out = {}
-    for src, paths in SERIES_CSV.items():
+    tie_read = None
+    if src == "backward":
+        tie_read = {k: c["tie_round_read"] for k, c in load(BACKWARD_PAIRED)["cells_detail"].items()}
+    for paths in (SERIES_CSV[src],):
         per = {}
         for rel in paths:
             lines = [l for l in (ROOT / rel).read_text(encoding="utf-8").splitlines() if not l.startswith("#")]
@@ -234,6 +234,8 @@ def series():
                     continue
                 b = int(r["batch"])
                 if b < 1:
+                    continue
+                if tie_read is not None and int(r["rep"]) > 5 and not tie_read[f"{r['dataset']}/{r['schedule']}/{r['xi']}"]:
                     continue
                 key = (r["dataset"], r["schedule"], r["xi"], r["arm"])
                 cell = per.setdefault(key, {}).setdefault(b, {"ms": [], "time_outs": 0, "reps": set()})
@@ -349,7 +351,7 @@ def datasets():
 def protocol():
     reps, limits = {}, {}
     for plan in ("end-to-end", "end-to-end-dear", "end-to-end-ties", "end-to-end-backward",
-                 "end-to-end-backward-least", "end-to-end-backward-least-node"):
+                 "end-to-end-backward-paired", "end-to-end-backward-least-node"):
         p = load(f"scripts/plans/{plan}.json")
         per = {}
         for c in p["commands"]:
@@ -389,7 +391,7 @@ def main():
         return self_test()
     data = {"excluded": EXCLUDED, "maintenance": maintenance(), "end_to_end": end_to_end(), "backward": backward(),
             "exactness": exactness(), "datasets": datasets(), "protocol": protocol(), "thresholds": thresholds(),
-            "series": series()}
+            "series": series("main"), "series_backward": series("backward")}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"export_paper_v2: wrote {a.out}")

@@ -65,7 +65,7 @@ drawn from `results-gen2/paper-v2/numbers.json`:
 | Maintenance table | `maintenance` | `results-gen2/maintenance-v2*/exp15/analysis.json` |
 | End-to-end table, Fig. 1 | `end_to_end`, `series` | `results-gen2/end-to-end*/exp16/analysis.json` |
 | Search-organization table | `end_to_end` (schedule `ALL`) | `results-gen2/end-to-end/exp16/analysis.json` |
-| Backward update, Fig. 2 | `backward`, `series` | `results-gen2/end-to-end-backward-least*/exp16/analysis.json` |
+| Backward update, Fig. 2 | `backward`, `series_backward` | `results-gen2/end-to-end-backward-paired/exp16/analysis.json` (against IncHAUSP-PU, arms run back to back), `results-gen2/end-to-end-backward-least-node/exp16/analysis.json` (least bound against the pair bound) |
 | Exactness | `exactness` | `results-invariant/exactness-mixed/*/report.json` (pattern sets compared with re-mining) |
 
 Every ratio is a ratio of medians with a 95% percentile bootstrap interval (1000 paired resamples, fixed seed,
