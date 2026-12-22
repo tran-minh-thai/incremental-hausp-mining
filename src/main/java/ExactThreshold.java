@@ -13,10 +13,13 @@ import java.math.BigInteger;
  *
  * <p>Computed in floating point, minUtil * totalU * len can round above an integer that meets the threshold
  * (0.07 * 100 = 7.000000000000001), and the pattern of that utility is then lost. need(len) is computed in long
- * arithmetic with overflow checks, falling back to BigInteger.
+ * arithmetic with overflow checks, falling back to BigInteger. p and q are kept as BigInteger as well: a threshold
+ * written with 16 significant digits, such as 9.702014156824094E-5, has q = 10^20, beyond the long range.
  */
 public final class ExactThreshold {
-    private final long p, q;            // minUtil = p / q, q > 0
+    private final BigInteger pB, qB;    // minUtil = p / q, q > 0
+    private final long p, q;            // the same in long when both fit, else 0 (the BigInteger path is used)
+    private final boolean small;
     private final long totalU;
     private long[] cache = new long[64];
     private int cached = 0;              // need(len) is cached for 1 <= len < cached
@@ -29,13 +32,16 @@ public final class ExactThreshold {
         if (d.scale() > 0) den = BigInteger.TEN.pow(d.scale());
         else num = num.multiply(BigInteger.TEN.pow(-d.scale()));
         BigInteger g = num.gcd(den);
-        this.p = num.divide(g).longValueExact();
-        this.q = den.divide(g).longValueExact();
+        this.pB = num.divide(g);
+        this.qB = den.divide(g);
+        this.small = pB.bitLength() < 63 && qB.bitLength() < 63;
+        this.p = small ? pB.longValue() : 0;
+        this.q = small ? qB.longValue() : 0;
         this.totalU = totalU;
     }
 
-    public long numerator() { return p; }
-    public long denominator() { return q; }
+    public BigInteger numerator() { return pB; }
+    public BigInteger denominator() { return qB; }
     public long totalUtility() { return totalU; }
 
     /** The smallest integer u with q * u &gt;= p * len * totalU (len &gt;= 0). */
@@ -62,12 +68,17 @@ public final class ExactThreshold {
     public boolean meets(long u, long len) { return u >= need(len); }
 
     private long compute(long len) {
-        try {
-            long r = Math.multiplyExact(Math.multiplyExact(p, len), totalU);
-            return Math.floorDiv(r, q) + (Math.floorMod(r, q) == 0 ? 0 : 1);
-        } catch (ArithmeticException overflow) {
-            BigInteger r = BigInteger.valueOf(p).multiply(BigInteger.valueOf(len)).multiply(BigInteger.valueOf(totalU));
-            BigInteger[] qr = r.divideAndRemainder(BigInteger.valueOf(q));
+        if (small) {
+            try {
+                long r = Math.multiplyExact(Math.multiplyExact(p, len), totalU);
+                return Math.floorDiv(r, q) + (Math.floorMod(r, q) == 0 ? 0 : 1);
+            } catch (ArithmeticException overflow) {
+                // fall through to BigInteger
+            }
+        }
+        {
+            BigInteger r = pB.multiply(BigInteger.valueOf(len)).multiply(BigInteger.valueOf(totalU));
+            BigInteger[] qr = r.divideAndRemainder(qB);
             BigInteger c = qr[1].signum() > 0 ? qr[0].add(BigInteger.ONE) : qr[0];
             return c.longValueExact();
         }
