@@ -44,3 +44,4 @@ datasets/*
 datasets/maint/*
 !datasets/maint/MANIFEST.sha256
 !datasets/maint/EXPORT_REPORT.json
+!datasets/maint/INPUTS.md
