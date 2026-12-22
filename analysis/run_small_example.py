@@ -32,7 +32,11 @@ def mined() -> list:
                            capture_output=True, text=True, cwd=t)
     if p.returncode != 0:
         raise SystemExit(f"ExactnessProbe failed ({p.returncode}):\n{p.stdout}{p.stderr}")
-    return [" ".join(l.split()[1:]) for l in p.stdout.splitlines() if l.startswith("pattern ")]
+    lines = [" ".join(l.split()[1:]) for l in p.stdout.splitlines() if l.startswith("pattern ")]
+    if not lines:
+        raise SystemExit(f"ExactnessProbe printed no 'pattern' line: {JAR} was probably built before "
+                         "-Dhausp.printPatterns existed; rebuild it with 'mvn -q -DskipTests package'")
+    return lines
 
 
 def expected() -> list:
