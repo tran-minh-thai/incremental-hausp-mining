@@ -146,6 +146,8 @@ public class EHAUSM_Remining {
     private long[] globalItemSWU = new long[10000];
 
     private double minUtilPercentage;
+    /** The exact threshold tests of the current batch (see ExactThreshold). */
+    private ExactThreshold exact;
     private long totalDBUtility = 0;
     private String datasetName;
 
@@ -252,6 +254,7 @@ public class EHAUSM_Remining {
         }
 
         double threshold = minUtilPercentage * totalDBUtility;
+        exact = new ExactThreshold(minUtilPercentage, totalDBUtility);
 
         // Build the utility lists for 1-itemsets (Layer 1 pruning).
         for (Sequence seq : globalDatabase) {
@@ -264,7 +267,7 @@ public class EHAUSM_Remining {
                 int offT = offsRoot[t];
                 for (int k = 0; k < is.items.size(); k++) {
                     ItemQ it = is.items.get(k);
-                    if (globalItemSWU[it.id] >= threshold) {
+                    if (globalItemSWU[it.id] >= exact.need(1)) {
                         PatternKey p = getSingletonKey(it.id);
                         UtilityList ul = historicalULs.computeIfAbsent(p, key -> new UtilityList(1));
                         // addElement(sid, flatIdx, iutil, rutil).
@@ -277,7 +280,7 @@ public class EHAUSM_Remining {
 
         // Update the Layer 1 pruning counter.
         for (int i = 0; i <= maxItemId; i++) {
-            if (globalItemSWU[i] > 0 && globalItemSWU[i] < threshold) prunedL1++;
+            if (globalItemSWU[i] > 0 && globalItemSWU[i] < exact.need(1)) prunedL1++;
         }
 
         long tScan = (RunIsolation.cpuTimeNs() - startScanNs) / 1_000_000L;
@@ -336,8 +339,8 @@ public class EHAUSM_Remining {
         totalExactUtility += totalIutil;
         totalPEAU += exactPEAU;
 
-        double reqHAUSP = threshold * ul.itemSize;
-        double reqExtend = threshold * (ul.itemSize + 1);
+        double reqHAUSP = exact.needD(ul.itemSize);
+        double reqExtend = exact.needD(ul.itemSize + 1);
 
         if (totalIutil >= reqHAUSP) {
             hauspCount++;
@@ -346,7 +349,7 @@ public class EHAUSM_Remining {
                     double actualAU = (double) totalIutil / ul.itemSize;
                     writer.write(alpha.toString() + "\t"
                             + String.format(Locale.US, "%.2f", actualAU) + "\t"
-                            + support + "\n");
+                            + support + "\t" + totalIutil + "\t" + ul.itemSize + "\n");
                 } catch (Exception ignored) {}
             }
         }
@@ -369,7 +372,7 @@ public class EHAUSM_Remining {
         int p = 0;
 
         // Compute the SWU floor for the next extension length.
-        double minSWU = threshold * (ul.itemSize + 1);
+        double minSWU = exact.needD(ul.itemSize + 1);
 
         while (p < size) {
             // eLocs packs (sid, flatIdx).

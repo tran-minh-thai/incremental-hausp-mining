@@ -15,7 +15,7 @@ import java.util.TreeSet;
 
 /**
  * Self-check of {@link BackwardUpdate}: after every batch its result set must equal that of a full re-mining by
- * HAUSP-UB[rebuild+noEUCS], pattern for pattern and value for value (average utility to the two decimals HAUSP-UB
+ * HAUSP-UB[rebuild+noEUCS], pattern for pattern and value for value (the integer utility and the length HAUSP-UB
  * prints), and every stored utility must equal the utility recomputed from the definition over the whole database.
  *
  * <p>Usage:
@@ -127,7 +127,8 @@ public class BackwardUpdateCheck {
             for (String line : Files.readAllLines(f.toPath(), StandardCharsets.UTF_8)) {
                 if (line.isEmpty()) continue;
                 String[] p = line.split("\t");
-                want.put(p[0], p[1]);
+                if (p.length < 5) throw new IOException("dump line without integer utility and length: " + line);
+                want.put(p[0], p[3] + "\t" + p[4]);
             }
             if (!f.delete()) throw new IOException("could not delete " + f);
             Map<String, Long> got = bu.result();
@@ -138,7 +139,7 @@ public class BackwardUpdateCheck {
                 int[][] pat = bu.patternOf(e.getKey());
                 int len = BackwardUpdate.length(pat);
                 if (!want.containsKey(e.getKey())) { extra++; examples.add("extra " + e.getKey() + " u=" + e.getValue() + " len=" + len + " xi*totalU*len=" + (xi * bu.totalUtility() * len)); continue; }
-                String v = String.format(Locale.US, "%.2f", (double) e.getValue() / len);
+                String v = e.getValue() + "\t" + len;   // integer utility and length, not a rounded average
                 if (!v.equals(want.get(e.getKey()))) { valueBad++; examples.add("value " + e.getKey() + " " + v + " vs " + want.get(e.getKey())); }
                 long def = bu.utilityFromDefinition(pat);
                 if (def != e.getValue()) { defBad++; examples.add("definition " + e.getKey() + " " + e.getValue() + " vs " + def); }

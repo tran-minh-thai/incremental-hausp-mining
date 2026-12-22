@@ -5,7 +5,7 @@
 Drives src/main/java/ExactnessProbe.java: the arm under test is fed the batches as the runners feed them (new
 sequences and itemsets appended to stored sequences), and after every batch a fresh EHAUSM_Remining instance mines
 the accumulated database from scratch. The pattern dumps of the two (pattern, average utility to two decimals,
-support) must be the same set at every batch.
+support, integer utility, length) must be the same set at every batch.
 
   generated  seeded random databases under the mixed model (the generator of check_prefix_encoding.py), at a high
              and a low threshold. Every fault of HAUSP_UB.FAULT is run on them; the report says, per fault, in how
@@ -56,7 +56,7 @@ ARMS = ("HAUSP-UB[prefix]", "HAUSP-UB[prefix+noEUCS]", "HAUSP-UB")
 # tighter, as by no_useq, must change the result.
 BOUND_ONLY = ("swu_full", "eucs_full", "pre_from_zero")
 LINE = re.compile(r"batch (\d+) lines (\d+) appended (\d+) sequences (\d+) total_utility (\d+) arm (\d+) reference (\d+)"
-                  r" only_arm (\d+) only_reference (\d+)")
+                  r" only_arm (\d+) only_reference (\d+)(?: max_length (\d+))?")
 
 
 def probe(d: Path, sizes, xi, arm, fault, heap="16g", props=()):
@@ -66,7 +66,8 @@ def probe(d: Path, sizes, xi, arm, fault, heap="16g", props=()):
                         str(d / "db_seq.txt"), str(d / "db.properties"), str(xi), ",".join(map(str, sizes)),
                         "@" + str(d / "keys.txt"), arm, fault or "-"], capture_output=True, text=True, cwd=w)
     rows = [dict(zip(("batch", "lines", "appended", "sequences", "total_utility", "arm", "reference", "only_arm",
-                      "only_reference"), map(int, m.groups()))) for m in LINE.finditer(p.stdout)]
+                      "only_reference", "max_length"), (int(g) if g is not None else None for g in m.groups())))
+            for m in LINE.finditer(p.stdout)]
     diffs = [l for l in p.stdout.splitlines() if l.startswith("diff ")][:6]
     return {"rc": p.returncode, "batches": rows, "diffs": diffs,
             "stderr": p.stderr[-400:] if p.returncode not in (0, 1) or not rows else ""}
@@ -76,6 +77,7 @@ def summary(r):
     b = r["batches"]
     return {"batches": len(b), "batches_with_appends": sum(x["appended"] > 0 for x in b),
             "patterns_compared": sum(x["reference"] for x in b),
+            "longest_pattern": max((x["max_length"] or 0 for x in b), default=0),
             "batches_differing": sum(x["only_arm"] + x["only_reference"] > 0 for x in b)}
 
 
@@ -210,7 +212,7 @@ def main():
     report["verdict"] = "PASS" if ok else "FAIL"
     print(json.dumps({k: v for k, v in report.items() if k != "real"}, indent=1))
     for k, v in report["real"].items():
-        print(k, {x: v.get(x) for x in ("batches", "batches_with_appends", "patterns_compared", "batches_differing",
+        print(k, {x: v.get(x) for x in ("batches", "batches_with_appends", "patterns_compared", "longest_pattern", "batches_differing",
                                          "total_utility_matches_raw_rows", "total_utility_matches_input", "rc")})
     print("verdict", report["verdict"])
     if args.out:

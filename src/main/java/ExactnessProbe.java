@@ -18,7 +18,7 @@ import java.util.TreeSet;
  * {@link HAUSP_UB#processBatch}, exactly as the runners feed it. The reference is {@link EHAUSM_Remining}, a separate
  * implementation, run from a fresh instance after every batch on the accumulated database built here: the file is
  * parsed a second time and the lines of each key are concatenated in arrival order. The two runs share only the
- * parser and the item classes. Both write their pattern dumps (pattern, average utility to two decimals, support);
+ * parser and the item classes. Both write their pattern dumps (pattern, average utility to two decimals, support, integer utility, length);
  * the sets of dump lines are compared.
  *
  * <pre>
@@ -28,7 +28,7 @@ import java.util.TreeSet;
  *
  * <p>Output, one line per batch, then at most five differing dump lines per side:
  * <pre>
- * batch &lt;b&gt; lines &lt;n&gt; appended &lt;a&gt; sequences &lt;s&gt; total_utility &lt;U&gt; arm &lt;p&gt; reference &lt;q&gt; only_arm &lt;x&gt; only_reference &lt;y&gt;
+ * batch &lt;b&gt; lines &lt;n&gt; appended &lt;a&gt; sequences &lt;s&gt; total_utility &lt;U&gt; arm &lt;p&gt; reference &lt;q&gt; only_arm &lt;x&gt; only_reference &lt;y&gt; max_length &lt;m&gt;
  * diff &lt;b&gt; arm|reference &lt;dump line&gt;
  * </pre>
  * The working directory receives out/; run it in a directory of its own.
@@ -121,7 +121,8 @@ public final class ExactnessProbe {
             onlyR.removeAll(a);
             System.out.println("batch " + b + " lines " + sizes[b] + " appended " + appended + " sequences " + db.size()
                     + " total_utility " + total + " arm " + a.size() + " reference " + r.size()
-                    + " only_arm " + onlyA.size() + " only_reference " + onlyR.size());
+                    + " only_arm " + onlyA.size() + " only_reference " + onlyR.size()
+                    + " max_length " + r.stream().mapToInt(l -> Integer.parseInt(l.substring(l.lastIndexOf('\t') + 1))).max().orElse(0));
             final int b0 = b;
             onlyA.stream().limit(5).forEach(l -> System.out.println("diff " + b0 + " arm " + l));
             onlyR.stream().limit(5).forEach(l -> System.out.println("diff " + b0 + " reference " + l));
@@ -167,7 +168,11 @@ public final class ExactnessProbe {
         TreeSet<String> lines = new TreeSet<>();
         try (BufferedReader br = new BufferedReader(new FileReader(f[0]))) {
             String line;
-            while ((line = br.readLine()) != null) if (line.startsWith("<(")) lines.add(line);
+            while ((line = br.readLine()) != null) {
+                if (!line.startsWith("<(")) continue;
+                if (line.split("\t").length != 5) throw new IllegalStateException("dump line without integer utility and length: " + line);
+                lines.add(line);
+            }
         }
         return lines;
     }

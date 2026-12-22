@@ -86,6 +86,8 @@ public class BackwardUpdate {
     private final IntArrayList nIsets = new IntArrayList();
     private final List<IntArrayList> itemSeqs = new ArrayList<>(); // item -> sequences holding it (each once)
     private long totalU = 0;
+    /** The exact threshold tests of the current batch (see ExactThreshold). */
+    private ExactThreshold exact;
 
     // ---- result set H: pattern key -> {pattern, utility} ----
     private final Map<String, Object[]> H = new LinkedHashMap<>();
@@ -164,7 +166,8 @@ public class BackwardUpdate {
             aIset[e.getKey()] = e.getValue()[1];
         }
         final boolean first = batchId == 0 || totalU == uDelta;
-        final double thr = xi * totalU;                       // the same arithmetic as HAUSP_UB
+        final double thr = xi * totalU;                       // pruning only, loosened by SLACK
+        exact = new ExactThreshold(xi, totalU);              // every membership test
         final double minDelta = xi * uDelta;
 
         // index: item -> batch sequences holding it at a new position
@@ -183,7 +186,7 @@ public class BackwardUpdate {
             int[][] pat = (int[][]) e.getValue()[0];
             long uOld = (Long) e.getValue()[1];
             int len = length(pat);
-            if (uOld >= thr * len) keptByOldValue++;
+            if (exact.meets(uOld, len)) keptByOldValue++;
             long du = 0;
             int[] lastEl = pat[pat.length - 1];
             IntArrayList cand = newItemSeqs.get(lastEl[lastEl.length - 1]);
@@ -194,7 +197,7 @@ public class BackwardUpdate {
                 }
             }
             long uNew = fault.equals("stale") ? uOld : uOld + du;
-            if ((double) (uOld + du) >= thr * len) {
+            if (exact.meets(uOld + du, len)) {
                 next.put(e.getKey(), new Object[]{pat, uNew});
                 kept++;
             } else demoted++;
@@ -541,7 +544,7 @@ public class BackwardUpdate {
             }
             i = j;
         }
-        if ((double) sumAll >= thr * len) {
+        if (exact.meets(sumAll, len)) {
             next.put(key, new Object[]{pat, sumAll});
             promoted++;
         }
@@ -596,7 +599,7 @@ public class BackwardUpdate {
                 u += Math.max(r[2], 0);
             }
         }
-        if ((double) u >= thr * len) {
+        if (exact.meets(u, len)) {
             next.put(key, new Object[]{pat, u});
             promoted++;
         }

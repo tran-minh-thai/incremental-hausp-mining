@@ -330,7 +330,7 @@ public class CandidateTreeAU {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(f))) {
             w.write("# CandidateTree-AU\n\n");
             for (Node n : results) {
-                w.write(n.pattern() + "\t" + String.format(Locale.US, "%.2f", (double) n.u / n.len) + "\t" + n.occs.length
+                w.write(n.pattern() + "\t" + String.format(Locale.US, "%.2f", (double) n.u / n.len) + "\t" + n.occs.length + "\t" + n.u + "\t" + n.len
                         + "\n");
             }
         } catch (IOException e) {

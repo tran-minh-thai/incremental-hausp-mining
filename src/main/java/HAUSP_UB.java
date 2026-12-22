@@ -322,6 +322,18 @@ public class HAUSP_UB {
     private int[] itemToCompact;
     private int[] compactToItem;
     private int compactCount = 0;
+    /** The exact threshold tests of the current batch (null before the first batch is mined). */
+    private ExactThreshold exact;
+
+    /**
+     * The value a quantity of a pattern of length len must reach: minUtil x len x totalU, as the smallest integer that
+     * meets it (exact, see ExactThreshold). In top-k mode the internal threshold is raised during the search and is
+     * used as it stands.
+     */
+    private double req(double threshold, long len) {
+        return topK > 0 ? threshold * len : exact.needD(len);
+    }
+
     /** SWU of the promising items in compact (descending) order; see promisingUpTo. */
     private long[] sortedPromisingSWU;
     /**
@@ -663,10 +675,11 @@ public class HAUSP_UB {
         }
 
         double threshold = minUtilPercentage * totalDBUtility;
+        exact = new ExactThreshold(minUtilPercentage, totalDBUtility);
 
         IntArrayList promisingListTemp = new IntArrayList();
         for (int i = 0; i <= maxItemIdEver; i++) {
-            if (globalItemSWU[i] >= threshold) {
+            if (globalItemSWU[i] >= req(threshold, 1)) {
                 promisingListTemp.add(i);
             } else if (globalItemSWU[i] > 0) {
                 prunedL1++;
@@ -755,7 +768,7 @@ public class HAUSP_UB {
             promisingListTemp.clear();
             prunedL1 = 0;
             for (int i = 0; i <= maxItemIdEver; i++) {
-                if (globalItemSWU[i] >= threshold) promisingListTemp.add(i);
+                if (globalItemSWU[i] >= req(threshold, 1)) promisingListTemp.add(i);
                 else if (globalItemSWU[i] > 0) prunedL1++;
             }
         }
@@ -1048,14 +1061,14 @@ public class HAUSP_UB {
                 if (dul != null) {
                     // Root list counted here, before the root test, so that the
                     // count matches the baselines: EHAUSM-R/I and Pre-HAUSPM pass
-                    // every root with SWU >= threshold to their DFS (counted) and
+                    // every root with SWU >= req(threshold, 1) to their DFS (counted) and
                     // reject it there by PEAU; HAUSP-UB rejects the same roots by
                     // the cheaper SWU >= 2*threshold test below (prunedL1_5).
                     candidateCount++;
                     dul.evaluate();
 
-                    boolean canBeHAUSP = dul.evalIutil >= threshold;
-                    boolean canExtend = globalItemSWU[itemId] >= (threshold * 2);
+                    boolean canBeHAUSP = dul.evalIutil >= req(threshold, 1);
+                    boolean canExtend = globalItemSWU[itemId] >= req(threshold, 2);
 
                     if (!canBeHAUSP && !canExtend) {
                         prunedL1_5++;
@@ -1112,14 +1125,14 @@ public class HAUSP_UB {
         dul.evaluate();
         if (topK > 0) threshold = Math.max(threshold, topKTau * TAU_SLACK);
 
-        double reqHAUSP = threshold * dul.itemSize;
-        double reqExtend = threshold * (dul.itemSize + 1);
+        double reqHAUSP = req(threshold, dul.itemSize);
+        double reqExtend = req(threshold, dul.itemSize + 1);
 
         if (topK > 0) {
             if (dul.evalIutil >= reqHAUSP) {
                 offerTopK(dul.evalIutil, dul.itemSize, patternLen);
                 threshold = Math.max(threshold, topKTau * TAU_SLACK);
-                reqExtend = threshold * (dul.itemSize + 1);
+                reqExtend = req(threshold, dul.itemSize + 1);
             }
         } else if (dul.evalIutil >= reqHAUSP) {
             hauspCount++;
@@ -1127,7 +1140,7 @@ public class HAUSP_UB {
             if (enableIO && writer != null) {
                 writer.write(getPatternString(patternLen) + "\t"
                         + String.format(Locale.US, "%.2f", (double) dul.evalIutil / dul.itemSize)
-                        + "\t" + dul.evalSupport + "\n");
+                        + "\t" + dul.evalSupport + "\t" + dul.evalIutil + "\t" + dul.itemSize + "\n");
             }
         }
 
@@ -1158,7 +1171,7 @@ public class HAUSP_UB {
     }
 
     private void generateExtensionsDense(AUDUL dul, double threshold, BufferedWriter writer, int depth, int lastCompactId, int patternLen, double reqUtil) throws IOException {
-        ensureDFSArraysCapacity(depth, promisingUpTo(threshold * (dul.itemSize + 1)));
+        ensureDFSArraysCapacity(depth, promisingUpTo(req(threshold, dul.itemSize + 1)));
 
         AUDUL[] iExMap = iExArrays[depth];
         AUDUL[] sExMap = sExArrays[depth];
@@ -1174,7 +1187,7 @@ public class HAUSP_UB {
         int cacheDirtyCount = 0;
 
         // Length-aware dynamic SWU pruning at depth k+1.
-        double minSWU = threshold * (dul.itemSize + 1);
+        double minSWU = req(threshold, dul.itemSize + 1);
 
         int p = 0;
         while (p < dul.count) {
@@ -1287,8 +1300,8 @@ public class HAUSP_UB {
                     }
                     }
 
-                    boolean finalValidI = validI && (!enableEUCS || iEucsVal >= threshold);
-                    boolean finalValidS = validS && (!enableEUCS || sEucsVal >= threshold);
+                    boolean finalValidI = validI && (!enableEUCS || iEucsVal >= req(threshold, 1));
+                    boolean finalValidS = validS && (!enableEUCS || sEucsVal >= req(threshold, 1));
                     if (!finalValidI && !finalValidS) continue;
 
                     long util = uts[flatIdx];
@@ -1338,10 +1351,10 @@ public class HAUSP_UB {
         // Without Layer 2 the child is tested where the recursion reaches it (processRecurse) or on
         // node entry (miningDFS), as the arm's flags say.
         long l2Start = profilePhases ? RunIsolation.cpuTimeNs() : 0L;
-        double reqChildHAUSP  = threshold * (dul.itemSize + 1);
+        double reqChildHAUSP  = req(threshold, dul.itemSize + 1);
         // Both thresholds as threshold * length, the form of the HAUSP test: threshold * (L+1) + threshold can round
         // above threshold * (L+2) and cut a pattern whose utility equals the threshold exactly.
-        double reqChildExtend = threshold * (dul.itemSize + 2);
+        double reqChildExtend = req(threshold, dul.itemSize + 2);
         if (enableLayer2IAUUB) {
             iDirtyCount = coupledFilter(iExMap, iDirty, iDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
             sDirtyCount = coupledFilter(sExMap, sDirty, sDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
@@ -1353,7 +1366,7 @@ public class HAUSP_UB {
     }
 
     private void generateExtensionsSparse(AUDUL dul, double threshold, BufferedWriter writer, int depth, int lastCompactId, int patternLen, double reqUtil) throws IOException {
-        ensureDFSArraysCapacity(depth, promisingUpTo(threshold * (dul.itemSize + 1)));
+        ensureDFSArraysCapacity(depth, promisingUpTo(req(threshold, dul.itemSize + 1)));
 
         AUDUL[] iExMap = iExArrays[depth];
         AUDUL[] sExMap = sExArrays[depth];
@@ -1369,7 +1382,7 @@ public class HAUSP_UB {
         int cacheDirtyCount = 0;
 
         // Length-aware dynamic SWU pruning at depth k+1.
-        double minSWU = threshold * (dul.itemSize + 1);
+        double minSWU = req(threshold, dul.itemSize + 1);
 
         int p = 0;
         while (p < dul.count) {
@@ -1480,8 +1493,8 @@ public class HAUSP_UB {
                     }
                     }
 
-                    boolean finalValidI = validI && (!enableEUCS || iEucsVal >= threshold);
-                    boolean finalValidS = validS && (!enableEUCS || sEucsVal >= threshold);
+                    boolean finalValidI = validI && (!enableEUCS || iEucsVal >= req(threshold, 1));
+                    boolean finalValidS = validS && (!enableEUCS || sEucsVal >= req(threshold, 1));
                     if (!finalValidI && !finalValidS) continue;
 
                     long util = uts[flatIdx];
@@ -1531,10 +1544,10 @@ public class HAUSP_UB {
         // Without Layer 2 the child is tested where the recursion reaches it (processRecurse) or on
         // node entry (miningDFS), as the arm's flags say.
         long l2Start = profilePhases ? RunIsolation.cpuTimeNs() : 0L;
-        double reqChildHAUSP  = threshold * (dul.itemSize + 1);
+        double reqChildHAUSP  = req(threshold, dul.itemSize + 1);
         // Both thresholds as threshold * length, the form of the HAUSP test: threshold * (L+1) + threshold can round
         // above threshold * (L+2) and cut a pattern whose utility equals the threshold exactly.
-        double reqChildExtend = threshold * (dul.itemSize + 2);
+        double reqChildExtend = req(threshold, dul.itemSize + 2);
         if (enableLayer2IAUUB) {
             iDirtyCount = coupledFilter(iExMap, iDirty, iDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
             sDirtyCount = coupledFilter(sExMap, sDirty, sDirtyCount, reqChildHAUSP, reqChildExtend, depth + 1);
