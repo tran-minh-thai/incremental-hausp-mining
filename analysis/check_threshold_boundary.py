@@ -183,6 +183,12 @@ def write_meta(out: Path, jar=None):
     (out / "run_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
 
+#: the threshold strings of the timed cells (results-gen2), as Double.toString writes them
+MEASURED_XI = ["2.627801297667858E-4", "9.702014156824094E-5", "2.6450303651111185E-5", "2.2097086912079613E-4",
+               "1.5625E-4", "1.1048543456039807E-4", "0.0014865088937534012", "2.51639114367071E-4", "7.8125E-5",
+               "0.001363134665831572", "0.001006556457468284"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jar", default=str(ROOT / "build" / "incremental-hausp-mining-1.0.0.jar"))
@@ -199,8 +205,14 @@ def main():
         for c in range(a.random):
             lines, xi = random_case(rnd)
             rows += check(f"random{c}", a.jar, lines, xi, tmp)
+        # every threshold string of the timed cells: up to 16 significant digits, so q reaches 10^20 (beyond long);
+        # added 2026-12-22 after the exactness rerun crashed on 9.702014156824094E-5, which the cases above never used
+        for c, xi in enumerate(MEASURED_XI):
+            lines, _ = random_case(rnd)
+            rows += check(f"measured{c}", a.jar, lines, xi, tmp)
     bad = [r for r in rows if r["missing"] or r["extra"]]
-    blind = [r for r in rows if r["at_threshold_exactly"] == 0 or r["expected"] == 0]
+    blind = [r for r in rows if r["expected"] == 0
+             or (r["at_threshold_exactly"] == 0 and not r["case"].startswith("measured"))]
     cases = sorted({r["case"] for r in rows})
     print(json.dumps({"cases": len(cases), "comparisons": len(rows),
                       "patterns_compared": sum(r["expected"] for r in rows),

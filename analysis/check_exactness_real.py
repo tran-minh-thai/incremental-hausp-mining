@@ -130,7 +130,10 @@ def main():
                         r = probe(d, sizes, xi, arm, None)
                         s = summary(r)
                         for k in s:
-                            tot[k] += s[k]
+                            if k == "longest_pattern":          # a maximum, not a count
+                                tot[k] = max(tot.get(k, 0), s[k])
+                            elif k in tot:
+                                tot[k] += s[k]
                         if r["rc"] != 0 or len(r["batches"]) != len(sizes):
                             tot["failed_runs"] += 1
                             tot.setdefault("first_failure", r)
