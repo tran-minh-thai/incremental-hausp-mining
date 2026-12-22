@@ -11,9 +11,12 @@ analysis.md beside the first. Design approved by the author on 2026-11-22 (paper
   schedule ALL the single batch 0 is the statistic;
 - per-repetition ratios pair repetition r of one arm with repetition r of the other; their variability is the sample
   standard deviation;
-- comparison outcome: a tie when |ratio of medians - 1| < 3 x that standard deviation, else a win (ratio < 1) or a loss;
-  a cell where either arm has a time-out row (OT) is reported apart and counted in neither;
-- tie rule: tied cells get five more repetitions in one extra batch; after it a cell still tied is a tie.
+- tie rule (before the extra runs): a cell whose ratio lies within 3 x that standard deviation of one gets five more
+  repetitions in one extra batch;
+- comparison outcome (amended 2026-12-22 by the author's decision): the 95% percentile bootstrap interval of the ratio
+  of medians over every paired repetition of the cell (common.bootstrap_ratio: 1000 resamples, fixed seed); a win
+  when it lies below one, a loss when it lies above one, a tie otherwise. A cell where either arm has a time-out row
+  (OT) is reported apart and counted in neither.
 
 Comparisons of the proposed arm P = HAUSP-UB[prefix+noEUCS]:
   E2 against HAUSP-UB[rebuild+noEUCS] (re-mining with the same search). Both arms read the same structures, so the
@@ -49,6 +52,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402
 P, REWRITE, REBUILD, REMINE = "HAUSP-UB[prefix+noEUCS]", "HAUSP-UB[noEUCS]", "HAUSP-UB[rebuild+noEUCS]", "Remine-PEAU"
 P_E, REBUILD_E = "HAUSP-UB[prefix]", "HAUSP-UB[rebuild]"
 COMPARISONS = (("E2_vs_rebuild", P, REBUILD), ("E3_vs_rewrite", P, REWRITE), ("E4_vs_remine", P, REMINE),
@@ -90,13 +95,12 @@ def compare(tot, cell, num, den):
         return None
     if any(v is None for v in a.values()) or any(v is None for v in b.values()):
         return {"outcome": "time-out", "ot_arms": [x for x, t in ((num, a), (den, b)) if any(v is None for v in t.values())]}
-    reps = sorted(set(a) & set(b))
-    per = [a[r] / b[r] for r in reps]
-    med = statistics.median(a[r] for r in reps) / statistics.median(b[r] for r in reps)
-    sd = statistics.stdev(per) if len(per) > 1 else float("inf")
-    outcome = "tie" if abs(med - 1) < 3 * sd else ("win" if med < 1 else "loss")
-    return {"ratio_of_medians": round(med, 4), "repetitions": len(reps), "per_rep": [round(x, 4) for x in per],
-            "per_rep_sd": round(sd, 4), "outcome": outcome, "repetitions_above_1": sum(x > 1 for x in per)}
+    # outcome from the 95% percentile bootstrap interval of the ratio of medians over the paired repetitions
+    res = common.bootstrap_ratio(a, b, f"{cell}|{num}|{den}")
+    per = res["per_rep"]
+    res["per_rep_sd"] = round(statistics.stdev(per), 4) if len(per) > 1 else None
+    res["repetitions_above_1"] = sum(x > 1 for x in per)
+    return res
 
 
 def main():
@@ -228,12 +232,13 @@ def main():
         for a, v in d["arms"].items():
             lines.append(f"| {key} | {a} | {v['median_total_ms']} | {v['maintenance_share']} | {v['time_outs']} | "
                          f"{v['heap_live_last_batch_mb']} | {v['heap_peak_max_mb']} |")
-    lines += ["", "| cell | comparison | ratio of medians (sd) | outcome |", "|---|---|---|---|"]
+    lines += ["", "| cell | comparison | ratio of medians [95% bootstrap interval] (runs) | outcome |", "|---|---|---|---|"]
     for key, d in out["cells_detail"].items():
         for name, res in d.items():
             if name == "arms" or res is None:
                 continue
-            ratio = f"{res['ratio_of_medians']} ({res['per_rep_sd']})" if "ratio_of_medians" in res else "-"
+            ratio = (f"{res['ratio_of_medians']} [{res['ci95'][0]}, {res['ci95'][1]}] ({res['repetitions']})"
+                     if "ratio_of_medians" in res else "-")
             lines.append(f"| {key} | {name} | {ratio} | {res['outcome']} |")
     lines += ["", f"Counts: {json.dumps(out['counts'])}", f"Tied cells: {json.dumps(out['tie_cells'])}",
               f"E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): "

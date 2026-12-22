@@ -33,30 +33,30 @@ Median over repetitions of the total time of batches 1..k (maintenance + search,
 | REES46_MULTI/W8/7.8125E-5 | HAUSP-UB[rebuild+noEUCS] | 8366354.307 | 0.0002 | 0 | 835.7 | 1211.0 |
 | REES46_MULTI/W8/7.8125E-5 | Remine-PEAU | None | None | 3 | -0.0 | 2195.2 |
 
-| cell | comparison | ratio of medians (sd) | outcome |
+| cell | comparison | ratio of medians [95% bootstrap interval] (runs) | outcome |
 |---|---|---|---|
-| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9934 (0.0935) | tie |
-| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8273 (0.0849) | tie |
-| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.7907 (0.0481) | win |
-| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_Remine-PEAU | 0.2719 (0.0145) | win |
-| REES46_COSMETICS/L5/1.1048543456039807E-4 | E2_vs_rebuild | 0.9866 (0.0081) | tie |
-| REES46_COSMETICS/L5/1.1048543456039807E-4 | E3_vs_rewrite | 1.0025 (0.0291) | tie |
-| REES46_COSMETICS/L5/1.1048543456039807E-4 | E4_vs_remine | 0.2929 (0.0074) | win |
-| REES46_COSMETICS/L5/1.1048543456039807E-4 | eucs_on_vs_rebuild | 0.9017 (0.0134) | win |
-| REES46_COSMETICS/W8/1.1048543456039807E-4 | E2_vs_rebuild | 0.9749 (0.0361) | tie |
-| REES46_COSMETICS/W8/1.1048543456039807E-4 | E3_vs_rewrite | 1.0258 (0.0434) | tie |
-| REES46_COSMETICS/W8/1.1048543456039807E-4 | E4_vs_remine | 0.2877 (0.0131) | win |
-| REES46_COSMETICS/W8/1.1048543456039807E-4 | eucs_on_vs_rebuild | 0.9028 (0.005) | win |
-| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9504 (0.0239) | tie |
-| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9215 (0.0518) | tie |
-| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8104 (0.0227) | win |
+| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9934 [0.8324, 1.0804] (5) | tie |
+| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8273 [0.7133, 0.9282] (5) | win |
+| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.7907 [0.7408, 0.8726] (5) | win |
+| REES46_COSMETICS/ALL/1.1048543456039807E-4 | search_full_vs_Remine-PEAU | 0.2719 [0.2578, 0.2964] (5) | win |
+| REES46_COSMETICS/L5/1.1048543456039807E-4 | E2_vs_rebuild | 0.9866 [0.9811, 1.0011] (5) | tie |
+| REES46_COSMETICS/L5/1.1048543456039807E-4 | E3_vs_rewrite | 1.0025 [0.9911, 1.042] (3) | tie |
+| REES46_COSMETICS/L5/1.1048543456039807E-4 | E4_vs_remine | 0.2929 [0.2895, 0.3036] (3) | win |
+| REES46_COSMETICS/L5/1.1048543456039807E-4 | eucs_on_vs_rebuild | 0.9017 [0.8948, 0.9216] (3) | win |
+| REES46_COSMETICS/W8/1.1048543456039807E-4 | E2_vs_rebuild | 0.9749 [0.9509, 1.0462] (5) | tie |
+| REES46_COSMETICS/W8/1.1048543456039807E-4 | E3_vs_rewrite | 1.0258 [0.9998, 1.0778] (3) | tie |
+| REES46_COSMETICS/W8/1.1048543456039807E-4 | E4_vs_remine | 0.2877 [0.2757, 0.3019] (3) | win |
+| REES46_COSMETICS/W8/1.1048543456039807E-4 | eucs_on_vs_rebuild | 0.9028 [0.8986, 0.9084] (3) | win |
+| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9504 [0.9477, 0.9905] (3) | win |
+| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9215 [0.9105, 1.0043] (3) | tie |
+| REES46_MULTI/ALL/7.8125E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8104 [0.8069, 0.847] (3) | win |
 | REES46_MULTI/ALL/7.8125E-5 | search_full_vs_Remine-PEAU | - | time-out |
-| REES46_MULTI/L5/7.8125E-5 | E2_vs_rebuild | 1.0139 (0.0103) | tie |
+| REES46_MULTI/L5/7.8125E-5 | E2_vs_rebuild | 1.0139 [1.0016, 1.021] (3) | loss |
 | REES46_MULTI/L5/7.8125E-5 | E4_vs_remine | - | time-out |
-| REES46_MULTI/W8/7.8125E-5 | E2_vs_rebuild | 1.0308 (0.0075) | loss |
+| REES46_MULTI/W8/7.8125E-5 | E2_vs_rebuild | 1.0308 [1.0262, 1.0398] (3) | loss |
 | REES46_MULTI/W8/7.8125E-5 | E4_vs_remine | - | time-out |
 
-Counts: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": {"tie": 2}, "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {"tie": 2}, "search_full_vs_HAUSP-UB[nopool+noEUCS]": {"win": 2}, "search_full_vs_Remine-PEAU": {"win": 1, "time-out": 1}, "E2_vs_rebuild": {"tie": 3, "loss": 1}, "E3_vs_rewrite": {"tie": 2}, "E4_vs_remine": {"win": 2, "time-out": 2}, "eucs_on_vs_rebuild": {"win": 2}}
-Tied cells: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": ["REES46_COSMETICS/ALL/1.1048543456039807E-4", "REES46_MULTI/ALL/7.8125E-5"], "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": ["REES46_COSMETICS/ALL/1.1048543456039807E-4", "REES46_MULTI/ALL/7.8125E-5"], "E2_vs_rebuild": ["REES46_COSMETICS/L5/1.1048543456039807E-4", "REES46_COSMETICS/W8/1.1048543456039807E-4", "REES46_MULTI/L5/7.8125E-5"], "E3_vs_rewrite": ["REES46_COSMETICS/L5/1.1048543456039807E-4", "REES46_COSMETICS/W8/1.1048543456039807E-4"]}
-E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): [{"cell": "REES46_MULTI/W8/7.8125E-5", "ratio_of_medians": 1.0308}]
+Counts: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": {"tie": 1, "win": 1}, "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {"win": 1, "tie": 1}, "search_full_vs_HAUSP-UB[nopool+noEUCS]": {"win": 2}, "search_full_vs_Remine-PEAU": {"win": 1, "time-out": 1}, "E2_vs_rebuild": {"tie": 2, "loss": 2}, "E3_vs_rewrite": {"tie": 2}, "E4_vs_remine": {"win": 2, "time-out": 2}, "eucs_on_vs_rebuild": {"win": 2}}
+Tied cells: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": ["REES46_COSMETICS/ALL/1.1048543456039807E-4"], "E2_vs_rebuild": ["REES46_COSMETICS/L5/1.1048543456039807E-4", "REES46_COSMETICS/W8/1.1048543456039807E-4"], "E3_vs_rewrite": ["REES46_COSMETICS/L5/1.1048543456039807E-4", "REES46_COSMETICS/W8/1.1048543456039807E-4"], "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": ["REES46_MULTI/ALL/7.8125E-5"]}
+E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): [{"cell": "REES46_MULTI/L5/7.8125E-5", "ratio_of_medians": 1.0139}, {"cell": "REES46_MULTI/W8/7.8125E-5", "ratio_of_medians": 1.0308}]
 Integrity: 0 problems; 494 values compared.

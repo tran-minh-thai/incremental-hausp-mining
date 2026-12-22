@@ -50,20 +50,19 @@
  "problems": [],
  "counts": {
   "B1_vs_incremental": {
-   "win": 4,
-   "tie": 2
+   "win": 5,
+   "loss": 1
   },
   "B2_vs_rebuild": {
-   "win": 4,
-   "tie": 1,
+   "win": 5,
    "loss": 1
   },
   "B3_vs_remine": {
    "win": 6
   },
   "L1_least_vs_pair": {
-   "win": 14,
-   "tie": 6
+   "win": 17,
+   "tie": 3
   }
  },
  "cells_detail": {
@@ -72,6 +71,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.6784,
     "repetitions": 5,
+    "ci95": [
+     0.6725,
+     0.71
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6969,
      0.71,
@@ -80,12 +86,18 @@
      0.6756
     ],
     "per_rep_sd": 0.0157,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.6565,
     "repetitions": 5,
+    "ci95": [
+     0.6193,
+     0.6874
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6874,
      0.6719,
@@ -94,24 +106,36 @@
      0.6532
     ],
     "per_rep_sd": 0.0254,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2317,
     "repetitions": 3,
+    "ci95": [
+     0.2267,
+     0.2339
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2339,
      0.2279,
      0.2267
     ],
     "per_rep_sd": 0.0039,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9278,
     "repetitions": 5,
+    "ci95": [
+     0.9249,
+     0.9462
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9407,
      0.9462,
@@ -119,8 +143,7 @@
      0.9249,
      0.9313
     ],
-    "per_rep_sd": 0.0082,
-    "outcome": "win",
+    "per_rep_sd": 0.0083,
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1605,
@@ -133,6 +156,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.973,
     "repetitions": 5,
+    "ci95": [
+     0.9321,
+     0.9907
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9907,
      0.9644,
@@ -141,12 +171,18 @@
      0.9814
     ],
     "per_rep_sd": 0.0228,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9779,
     "repetitions": 5,
+    "ci95": [
+     0.9538,
+     0.9885
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9733,
      0.9749,
@@ -155,24 +191,36 @@
      0.9885
     ],
     "per_rep_sd": 0.0126,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2716,
     "repetitions": 3,
+    "ci95": [
+     0.2642,
+     0.2733
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2733,
      0.2677,
      0.2642
     ],
     "per_rep_sd": 0.0046,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.98,
     "repetitions": 5,
+    "ci95": [
+     0.9528,
+     0.9884
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9884,
      0.9777,
@@ -181,7 +229,6 @@
      0.9884
     ],
     "per_rep_sd": 0.0146,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.0386,
@@ -194,6 +241,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.0681,
     "repetitions": 5,
+    "ci95": [
+     1.0304,
+     1.0967
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.0304,
      1.079,
@@ -201,13 +255,19 @@
      1.0967,
      1.0634
     ],
-    "per_rep_sd": 0.0247,
-    "outcome": "tie",
+    "per_rep_sd": 0.0246,
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 1.0437,
     "repetitions": 5,
+    "ci95": [
+     1.0327,
+     1.0697
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.0327,
      1.0437,
@@ -216,24 +276,36 @@
      1.0397
     ],
     "per_rep_sd": 0.0143,
-    "outcome": "loss",
     "repetitions_above_1": 5
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3342,
     "repetitions": 3,
+    "ci95": [
+     0.3283,
+     0.3412
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3283,
      0.3412,
      0.3379
     ],
     "per_rep_sd": 0.0067,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9691,
     "repetitions": 5,
+    "ci95": [
+     0.9546,
+     0.9787
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9681,
      0.9787,
@@ -242,7 +314,6 @@
      0.9649
     ],
     "per_rep_sd": 0.0095,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.0816,
@@ -255,6 +326,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.409,
     "repetitions": 5,
+    "ci95": [
+     0.3941,
+     0.4252
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3941,
      0.4148,
@@ -263,12 +341,18 @@
      0.4252
     ],
     "per_rep_sd": 0.0119,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.396,
     "repetitions": 5,
+    "ci95": [
+     0.3886,
+     0.4003
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3886,
      0.4003,
@@ -277,24 +361,36 @@
      0.3971
     ],
     "per_rep_sd": 0.0044,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.151,
     "repetitions": 3,
+    "ci95": [
+     0.1477,
+     0.1544
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1477,
      0.1544,
      0.151
     ],
-    "per_rep_sd": 0.0033,
-    "outcome": "win",
+    "per_rep_sd": 0.0034,
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9377,
     "repetitions": 5,
+    "ci95": [
+     0.9246,
+     0.9481
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9254,
      0.9481,
@@ -303,7 +399,6 @@
      0.9409
     ],
     "per_rep_sd": 0.0102,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1188,
@@ -316,6 +411,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.5068,
     "repetitions": 5,
+    "ci95": [
+     0.489,
+     0.5141
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.5141,
      0.512,
@@ -324,12 +426,18 @@
      0.4974
     ],
     "per_rep_sd": 0.0111,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.4964,
     "repetitions": 5,
+    "ci95": [
+     0.4942,
+     0.501
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.501,
      0.497,
@@ -338,24 +446,36 @@
      0.4942
     ],
     "per_rep_sd": 0.0027,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.1472,
     "repetitions": 3,
+    "ci95": [
+     0.1459,
+     0.1491
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1491,
      0.1467,
      0.1459
     ],
     "per_rep_sd": 0.0017,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9919,
     "repetitions": 5,
+    "ci95": [
+     0.987,
+     1.0051
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9941,
      0.987,
@@ -364,7 +484,6 @@
      0.9882
     ],
     "per_rep_sd": 0.0082,
-    "outcome": "tie",
     "repetitions_above_1": 2
    },
    "node_ratio_pair_over_least": 1.0406,
@@ -377,6 +496,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.6268,
     "repetitions": 5,
+    "ci95": [
+     0.6142,
+     0.632
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6296,
      0.6265,
@@ -385,12 +511,18 @@
      0.6221
     ],
     "per_rep_sd": 0.007,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.6016,
     "repetitions": 5,
+    "ci95": [
+     0.5824,
+     0.6267
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6009,
      0.6267,
@@ -399,24 +531,36 @@
      0.6193
     ],
     "per_rep_sd": 0.0176,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.216,
     "repetitions": 3,
+    "ci95": [
+     0.2115,
+     0.2172
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2172,
      0.2162,
      0.2115
     ],
-    "per_rep_sd": 0.0031,
-    "outcome": "win",
+    "per_rep_sd": 0.003,
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9771,
     "repetitions": 5,
+    "ci95": [
+     0.9552,
+     0.9864
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9726,
      0.9864,
@@ -424,8 +568,7 @@
      0.9838,
      0.9802
     ],
-    "per_rep_sd": 0.0125,
-    "outcome": "tie",
+    "per_rep_sd": 0.0126,
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.0629,
@@ -438,6 +581,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.9547,
     "repetitions": 5,
+    "ci95": [
+     0.9259,
+     0.9791
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9791,
      0.9755,
@@ -446,12 +596,18 @@
      0.9259
     ],
     "per_rep_sd": 0.0213,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.8752,
     "repetitions": 5,
+    "ci95": [
+     0.8359,
+     0.8902
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8902,
      0.8474,
@@ -459,25 +615,37 @@
      0.8359,
      0.8566
     ],
-    "per_rep_sd": 0.0235,
-    "outcome": "win",
+    "per_rep_sd": 0.0236,
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2536,
     "repetitions": 3,
+    "ci95": [
+     0.2487,
+     0.2549
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2509,
      0.2549,
      0.2487
     ],
     "per_rep_sd": 0.0031,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9143,
     "repetitions": 5,
+    "ci95": [
+     0.8896,
+     0.9283
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8896,
      0.9183,
@@ -486,7 +654,6 @@
      0.8937
     ],
     "per_rep_sd": 0.0164,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1744,
@@ -499,6 +666,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.237,
     "repetitions": 5,
+    "ci95": [
+     1.1666,
+     1.2981
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.2981,
      1.2486,
@@ -507,12 +681,18 @@
      1.2159
     ],
     "per_rep_sd": 0.0479,
-    "outcome": "loss",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 1.0151,
     "repetitions": 5,
+    "ci95": [
+     0.9327,
+     1.1408
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.1408,
      1.0231,
@@ -521,24 +701,36 @@
      0.9327
     ],
     "per_rep_sd": 0.0743,
-    "outcome": "tie",
     "repetitions_above_1": 4
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3293,
     "repetitions": 3,
+    "ci95": [
+     0.3291,
+     0.3365
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3365,
      0.3293,
      0.3291
     ],
     "per_rep_sd": 0.0042,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9127,
     "repetitions": 5,
+    "ci95": [
+     0.8991,
+     0.9296
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9296,
      0.9212,
@@ -547,7 +739,6 @@
      0.913
     ],
     "per_rep_sd": 0.0113,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1888,
@@ -560,6 +751,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.9758,
     "repetitions": 5,
+    "ci95": [
+     0.9552,
+     1.0275
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0275,
      0.9995,
@@ -568,12 +766,18 @@
      0.9552
     ],
     "per_rep_sd": 0.0312,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.8957,
     "repetitions": 5,
+    "ci95": [
+     0.8618,
+     0.9378
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9378,
      0.8983,
@@ -582,24 +786,36 @@
      0.884
     ],
     "per_rep_sd": 0.0277,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2414,
     "repetitions": 3,
+    "ci95": [
+     0.2414,
+     0.2521
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2521,
      0.2414,
      0.2414
     ],
     "per_rep_sd": 0.0062,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9302,
     "repetitions": 5,
+    "ci95": [
+     0.9043,
+     0.9309
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.921,
      0.9043,
@@ -608,7 +824,6 @@
      0.9141
     ],
     "per_rep_sd": 0.0114,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1697,
@@ -621,6 +836,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.1489,
     "repetitions": 5,
+    "ci95": [
+     1.1185,
+     1.211
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.211,
      1.1185,
@@ -629,12 +851,18 @@
      1.134
     ],
     "per_rep_sd": 0.0368,
-    "outcome": "loss",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9898,
     "repetitions": 5,
+    "ci95": [
+     0.96,
+     1.0405
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0405,
      0.9992,
@@ -643,24 +871,36 @@
      0.96
     ],
     "per_rep_sd": 0.0316,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2865,
     "repetitions": 3,
+    "ci95": [
+     0.2865,
+     0.2995
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2995,
      0.2887,
      0.2865
     ],
     "per_rep_sd": 0.007,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9104,
     "repetitions": 5,
+    "ci95": [
+     0.8974,
+     0.9201
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9124,
      0.9104,
@@ -669,7 +909,6 @@
      0.9201
     ],
     "per_rep_sd": 0.0082,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.1827,
@@ -682,6 +921,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.5965,
     "repetitions": 5,
+    "ci95": [
+     1.4052,
+     1.8206
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.6126,
      1.8206,
@@ -690,12 +936,18 @@
      1.49
     ],
     "per_rep_sd": 0.1569,
-    "outcome": "loss",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9175,
     "repetitions": 5,
+    "ci95": [
+     0.8329,
+     1.015
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9464,
      1.015,
@@ -704,24 +956,36 @@
      0.8414
     ],
     "per_rep_sd": 0.0782,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.6952,
     "repetitions": 3,
+    "ci95": [
+     0.6882,
+     0.7871
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6936,
      0.7871,
      0.6882
     ],
     "per_rep_sd": 0.0556,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9942,
     "repetitions": 5,
+    "ci95": [
+     0.9129,
+     1.0242
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9387,
      1.0177,
@@ -730,7 +994,6 @@
      0.9129
     ],
     "per_rep_sd": 0.0493,
-    "outcome": "tie",
     "repetitions_above_1": 2
    },
    "node_ratio_pair_over_least": 1.1959,
@@ -743,6 +1006,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 0.9642,
     "repetitions": 5,
+    "ci95": [
+     0.9088,
+     1.0264
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9805,
      0.9088,
@@ -751,12 +1021,18 @@
      0.9446
     ],
     "per_rep_sd": 0.0449,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.7442,
     "repetitions": 5,
+    "ci95": [
+     0.6607,
+     0.7579
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7545,
      0.6607,
@@ -765,24 +1041,36 @@
      0.7307
     ],
     "per_rep_sd": 0.0391,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3419,
     "repetitions": 3,
+    "ci95": [
+     0.3353,
+     0.3447
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3353,
      0.3447,
      0.3419
     ],
     "per_rep_sd": 0.0048,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9304,
     "repetitions": 5,
+    "ci95": [
+     0.914,
+     0.9657
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9307,
      0.926,
@@ -790,8 +1078,7 @@
      0.9657,
      0.914
     ],
-    "per_rep_sd": 0.0194,
-    "outcome": "win",
+    "per_rep_sd": 0.0195,
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.3166,
@@ -804,6 +1091,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.4953,
     "repetitions": 5,
+    "ci95": [
+     1.3819,
+     1.6577
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.6146,
      1.4331,
@@ -811,13 +1105,19 @@
      1.4784,
      1.3819
     ],
-    "per_rep_sd": 0.1183,
-    "outcome": "loss",
+    "per_rep_sd": 0.1184,
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.7543,
     "repetitions": 5,
+    "ci95": [
+     0.7247,
+     0.8587
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8587,
      0.796,
@@ -826,24 +1126,36 @@
      0.7247
     ],
     "per_rep_sd": 0.0529,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.6813,
     "repetitions": 3,
+    "ci95": [
+     0.6813,
+     0.7284
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7067,
      0.7284,
      0.6813
     ],
-    "per_rep_sd": 0.0235,
-    "outcome": "win",
+    "per_rep_sd": 0.0236,
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9673,
     "repetitions": 5,
+    "ci95": [
+     0.9038,
+     1.0098
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.994,
      0.9038,
@@ -852,7 +1164,6 @@
      0.9773
     ],
     "per_rep_sd": 0.0411,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "node_ratio_pair_over_least": 1.1857,
@@ -865,6 +1176,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.1201,
     "repetitions": 5,
+    "ci95": [
+     1.0215,
+     1.1585
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1585,
      1.1531,
@@ -873,12 +1191,18 @@
      1.0691
     ],
     "per_rep_sd": 0.0579,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.7856,
     "repetitions": 5,
+    "ci95": [
+     0.7384,
+     0.8615
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8125,
      0.8615,
@@ -887,24 +1211,36 @@
      0.7384
     ],
     "per_rep_sd": 0.0476,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.4008,
     "repetitions": 3,
+    "ci95": [
+     0.3895,
+     0.4174
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4067,
      0.4174,
      0.3895
     ],
     "per_rep_sd": 0.0141,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.9378,
     "repetitions": 5,
+    "ci95": [
+     0.8813,
+     0.9699
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9699,
      0.9296,
@@ -913,7 +1249,6 @@
      0.8813
     ],
     "per_rep_sd": 0.0334,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2972,
@@ -926,6 +1261,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.0897,
     "repetitions": 5,
+    "ci95": [
+     1.0602,
+     1.1763
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1763,
      1.1325,
@@ -934,12 +1276,18 @@
      1.0644
     ],
     "per_rep_sd": 0.0492,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 1.047,
     "repetitions": 5,
+    "ci95": [
+     0.9744,
+     1.1302
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.1302,
      1.0005,
@@ -948,24 +1296,36 @@
      0.9744
     ],
     "per_rep_sd": 0.0593,
-    "outcome": "tie",
     "repetitions_above_1": 4
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2952,
     "repetitions": 3,
+    "ci95": [
+     0.2893,
+     0.3112
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3112,
      0.2952,
      0.2893
     ],
-    "per_rep_sd": 0.0114,
-    "outcome": "win",
+    "per_rep_sd": 0.0113,
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.8756,
     "repetitions": 5,
+    "ci95": [
+     0.8624,
+     0.8816
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8761,
      0.8797,
@@ -974,7 +1334,6 @@
      0.8624
     ],
     "per_rep_sd": 0.009,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2941,
@@ -987,6 +1346,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.1301,
     "repetitions": 5,
+    "ci95": [
+     1.0861,
+     1.2379
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.2379,
      1.1573,
@@ -994,13 +1360,19 @@
      1.1153,
      1.0861
     ],
-    "per_rep_sd": 0.0572,
-    "outcome": "tie",
+    "per_rep_sd": 0.0571,
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 1.0201,
     "repetitions": 5,
+    "ci95": [
+     0.9951,
+     1.1669
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.1669,
      1.009,
@@ -1009,24 +1381,36 @@
      0.9951
     ],
     "per_rep_sd": 0.0698,
-    "outcome": "tie",
     "repetitions_above_1": 4
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3298,
     "repetitions": 3,
+    "ci95": [
+     0.3226,
+     0.3569
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3569,
      0.3298,
      0.3226
     ],
     "per_rep_sd": 0.0181,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.8477,
     "repetitions": 5,
+    "ci95": [
+     0.8429,
+     0.8617
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8585,
      0.8617,
@@ -1034,8 +1418,7 @@
      0.8511,
      0.8429
     ],
-    "per_rep_sd": 0.0085,
-    "outcome": "win",
+    "per_rep_sd": 0.0086,
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.3076,
@@ -1048,6 +1431,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.1442,
     "repetitions": 5,
+    "ci95": [
+     1.1016,
+     1.1894
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1763,
      1.1633,
@@ -1056,12 +1446,18 @@
      1.1016
     ],
     "per_rep_sd": 0.0361,
-    "outcome": "loss",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 1.0376,
     "repetitions": 5,
+    "ci95": [
+     1.0233,
+     1.1352
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1352,
      1.0673,
@@ -1070,24 +1466,36 @@
      1.0241
     ],
     "per_rep_sd": 0.048,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3345,
     "repetitions": 3,
+    "ci95": [
+     0.3314,
+     0.3605
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3605,
      0.3314,
      0.3353
     ],
     "per_rep_sd": 0.0158,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.8467,
     "repetitions": 5,
+    "ci95": [
+     0.8365,
+     0.8646
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8646,
      0.8365,
@@ -1095,8 +1503,7 @@
      0.8618,
      0.8426
     ],
-    "per_rep_sd": 0.0121,
-    "outcome": "win",
+    "per_rep_sd": 0.0122,
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.3098,
@@ -1109,6 +1516,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.0349,
     "repetitions": 5,
+    "ci95": [
+     1.0216,
+     1.1133
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1133,
      1.0516,
@@ -1117,12 +1531,18 @@
      1.0475
     ],
     "per_rep_sd": 0.0337,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9885,
     "repetitions": 5,
+    "ci95": [
+     0.9744,
+     1.0588
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0588,
      0.9744,
@@ -1131,24 +1551,36 @@
      0.9817
     ],
     "per_rep_sd": 0.0346,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2687,
     "repetitions": 3,
+    "ci95": [
+     0.2637,
+     0.2754
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2754,
      0.2687,
      0.2637
     ],
     "per_rep_sd": 0.0059,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.8845,
     "repetitions": 5,
+    "ci95": [
+     0.8569,
+     0.8988
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8948,
      0.8988,
@@ -1157,7 +1589,6 @@
      0.8569
     ],
     "per_rep_sd": 0.0165,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2804,
@@ -1170,6 +1601,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.071,
     "repetitions": 5,
+    "ci95": [
+     1.0356,
+     1.2041
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.2041,
      1.0849,
@@ -1178,12 +1616,18 @@
      1.0771
     ],
     "per_rep_sd": 0.0628,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9578,
     "repetitions": 5,
+    "ci95": [
+     0.9438,
+     1.053
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.053,
      0.9632,
@@ -1192,24 +1636,36 @@
      0.9438
     ],
     "per_rep_sd": 0.0422,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.3002,
     "repetitions": 3,
+    "ci95": [
+     0.2906,
+     0.3239
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3239,
      0.3011,
      0.2906
     ],
     "per_rep_sd": 0.017,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.837,
     "repetitions": 5,
+    "ci95": [
+     0.8331,
+     0.8533
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.849,
      0.8533,
@@ -1218,7 +1674,6 @@
      0.8331
     ],
     "per_rep_sd": 0.009,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2862,
@@ -1231,6 +1686,13 @@
    "B1_vs_incremental": {
     "ratio_of_medians": 1.031,
     "repetitions": 5,
+    "ci95": [
+     1.0006,
+     1.1806
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.1806,
      1.0245,
@@ -1239,12 +1701,18 @@
      1.0006
     ],
     "per_rep_sd": 0.0725,
-    "outcome": "tie",
     "repetitions_above_1": 5
    },
    "B2_vs_rebuild": {
     "ratio_of_medians": 0.9743,
     "repetitions": 5,
+    "ci95": [
+     0.9311,
+     1.0617
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0617,
      0.9979,
@@ -1252,25 +1720,37 @@
      0.9749,
      0.9684
     ],
-    "per_rep_sd": 0.0482,
-    "outcome": "tie",
+    "per_rep_sd": 0.0483,
     "repetitions_above_1": 1
    },
    "B3_vs_remine": {
     "ratio_of_medians": 0.2993,
     "repetitions": 3,
+    "ci95": [
+     0.2901,
+     0.3339
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3339,
      0.2901,
      0.2989
     ],
     "per_rep_sd": 0.0232,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "L1_least_vs_pair": {
     "ratio_of_medians": 0.8423,
     "repetitions": 5,
+    "ci95": [
+     0.8092,
+     0.8497
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8478,
      0.8092,
@@ -1279,7 +1759,6 @@
      0.8406
     ],
     "per_rep_sd": 0.0164,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "node_ratio_pair_over_least": 1.2877,

@@ -687,3 +687,57 @@ def pool_per_run(mem: pd.DataFrame, arm: str) -> pd.DataFrame:
                      "peak_child": max(p - (r - b) for p, r, b in zip(peak, roots, before)),
                      "peak_all": peak_all, "identity": allocated == peak_all})
     return pd.DataFrame(rows)
+
+# --- paired bootstrap of a ratio of medians -------------------------------------------------------------------------
+BOOT_REPS = 1000
+BOOT_SEED = 20261222
+
+
+def bootstrap_ratio(num: dict, den: dict, key: str, reps: int = BOOT_REPS, seed: int = BOOT_SEED) -> dict:
+    """Ratio of the medians of two arms over their common repetitions, and its 95% percentile bootstrap interval.
+
+    num and den map repetition -> value; repetition r of one arm is paired with repetition r of the other. Each of the
+    `reps` resamples draws the pairs with replacement and takes the ratio of the two medians of the resample. The
+    interval is the 2.5th to 97.5th percentile of these ratios (Efron and Tibshirani, An Introduction to the
+    Bootstrap, 1993, pp. 5-6, percentile interval). The generator is seeded from `seed` and `key`, so a comparison
+    gives the same interval whatever the order in which comparisons are made.
+
+    outcome: "win" when the interval lies below one (the arm in the numerator is faster), "loss" when it lies above
+    one, "tie" otherwise.
+    """
+    import random
+    import statistics
+    rs = sorted(set(num) & set(den))
+    if len(rs) < 2:
+        raise ValueError(f"{key}: {len(rs)} paired repetitions")
+    a = [num[r] for r in rs]
+    b = [den[r] for r in rs]
+    ratio = statistics.median(a) / statistics.median(b)
+    rnd = random.Random(f"{seed}:{key}")
+    n = len(rs)
+    boot = []
+    for _ in range(reps):
+        idx = [rnd.randrange(n) for _ in range(n)]
+        boot.append(statistics.median(a[i] for i in idx) / statistics.median(b[i] for i in idx))
+    boot.sort()
+    lo = boot[int(0.025 * reps)]                      # percentile interval, nearest rank
+    hi = boot[int(0.975 * reps) - 1]
+    outcome = "win" if hi < 1 else ("loss" if lo > 1 else "tie")
+    return {"ratio_of_medians": round(ratio, 4), "repetitions": n, "ci95": [round(lo, 4), round(hi, 4)],
+            "bootstrap_resamples": reps, "bootstrap_seed": seed, "outcome": outcome,
+            "per_rep": [round(x / y, 4) for x, y in zip(a, b)]}
+
+
+def _self_test_bootstrap():
+    # identical arms: interval contains one
+    same = bootstrap_ratio({r: 100 + r for r in range(1, 6)}, {r: 100 + r for r in range(1, 6)}, "t1")
+    assert same["outcome"] == "tie" and same["ci95"][0] <= 1 <= same["ci95"][1], same
+    # numerator half the time in every pair: win, interval near 0.5
+    w = bootstrap_ratio({r: 50 + r for r in range(1, 6)}, {r: 100 + 2 * r for r in range(1, 6)}, "t2")
+    assert w["outcome"] == "win" and w["ci95"][1] < 1, w
+    # reversed: loss
+    l = bootstrap_ratio({r: 100 + 2 * r for r in range(1, 6)}, {r: 50 + r for r in range(1, 6)}, "t3")
+    assert l["outcome"] == "loss", l
+    # deterministic: same key, same interval
+    assert bootstrap_ratio({1: 3, 2: 5, 3: 4}, {1: 4, 2: 4, 3: 6}, "k") == bootstrap_ratio({1: 3, 2: 5, 3: 4}, {1: 4, 2: 4, 3: 6}, "k")
+    return 4

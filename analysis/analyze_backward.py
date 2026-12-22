@@ -5,7 +5,7 @@
 Reads the main end-to-end campaign (and its tie-rule batch) and the campaign of the backward arm
 (results-gen2/end-to-end-backward), and writes analysis.json and analysis.md beside the backward CSV. The statistic and
 the tie rule are those of analysis/analyze_end_to_end.py (median over repetitions of the total time of batches 1..k;
-a tie when |ratio of medians - 1| < 3 x the standard deviation of the per-repetition ratios).
+a tie when the 95% percentile bootstrap interval of the ratio of medians contains one, since 2026-12-22).
 
 Comparisons (Backward-global is the numerator: a ratio below 1 means the backward update is faster):
   B1 against HAUSP-UB[prefix+noEUCS] (the incremental arm), B2 against HAUSP-UB[rebuild+noEUCS] (re-mining with the
@@ -243,7 +243,7 @@ def main():
              "of the total time of batches 1..k.", "",
              "| cell | backward median ms | B1 vs incremental | B2 vs rebuild | B3 vs remine | held |", "|---|---|---|---|---|---|"]
     for key, d in out["cells_detail"].items():
-        f = lambda r: "-" if r is None else (f"{r['ratio_of_medians']} ({r['per_rep_sd']}) {r['outcome']}"
+        f = lambda r: "-" if r is None else (f"{r['ratio_of_medians']} [{r['ci95'][0]}, {r['ci95'][1]}] ({r['repetitions']}) {r['outcome']}"
                                              if "ratio_of_medians" in r else r["outcome"])
         lines.append(f"| {key} | {d['backward_median_total_ms']} | {f(d['B1_vs_incremental'])} | {f(d['B2_vs_rebuild'])} | "
                      f"{f(d['B3_vs_remine'])} | {'yes' if d['held'] else ''} |")
@@ -252,7 +252,7 @@ def main():
                   "in repetition 1:", "", "| cell | time ratio | node ratio |", "|---|---|---|"]
         for key, d in out["cells_detail"].items():
             r = d.get("L1_least_vs_pair")
-            lines.append(f"| {key} | {'-' if r is None else str(r['ratio_of_medians']) + ' (' + str(r['per_rep_sd']) + ') ' + r['outcome']} "
+            lines.append(f"| {key} | {'-' if r is None else str(r['ratio_of_medians']) + ' [' + str(r['ci95'][0]) + ', ' + str(r['ci95'][1]) + '] ' + r['outcome']} "
                          f"| {d.get('node_ratio_pair_over_least', '-')} |")
     lines += ["", "Session check (HAUSP-UB[prefix+noEUCS], one repetition, over the median of the main campaign):", "",
               "| cell | check / main median | main repetitions | main range / median | passed |", "|---|---|---|---|---|"]

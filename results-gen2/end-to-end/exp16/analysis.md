@@ -163,123 +163,124 @@ Median over repetitions of the total time of batches 1..k (maintenance + search,
 | TAFENG/W8/0.0014865088937534012 | HAUSP-UB[rebuild] | 14863.511 | 0.6022 | 0 | 878.2 | 2180.9 |
 | TAFENG/W8/0.0014865088937534012 | Remine-PEAU | 10031.156 | 0.0414 | 0 | 84.6 | 802.5 |
 
-| cell | comparison | ratio of medians (sd) | outcome |
+| cell | comparison | ratio of medians [95% bootstrap interval] (runs) | outcome |
 |---|---|---|---|
-| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9303 (0.0548) | tie |
-| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8899 (0.0362) | win |
-| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9857 (0.0283) | tie |
-| HM/ALL/2.627801297667858E-4 | search_full_vs_Remine-PEAU | 0.3277 (0.0098) | win |
-| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9162 (0.0595) | tie |
-| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8145 (0.0413) | win |
-| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9389 (0.0191) | win |
-| HM/ALL/2.6450303651111185E-5 | search_full_vs_Remine-PEAU | 0.2743 (0.0032) | win |
-| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9293 (0.039) | tie |
-| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8684 (0.0355) | win |
-| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 1.0004 (0.0327) | tie |
-| HM/ALL/9.702014156824094E-5 | search_full_vs_Remine-PEAU | 0.3197 (0.0123) | win |
-| HM/L5/2.627801297667858E-4 | E2_vs_rebuild | 0.954 (0.0293) | tie |
-| HM/L5/2.627801297667858E-4 | E3_vs_rewrite | 0.8816 (0.0152) | win |
-| HM/L5/2.627801297667858E-4 | E4_vs_remine | 0.3263 (0.0074) | win |
-| HM/L5/2.6450303651111185E-5 | E2_vs_rebuild | 1.0037 (0.0189) | tie |
-| HM/L5/2.6450303651111185E-5 | E3_vs_rewrite | 0.9877 (0.0131) | tie |
-| HM/L5/2.6450303651111185E-5 | E4_vs_remine | 0.2816 (0.004) | win |
-| HM/L5/9.702014156824094E-5 | E2_vs_rebuild | 0.9783 (0.0133) | tie |
-| HM/L5/9.702014156824094E-5 | E3_vs_rewrite | 0.9377 (0.0118) | win |
-| HM/L5/9.702014156824094E-5 | E4_vs_remine | 0.319 (0.0015) | win |
-| HM/W8/2.627801297667858E-4 | E2_vs_rebuild | 0.9446 (0.0195) | tie |
-| HM/W8/2.627801297667858E-4 | E3_vs_rewrite | 0.9822 (0.0218) | tie |
-| HM/W8/2.627801297667858E-4 | E4_vs_remine | 0.3693 (0.0074) | win |
-| HM/W8/2.6450303651111185E-5 | E2_vs_rebuild | 0.9767 (0.0158) | tie |
-| HM/W8/2.6450303651111185E-5 | E3_vs_rewrite | 0.9743 (0.0054) | win |
-| HM/W8/2.6450303651111185E-5 | E4_vs_remine | 0.287 (0.006) | win |
-| HM/W8/9.702014156824094E-5 | E2_vs_rebuild | 0.9537 (0.0243) | tie |
-| HM/W8/9.702014156824094E-5 | E3_vs_rewrite | 0.9917 (0.0316) | tie |
-| HM/W8/9.702014156824094E-5 | E4_vs_remine | 0.3449 (0.0004) | win |
-| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9755 (0.0838) | tie |
-| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9173 (0.067) | tie |
-| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8533 (0.0258) | win |
-| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_Remine-PEAU | 0.2736 (0.0055) | win |
-| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0031 (0.0856) | tie |
-| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9015 (0.0908) | tie |
-| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8397 (0.0542) | tie |
-| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_Remine-PEAU | 0.2951 (0.0207) | win |
-| REES46_COSMETICS/L5/1.5625E-4 | E2_vs_rebuild | 0.9167 (0.0256) | win |
-| REES46_COSMETICS/L5/1.5625E-4 | E3_vs_rewrite | 0.9791 (0.0153) | tie |
-| REES46_COSMETICS/L5/1.5625E-4 | E4_vs_remine | 0.259 (0.0025) | win |
-| REES46_COSMETICS/L5/1.5625E-4 | eucs_on_vs_rebuild | 0.7395 (0.0078) | win |
-| REES46_COSMETICS/L5/2.2097086912079613E-4 | E2_vs_rebuild | 0.8206 (0.045) | win |
-| REES46_COSMETICS/L5/2.2097086912079613E-4 | E3_vs_rewrite | 0.9476 (0.0208) | tie |
-| REES46_COSMETICS/L5/2.2097086912079613E-4 | E4_vs_remine | 0.2638 (0.0121) | win |
-| REES46_COSMETICS/L5/2.2097086912079613E-4 | eucs_on_vs_rebuild | 0.6527 (0.005) | win |
-| REES46_COSMETICS/W8/1.5625E-4 | E2_vs_rebuild | 0.9179 (0.0117) | win |
-| REES46_COSMETICS/W8/1.5625E-4 | E3_vs_rewrite | 0.9853 (0.0271) | tie |
-| REES46_COSMETICS/W8/1.5625E-4 | E4_vs_remine | 0.2458 (0.0036) | win |
-| REES46_COSMETICS/W8/1.5625E-4 | eucs_on_vs_rebuild | 0.6775 (0.005) | win |
-| REES46_COSMETICS/W8/2.2097086912079613E-4 | E2_vs_rebuild | 0.8615 (0.0192) | win |
-| REES46_COSMETICS/W8/2.2097086912079613E-4 | E3_vs_rewrite | 0.9742 (0.0136) | tie |
-| REES46_COSMETICS/W8/2.2097086912079613E-4 | E4_vs_remine | 0.2504 (0.0056) | win |
-| REES46_COSMETICS/W8/2.2097086912079613E-4 | eucs_on_vs_rebuild | 0.588 (0.0069) | win |
-| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9586 (0.0793) | tie |
-| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9321 (0.1519) | tie |
-| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9763 (0.0988) | tie |
-| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_Remine-PEAU | 0.4521 (0.0367) | win |
-| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0473 (0.0687) | tie |
-| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 1.0458 (0.0694) | tie |
-| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8709 (0.028) | win |
-| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_Remine-PEAU | 0.404 (0.0107) | win |
-| REES46_MULTI/L5/0.0014865088937534012 | E2_vs_rebuild | 0.5747 (0.0228) | win |
-| REES46_MULTI/L5/0.0014865088937534012 | E3_vs_rewrite | 0.7819 (0.0704) | win |
-| REES46_MULTI/L5/0.0014865088937534012 | E4_vs_remine | 0.4311 (0.0077) | win |
-| REES46_MULTI/L5/0.0014865088937534012 | eucs_on_vs_rebuild | 0.5632 (0.0883) | win |
-| REES46_MULTI/L5/2.51639114367071E-4 | E2_vs_rebuild | 0.7719 (0.0389) | win |
-| REES46_MULTI/L5/2.51639114367071E-4 | E3_vs_rewrite | 0.9261 (0.0548) | tie |
-| REES46_MULTI/L5/2.51639114367071E-4 | E4_vs_remine | 0.3634 (0.0187) | win |
-| REES46_MULTI/L5/2.51639114367071E-4 | eucs_on_vs_rebuild | 0.7118 (0.0078) | win |
-| REES46_MULTI/W8/0.0014865088937534012 | E2_vs_rebuild | 0.5045 (0.0374) | win |
-| REES46_MULTI/W8/0.0014865088937534012 | E3_vs_rewrite | 0.8511 (0.0613) | tie |
-| REES46_MULTI/W8/0.0014865088937534012 | E4_vs_remine | 0.4444 (0.0502) | win |
-| REES46_MULTI/W8/0.0014865088937534012 | eucs_on_vs_rebuild | 0.5432 (0.0155) | win |
-| REES46_MULTI/W8/2.51639114367071E-4 | E2_vs_rebuild | 0.7014 (0.0303) | win |
-| REES46_MULTI/W8/2.51639114367071E-4 | E3_vs_rewrite | 0.9184 (0.0519) | tie |
-| REES46_MULTI/W8/2.51639114367071E-4 | E4_vs_remine | 0.3511 (0.0054) | win |
-| REES46_MULTI/W8/2.51639114367071E-4 | eucs_on_vs_rebuild | 0.7484 (0.0004) | win |
-| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9289 (0.0198) | win |
-| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9033 (0.0259) | win |
-| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8789 (0.0218) | win |
-| TAFENG/ALL/0.001006556457468284 | search_full_vs_Remine-PEAU | 0.2781 (0.0051) | win |
-| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9934 (0.0772) | tie |
-| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9661 (0.0704) | tie |
-| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8651 (0.0301) | win |
-| TAFENG/ALL/0.001363134665831572 | search_full_vs_Remine-PEAU | 0.2912 (0.0109) | win |
-| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0031 (0.0921) | tie |
-| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9585 (0.0781) | tie |
-| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.7885 (0.0653) | win |
-| TAFENG/ALL/0.0014865088937534012 | search_full_vs_Remine-PEAU | 0.2995 (0.0176) | win |
-| TAFENG/L5/0.001006556457468284 | E2_vs_rebuild | 0.938 (0.0295) | tie |
-| TAFENG/L5/0.001006556457468284 | E3_vs_rewrite | 0.9122 (0.0217) | win |
-| TAFENG/L5/0.001006556457468284 | E4_vs_remine | 0.2644 (0.0024) | win |
-| TAFENG/L5/0.001006556457468284 | eucs_on_vs_rebuild | 0.791 (0.0144) | win |
-| TAFENG/L5/0.001363134665831572 | E2_vs_rebuild | 0.9027 (0.0263) | win |
-| TAFENG/L5/0.001363134665831572 | E3_vs_rewrite | 0.9178 (0.0238) | win |
-| TAFENG/L5/0.001363134665831572 | E4_vs_remine | 0.285 (0.0039) | win |
-| TAFENG/L5/0.001363134665831572 | eucs_on_vs_rebuild | 0.7347 (0.0024) | win |
-| TAFENG/L5/0.0014865088937534012 | E2_vs_rebuild | 0.9224 (0.0399) | tie |
-| TAFENG/L5/0.0014865088937534012 | E3_vs_rewrite | 0.8898 (0.0453) | tie |
-| TAFENG/L5/0.0014865088937534012 | E4_vs_remine | 0.2848 (0.0134) | win |
-| TAFENG/L5/0.0014865088937534012 | eucs_on_vs_rebuild | 0.7223 (0.0195) | win |
-| TAFENG/W8/0.001006556457468284 | E2_vs_rebuild | 0.9551 (0.0137) | win |
-| TAFENG/W8/0.001006556457468284 | E3_vs_rewrite | 0.9203 (0.0342) | tie |
-| TAFENG/W8/0.001006556457468284 | E4_vs_remine | 0.2565 (0.0056) | win |
-| TAFENG/W8/0.001006556457468284 | eucs_on_vs_rebuild | 0.7385 (0.0193) | win |
-| TAFENG/W8/0.001363134665831572 | E2_vs_rebuild | 0.8942 (0.0239) | win |
-| TAFENG/W8/0.001363134665831572 | E3_vs_rewrite | 0.9188 (0.0341) | tie |
-| TAFENG/W8/0.001363134665831572 | E4_vs_remine | 0.2767 (0.006) | win |
-| TAFENG/W8/0.001363134665831572 | eucs_on_vs_rebuild | 0.6632 (0.0079) | win |
-| TAFENG/W8/0.0014865088937534012 | E2_vs_rebuild | 0.944 (0.0398) | tie |
-| TAFENG/W8/0.0014865088937534012 | E3_vs_rewrite | 0.9573 (0.0422) | tie |
-| TAFENG/W8/0.0014865088937534012 | E4_vs_remine | 0.2828 (0.0048) | win |
-| TAFENG/W8/0.0014865088937534012 | eucs_on_vs_rebuild | 0.6494 (0.0089) | win |
+| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9303 [0.907, 0.9683] (10) | win |
+| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8899 [0.8482, 0.9373] (5) | win |
+| HM/ALL/2.627801297667858E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9857 [0.9684, 1.0142] (10) | tie |
+| HM/ALL/2.627801297667858E-4 | search_full_vs_Remine-PEAU | 0.3277 [0.3211, 0.3447] (5) | win |
+| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9162 [0.8809, 0.9544] (10) | win |
+| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8145 [0.7894, 0.888] (5) | win |
+| HM/ALL/2.6450303651111185E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9389 [0.9076, 0.9519] (5) | win |
+| HM/ALL/2.6450303651111185E-5 | search_full_vs_Remine-PEAU | 0.2743 [0.2708, 0.2784] (5) | win |
+| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9293 [0.8913, 0.9605] (10) | win |
+| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.8684 [0.8445, 0.9225] (5) | win |
+| HM/ALL/9.702014156824094E-5 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 1.0004 [0.9808, 1.0349] (10) | tie |
+| HM/ALL/9.702014156824094E-5 | search_full_vs_Remine-PEAU | 0.3197 [0.309, 0.3399] (5) | win |
+| HM/L5/2.627801297667858E-4 | E2_vs_rebuild | 0.954 [0.9326, 0.9698] (10) | win |
+| HM/L5/2.627801297667858E-4 | E3_vs_rewrite | 0.8816 [0.8769, 0.9052] (3) | win |
+| HM/L5/2.627801297667858E-4 | E4_vs_remine | 0.3263 [0.3209, 0.3356] (3) | win |
+| HM/L5/2.6450303651111185E-5 | E2_vs_rebuild | 1.0037 [0.9871, 1.0187] (10) | tie |
+| HM/L5/2.6450303651111185E-5 | E3_vs_rewrite | 0.9877 [0.9725, 0.9971] (8) | win |
+| HM/L5/2.6450303651111185E-5 | E4_vs_remine | 0.2816 [0.2759, 0.2834] (3) | win |
+| HM/L5/9.702014156824094E-5 | E2_vs_rebuild | 0.9783 [0.968, 0.9912] (10) | win |
+| HM/L5/9.702014156824094E-5 | E3_vs_rewrite | 0.9377 [0.9151, 0.9377] (3) | win |
+| HM/L5/9.702014156824094E-5 | E4_vs_remine | 0.319 [0.3162, 0.319] (3) | win |
+| HM/W8/2.627801297667858E-4 | E2_vs_rebuild | 0.9446 [0.9352, 0.9664] (10) | win |
+| HM/W8/2.627801297667858E-4 | E3_vs_rewrite | 0.9822 [0.9697, 1.0061] (8) | tie |
+| HM/W8/2.627801297667858E-4 | E4_vs_remine | 0.3693 [0.361, 0.3748] (3) | win |
+| HM/W8/2.6450303651111185E-5 | E2_vs_rebuild | 0.9767 [0.9631, 0.9909] (10) | win |
+| HM/W8/2.6450303651111185E-5 | E3_vs_rewrite | 0.9743 [0.9662, 0.9765] (3) | win |
+| HM/W8/2.6450303651111185E-5 | E4_vs_remine | 0.287 [0.2866, 0.2984] (3) | win |
+| HM/W8/9.702014156824094E-5 | E2_vs_rebuild | 0.9537 [0.9442, 0.9693] (10) | win |
+| HM/W8/9.702014156824094E-5 | E3_vs_rewrite | 0.9917 [0.9771, 0.9964] (8) | win |
+| HM/W8/9.702014156824094E-5 | E4_vs_remine | 0.3449 [0.3444, 0.3451] (3) | win |
+| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9755 [0.9146, 1.026] (10) | tie |
+| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9173 [0.8502, 0.9661] (10) | win |
+| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8533 [0.8236, 0.884] (5) | win |
+| REES46_COSMETICS/ALL/1.5625E-4 | search_full_vs_Remine-PEAU | 0.2736 [0.2694, 0.282] (5) | win |
+| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0031 [0.9227, 1.0583] (10) | tie |
+| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9015 [0.8381, 0.9902] (10) | win |
+| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8397 [0.7966, 0.8913] (10) | win |
+| REES46_COSMETICS/ALL/2.2097086912079613E-4 | search_full_vs_Remine-PEAU | 0.2951 [0.2717, 0.3227] (5) | win |
+| REES46_COSMETICS/L5/1.5625E-4 | E2_vs_rebuild | 0.9167 [0.8687, 0.9252] (5) | win |
+| REES46_COSMETICS/L5/1.5625E-4 | E3_vs_rewrite | 0.9791 [0.9565, 0.9853] (8) | win |
+| REES46_COSMETICS/L5/1.5625E-4 | E4_vs_remine | 0.259 [0.2563, 0.2613] (3) | win |
+| REES46_COSMETICS/L5/1.5625E-4 | eucs_on_vs_rebuild | 0.7395 [0.7363, 0.751] (3) | win |
+| REES46_COSMETICS/L5/2.2097086912079613E-4 | E2_vs_rebuild | 0.8206 [0.7671, 0.8788] (5) | win |
+| REES46_COSMETICS/L5/2.2097086912079613E-4 | E3_vs_rewrite | 0.9476 [0.9399, 0.9715] (8) | win |
+| REES46_COSMETICS/L5/2.2097086912079613E-4 | E4_vs_remine | 0.2638 [0.2593, 0.2821] (3) | win |
+| REES46_COSMETICS/L5/2.2097086912079613E-4 | eucs_on_vs_rebuild | 0.6527 [0.6494, 0.6582] (3) | win |
+| REES46_COSMETICS/W8/1.5625E-4 | E2_vs_rebuild | 0.9179 [0.8987, 0.9255] (5) | win |
+| REES46_COSMETICS/W8/1.5625E-4 | E3_vs_rewrite | 0.9853 [0.9526, 1.0067] (8) | tie |
+| REES46_COSMETICS/W8/1.5625E-4 | E4_vs_remine | 0.2458 [0.2415, 0.2487] (3) | win |
+| REES46_COSMETICS/W8/1.5625E-4 | eucs_on_vs_rebuild | 0.6775 [0.6736, 0.6829] (3) | win |
+| REES46_COSMETICS/W8/2.2097086912079613E-4 | E2_vs_rebuild | 0.8615 [0.8465, 0.8934] (5) | win |
+| REES46_COSMETICS/W8/2.2097086912079613E-4 | E3_vs_rewrite | 0.9742 [0.9598, 0.9917] (8) | win |
+| REES46_COSMETICS/W8/2.2097086912079613E-4 | E4_vs_remine | 0.2504 [0.2473, 0.2581] (3) | win |
+| REES46_COSMETICS/W8/2.2097086912079613E-4 | eucs_on_vs_rebuild | 0.588 [0.5794, 0.5914] (3) | win |
+| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9586 [0.8755, 1.0201] (10) | tie |
+| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9321 [0.7792, 1.043] (10) | tie |
+| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.9763 [0.8899, 1.0602] (10) | tie |
+| REES46_MULTI/ALL/0.0014865088937534012 | search_full_vs_Remine-PEAU | 0.4521 [0.3913, 0.4752] (5) | win |
+| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0473 [0.9774, 1.1102] (10) | tie |
+| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 1.0458 [1.0044, 1.106] (10) | loss |
+| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8709 [0.8519, 0.9153] (5) | win |
+| REES46_MULTI/ALL/2.51639114367071E-4 | search_full_vs_Remine-PEAU | 0.404 [0.3942, 0.4219] (5) | win |
+| REES46_MULTI/L5/0.0014865088937534012 | E2_vs_rebuild | 0.5747 [0.5575, 0.6145] (5) | win |
+| REES46_MULTI/L5/0.0014865088937534012 | E3_vs_rewrite | 0.7819 [0.7131, 0.8511] (3) | win |
+| REES46_MULTI/L5/0.0014865088937534012 | E4_vs_remine | 0.4311 [0.4301, 0.4445] (3) | win |
+| REES46_MULTI/L5/0.0014865088937534012 | eucs_on_vs_rebuild | 0.5632 [0.4175, 0.5816] (3) | win |
+| REES46_MULTI/L5/2.51639114367071E-4 | E2_vs_rebuild | 0.7719 [0.7084, 0.8056] (5) | win |
+| REES46_MULTI/L5/2.51639114367071E-4 | E3_vs_rewrite | 0.9261 [0.8522, 0.9522] (8) | win |
+| REES46_MULTI/L5/2.51639114367071E-4 | E4_vs_remine | 0.3634 [0.342, 0.3794] (3) | win |
+| REES46_MULTI/L5/2.51639114367071E-4 | eucs_on_vs_rebuild | 0.7118 [0.706, 0.7206] (3) | win |
+| REES46_MULTI/W8/0.0014865088937534012 | E2_vs_rebuild | 0.5045 [0.456, 0.5555] (5) | win |
+| REES46_MULTI/W8/0.0014865088937534012 | E3_vs_rewrite | 0.8511 [0.8041, 0.8988] (8) | win |
+| REES46_MULTI/W8/0.0014865088937534012 | E4_vs_remine | 0.4444 [0.411, 0.5082] (3) | win |
+| REES46_MULTI/W8/0.0014865088937534012 | eucs_on_vs_rebuild | 0.5432 [0.5358, 0.5667] (3) | win |
+| REES46_MULTI/W8/2.51639114367071E-4 | E2_vs_rebuild | 0.7014 [0.6907, 0.7577] (5) | win |
+| REES46_MULTI/W8/2.51639114367071E-4 | E3_vs_rewrite | 0.9184 [0.8729, 0.96] (8) | win |
+| REES46_MULTI/W8/2.51639114367071E-4 | E4_vs_remine | 0.3511 [0.3511, 0.362] (3) | win |
+| REES46_MULTI/W8/2.51639114367071E-4 | eucs_on_vs_rebuild | 0.7484 [0.7477, 0.7484] (3) | win |
+| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9289 [0.8983, 0.9509] (5) | win |
+| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9033 [0.8692, 0.9341] (5) | win |
+| TAFENG/ALL/0.001006556457468284 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8789 [0.8351, 0.8876] (5) | win |
+| TAFENG/ALL/0.001006556457468284 | search_full_vs_Remine-PEAU | 0.2781 [0.2707, 0.2836] (5) | win |
+| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 0.9934 [0.9347, 1.0528] (10) | tie |
+| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9661 [0.8994, 1.0404] (10) | tie |
+| TAFENG/ALL/0.001363134665831572 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.8651 [0.8359, 0.9119] (5) | win |
+| TAFENG/ALL/0.001363134665831572 | search_full_vs_Remine-PEAU | 0.2912 [0.2759, 0.3025] (5) | win |
+| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+noEUCS] | 1.0031 [0.9059, 1.0672] (10) | tie |
+| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS] | 0.9585 [0.8811, 1.0118] (10) | tie |
+| TAFENG/ALL/0.0014865088937534012 | search_full_vs_HAUSP-UB[nopool+noEUCS] | 0.7885 [0.7771, 0.9311] (5) | win |
+| TAFENG/ALL/0.0014865088937534012 | search_full_vs_Remine-PEAU | 0.2995 [0.2962, 0.3341] (5) | win |
+| TAFENG/L5/0.001006556457468284 | E2_vs_rebuild | 0.938 [0.909, 0.9608] (10) | win |
+| TAFENG/L5/0.001006556457468284 | E3_vs_rewrite | 0.9122 [0.8981, 0.9363] (3) | win |
+| TAFENG/L5/0.001006556457468284 | E4_vs_remine | 0.2644 [0.2607, 0.2652] (3) | win |
+| TAFENG/L5/0.001006556457468284 | eucs_on_vs_rebuild | 0.791 [0.7755, 0.8035] (3) | win |
+| TAFENG/L5/0.001363134665831572 | E2_vs_rebuild | 0.9027 [0.8719, 0.9427] (5) | win |
+| TAFENG/L5/0.001363134665831572 | E3_vs_rewrite | 0.9178 [0.8918, 0.938] (3) | win |
+| TAFENG/L5/0.001363134665831572 | E4_vs_remine | 0.285 [0.2806, 0.2883] (3) | win |
+| TAFENG/L5/0.001363134665831572 | eucs_on_vs_rebuild | 0.7347 [0.7312, 0.7357] (3) | win |
+| TAFENG/L5/0.0014865088937534012 | E2_vs_rebuild | 0.9224 [0.8988, 0.9557] (10) | win |
+| TAFENG/L5/0.0014865088937534012 | E3_vs_rewrite | 0.8898 [0.8642, 0.9143] (8) | win |
+| TAFENG/L5/0.0014865088937534012 | E4_vs_remine | 0.2848 [0.2819, 0.3065] (3) | win |
+| TAFENG/L5/0.0014865088937534012 | eucs_on_vs_rebuild | 0.7223 [0.7196, 0.7541] (3) | win |
+| TAFENG/W8/0.001006556457468284 | E2_vs_rebuild | 0.9551 [0.9265, 0.9619] (5) | win |
+| TAFENG/W8/0.001006556457468284 | E3_vs_rewrite | 0.9203 [0.9014, 0.9455] (8) | win |
+| TAFENG/W8/0.001006556457468284 | E4_vs_remine | 0.2565 [0.2474, 0.2582] (3) | win |
+| TAFENG/W8/0.001006556457468284 | eucs_on_vs_rebuild | 0.7385 [0.7277, 0.7663] (3) | win |
+| TAFENG/W8/0.001363134665831572 | E2_vs_rebuild | 0.8942 [0.8745, 0.933] (5) | win |
+| TAFENG/W8/0.001363134665831572 | E3_vs_rewrite | 0.9188 [0.8875, 0.9528] (8) | win |
+| TAFENG/W8/0.001363134665831572 | E4_vs_remine | 0.2767 [0.269, 0.2806] (3) | win |
+| TAFENG/W8/0.001363134665831572 | eucs_on_vs_rebuild | 0.6632 [0.6624, 0.6765] (3) | win |
+| TAFENG/W8/0.0014865088937534012 | E2_vs_rebuild | 0.944 [0.9016, 0.9632] (10) | win |
+| TAFENG/W8/0.0014865088937534012 | E3_vs_rewrite | 0.9573 [0.92, 0.9784] (8) | win |
+| TAFENG/W8/0.0014865088937534012 | E4_vs_remine | 0.2828 [0.2747, 0.2832] (3) | win |
+| TAFENG/W8/0.0014865088937534012 | eucs_on_vs_rebuild | 0.6494 [0.6484, 0.6651] (3) | win |
 
-Counts: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": {"tie": 9, "win": 1}, "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {"win": 4, "tie": 6}, "search_full_vs_HAUSP-UB[nopool+noEUCS]": {"tie": 4, "win": 6}, "search_full_vs_Remine-PEAU": {"win": 10}, "E2_vs_rebuild": {"tie": 9, "win": 11}, "E3_vs_rewrite": {"win": 6, "tie": 14}, "E4_vs_remine": {"win": 20}, "eucs_on_vs_rebuild": {"win": 14}}
-Tied cells: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": ["HM/ALL/2.627801297667858E-4", "HM/ALL/2.6450303651111185E-5", "HM/ALL/9.702014156824094E-5", "REES46_COSMETICS/ALL/1.5625E-4", "REES46_COSMETICS/ALL/2.2097086912079613E-4", "REES46_MULTI/ALL/0.0014865088937534012", "REES46_MULTI/ALL/2.51639114367071E-4", "TAFENG/ALL/0.001363134665831572", "TAFENG/ALL/0.0014865088937534012"], "search_full_vs_HAUSP-UB[nopool+noEUCS]": ["HM/ALL/2.627801297667858E-4", "HM/ALL/9.702014156824094E-5", "REES46_COSMETICS/ALL/2.2097086912079613E-4", "REES46_MULTI/ALL/0.0014865088937534012"], "E2_vs_rebuild": ["HM/L5/2.627801297667858E-4", "HM/L5/2.6450303651111185E-5", "HM/L5/9.702014156824094E-5", "HM/W8/2.627801297667858E-4", "HM/W8/2.6450303651111185E-5", "HM/W8/9.702014156824094E-5", "TAFENG/L5/0.001006556457468284", "TAFENG/L5/0.0014865088937534012", "TAFENG/W8/0.0014865088937534012"], "E3_vs_rewrite": ["HM/L5/2.6450303651111185E-5", "HM/W8/2.627801297667858E-4", "HM/W8/9.702014156824094E-5", "REES46_COSMETICS/L5/1.5625E-4", "REES46_COSMETICS/L5/2.2097086912079613E-4", "REES46_COSMETICS/W8/1.5625E-4", "REES46_COSMETICS/W8/2.2097086912079613E-4", "REES46_MULTI/L5/2.51639114367071E-4", "REES46_MULTI/W8/0.0014865088937534012", "REES46_MULTI/W8/2.51639114367071E-4", "TAFENG/L5/0.0014865088937534012", "TAFENG/W8/0.001006556457468284", "TAFENG/W8/0.001363134665831572", "TAFENG/W8/0.0014865088937534012"], "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": ["REES46_COSMETICS/ALL/1.5625E-4", "REES46_COSMETICS/ALL/2.2097086912079613E-4", "REES46_MULTI/ALL/0.0014865088937534012", "REES46_MULTI/ALL/2.51639114367071E-4", "TAFENG/ALL/0.001363134665831572", "TAFENG/ALL/0.0014865088937534012"]}
+Counts: {"search_full_vs_HAUSP-UB[noL2+noEUCS]": {"win": 4, "tie": 6}, "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {"win": 6, "tie": 3, "loss": 1}, "search_full_vs_HAUSP-UB[nopool+noEUCS]": {"tie": 3, "win": 7}, "search_full_vs_Remine-PEAU": {"win": 10}, "E2_vs_rebuild": {"win": 19, "tie": 1}, "E3_vs_rewrite": {"win": 18, "tie": 2}, "E4_vs_remine": {"win": 20}, "eucs_on_vs_rebuild": {"win": 14}}
+Tied cells: {"search_full_vs_HAUSP-UB[nopool+noEUCS]": ["HM/ALL/2.627801297667858E-4", "HM/ALL/9.702014156824094E-5", "REES46_MULTI/ALL/0.0014865088937534012"], "E2_vs_rebuild": ["HM/L5/2.6450303651111185E-5"], "E3_vs_rewrite": ["HM/W8/2.627801297667858E-4", "REES46_COSMETICS/W8/1.5625E-4"], "search_full_vs_HAUSP-UB[noL2+noEUCS]": ["REES46_COSMETICS/ALL/1.5625E-4", "REES46_COSMETICS/ALL/2.2097086912079613E-4", "REES46_MULTI/ALL/0.0014865088937534012", "REES46_MULTI/ALL/2.51639114367071E-4", "TAFENG/ALL/0.001363134665831572", "TAFENG/ALL/0.0014865088937534012"], "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": ["REES46_MULTI/ALL/0.0014865088937534012", "TAFENG/ALL/0.001363134665831572", "TAFENG/ALL/0.0014865088937534012"]}
+E2 losses (prefix slower than re-mining with the same search; memory layout, see the docstring): []
 Integrity: 0 problems; 5096 values compared.

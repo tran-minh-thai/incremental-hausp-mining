@@ -37,6 +37,7 @@ claim the export encodes (for instance a deterministic count) does not hold.
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import hashlib
 import json
@@ -109,6 +110,10 @@ def maintenance():
             "ratio_rebuild_reps": r["repetitions"], "ratio_rebuild_reps_above_half": r["repetitions_above_0_5"],
             "within_three_sd_of_half": r["within_three_sd_of_0_5"], "adverse_fail": adverse_fail,
             "ratio_rewrite": c["prefix_over_rewrite"]["ratio_of_medians"],
+            # 95% percentile bootstrap intervals and outcomes against one (author's decision 2026-12-22)
+            "ratio_rebuild_ci95": r["ci95"], "outcome_rebuild": r["outcome"],
+            "ratio_rewrite_ci95": c["prefix_over_rewrite"]["ci95"], "outcome_rewrite": c["prefix_over_rewrite"]["outcome"],
+            "ratio_rewrite_reps": c["prefix_over_rewrite"]["repetitions"],
             "positions_ratio_rewrite": c["positions_prefix_over_rewrite"],
             "ratio_rebuild_eucs_on": (c.get("prefix_over_rebuild_eucs_on") or {}).get("ratio_of_medians"),
         }
@@ -123,7 +128,9 @@ def maintenance():
     per_ds = {}
     for v in cells.values():
         per_ds.setdefault(v["dataset"], []).append(not v["adverse_fail"])
-    return {"cells": cells, "source": sources, "provenance": provenance,
+    outcomes = {"rebuild": dict(collections.Counter(v["outcome_rebuild"] for v in cells.values())),
+                "rewrite": dict(collections.Counter(v["outcome_rewrite"] for v in cells.values()))}
+    return {"cells": cells, "source": sources, "provenance": provenance, "outcomes": outcomes,
             "datasets_both_schedules_adverse": sorted(d for d, ok in per_ds.items() if all(ok)),
             "datasets_one_schedule_adverse": sorted(d for d, ok in per_ds.items() if any(ok) and not all(ok))}
 
