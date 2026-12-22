@@ -124,6 +124,8 @@ public final class ExactnessProbe {
                     + " only_arm " + onlyA.size() + " only_reference " + onlyR.size()
                     + " max_length " + r.stream().mapToInt(l -> Integer.parseInt(l.substring(l.lastIndexOf('\t') + 1))).max().orElse(0));
             final int b0 = b;
+            // -Dhausp.printPatterns=true: also print the arm's patterns of every batch (used by the small example)
+            if (Boolean.getBoolean("hausp.printPatterns")) a.forEach(l -> System.out.println("pattern " + b0 + " " + l));
             onlyA.stream().limit(5).forEach(l -> System.out.println("diff " + b0 + " arm " + l));
             onlyR.stream().limit(5).forEach(l -> System.out.println("diff " + b0 + " reference " + l));
             if (tree) {
