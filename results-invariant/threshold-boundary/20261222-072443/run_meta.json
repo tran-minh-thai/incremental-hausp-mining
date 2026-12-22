@@ -1,0 +1,10 @@
+{
+  "kind": "INVARIANT (no timing)",
+  "command": "python3 analysis/check_threshold_boundary.py --random 40",
+  "git_commit": "95a77528cb95f4fd5f323e819bfbd4efb05c8a83",
+  "tree": "clean",
+  "code_sha256": "8525aa7dca5aa7fd41b7a48d17d379f1a6fafdac02dfc79ca2d7e5a0aab4018f",
+  "python": "3.9.6",
+  "date": "2026-12-22 07:24:43",
+  "jar_sha256": "0ab2d84f7906f6af1d73ed4e74e8d14c6cede44e7fdd92abf9d429375b6ee778"
+}

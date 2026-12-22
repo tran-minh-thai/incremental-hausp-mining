@@ -1,0 +1,8 @@
+{
+ "cells": 36,
+ "length_tests_checked": 1468160,
+ "tests_with_gap": 34,
+ "shortest_length_with_gap": 1280,
+ "longest_sequence_positions": 1634,
+ "gaps_at_reachable_length": 0
+}

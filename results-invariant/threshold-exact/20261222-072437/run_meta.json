@@ -1,0 +1,9 @@
+{
+  "kind": "INVARIANT (no timing)",
+  "command": "python3 analysis/check_threshold_exact_gap.py ",
+  "git_commit": "95a77528cb95f4fd5f323e819bfbd4efb05c8a83",
+  "tree": "clean",
+  "code_sha256": "b148ecdcfd39d20d353582efb8cfa3975c69a821aa5670ab5bb3d464fc346083",
+  "python": "3.9.6",
+  "date": "2026-12-22 07:24:38"
+}
