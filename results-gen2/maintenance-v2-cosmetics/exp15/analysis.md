@@ -2,10 +2,10 @@
 
 Measured on the measurement machine; median over five JVMs of the total maintenance time of batches 1..k.
 
-| dataset | schedule | batches | prefix ms | rewrite ms | rebuild ms | prefix/rebuild (sd) | prefix/rewrite | positions prefix/rewrite | prefix/rebuild, EUCS on |
+| dataset | schedule | batches | prefix ms | rewrite ms | rebuild ms | prefix/rebuild [95% interval] | prefix/rewrite | positions prefix/rewrite | prefix/rebuild, EUCS on |
 |---|---|---|---|---|---|---|---|---|---|
-| REES46_COSMETICS | L5 | 5 | 171.242 | 243.012 | 700.722 | 0.2444 (0.0822) | 0.7047 | 0.5336 | 0.2676 |
-| REES46_COSMETICS | W8 | 8 | 173.174 | 325.136 | 1106.987 | 0.1564 (0.0344) | 0.5326 | 0.4824 | 0.1501 |
+| REES46_COSMETICS | L5 | 5 | 171.242 | 243.012 | 700.722 | 0.2444 [0.1673, 0.3553] win | 0.7047 [0.3586, 1.0581] tie | 0.5336 | 0.2676 |
+| REES46_COSMETICS | W8 | 8 | 173.174 | 325.136 | 1106.987 | 0.1564 [0.1108, 0.1947] win | 0.5326 [0.4634, 0.7223] win | 0.4824 | 0.1501 |
 
 Claim 1 (prefix <= 0.5 x rebuild on >= 3 datasets): strict ['REES46_COSMETICS'], loose ['REES46_COSMETICS'].
 Claim 2: prefix writes fewer positions in 2/2 cells.

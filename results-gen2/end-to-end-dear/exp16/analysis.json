@@ -64,6 +64,13 @@
    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
     "ratio_of_medians": 0.9934,
     "repetitions": 5,
+    "ci95": [
+     0.8324,
+     1.0804
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.8324,
      0.9999,
@@ -72,12 +79,18 @@
      0.9251
     ],
     "per_rep_sd": 0.0935,
-    "outcome": "tie",
     "repetitions_above_1": 2
    },
    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
     "ratio_of_medians": 0.8273,
     "repetitions": 5,
+    "ci95": [
+     0.7133,
+     0.9282
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7751,
      0.8487,
@@ -86,12 +99,18 @@
      0.7556
     ],
     "per_rep_sd": 0.0849,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
     "ratio_of_medians": 0.7907,
     "repetitions": 5,
+    "ci95": [
+     0.7408,
+     0.8726
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7408,
      0.7832,
@@ -100,12 +119,18 @@
      0.7927
     ],
     "per_rep_sd": 0.0481,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "search_full_vs_Remine-PEAU": {
     "ratio_of_medians": 0.2719,
     "repetitions": 5,
+    "ci95": [
+     0.2578,
+     0.2964
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2578,
      0.2693,
@@ -113,8 +138,7 @@
      0.2964,
      0.2795
     ],
-    "per_rep_sd": 0.0145,
-    "outcome": "win",
+    "per_rep_sd": 0.0146,
     "repetitions_above_1": 0
    }
   },
@@ -166,6 +190,13 @@
    "E2_vs_rebuild": {
     "ratio_of_medians": 0.9866,
     "repetitions": 5,
+    "ci95": [
+     0.9811,
+     1.0011
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9871,
      1.0011,
@@ -174,43 +205,60 @@
      0.9811
     ],
     "per_rep_sd": 0.0081,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "E3_vs_rewrite": {
     "ratio_of_medians": 1.0025,
     "repetitions": 3,
+    "ci95": [
+     0.9911,
+     1.042
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9921,
      1.042,
      0.9911
     ],
     "per_rep_sd": 0.0291,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "E4_vs_remine": {
     "ratio_of_medians": 0.2929,
     "repetitions": 3,
+    "ci95": [
+     0.2895,
+     0.3036
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2928,
      0.3036,
      0.2895
     ],
     "per_rep_sd": 0.0074,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "eucs_on_vs_rebuild": {
     "ratio_of_medians": 0.9017,
     "repetitions": 3,
+    "ci95": [
+     0.8948,
+     0.9216
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9216,
      0.8948,
      0.9082
     ],
     "per_rep_sd": 0.0134,
-    "outcome": "win",
     "repetitions_above_1": 0
    }
   },
@@ -262,6 +310,13 @@
    "E2_vs_rebuild": {
     "ratio_of_medians": 0.9749,
     "repetitions": 5,
+    "ci95": [
+     0.9509,
+     1.0462
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      0.9818,
      1.0462,
@@ -270,43 +325,60 @@
      0.9688
     ],
     "per_rep_sd": 0.0361,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "E3_vs_rewrite": {
     "ratio_of_medians": 1.0258,
     "repetitions": 3,
+    "ci95": [
+     0.9998,
+     1.0778
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0057,
      1.0778,
      0.9998
     ],
     "per_rep_sd": 0.0434,
-    "outcome": "tie",
     "repetitions_above_1": 2
    },
    "E4_vs_remine": {
     "ratio_of_medians": 0.2877,
     "repetitions": 3,
+    "ci95": [
+     0.2757,
+     0.3019
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2886,
      0.3019,
      0.2757
     ],
     "per_rep_sd": 0.0131,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "eucs_on_vs_rebuild": {
     "ratio_of_medians": 0.9028,
     "repetitions": 3,
+    "ci95": [
+     0.8986,
+     0.9084
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.8986,
      0.905,
      0.9084
     ],
     "per_rep_sd": 0.005,
-    "outcome": "win",
     "repetitions_above_1": 0
    }
   },
@@ -351,37 +423,55 @@
    "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
     "ratio_of_medians": 0.9504,
     "repetitions": 3,
+    "ci95": [
+     0.9477,
+     0.9905
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9874,
      0.9905,
      0.9477
     ],
     "per_rep_sd": 0.0239,
-    "outcome": "tie",
     "repetitions_above_1": 0
    },
    "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
     "ratio_of_medians": 0.9215,
     "repetitions": 3,
+    "ci95": [
+     0.9105,
+     1.0043
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "tie",
     "per_rep": [
      1.0043,
      0.9105,
      0.9193
     ],
     "per_rep_sd": 0.0518,
-    "outcome": "tie",
     "repetitions_above_1": 1
    },
    "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
     "ratio_of_medians": 0.8104,
     "repetitions": 3,
+    "ci95": [
+     0.8069,
+     0.847
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.847,
      0.8069,
      0.8085
     ],
     "per_rep_sd": 0.0227,
-    "outcome": "win",
     "repetitions_above_1": 0
    },
    "search_full_vs_Remine-PEAU": {
@@ -418,13 +508,19 @@
    "E2_vs_rebuild": {
     "ratio_of_medians": 1.0139,
     "repetitions": 3,
+    "ci95": [
+     1.0016,
+     1.021
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.021,
      1.0016,
      1.0175
     ],
     "per_rep_sd": 0.0103,
-    "outcome": "tie",
     "repetitions_above_1": 3
    },
    "E3_vs_rewrite": null,
@@ -463,13 +559,19 @@
    "E2_vs_rebuild": {
     "ratio_of_medians": 1.0308,
     "repetitions": 3,
+    "ci95": [
+     1.0262,
+     1.0398
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "loss",
     "per_rep": [
      1.0398,
      1.0262,
      1.0386
     ],
     "per_rep_sd": 0.0075,
-    "outcome": "loss",
     "repetitions_above_1": 3
    },
    "E3_vs_rewrite": null,
@@ -484,10 +586,12 @@
  },
  "counts": {
   "search_full_vs_HAUSP-UB[noL2+noEUCS]": {
-   "tie": 2
+   "tie": 1,
+   "win": 1
   },
   "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": {
-   "tie": 2
+   "win": 1,
+   "tie": 1
   },
   "search_full_vs_HAUSP-UB[nopool+noEUCS]": {
    "win": 2
@@ -497,8 +601,8 @@
    "time-out": 1
   },
   "E2_vs_rebuild": {
-   "tie": 3,
-   "loss": 1
+   "tie": 2,
+   "loss": 2
   },
   "E3_vs_rewrite": {
    "tie": 2
@@ -513,27 +617,28 @@
  },
  "e2_losses": [
   {
+   "cell": "REES46_MULTI/L5/7.8125E-5",
+   "ratio_of_medians": 1.0139
+  },
+  {
    "cell": "REES46_MULTI/W8/7.8125E-5",
    "ratio_of_medians": 1.0308
   }
  ],
  "tie_cells": {
   "search_full_vs_HAUSP-UB[noL2+noEUCS]": [
-   "REES46_COSMETICS/ALL/1.1048543456039807E-4",
-   "REES46_MULTI/ALL/7.8125E-5"
-  ],
-  "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": [
-   "REES46_COSMETICS/ALL/1.1048543456039807E-4",
-   "REES46_MULTI/ALL/7.8125E-5"
+   "REES46_COSMETICS/ALL/1.1048543456039807E-4"
   ],
   "E2_vs_rebuild": [
    "REES46_COSMETICS/L5/1.1048543456039807E-4",
-   "REES46_COSMETICS/W8/1.1048543456039807E-4",
-   "REES46_MULTI/L5/7.8125E-5"
+   "REES46_COSMETICS/W8/1.1048543456039807E-4"
   ],
   "E3_vs_rewrite": [
    "REES46_COSMETICS/L5/1.1048543456039807E-4",
    "REES46_COSMETICS/W8/1.1048543456039807E-4"
+  ],
+  "search_full_vs_HAUSP-UB[noL2+L3@node+noEUCS]": [
+   "REES46_MULTI/ALL/7.8125E-5"
   ]
  }
 }

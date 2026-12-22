@@ -71,6 +71,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.435,
     "repetitions": 10,
+    "ci95": [
+     0.3501,
+     0.47
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.442,
      0.2987,
@@ -84,13 +91,25 @@
      0.4895
     ],
     "per_rep_sd": 0.0766,
+    "ratio_of_medians_all_runs": 0.435,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 0
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.2629,
+    "ratio_of_medians": 0.2593,
     "repetitions": 5,
+    "ci95": [
+     0.2143,
+     0.2808
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2593,
      0.2808,
@@ -98,11 +117,23 @@
      0.2143,
      0.2665
     ],
-    "per_rep_sd": 0.0251
+    "per_rep_sd": 0.0251,
+    "ratio_of_medians_all_runs": 0.2629,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.6347,
     "repetitions": 5,
+    "ci95": [
+     0.6105,
+     0.6374
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.6226,
      0.6374,
@@ -110,7 +141,12 @@
      0.6347,
      0.6198
     ],
-    "per_rep_sd": 0.0111
+    "per_rep_sd": 0.0111,
+    "ratio_of_medians_all_runs": 0.6347,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.1306
   },
@@ -149,6 +185,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.2582,
     "repetitions": 5,
+    "ci95": [
+     0.2482,
+     0.3246
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3246,
      0.2563,
@@ -157,6 +200,11 @@
      0.2503
     ],
     "per_rep_sd": 0.0321,
+    "ratio_of_medians_all_runs": 0.2582,
+    "repetitions_each_arm": [
+     5,
+     5
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
@@ -164,6 +212,13 @@
    "prefix_over_rewrite": {
     "ratio_of_medians": 0.1699,
     "repetitions": 5,
+    "ci95": [
+     0.141,
+     0.1856
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1856,
      0.1715,
@@ -171,11 +226,23 @@
      0.1815,
      0.1522
     ],
-    "per_rep_sd": 0.0192
+    "per_rep_sd": 0.0192,
+    "ratio_of_medians_all_runs": 0.1699,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.4868,
     "repetitions": 5,
+    "ci95": [
+     0.4698,
+     0.4892
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4852,
      0.4698,
@@ -183,7 +250,12 @@
      0.4892,
      0.4861
     ],
-    "per_rep_sd": 0.0078
+    "per_rep_sd": 0.0078,
+    "ratio_of_medians_all_runs": 0.4868,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.0162
   },
@@ -210,6 +282,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.4634,
     "repetitions": 10,
+    "ci95": [
+     0.4388,
+     0.4871
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4912,
      0.4768,
@@ -223,13 +302,25 @@
      0.4064
     ],
     "per_rep_sd": 0.0379,
+    "ratio_of_medians_all_runs": 0.4634,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 1
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.265,
+    "ratio_of_medians": 0.2656,
     "repetitions": 5,
+    "ci95": [
+     0.2586,
+     0.2899
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2899,
      0.2592,
@@ -237,7 +328,12 @@
      0.2586,
      0.2664
     ],
-    "per_rep_sd": 0.0128
+    "per_rep_sd": 0.0128,
+    "ratio_of_medians_all_runs": 0.265,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": null,
    "positions_prefix_over_rewrite": 0.1835
@@ -265,6 +361,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.0915,
     "repetitions": 5,
+    "ci95": [
+     0.088,
+     0.094
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.0932,
      0.0916,
@@ -273,6 +376,11 @@
      0.0907
     ],
     "per_rep_sd": 0.0024,
+    "ratio_of_medians_all_runs": 0.0915,
+    "repetitions_each_arm": [
+     5,
+     5
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
@@ -280,6 +388,13 @@
    "prefix_over_rewrite": {
     "ratio_of_medians": 0.1494,
     "repetitions": 5,
+    "ci95": [
+     0.1437,
+     0.1562
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1562,
      0.1507,
@@ -287,7 +402,12 @@
      0.1475,
      0.1506
     ],
-    "per_rep_sd": 0.0046
+    "per_rep_sd": 0.0046,
+    "ratio_of_medians_all_runs": 0.1494,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": null,
    "positions_prefix_over_rewrite": 0.0597
@@ -327,6 +447,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.2727,
     "repetitions": 10,
+    "ci95": [
+     0.243,
+     0.5621
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4872,
      0.2458,
@@ -340,13 +467,25 @@
      0.2951
     ],
     "per_rep_sd": 0.1465,
+    "ratio_of_medians_all_runs": 0.2727,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 3
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.3622,
+    "ratio_of_medians": 0.3539,
     "repetitions": 5,
+    "ci95": [
+     0.1845,
+     0.4582
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.334,
      0.3125,
@@ -354,11 +493,23 @@
      0.1845,
      0.3539
     ],
-    "per_rep_sd": 0.0981
+    "per_rep_sd": 0.0981,
+    "ratio_of_medians_all_runs": 0.3622,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.7641,
     "repetitions": 5,
+    "ci95": [
+     0.7164,
+     0.806
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7622,
      0.7659,
@@ -366,7 +517,12 @@
      0.7164,
      0.806
     ],
-    "per_rep_sd": 0.0317
+    "per_rep_sd": 0.0317,
+    "ratio_of_medians_all_runs": 0.7641,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.2008
   },
@@ -405,6 +561,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.1023,
     "repetitions": 5,
+    "ci95": [
+     0.0851,
+     0.1249
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1114,
      0.1249,
@@ -413,6 +576,11 @@
      0.0851
     ],
     "per_rep_sd": 0.0148,
+    "ratio_of_medians_all_runs": 0.1023,
+    "repetitions_each_arm": [
+     5,
+     5
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
@@ -420,6 +588,13 @@
    "prefix_over_rewrite": {
     "ratio_of_medians": 0.289,
     "repetitions": 5,
+    "ci95": [
+     0.1584,
+     0.3183
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1584,
      0.2848,
@@ -427,11 +602,23 @@
      0.2762,
      0.3011
     ],
-    "per_rep_sd": 0.0632
+    "per_rep_sd": 0.0632,
+    "ratio_of_medians_all_runs": 0.289,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.3604,
     "repetitions": 5,
+    "ci95": [
+     0.3517,
+     0.4099
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3517,
      0.3605,
@@ -439,7 +626,12 @@
      0.3597,
      0.3722
     ],
-    "per_rep_sd": 0.0231
+    "per_rep_sd": 0.0231,
+    "ratio_of_medians_all_runs": 0.3604,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.0747
   },
@@ -478,6 +670,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.3551,
     "repetitions": 10,
+    "ci95": [
+     0.3016,
+     0.3752
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3815,
      0.2721,
@@ -491,13 +690,25 @@
      0.3849
     ],
     "per_rep_sd": 0.0431,
+    "ratio_of_medians_all_runs": 0.3551,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.7186,
+    "ratio_of_medians": 0.7083,
     "repetitions": 5,
+    "ci95": [
+     0.5988,
+     0.8757
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.7584,
      0.5992,
@@ -505,11 +716,23 @@
      0.7287,
      0.8757
     ],
-    "per_rep_sd": 0.117
+    "per_rep_sd": 0.117,
+    "ratio_of_medians_all_runs": 0.7186,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.407,
     "repetitions": 5,
+    "ci95": [
+     0.3342,
+     0.4662
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.3686,
      0.3342,
@@ -517,7 +740,12 @@
      0.4246,
      0.3576
     ],
-    "per_rep_sd": 0.0539
+    "per_rep_sd": 0.0539,
+    "ratio_of_medians_all_runs": 0.407,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.4782
   },
@@ -556,6 +784,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.4108,
     "repetitions": 10,
+    "ci95": [
+     0.3629,
+     0.4494
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4625,
      0.3629,
@@ -569,13 +804,25 @@
      0.4227
     ],
     "per_rep_sd": 0.0809,
+    "ratio_of_medians_all_runs": 0.4108,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 1
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.8219,
+    "ratio_of_medians": 0.8222,
     "repetitions": 5,
+    "ci95": [
+     0.5487,
+     0.9417
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.9417,
      0.5487,
@@ -583,11 +830,23 @@
      0.8748,
      0.6924
     ],
-    "per_rep_sd": 0.1658
+    "per_rep_sd": 0.1658,
+    "ratio_of_medians_all_runs": 0.8219,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.4617,
     "repetitions": 5,
+    "ci95": [
+     0.4209,
+     0.5896
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.5439,
      0.4209,
@@ -595,7 +854,12 @@
      0.4346,
      0.5896
     ],
-    "per_rep_sd": 0.0725
+    "per_rep_sd": 0.0725,
+    "ratio_of_medians_all_runs": 0.4617,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.5646
   },
@@ -634,6 +898,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.4997,
     "repetitions": 10,
+    "ci95": [
+     0.4103,
+     0.6052
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4637,
      0.5875,
@@ -647,13 +918,25 @@
      0.5138
     ],
     "per_rep_sd": 0.1233,
+    "ratio_of_medians_all_runs": 0.4997,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 6
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.4091,
+    "ratio_of_medians": 0.4112,
     "repetitions": 5,
+    "ci95": [
+     0.3936,
+     0.4993
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4554,
      0.4993,
@@ -661,11 +944,23 @@
      0.4094,
      0.4112
     ],
-    "per_rep_sd": 0.0432
+    "per_rep_sd": 0.0432,
+    "ratio_of_medians_all_runs": 0.4091,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.5294,
     "repetitions": 5,
+    "ci95": [
+     0.5238,
+     0.5582
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.5582,
      0.5256,
@@ -673,7 +968,12 @@
      0.545,
      0.5238
     ],
-    "per_rep_sd": 0.0143
+    "per_rep_sd": 0.0143,
+    "ratio_of_medians_all_runs": 0.5294,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.2567
   },
@@ -712,6 +1012,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.283,
     "repetitions": 10,
+    "ci95": [
+     0.243,
+     0.4166
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2634,
      0.2627,
@@ -725,13 +1032,25 @@
      0.5245
     ],
     "per_rep_sd": 0.1059,
+    "ratio_of_medians_all_runs": 0.283,
+    "repetitions_each_arm": [
+     10,
+     10
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": true,
     "repetitions_above_0_5": 1
    },
    "prefix_over_rewrite": {
-    "ratio_of_medians": 0.362,
+    "ratio_of_medians": 0.3455,
     "repetitions": 5,
+    "ci95": [
+     0.2793,
+     0.37
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2793,
      0.3455,
@@ -739,11 +1058,23 @@
      0.288,
      0.37
     ],
-    "per_rep_sd": 0.0437
+    "per_rep_sd": 0.0437,
+    "ratio_of_medians_all_runs": 0.362,
+    "repetitions_each_arm": [
+     10,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": {
     "ratio_of_medians": 0.4246,
     "repetitions": 5,
+    "ci95": [
+     0.4204,
+     0.4338
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4338,
      0.4292,
@@ -751,7 +1082,12 @@
      0.4204,
      0.4229
     ],
-    "per_rep_sd": 0.0053
+    "per_rep_sd": 0.0053,
+    "ratio_of_medians_all_runs": 0.4246,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "positions_prefix_over_rewrite": 0.2115
   },
@@ -778,6 +1114,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.4275,
     "repetitions": 5,
+    "ci95": [
+     0.4147,
+     0.4473
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.4473,
      0.4409,
@@ -786,6 +1129,11 @@
      0.4147
     ],
     "per_rep_sd": 0.0149,
+    "ratio_of_medians_all_runs": 0.4275,
+    "repetitions_each_arm": [
+     5,
+     5
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
@@ -793,6 +1141,13 @@
    "prefix_over_rewrite": {
     "ratio_of_medians": 0.1997,
     "repetitions": 5,
+    "ci95": [
+     0.194,
+     0.2083
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.2076,
      0.2008,
@@ -800,7 +1155,12 @@
      0.194,
      0.1996
     ],
-    "per_rep_sd": 0.006
+    "per_rep_sd": 0.006,
+    "ratio_of_medians_all_runs": 0.1997,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": null,
    "positions_prefix_over_rewrite": 0.1491
@@ -828,6 +1188,13 @@
    "prefix_over_rebuild": {
     "ratio_of_medians": 0.0838,
     "repetitions": 5,
+    "ci95": [
+     0.076,
+     0.09
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.0827,
      0.09,
@@ -836,6 +1203,11 @@
      0.0867
     ],
     "per_rep_sd": 0.0054,
+    "ratio_of_medians_all_runs": 0.0838,
+    "repetitions_each_arm": [
+     5,
+     5
+    ],
     "passes_0_5": true,
     "within_three_sd_of_0_5": false,
     "repetitions_above_0_5": 0
@@ -843,6 +1215,13 @@
    "prefix_over_rewrite": {
     "ratio_of_medians": 0.1142,
     "repetitions": 5,
+    "ci95": [
+     0.1036,
+     0.1237
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
     "per_rep": [
      0.1076,
      0.1149,
@@ -850,7 +1229,12 @@
      0.1166,
      0.1237
     ],
-    "per_rep_sd": 0.0079
+    "per_rep_sd": 0.0079,
+    "ratio_of_medians_all_runs": 0.1142,
+    "repetitions_each_arm": [
+     5,
+     5
+    ]
    },
    "prefix_over_rebuild_eucs_on": null,
    "positions_prefix_over_rewrite": 0.0186
@@ -877,6 +1261,12 @@
  },
  "claim2_cells_prefix_writes_fewer": 12,
  "claim3_cells_prefix_faster_than_rewrite": 12,
+ "outcomes_prefix_over_rebuild": {
+  "win": 12
+ },
+ "outcomes_prefix_over_rewrite": {
+  "win": 12
+ },
  "tie_cells": [
   "DUNNHUMBY/L5",
   "HM/L5",
