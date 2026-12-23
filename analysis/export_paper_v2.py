@@ -213,7 +213,8 @@ def backward():
 
 
 SERIES_CSV = {"main": ["results-gen2/end-to-end/exp16/experiment16_end_to_end.csv",
-                         "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv"],
+                         "results-gen2/end-to-end-ties/exp16/experiment16_end_to_end.csv",
+                         "results-gen2/end-to-end-dear/exp16/experiment16_end_to_end.csv"],
               "backward": ["results-gen2/end-to-end-backward-paired/exp16/experiment16_end_to_end.csv",
                            "results-gen2/end-to-end-backward-paired/ties/exp16/experiment16_end_to_end.csv"]}
 SERIES_ARMS = {"main": {PROPOSED, "HAUSP-UB[rebuild+noEUCS]", "HAUSP-UB[noEUCS]", "Remine-PEAU"},

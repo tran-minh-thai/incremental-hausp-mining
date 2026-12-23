@@ -10738,6 +10738,188 @@
     "campaign": "main"
    }
   },
+  "REES46_COSMETICS/L5/1.1048543456039807E-4": {
+   "HAUSP-UB[noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 25748.058,
+      "median_ms": 25720.237,
+      "min_ms": 25424.511,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 12140.34,
+      "median_ms": 11755.457,
+      "min_ms": 11718.968,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3438.439,
+      "median_ms": 3436.989,
+      "min_ms": 3375.584,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2273.943,
+      "median_ms": 2240.944,
+      "min_ms": 2236.524,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 3533.382,
+      "median_ms": 3497.065,
+      "min_ms": 3435.023,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[prefix+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 25683.542,
+      "median_ms": 25501.608,
+      "min_ms": 25350.581,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 13702.136,
+      "median_ms": 12039.623,
+      "min_ms": 11693.981,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3427.461,
+      "median_ms": 3372.597,
+      "min_ms": 3341.069,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2284.604,
+      "median_ms": 2250.426,
+      "min_ms": 2237.739,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 3543.627,
+      "median_ms": 3497.496,
+      "min_ms": 3464.047,
+      "repetitions": 5,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 26825.236,
+      "median_ms": 25722.899,
+      "min_ms": 25514.402,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 12253.384,
+      "median_ms": 12168.375,
+      "min_ms": 12154.006,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3468.043,
+      "median_ms": 3418.548,
+      "min_ms": 3353.565,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2361.427,
+      "median_ms": 2352.577,
+      "min_ms": 2335.297,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 3617.148,
+      "median_ms": 3600.229,
+      "min_ms": 3576.488,
+      "repetitions": 5,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "Remine-PEAU": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 89112.559,
+      "median_ms": 88918.068,
+      "min_ms": 88821.955,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 38918.692,
+      "median_ms": 38897.026,
+      "min_ms": 38825.529,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 11282.006,
+      "median_ms": 11262.584,
+      "min_ms": 11229.931,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 8075.156,
+      "median_ms": 8073.884,
+      "min_ms": 8043.457,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 12188.71,
+      "median_ms": 12164.363,
+      "min_ms": 12100.821,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   }
+  },
   "REES46_COSMETICS/L5/1.5625E-4": {
    "HAUSP-UB[noEUCS]": {
     "batches": [
@@ -11095,6 +11277,284 @@
       "max_ms": 3247.483,
       "median_ms": 3188.615,
       "min_ms": 3165.254,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   }
+  },
+  "REES46_COSMETICS/W8/1.1048543456039807E-4": {
+   "HAUSP-UB[noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 13936.49,
+      "median_ms": 13406.706,
+      "min_ms": 13170.97,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 4499.137,
+      "median_ms": 4387.79,
+      "min_ms": 4269.45,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3492.571,
+      "median_ms": 3461.822,
+      "min_ms": 3337.026,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2853.675,
+      "median_ms": 2762.851,
+      "min_ms": 2730.604,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 2359.098,
+      "median_ms": 2314.854,
+      "min_ms": 2276.752,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 2446.884,
+      "median_ms": 2436.679,
+      "min_ms": 2399.813,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 2688.226,
+      "median_ms": 2672.961,
+      "min_ms": 2630.566,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 3384.697,
+      "median_ms": 3368.93,
+      "min_ms": 3308.982,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[prefix+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 15972.394,
+      "median_ms": 13724.197,
+      "min_ms": 13063.802,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 4546.433,
+      "median_ms": 4501.788,
+      "min_ms": 4377.884,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3492.28,
+      "median_ms": 3450.991,
+      "min_ms": 3379.971,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2789.524,
+      "median_ms": 2771.028,
+      "min_ms": 2736.186,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 2293.847,
+      "median_ms": 2267.878,
+      "min_ms": 2233.584,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 2461.508,
+      "median_ms": 2449.907,
+      "min_ms": 2441.123,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 2711.329,
+      "median_ms": 2673.169,
+      "min_ms": 2608.718,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 3338.536,
+      "median_ms": 3336.918,
+      "min_ms": 3317.681,
+      "repetitions": 5,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 13576.561,
+      "median_ms": 13482.814,
+      "min_ms": 13368.463,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 4822.639,
+      "median_ms": 4784.072,
+      "min_ms": 4676.377,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 3764.91,
+      "median_ms": 3688.523,
+      "min_ms": 3666.706,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 2922.881,
+      "median_ms": 2874.31,
+      "min_ms": 2866.394,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 2445.227,
+      "median_ms": 2403.34,
+      "min_ms": 2386.906,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 2601.51,
+      "median_ms": 2565.845,
+      "min_ms": 2557.557,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 2828.292,
+      "median_ms": 2788.834,
+      "min_ms": 2771.781,
+      "repetitions": 5,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 3465.586,
+      "median_ms": 3433.777,
+      "min_ms": 3416.294,
+      "repetitions": 5,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "Remine-PEAU": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 47426.828,
+      "median_ms": 47333.962,
+      "min_ms": 47183.918,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 15283.074,
+      "median_ms": 15250.514,
+      "min_ms": 15165.367,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 12244.144,
+      "median_ms": 12233.117,
+      "min_ms": 12174.406,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 9894.925,
+      "median_ms": 9893.136,
+      "min_ms": 9845.888,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 8419.507,
+      "median_ms": 8402.164,
+      "min_ms": 8394.839,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 9032.874,
+      "median_ms": 9011.442,
+      "min_ms": 8999.185,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 9831.254,
+      "median_ms": 9800.978,
+      "min_ms": 9781.148,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 12254.465,
+      "median_ms": 12234.312,
+      "min_ms": 12215.581,
       "repetitions": 3,
       "time_outs": 0
      }
@@ -12022,6 +12482,119 @@
     "campaign": "main"
    }
   },
+  "REES46_MULTI/L5/7.8125E-5": {
+   "HAUSP-UB[prefix+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 489554.839,
+      "median_ms": 484348.854,
+      "min_ms": 481376.135,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 2372523.513,
+      "median_ms": 2361187.461,
+      "min_ms": 2331128.361,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 472568.7,
+      "median_ms": 471138.44,
+      "min_ms": 467183.868,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 605977.488,
+      "median_ms": 595113.304,
+      "min_ms": 589338.157,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 1094976.024,
+      "median_ms": 1086304.614,
+      "min_ms": 1072299.673,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 456746.438,
+      "median_ms": 456714.727,
+      "min_ms": 454573.435,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 2377079.104,
+      "median_ms": 2372481.685,
+      "min_ms": 2338671.325,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 476996.879,
+      "median_ms": 468370.083,
+      "min_ms": 466291.227,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 589990.968,
+      "median_ms": 586274.237,
+      "min_ms": 582190.163,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 1059631.375,
+      "median_ms": 1051469.162,
+      "min_ms": 1039989.558,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "Remine-PEAU": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 1051330.636,
+      "median_ms": 1049973.671,
+      "min_ms": 1044266.573,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": null,
+      "median_ms": null,
+      "min_ms": null,
+      "repetitions": 3,
+      "time_outs": 3
+     }
+    ],
+    "campaign": "main"
+   }
+  },
   "REES46_MULTI/W8/0.0014865088937534012": {
    "HAUSP-UB[noEUCS]": {
     "batches": [
@@ -12573,6 +13146,159 @@
       "min_ms": 2738.748,
       "repetitions": 3,
       "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   }
+  },
+  "REES46_MULTI/W8/7.8125E-5": {
+   "HAUSP-UB[prefix+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 3364358.681,
+      "median_ms": 3359854.689,
+      "min_ms": 3198984.83,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 1622631.008,
+      "median_ms": 1619055.968,
+      "min_ms": 1617260.481,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 68432.344,
+      "median_ms": 68129.74,
+      "min_ms": 68123.655,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 421240.599,
+      "median_ms": 406592.466,
+      "min_ms": 403889.217,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 449988.408,
+      "median_ms": 436779.372,
+      "min_ms": 435780.697,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 1232470.4,
+      "median_ms": 1187223.147,
+      "min_ms": 1181753.921,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 562097.8,
+      "median_ms": 560644.369,
+      "min_ms": 559966.807,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 995454.113,
+      "median_ms": 991979.821,
+      "min_ms": 977436.747,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "HAUSP-UB[rebuild+noEUCS]": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": 3095055.775,
+      "median_ms": 3083132.435,
+      "min_ms": 3017215.209,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 2,
+      "max_ms": 1584562.333,
+      "median_ms": 1562179.837,
+      "min_ms": 1544744.648,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 3,
+      "max_ms": 70011.126,
+      "median_ms": 68310.838,
+      "min_ms": 64799.881,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 4,
+      "max_ms": 432692.086,
+      "median_ms": 426795.51,
+      "min_ms": 416157.962,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 5,
+      "max_ms": 451785.552,
+      "median_ms": 446701.916,
+      "min_ms": 433310.226,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 6,
+      "max_ms": 1209168.681,
+      "median_ms": 1205474.641,
+      "min_ms": 1163495.707,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 7,
+      "max_ms": 574641.688,
+      "median_ms": 569551.844,
+      "min_ms": 549903.013,
+      "repetitions": 3,
+      "time_outs": 0
+     },
+     {
+      "batch": 8,
+      "max_ms": 997690.19,
+      "median_ms": 992333.517,
+      "min_ms": 963089.999,
+      "repetitions": 3,
+      "time_outs": 0
+     }
+    ],
+    "campaign": "main"
+   },
+   "Remine-PEAU": {
+    "batches": [
+     {
+      "batch": 1,
+      "max_ms": null,
+      "median_ms": null,
+      "min_ms": null,
+      "repetitions": 3,
+      "time_outs": 3
      }
     ],
     "campaign": "main"
