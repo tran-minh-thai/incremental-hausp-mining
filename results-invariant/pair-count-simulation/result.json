@@ -1,0 +1,140 @@
+{
+ "kind": "SIMULATION (no measurement)",
+ "command": "python3 analysis/simulate_pair_count.py ",
+ "seed": 20261223,
+ "code_sha256": "21189fefffdaee7b5eaf412ec641c93b2dea00b9cd415edc67f7bbb60596e37c",
+ "git_commit": "28ea8c4026c1d30d7b99ea59f5199a778cea41c0",
+ "numpy": "2.0.2",
+ "python": "3.9.6",
+ "host": "ThaiTMs-MacBook-Pro.local",
+ "date": "2026-12-23 17:21:24",
+ "measured_cell_arms": 80,
+ "false_at_5_pairs_by_sd": {
+  "0.005": 0.0665,
+  "0.05": 0.0617
+ },
+ "true_10_percent_difference_found_at_5_pairs": 0.9995,
+ "rules_disagree": [],
+ "rows": [
+  {
+   "noise": "lognormal 2%",
+   "pairs": 3,
+   "sims": 4000,
+   "false": 0.2622,
+   "false_with_round": 0.085,
+   "checked": 1000,
+   "false_checked_vectorized": 0.265,
+   "false_checked_common": 0.265
+  },
+  {
+   "noise": "lognormal 2%",
+   "pairs": 4,
+   "sims": 4000,
+   "false": 0.1255,
+   "false_with_round": 0.048,
+   "checked": 1000,
+   "false_checked_vectorized": 0.132,
+   "false_checked_common": 0.132
+  },
+  {
+   "noise": "lognormal 2%",
+   "pairs": 5,
+   "sims": 4000,
+   "false": 0.0648,
+   "false_with_round": 0.0508,
+   "checked": 1000,
+   "false_checked_vectorized": 0.062,
+   "false_checked_common": 0.062
+  },
+  {
+   "noise": "lognormal 2%",
+   "pairs": 6,
+   "sims": 4000,
+   "false": 0.064,
+   "false_with_round": 0.0393,
+   "checked": 1000,
+   "false_checked_vectorized": 0.068,
+   "false_checked_common": 0.069
+  },
+  {
+   "noise": "lognormal 2%",
+   "pairs": 7,
+   "sims": 4000,
+   "false": 0.0617,
+   "false_with_round": 0.045,
+   "checked": 1000,
+   "false_checked_vectorized": 0.067,
+   "false_checked_common": 0.063
+  },
+  {
+   "noise": "lognormal 2%",
+   "pairs": 10,
+   "sims": 4000,
+   "false": 0.0413,
+   "false_with_round": 0.037,
+   "checked": 1000,
+   "false_checked_vectorized": 0.036,
+   "false_checked_common": 0.043
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 3,
+   "sims": 4000,
+   "false": 0.1295,
+   "false_with_round": 0.056,
+   "checked": 1000,
+   "false_checked_vectorized": 0.144,
+   "false_checked_common": 0.144
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 4,
+   "sims": 4000,
+   "false": 0.0517,
+   "false_with_round": 0.0158,
+   "checked": 1000,
+   "false_checked_vectorized": 0.051,
+   "false_checked_common": 0.051
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 5,
+   "sims": 4000,
+   "false": 0.0253,
+   "false_with_round": 0.0253,
+   "checked": 1000,
+   "false_checked_vectorized": 0.017,
+   "false_checked_common": 0.017
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 6,
+   "sims": 4000,
+   "false": 0.0462,
+   "false_with_round": 0.0118,
+   "checked": 1000,
+   "false_checked_vectorized": 0.046,
+   "false_checked_common": 0.048
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 7,
+   "sims": 4000,
+   "false": 0.0265,
+   "false_with_round": 0.0203,
+   "checked": 1000,
+   "false_checked_vectorized": 0.029,
+   "false_checked_common": 0.029
+  },
+  {
+   "noise": "measured runs",
+   "pairs": 10,
+   "sims": 4000,
+   "false": 0.0205,
+   "false_with_round": 0.007,
+   "checked": 1000,
+   "false_checked_vectorized": 0.027,
+   "false_checked_common": 0.026
+  }
+ ]
+}

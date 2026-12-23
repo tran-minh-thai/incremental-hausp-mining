@@ -1,0 +1,16 @@
+{
+  "kind": "INVARIANT (counts and digests; no times)",
+  "cell": "REES46_MULTI-ALL@0.0014865088937534012",
+  "arm": "EHAUSM-2020",
+  "end": "complete",
+  "stderr": "",
+  "java_command": "java -Xmx3g -XX:ActiveProcessorCount=2 -cp <repo>/build/incremental-hausp-mining-1.0.0.jar ArmDigest --dataset <repo>/datasets/maint/REES46_MULTI-L5 --xi 0.0014865088937534012 --arm EHAUSM-2020 --out <repo>/results-invariant/arm-digest/2026-12-23/REES46_MULTI-ALL_0.0014865088937534012_EHAUSM-2020.tsv --whole",
+  "git_commit": "28ea8c4026c1d30d7b99ea59f5199a778cea41c0",
+  "jar_sha256": "cc54f77a5a56696f4c3e8d61163625be552f930e3d1c1798fb6ca87442f7d3e0",
+  "code_sha256": "1c4aad559f450d429339b49a6be393259843e1b15e438918a17d6556ea559bf0",
+  "java": [
+    "openjdk version \"25.0.4.1\" 2026-08-18 LTS"
+  ],
+  "host": "ThaiTMs-MacBook-Pro.local",
+  "date": "2026-12-23 11:52:58"
+}
