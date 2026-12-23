@@ -1,0 +1,106 @@
+{
+ "generated": {},
+ "faults": {},
+ "real": {
+  "REES46_MULTI-L5/xi=7.8125E-5/HAUSP-UB[prefix+noEUCS]": {
+   "input": "datasets/maint/REES46_MULTI-L5",
+   "sizes": [
+    384302,
+    78042,
+    72504,
+    178376,
+    72382,
+    93403
+   ],
+   "basket_split": {
+    "baskets_compared": 1402758,
+    "baskets_split": 0,
+    "injected_split_detected": true
+   },
+   "batches": 6,
+   "batches_with_appends": 5,
+   "patterns_compared": 32183,
+   "longest_pattern": 17,
+   "batches_differing": 0,
+   "total_utility_matches_input": true,
+   "rc": 0,
+   "per_batch": [
+    {
+     "batch": 0,
+     "lines": 384302,
+     "appended": 0,
+     "sequences": 384302,
+     "total_utility": 25803499945,
+     "arm": 4728,
+     "reference": 4728,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 15
+    },
+    {
+     "batch": 1,
+     "lines": 78042,
+     "appended": 29608,
+     "sequences": 432736,
+     "total_utility": 29412519859,
+     "arm": 5066,
+     "reference": 5066,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 15
+    },
+    {
+     "batch": 2,
+     "lines": 72504,
+     "appended": 28961,
+     "sequences": 476279,
+     "total_utility": 32854090096,
+     "arm": 5502,
+     "reference": 5502,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 15
+    },
+    {
+     "batch": 3,
+     "lines": 178376,
+     "appended": 48907,
+     "sequences": 605748,
+     "total_utility": 42529825807,
+     "arm": 5176,
+     "reference": 5176,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 15
+    },
+    {
+     "batch": 4,
+     "lines": 72382,
+     "appended": 32330,
+     "sequences": 645800,
+     "total_utility": 45915311833,
+     "arm": 5597,
+     "reference": 5597,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 16
+    },
+    {
+     "batch": 5,
+     "lines": 93403,
+     "appended": 41733,
+     "sequences": 697470,
+     "total_utility": 50515239277,
+     "arm": 6114,
+     "reference": 6114,
+     "only_arm": 0,
+     "only_reference": 0,
+     "max_length": 17
+    }
+   ],
+   "diffs": [],
+   "stderr": ""
+  }
+ },
+ "verdict": "PASS"
+}

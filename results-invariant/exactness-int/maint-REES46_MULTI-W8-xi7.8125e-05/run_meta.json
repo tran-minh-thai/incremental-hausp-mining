@@ -1,0 +1,10 @@
+{
+  "kind": "INVARIANT (pattern-set comparison; no timing)",
+  "command": "python3 analysis/check_exactness_real.py --skip-generated --maint REES46_MULTI-W8 --xi REES46_MULTI=7.8125E-5 --arms HAUSP-UB[prefix+noEUCS] --heap 40g --out results-invariant/exactness-int/maint-REES46_MULTI-W8-xi7.8125e-05",
+  "git_commit": "ab6a3ecd899f114f8401b39d415d27aedb861b9f",
+  "tree": "clean",
+  "jar_sha256": "9b9e569994e46c7a2914019ea16102fd069d868a15e773588f19d957ae6766be",
+  "code_sha256": "628ce78d732d590630c6b849288d5515de144685215db454b47a546a3c71dce0",
+  "python": "3.11.9",
+  "date": "2026-12-23 08:38:28"
+}
