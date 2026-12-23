@@ -56,17 +56,22 @@ python3 analysis/rebuild_paper_numbers.py           # every analysis behind the 
 python3 analysis/rebuild_paper_numbers.py --check   # rebuild and compare byte for byte with the committed outputs
 ```
 
+Use a full clone (`git clone`, without `--depth`): the analyses compare the commits the runs were measured at. The
+batch inputs under `datasets/maint/` are not needed: without them the dataset table is read from
+`results-gen2/paper-v2/dataset_profiles.json`, measured from the inputs whose SHA-256 it records, and the script prints
+how many cells were not re-measured. With them, the table is measured again.
+
 `analysis/rebuild_paper_numbers.py` lists the input CSVs of every analysis. Each table and figure of the paper is
 drawn from `results-gen2/paper-v2/numbers.json`:
 
 | Paper | Key of numbers.json | Analysis it comes from |
 |---|---|---|
-| Dataset table | `datasets`, `thresholds` | `export_paper_v2.py` (measured from `datasets/maint/`) |
+| Dataset table | `datasets`, `thresholds` | `export_paper_v2.py` (measured from `datasets/maint/`, or its stored profile) |
 | Maintenance table | `maintenance` | `results-gen2/maintenance-v2*/exp15/analysis.json` |
 | End-to-end table, Fig. 1 | `end_to_end`, `series` | `results-gen2/end-to-end*/exp16/analysis.json` |
 | Search-organization table | `end_to_end` (schedule `ALL`) | `results-gen2/end-to-end/exp16/analysis.json` |
 | Backward update, Fig. 2 | `backward`, `series_backward` | `results-gen2/end-to-end-backward-paired/exp16/analysis.json` (against IncHAUSP-PU, arms run back to back), `results-gen2/end-to-end-backward-least-node/exp16/analysis.json` (least bound against the pair bound) |
-| Exactness | `exactness` | `results-invariant/exactness-mixed/*/report.json` (pattern sets compared with re-mining) |
+| Exactness | `exactness` | `results-invariant/exactness-mixed/*/report.json` (pattern sets compared with re-mining); `results-invariant/exactness-int/` repeats the comparison on integer utility and length |
 
 Every ratio is a ratio of medians with a 95% percentile bootstrap interval (1000 paired resamples, fixed seed,
 `analysis/common.py`); an arm is faster when the interval lies below one, slower when it lies above one, and tied

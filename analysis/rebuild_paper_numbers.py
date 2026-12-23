@@ -9,9 +9,11 @@ deterministic: the bootstrap intervals use a fixed seed (analysis/common.py).
   python3 analysis/rebuild_paper_numbers.py            # rewrite the outputs in place
   python3 analysis/rebuild_paper_numbers.py --check    # rebuild, compare byte for byte with the committed outputs, restore them; exit 1 on a difference
 
-Outputs: results-gen2/<campaign>/exp1*/analysis.{json,md} and results-gen2/paper-v2/numbers.json. The export also reads
-the batch inputs under datasets/maint/ (built by analysis/export_maintenance_inputs.py, checked against
-datasets/maint/MANIFEST.sha256).
+Outputs: results-gen2/<campaign>/exp1*/analysis.{json,md} and results-gen2/paper-v2/{numbers,dataset_profiles}.json.
+The export measures the dataset table from the batch inputs under datasets/maint/ (built by
+analysis/export_maintenance_inputs.py, checked against datasets/maint/MANIFEST.sha256). The inputs are not
+redistributed: where they are absent, the export reads the committed profile measured from the same inputs and says how
+many cells were not re-measured. The analyses compare commits, so the full git history is needed (no shallow clone).
 """
 import argparse
 import filecmp
@@ -40,7 +42,7 @@ OUTPUTS = [f"{G}/{c}/{e}/analysis.{x}" for c, e in (("end-to-end", "exp16"), ("e
                                                      ("end-to-end-backward-paired", "exp16"),
                                                      ("end-to-end-backward-least-node", "exp16"),
                                                      ("maintenance-v2", "exp15"), ("maintenance-v2-cosmetics", "exp15"))
-           for x in ("json", "md")] + [f"{G}/paper-v2/numbers.json"]
+           for x in ("json", "md")] + [f"{G}/paper-v2/numbers.json", f"{G}/paper-v2/dataset_profiles.json"]
 
 
 def run(root: Path) -> None:

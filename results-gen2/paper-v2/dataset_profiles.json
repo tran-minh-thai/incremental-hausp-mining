@@ -1,0 +1,500 @@
+{
+ "DUNNHUMBY-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "b3de87dbf4608d4f02b6e75a9fa02a7c0d8d41ec54fa0a237be3cc4fcc9213b8",
+   "keys.txt": "0e7cfddb24cf72c5e33ac192eea59d3266e2646bba8996091c09962a0b51b436",
+   "sizes.txt": "024c2ca84fd59f9eabbc81243f4f4bac997542d186ba7155b294405158df50d7"
+  },
+  "profile": {
+   "base_lines": 2497,
+   "base_positions": 1275219,
+   "baskets": 275542,
+   "batch_lines": [
+    2237,
+    2250,
+    2229,
+    2259,
+    2273
+   ],
+   "batch_positions": [
+    256960,
+    254865,
+    248669,
+    259048,
+    282092
+   ],
+   "customers": 2500,
+   "items": 91907,
+   "positions": 2576853,
+   "returning_share_median": 0.9999259478672986,
+   "returning_share_per_batch": [
+    0.9998200985859749,
+    1.0,
+    1.0,
+    0.9999259478672986,
+    0.9998922104052889
+   ]
+  }
+ },
+ "DUNNHUMBY-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "46ef00479c54ca1401fe2c2c62a26a1011b34391c74c97734009c3db1cfff269",
+   "keys.txt": "4a5293a19e5993dc10a7dc7f919da57769e45a25f6b8dff8f816607190b4feba",
+   "sizes.txt": "4bc045a0450132ccbbbf0cb8c1764171b3052bc047b280590956c83caa9a2465"
+  },
+  "profile": {
+   "base_lines": 2499,
+   "base_positions": 2344854,
+   "baskets": 275542,
+   "batch_lines": [
+    1352,
+    1336,
+    1316,
+    1358,
+    1328,
+    1359,
+    1232,
+    1322
+   ],
+   "batch_positions": [
+    29125,
+    29088,
+    28168,
+    29582,
+    31328,
+    31053,
+    26183,
+    27472
+   ],
+   "customers": 2500,
+   "items": 91907,
+   "positions": 2576853,
+   "returning_share_median": 1.0,
+   "returning_share_per_batch": [
+    1.0,
+    1.0,
+    0.9996467679265277,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "HM-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "0c0ca05f4e6a1bcd327b4f22cdea48c4c1b7dcee137b3859a25a944499f2dfb4",
+   "keys.txt": "ee359139ffc1448b0a85a79db0a61d1ae430a939feb4003585ff2467b67e05f9",
+   "sizes.txt": "0d44f075964eeec887e836150d1897fd962617b25df801005fafe2fed8559434"
+  },
+  "profile": {
+   "base_lines": 995083,
+   "base_positions": 14688739,
+   "baskets": 9080179,
+   "batch_lines": [
+    445171,
+    466720,
+    431695,
+    492594,
+    462436
+   ],
+   "batch_positions": [
+    2534241,
+    2602513,
+    2531100,
+    3441706,
+    2777096
+   ],
+   "customers": 1362281,
+   "items": 104547,
+   "positions": 28575395,
+   "returning_share_median": 0.8916821060795381,
+   "returning_share_per_batch": [
+    0.8914104039905717,
+    0.8916821060795381,
+    0.8736327433223504,
+    0.8949720374819233,
+    0.9208844349001829
+   ]
+  }
+ },
+ "HM-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "2c426b59e615f3c0273e2f8edd77ac6d2ed670f229e706ba5baaac1f621e22f4",
+   "keys.txt": "2211f78c99335413cf8955edc550486302617b59262bd48c19195459b8886499",
+   "sizes.txt": "804a3f0a4b8684668ac22fbf0ea413b2aa3a115d0e9af3c41d5e33f1d71743c6"
+  },
+  "profile": {
+   "base_lines": 1319403,
+   "base_positions": 26601134,
+   "baskets": 9080179,
+   "batch_lines": [
+    82802,
+    74833,
+    71094,
+    72035,
+    80253,
+    75822,
+    72019,
+    68984
+   ],
+   "batch_positions": [
+    291354,
+    262544,
+    240262,
+    233455,
+    258029,
+    240845,
+    230980,
+    216792
+   ],
+   "customers": 1362281,
+   "items": 104547,
+   "positions": 28575395,
+   "returning_share_median": 0.9329647753239507,
+   "returning_share_per_batch": [
+    0.9377845696521839,
+    0.9348790393370864,
+    0.9414865250337959,
+    0.9362590016618453,
+    0.931050511310815,
+    0.9296863090002931,
+    0.9301010349926072,
+    0.923907548319355
+   ]
+  }
+ },
+ "ONLINE_RETAIL_II-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "813018a3b18d91b94d14185d208993731584af70934774cd0e9edf159af10e63",
+   "keys.txt": "caf5b5c2424f5fe0df0b5f40b65cc36463b55b8779ec91d9a8427597eb876cd3",
+   "sizes.txt": "01ddb8df2344188126467d164ab53a164795ff05cbbd654c5d94d098744ccc20"
+  },
+  "profile": {
+   "base_lines": 4272,
+   "base_positions": 382872,
+   "baskets": 36969,
+   "batch_lines": [
+    1424,
+    1745,
+    1773,
+    1845,
+    2704
+   ],
+   "batch_positions": [
+    51959,
+    60654,
+    62741,
+    73616,
+    137023
+   ],
+   "customers": 5878,
+   "items": 4631,
+   "positions": 768865,
+   "returning_share_median": 0.8784912179671753,
+   "returning_share_per_batch": [
+    0.9163554891710232,
+    0.8428805237315876,
+    0.8962348058108509,
+    0.8784912179671753,
+    0.8556241426611797
+   ]
+  }
+ },
+ "ONLINE_RETAIL_II-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "385123878da00bdf28bc8e5e519548fecc19ce9e71063aaf7dfe13c7e1dfa4c7",
+   "keys.txt": "fa92033448b67c72a4e371d12e3a85f81060df1d1c4a2771f558e770e3f0d6ce",
+   "sizes.txt": "99a1612fac30a9e3de1c4122aee40765a639bb501afa254278bf84f632273290"
+  },
+  "profile": {
+   "base_lines": 5553,
+   "base_positions": 664266,
+   "baskets": 36969,
+   "batch_lines": [
+    362,
+    376,
+    442,
+    527,
+    559,
+    529,
+    513,
+    464
+   ],
+   "batch_positions": [
+    10773,
+    10688,
+    12163,
+    14620,
+    15132,
+    14947,
+    13585,
+    12691
+   ],
+   "customers": 5878,
+   "items": 4631,
+   "positions": 768865,
+   "returning_share_median": 0.9167621114393072,
+   "returning_share_per_batch": [
+    0.8909952606635071,
+    0.8928571428571429,
+    0.899009900990099,
+    0.9121405750798722,
+    0.9357798165137615,
+    0.9213836477987422,
+    0.9425837320574163,
+    0.9615384615384616
+   ]
+  }
+ },
+ "REES46_COSMETICS-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "c6e33c9034dc61c36b9a928f5310d811d6349c544e689aae9e25bd0060bed24f",
+   "keys.txt": "a69260dfd99a5f47db44d31804f50529cf3353f65e1f1e4938d57807f1d123d3",
+   "sizes.txt": "3c0162524199b5035027a3fdd918a590616dcc958ab0d18c786e90dec5bac626"
+  },
+  "profile": {
+   "base_lines": 61432,
+   "base_positions": 675814,
+   "baskets": 155617,
+   "batch_lines": [
+    13469,
+    10563,
+    15574,
+    15195,
+    15989
+   ],
+   "batch_positions": [
+    97992,
+    88238,
+    138593,
+    132812,
+    142723
+   ],
+   "customers": 110518,
+   "items": 40772,
+   "positions": 1276172,
+   "returning_share_median": 0.3284585446396981,
+   "returning_share_per_batch": [
+    0.2724083373460824,
+    0.3196917353175658,
+    0.3284585446396981,
+    0.3369229838465727,
+    0.358163904550373
+   ]
+  }
+ },
+ "REES46_COSMETICS-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "9159275a17764b67a9fc9b74d13e218b6b90fdd981a0194df7ba5aae2d3c0a21",
+   "keys.txt": "c433f2ed35e2958ef24de03c12cdd4143ad5f8e3ff25cd48e44c6f79768022cb",
+   "sizes.txt": "7ee3f73f26e9306df49110f5769337d314fa4a78fecb79b97a6cff4ba49c1239"
+  },
+  "profile": {
+   "base_lines": 73837,
+   "base_positions": 801442,
+   "baskets": 155617,
+   "batch_lines": [
+    6279,
+    7333,
+    6972,
+    8368,
+    6992,
+    6830,
+    6474,
+    6565
+   ],
+   "batch_positions": [
+    52648,
+    62085,
+    58717,
+    72015,
+    59869,
+    57576,
+    54938,
+    56882
+   ],
+   "customers": 110518,
+   "items": 40772,
+   "positions": 1276172,
+   "returning_share_median": 0.3510590429776262,
+   "returning_share_per_batch": [
+    0.3278266141254926,
+    0.3279520895716704,
+    0.33534246575342463,
+    0.3562309343576997,
+    0.3458871515975527,
+    0.35837747421243377,
+    0.3703976435935199,
+    0.38388076978729563
+   ]
+  }
+ },
+ "REES46_MULTI-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "237a823dedeb05e3f43c242cd43b70b3974a177e51a1d8f291e9214f94b7f8e5",
+   "keys.txt": "09a89b467c17179789feaa0cc66b13a69641982277dc4a9df47b25b14a46f417",
+   "sizes.txt": "aec4abf537bf5ed4ef1d9ebc7026137a825f40c686173fcb082153d9d5606ae9"
+  },
+  "profile": {
+   "base_lines": 384302,
+   "base_positions": 777789,
+   "baskets": 1402758,
+   "batch_lines": [
+    78042,
+    72504,
+    178376,
+    72382,
+    93403
+   ],
+   "batch_positions": [
+    115395,
+    107745,
+    288024,
+    111505,
+    147786
+   ],
+   "customers": 697470,
+   "items": 68076,
+   "positions": 1548244,
+   "returning_share_median": 0.45917930964260256,
+   "returning_share_per_batch": [
+    0.4364065078990804,
+    0.45917930964260256,
+    0.31231832543443916,
+    0.5066168918385083,
+    0.5110543836863869
+   ]
+  }
+ },
+ "REES46_MULTI-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "b6019372a3e91a548124357a5a55d8c1c46f7f829bc8434b4ef0e53a90569fba",
+   "keys.txt": "71b9e95a064ecdd109a1f83b6c2cfd301a3609149b92133a976decbb7cc37e28",
+   "sizes.txt": "c13d85239b2ab2d3e187107bf4bc9723410388373c88050580272377f7b738e9"
+  },
+  "profile": {
+   "base_lines": 66467,
+   "base_positions": 100812,
+   "baskets": 1402758,
+   "batch_lines": [
+    96926,
+    111178,
+    101777,
+    90592,
+    105139,
+    115005,
+    189945,
+    105025
+   ],
+   "batch_positions": [
+    151390,
+    181043,
+    158728,
+    139813,
+    161398,
+    171778,
+    313886,
+    169396
+   ],
+   "customers": 697470,
+   "items": 68076,
+   "positions": 1548244,
+   "returning_share_median": 0.3886019185470502,
+   "returning_share_per_batch": [
+    0.2165114781614684,
+    0.3200497301231124,
+    0.3760869565217391,
+    0.41450951021236093,
+    0.4181007783253885,
+    0.3977038658479102,
+    0.3794999712461901,
+    0.5037154747406332
+   ]
+  }
+ },
+ "TAFENG-L5": {
+  "inputs_sha256": {
+   "db_seq.txt": "308088fafa7d53872b26f7e2dd25b81dc8c978e5cf629a81b105e6d1bd88880f",
+   "keys.txt": "618f46f9664facd8be1bf36c5b20f4a2d4e880b24753ba208af33ea578b09fc8",
+   "sizes.txt": "fe6f994abc13a8c9bd302ba709665b598ca8da8328080c25481115d2ba63626a"
+  },
+  "profile": {
+   "base_lines": 23945,
+   "base_positions": 413159,
+   "baskets": 119578,
+   "batch_lines": [
+    5291,
+    11478,
+    6689,
+    8766,
+    11398
+   ],
+   "batch_positions": [
+    40194,
+    130436,
+    54314,
+    76969,
+    102669
+   ],
+   "customers": 32266,
+   "items": 23812,
+   "positions": 817741,
+   "returning_share_median": 0.8564476885644768,
+   "returning_share_per_batch": [
+    0.8255173440524044,
+    0.8072402150806552,
+    0.8564476885644768,
+    0.8661674842929684,
+    0.8784633998790079
+   ]
+  }
+ },
+ "TAFENG-W8": {
+  "inputs_sha256": {
+   "db_seq.txt": "db776c32508392c1e050e413f448c6eb042c9d90773f394f3a19d4fbdf844a9e",
+   "keys.txt": "203f8f9d0880bc0a1aff29d1cdf0005b0ba19c3821c65e278f6219cb8aa0df07",
+   "sizes.txt": "4303d70e17e15153faf947f581feedafcb3d7b22e25e035f3562519b15a812b4"
+  },
+  "profile": {
+   "base_lines": 24168,
+   "base_positions": 419988,
+   "baskets": 119578,
+   "batch_lines": [
+    3329,
+    6278,
+    8324,
+    4450,
+    5966,
+    6138,
+    6503,
+    7038
+   ],
+   "batch_positions": [
+    23967,
+    55452,
+    86842,
+    32453,
+    47414,
+    48956,
+    49064,
+    53605
+   ],
+   "customers": 32266,
+   "items": 23812,
+   "positions": 817741,
+   "returning_share_median": 0.8604384416214312,
+   "returning_share_per_batch": [
+    0.823266806722689,
+    0.8268090154211151,
+    0.8141729250914693,
+    0.8580524344569288,
+    0.8628244487859336,
+    0.874643099932019,
+    0.8909661229611041,
+    0.8768691588785047
+   ]
+  }
+ }
+}

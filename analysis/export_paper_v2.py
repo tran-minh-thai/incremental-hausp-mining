@@ -22,6 +22,9 @@ Sources, all inside the repository:
                                                         per-batch time series (median over repetitions) for the figures
   results-invariant/exactness-mixed/*/report.json       exactness of the proposed arm against re-mining
   datasets/maint/<NAME>-<SCHED>/                        the inputs every campaign reads (checked against MANIFEST.sha256)
+  results-gen2/paper-v2/dataset_profiles.json           what was measured from those inputs, with their SHA-256; read in
+                                                        place of the inputs when they are absent (they are not
+                                                        redistributed), rewritten when they are present
   scripts/plans/*.json                                  repetitions and per-batch limits
   results-probe/select-xi/20261123-215223               threshold registration of REES46 cosmetics
   MEASUREMENT_MACHINE.txt                               the declared measurement machine
@@ -48,6 +51,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results-gen2" / "paper-v2" / "numbers.json"
+PROFILES = ROOT / "results-gen2" / "paper-v2" / "dataset_profiles.json"
+INPUT_FILES = ("db_seq.txt", "keys.txt", "sizes.txt")
 PROPOSED = "HAUSP-UB[prefix+noEUCS]"
 REWRITE = "HAUSP-UB[noEUCS]"
 REBUILD = "HAUSP-UB[rebuild+noEUCS]"
@@ -301,12 +306,29 @@ def sha256(p):
     return h.hexdigest()
 
 
-def dataset_cell(name, sched, man):
+def manifest_digests(cell, man):
+    out = {}
+    for f in INPUT_FILES:
+        out[f] = next((h for p, h in man.items() if p.endswith(f"{cell}/{f}")), None)
+        if out[f] is None:
+            fail(f"{cell}/{f} is not listed in MANIFEST.sha256")
+    return out
+
+
+def stored_profile(cell, digests, profiles):
+    """The committed profile of a cell whose inputs are absent; it must describe the inputs the manifest lists."""
+    p = profiles.get(cell)
+    if p is None:
+        fail(f"{cell}: inputs absent and no stored profile in {PROFILES.name}")
+    if p["inputs_sha256"] != digests:
+        fail(f"{cell}: the stored profile was measured from other inputs than MANIFEST.sha256 lists")
+    return p["profile"]
+
+
+def dataset_cell(name, sched, digests):
     d = ROOT / "datasets" / "maint" / f"{name}-{sched}"
-    for f in ("db_seq.txt", "keys.txt", "sizes.txt"):
-        rel = f"{name}-{sched}/{f}"
-        want = next((h for p, h in man.items() if p.endswith(rel)), None)
-        if want is None or want != sha256(d / f):
+    for f in INPUT_FILES:
+        if digests[f] != sha256(d / f):
             fail(f"{d / f} does not match MANIFEST.sha256")
     sizes = [int(x) for x in (d / "sizes.txt").read_text().strip().split(",")]
     keys = (d / "keys.txt").read_text().split()
@@ -341,9 +363,27 @@ def dataset_cell(name, sched, man):
 
 def datasets():
     man = manifest()
-    out = {}
+    profiles = json.loads(PROFILES.read_text(encoding="utf-8")) if PROFILES.exists() else {}
+    out, measured, stored = {}, [], []
     for name in sorted(set(E2E_DATASETS) | set(MAINT_DATASETS)):
-        out[name] = {s: dataset_cell(name, s, man) for s in SCHEDULES}
+        out[name] = {}
+        for s in SCHEDULES:
+            cell = f"{name}-{s}"
+            digests = manifest_digests(cell, man)
+            present = [f for f in INPUT_FILES if (ROOT / "datasets" / "maint" / cell / f).exists()]
+            if present and len(present) < len(INPUT_FILES):
+                fail(f"{cell}: only {present} present; build the whole cell or remove it")
+            if present:
+                out[name][s] = dataset_cell(name, s, digests)
+                profiles[cell] = {"inputs_sha256": digests, "profile": out[name][s]}
+                measured.append(cell)
+            else:
+                out[name][s] = stored_profile(cell, digests, profiles)
+                stored.append(cell)
+    if measured:
+        PROFILES.write_text(json.dumps(profiles, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"export_paper_v2: dataset profiles: {len(measured)} cells measured from the inputs, {len(stored)} read from "
+          f"{PROFILES.name} because the inputs are absent (not re-measured)")
     return out
 
 
