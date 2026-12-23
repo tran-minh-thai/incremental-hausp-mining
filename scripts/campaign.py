@@ -775,13 +775,48 @@ def finish(plan: dict, ledger: Ledger, commit: bool, push: bool, log) -> int:
     return 0
 
 
+class Status:
+    """Progress lines in a separate git repository, <repo>/<project>/<machine>.log, pushed between two commands.
+
+    Called only while no JVM runs, and at most once per interval, so it never overlaps a measurement. Nothing here can
+    stop the campaign: a failure is a warning in the log, and the line leaves with the next push.
+    """
+
+    def __init__(self, repo: Path | None, project: str | None, every_min: float):
+        self.repo, self.project, self.every = repo, project, every_min * 60
+        self.last = time.monotonic()
+
+    def report(self, message: str, log, force: bool = False) -> None:
+        if not self.repo or not self.project or (not force and time.monotonic() - self.last < self.every):
+            return
+        self.last = time.monotonic()
+        try:
+            f = self.repo / self.project / f"{os.environ.get('COMPUTERNAME') or socket.gethostname()}.log"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with f.open("a", encoding="utf-8", newline="") as fh:
+                fh.write(f"{dt.datetime.now():%Y-%m-%dT%H:%M:%S} {message}\r\n")
+            for step in (["add", "--", str(f)], ["commit", "-q", "-m", f"{self.project}: {message}"],
+                         ["pull", "-q", "--rebase", "--autostash"], ["push", "-q"]):
+                p = subprocess.run(["git", "-C", str(self.repo), *step], capture_output=True, text=True, errors="replace",
+                                   timeout=120, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                if p.returncode != 0:
+                    say(f"status line not sent (git {step[0]}): {(p.stderr or p.stdout).strip()[-300:]}", log)
+                    return
+        except (OSError, subprocess.SubprocessError) as e:
+            say(f"status line not sent: {e}", log)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("plan", type=Path)
     ap.add_argument("--dry-run", action="store_true", help="print the commands and stop")
     ap.add_argument("--no-push", action="store_true", help="commit the results at the end but do not push")
     ap.add_argument("--no-commit", action="store_true", help="leave the results uncommitted (development runs)")
+    ap.add_argument("--status-repo", type=Path, help="clone of a git repository that receives progress lines")
+    ap.add_argument("--status-project", help="directory of the progress lines in that repository")
+    ap.add_argument("--status-every", type=float, default=30, metavar="MIN", help="at most one line per MIN minutes (30)")
     a = ap.parse_args()
+    status = Status(a.status_repo, a.status_project, a.status_every)
     sys.stdout.reconfigure(errors="replace")
 
     plan_path = a.plan if a.plan.is_absolute() else (Path.cwd() / a.plan)
@@ -848,7 +883,10 @@ def main() -> int:
         say(f"{len(plan['commands']) - len(todo)} done, {len(todo)} to run "
             f"(estimate {est_left:.1f} h, extrapolated from earlier runs on another machine)", log)
 
-        for c in todo:
+        for n, c in enumerate(todo):
+            left = sum(x.get("est_min", 0) for x in todo[n:]) / 60
+            status.report(f"{plan['name']}: {len(plan['commands']) - len(todo) + n} of {len(plan['commands'])} commands done, "
+                          f"estimate {left:.1f} h left", log, force=n == 0)
             if STOP_FILE.exists():
                 STOP_FILE.unlink()
                 say("stop requested; run the same command again to continue", log)
