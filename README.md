@@ -31,6 +31,20 @@ above. The maintenance campaign also measured a half sample of Valued Shoppers (
 `results-gen2/maintenance-v2/exp15/experiment15_maintenance.csv`); the authors left it out of the paper on
 2026-12-10, and `analysis/export_paper_v2.py` drops it (`EXCLUDED`).
 
+### IncHAUSP-BT (experiment 17)
+
+`IncHAUSP_BT` keeps a tree of candidates over the reversed sequences between batches; its class comment describes the
+algorithm. `Experiment17Runner` compares it with the same code over the sequences in their own order
+(`IncHAUSP-BT[forward]`) and with re-mining by EHAUSM at every batch (`EHAUSM-2020`, class `EhausmTruong2020`, written
+from Truong et al., 2020). The clock includes reading the input: the new part for the incremental arms, the accumulated
+database for the re-mining arm. The option `--mode` selects times, live heap or a digest of the result, each written to
+its own file. Schedules: `W8` (eight weekly batches) and `D56` (the same eight weeks, one batch per day).
+
+```bash
+python3 analysis/check_inchausp_bt.py               # the stored tree against the definitions, and injected faults
+python3 analysis/run_batch_update_results.py        # result digests of the three arms on every cell of experiment 17
+```
+
 ### Data preparation
 
 The raw datasets are not redistributed; the paper cites the source of each. The SHA-256 of the raw files of Ta-Feng,

@@ -243,6 +243,8 @@ def schedule(b, name):
         step = n // 5
         bounds = [start + i * step for i in range(5)] + [d_max + 1]
         return start, [(bounds[i], bounds[i + 1]) for i in range(5)]
+    if name == "D56":                                  # the days of W8, one batch each
+        return d_max + 1 - 56, [(d, d + 1) for d in range(d_max + 1 - 56, d_max + 1)]
     start = d_max + 1 - 56
     return start, [(start + 7 * i, start + 7 * (i + 1)) for i in range(8)]
 

@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import update_profile as up  # noqa: E402
 
 OUT = ROOT / "datasets" / "maint"
-SCHEDULES = ("L5", "W8")
+SCHEDULES = ("L5", "W8", "D56")
 FAULT = __import__("os").environ.get("HAUSP_EXPORT_FAULT")
 
 

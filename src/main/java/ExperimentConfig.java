@@ -729,14 +729,34 @@ public final class ExperimentConfig {
                     "HAUSP-UB[noL2+noEUCS]", "HAUSP-UB[noL2+L3@node+noEUCS]", "HAUSP-UB[nopool+noEUCS]"},
             endToEndRuns());
 
-    public static final ExperimentSpec[] EXTRA_EXPERIMENTS = {EXP9, EXP10, EXP11, EXP12, EXP13, EXP14, EXP15, EXP16};
+    /** Experiment 17: the four datasets of the paper, by week (W8) and by day over the same weeks (D56). */
+    private static List<DatasetRun> batchUpdateRuns() {
+        List<DatasetRun> out = new ArrayList<>();
+        for (String d : new String[]{"TAFENG", "REES46_COSMETICS", "REES46_MULTI", "HM"}) {
+            for (String s : new String[]{"W8", "D56"}) {
+                String dir = "datasets/maint/" + d + "-" + s + "/";
+                out.add(DatasetRun.simple(new DatasetSpec((d + "-" + s).toLowerCase(), dir + "db_seq.txt", dir + "db_eui.txt"),
+                        0.0, 0.0, new double[]{}));
+            }
+        }
+        return out;
+    }
+
+    public static final ExperimentSpec EXP17 = new ExperimentSpec(
+            17, "Cost per batch with the input read inside the clock",
+            "exp17", "experiment17_batch_update.csv",
+            0, false,
+            new String[]{"IncHAUSP-BT", "IncHAUSP-BT[forward]", "EHAUSM-2020"},
+            batchUpdateRuns());
+
+    public static final ExperimentSpec[] EXTRA_EXPERIMENTS = {EXP9, EXP10, EXP11, EXP12, EXP13, EXP14, EXP15, EXP16, EXP17};
 
     public static ExperimentSpec getById(int id) {
         for (ExperimentSpec s : ALL_EXPERIMENTS) if (s.id == id) return s;
         for (ExperimentSpec s : EXTRA_EXPERIMENTS) if (s.id == id) return s;
         throw new IllegalArgumentException("Unknown experiment id " + id
                 + " (1..8, or 9 = attribution study, 10 = pre-large mu sweep, 11 = warm-start K sweep, "
-                + "12 = controls for the attribution study, 13/14 = rebuild control at many batches, equal/warm start, 15 = maintenance cost, 16 = end-to-end cost)");
+                + "12 = controls for the attribution study, 13/14 = rebuild control at many batches, equal/warm start, 15 = maintenance cost, 16 = end-to-end cost, 17 = cost with the input read inside the clock)");
     }
 
     // ---------------------------------------------------------------------------------
