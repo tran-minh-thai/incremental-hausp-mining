@@ -43,7 +43,8 @@ public final class IncHAUSP_BT {
     private EhausmTruong2020 mined;
     private static final class Full extends RuntimeException { Full() { super(null, null, false, false); } }
     /** Fault injections: "old" (old form not subtracted), "gain" (gained items ignored), "enter" (holders of an entering item not re-read),
-     * "cap" (the size tested only when an evaluation starts, without the sums the differences add). */
+     * "cap" (the size tested only when an evaluation starts, without the sums the differences add), "kids" (a child whose
+     * extension the new sums of its parent leave out stays). */
     public String fault = "";
     public long lastMaintNanos, lastDeltaNanos, lastFullNanos;
     public long nodes, tracked, fullNodes, readDelta, readFull, evaluated;
@@ -539,6 +540,11 @@ public final class IncHAUSP_BT {
         return n.needs;
     }
 
+    /** After new sums: the children whose sum is below the threshold, or whose item is no longer allowed, leave the tree. */
+    private static void dropKids(Node n) {
+        for (it.unimi.dsi.fastutil.ints.IntIterator k = n.kids.keySet().iterator(); k.hasNext(); ) if (!n.acc.containsKey(k.nextInt())) k.remove();
+    }
+
     private void evaluate(Node n, int l, boolean one, Lst f, int[] allowI, int[] allowS, boolean made) {
         fullNodes++;
         withinLimit();
@@ -555,6 +561,7 @@ public final class IncHAUSP_BT {
                 long w = acc[h & 1][h >> 1];
                 if (w != 0) { (w >= need[l + 1] ? n.acc : n.cold).put(h, w); acc[h & 1][h >> 1] = 0; }
             }
+            if (n.kids != null && !fault.equals("kids")) dropKids(n);
             evaluated += hit.size();
             if (!fault.equals("cap")) withinLimit();
             n.keepAt = -1;

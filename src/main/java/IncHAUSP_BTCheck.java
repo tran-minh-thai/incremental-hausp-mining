@@ -17,6 +17,7 @@ import java.util.TreeMap;
  * <li>state: after every batch, every stored utility, bound and extension sum equals its definition on the whole database
  *     with the items in use, and every absent sum of a recorded extension is zero;</li>
  * <li>result: the result equals that of {@link EhausmTruong2020}, over batches that mine again and batches that rebuild;</li>
+ * <li>children: the sum of the extension that leads to a stored child reaches the threshold and is recorded at its parent;</li>
  * <li>size: nodes and sums after a batch stay within the limit.</li>
  * </ol>
  * <pre>java -cp JAR IncHAUSP_BTCheck DATABASES SEED CAP [FAULT]</pre>
@@ -104,7 +105,8 @@ public final class IncHAUSP_BTCheck {
         return r;
     }
 
-    private static long appends, appendWrong, values, valueWrong, results, resultWrong, sizes, sizeWrong, kept, mined, rebuilt, entered, control, controlMoved;
+    private static long appends, appendWrong, values, valueWrong, results, resultWrong, sizes, sizeWrong, kept, mined, rebuilt, entered, control, controlMoved, children, childWrong;
+    private static double theta;
 
     public static void main(String[] a) throws Exception {
         int n = Integer.parseInt(a[0]);
@@ -121,10 +123,10 @@ public final class IncHAUSP_BTCheck {
             done++;
             run(batches, xis[c % xis.length], cap, fault);
         }
-        System.out.printf("append terms %d wrong %d (control %d moved %d); stored values %d wrong %d; results %d wrong %d; sizes %d over %d; batches kept %d mined again %d rebuilt %d; items entering later %d%n",
-                appends, appendWrong, control, controlMoved, values, valueWrong, results, resultWrong, sizes, sizeWrong, kept, mined, rebuilt, entered);
-        boolean compared = appends > 0 && controlMoved > 0 && values > 0 && results > 0 && (cap == 0 || sizes > 0 && mined > 0 && rebuilt > 0);
-        System.exit(compared && appendWrong + valueWrong + resultWrong + sizeWrong == 0 ? 0 : 1);
+        System.out.printf("append terms %d wrong %d (control %d moved %d); stored values %d wrong %d; stored children %d wrong %d; results %d wrong %d; sizes %d over %d; batches kept %d mined again %d rebuilt %d; items entering later %d%n",
+                appends, appendWrong, control, controlMoved, values, valueWrong, children, childWrong, results, resultWrong, sizes, sizeWrong, kept, mined, rebuilt, entered);
+        boolean compared = appends > 0 && controlMoved > 0 && values > 0 && children > 0 && results > 0 && (cap == 0 || sizes > 0 && mined > 0 && rebuilt > 0);
+        System.exit(compared && appendWrong + valueWrong + childWrong + resultWrong + sizeWrong == 0 ? 0 : 1);
     }
 
     private static void run(List<List<Sequence>> batches, double xi, double cap, String fault) {
@@ -151,6 +153,8 @@ public final class IncHAUSP_BTCheck {
             long held = 0;
             for (Sequence q : acc.values()) { db.add(restrict(q, use)); for (Itemset is : q.itemsets) held += is.items.size(); }
             long[] size = new long[1];
+            theta = 0;
+            for (Sequence q : acc.values()) for (Itemset is : q.itemsets) for (ItemQ i : is.items) theta += xi * i.utility;
             for (IncHAUSP_BT.Node r : t.roots.values()) node(r, new int[][]{{r.item}}, 1, db, use, size);
             if (cap > 0) { sizes++; if (size[0] > (long) (cap * held)) sizeWrong++; }
             for (Map.Entry<Integer, Sequence> q : was.entrySet()) {
@@ -206,6 +210,10 @@ public final class IncHAUSP_BTCheck {
             for (Seq s : db) { Terms x = terms(q, s); if (x != null) b += x.sigma(s, l + 1); }
             values++;
             if (b != n.acc.get(key) + n.cold.get(key)) valueWrong++;
+        }
+        if (n.kids != null) for (int k : n.kids.keySet()) {
+            children++;
+            if (!n.acc.containsKey(k) || n.acc.get(k) < (l + 1) * theta * (1 - 1e-12)) childWrong++;
         }
         if (n.kids != null) for (Map.Entry<Integer, IncHAUSP_BT.Node> k : n.kids.entrySet()) node(k.getValue(), grow(pat, k.getKey() >> 1, (k.getKey() & 1) == 1), l + 1, db, use, size);
     }
