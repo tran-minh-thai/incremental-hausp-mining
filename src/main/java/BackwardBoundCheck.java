@@ -114,8 +114,19 @@ public class BackwardBoundCheck {
         System.out.println("as computed: least above pair in " + asComputed[1] + " of " + asComputed[0]
                 + " tuples; fault n + 2: " + asComputedFault[1] + " of " + asComputedFault[0]
                 + (asComputedFault[1] > 0 ? "  -> caught" : "  -> NOT CAUGHT"));
+        boolean commonOk = true;
+        for (String f : new String[]{"", "early", "uncapped"}) {
+            long[] c = common(f, seed, dbs);
+            boolean failed = c[1] + c[3] + c[4] + c[6] + c[8] > 0;
+            String line = "common-length bound" + (f.isEmpty() ? "" : ", fault " + f) + ": values " + c[0] + " wrong " + c[1]
+                    + "; pairs " + c[2] + " unsound " + c[3] + " not anti-monotone " + c[4] + "; patterns " + c[5]
+                    + " above BAU " + c[6] + "; tests " + c[7] + " wrong " + c[8];
+            commonOk &= f.isEmpty() ? !failed && c[2] > 0 : failed;
+            tsv.append(line.replace(": ", "\t")).append('\n');
+            System.out.println(line + (f.isEmpty() ? "" : failed ? "  -> caught" : "  -> NOT CAUGHT"));
+        }
         Files.write(new File(out, "summary.tsv").toPath(), tsv.toString().getBytes(StandardCharsets.UTF_8));
-        boolean ok = !real.failed() && caught == FAULTS.length && real.pairs > 0 && real.tightCases > 0
+        boolean ok = commonOk && !real.failed() && caught == FAULTS.length && real.pairs > 0 && real.tightCases > 0
                 && asComputed[0] > 0 && asComputed[1] == 0 && asComputedFault[1] > 0;
         System.out.println("BackwardBoundCheck: real bound " + (real.failed() ? "FAILED" : "passed") + "; faults caught "
                 + caught + "/" + FAULTS.length + " -> " + (ok ? "PASS" : "FAIL"));
@@ -260,6 +271,77 @@ public class BackwardBoundCheck {
         int[][] s = new int[3][pos.size()];
         for (int k = 0; k < pos.size(); k++) { s[0][k] = pos.get(k)[0]; s[1][k] = pos.get(k)[1]; s[2][k] = pos.get(k)[2]; }
         return s;
+    }
+
+    /**
+     * The common-length bound ({@link BackwardUpdate.CommonBound}) on random databases, in exact arithmetic: every h_r
+     * equals its definition; au(beta) <= BAU*(sigma), BAU*(beta) <= BAU*(sigma) for every proper backward extension beta
+     * of sigma, and BAU*(sigma) <= BAU(sigma); and the threshold test agrees with BAU*(sigma) >= threshold.
+     * Returns {values, wrong values, pairs, unsound, not anti-monotone, patterns, above BAU, tests, wrong tests}.
+     */
+    static long[] common(String fault, long seed, int dbs) {
+        long[] t = new long[9];
+        Random rnd = new Random(seed * 31 + 7);
+        BackwardUpdate.CommonBound cb = new BackwardUpdate.CommonBound();
+        cb.fault = fault;
+        for (int d = 0; d < dbs; d++) {
+            List<int[][]> db = new ArrayList<>();
+            int nSeq = 1 + rnd.nextInt(4);
+            List<long[]> pres = new ArrayList<>(), pmxs = new ArrayList<>();
+            long totalU = 0;
+            for (int s = 0; s < nSeq; s++) {
+                db.add(randomSeq(rnd));
+                int[] ut = db.get(s)[2];
+                long[] p = new long[ut.length], m = new long[ut.length];
+                for (int k = 1; k < ut.length; k++) { p[k] = p[k - 1] + ut[k - 1]; m[k] = Math.max(m[k - 1], ut[k - 1]); }
+                for (int x : ut) totalU += x;
+                pres.add(p); pmxs.add(m);
+            }
+            Map<String, Pat> pats = enumerate(db);
+            Map<String, BigInteger[]> star = new HashMap<>();
+            for (Pat pt : pats.values()) {
+                int n = pt.flat.length;
+                BackwardUpdate.NodeBuilder nb = new BackwardUpdate.NodeBuilder();
+                for (int s = 0; s < nSeq; s++) if (pt.u.containsKey(s))
+                    for (Map.Entry<Integer, Long> e : new java.util.TreeMap<>(pt.u.get(s)).entrySet()) nb.add(s, e.getKey(), e.getValue());
+                BackwardUpdate.Node node = nb.build();
+                long[] h = cb.values(node, n, pres, pmxs);
+                BigInteger[] best = frac(0, 1);
+                for (int r = 1; r <= 8; r++) {
+                    long want = 0;
+                    for (int s : pt.u.keySet()) {
+                        long b = 0;
+                        for (Map.Entry<Integer, Long> e : pt.u.get(s).entrySet()) if (e.getKey() >= r)
+                            b = Math.max(b, e.getValue() + Math.min(pres.get(s)[e.getKey()], r * pmxs.get(s)[e.getKey()]));
+                        want += b;
+                    }
+                    long got = r < h.length ? h[r] : 0;
+                    t[0]++;
+                    if (got != want) t[1]++;
+                    best = max(best, frac(got, n + r));
+                }
+                star.put(pt.key, best);
+                t[5]++;
+                if (cmp(best, bound(pt, db, REAL)) > 0) t[6]++;
+                for (double xi : new double[]{0.02, 0.1, 0.3, 0.6}) if (totalU > 0) {
+                    ExactThreshold ex = new ExactThreshold(xi, totalU);
+                    long maxLen = ex.denominator().divide(ex.numerator()).longValue();
+                    boolean want = false;       // some r with n + r <= 1 / xi and h_r >= (n + r) xi totalU
+                    for (int r = 1; r < h.length && n + r <= maxLen; r++) want |= ex.meets(h[r], n + r);
+                    t[7]++;
+                    if (cb.reaches(node, n, pres, pmxs, ex, maxLen) != want) t[8]++;
+                }
+            }
+            for (Pat beta : pats.values()) for (int r = 1; r < beta.flat.length; r++) {
+                BigInteger[] sigma = star.get(key(suffix(beta.flat, r)));
+                BigInteger au = BigInteger.ZERO;
+                for (Map<Integer, Long> perK : beta.u.values()) au = au.add(BigInteger.valueOf(perK.values().stream().mapToLong(x -> x).max().getAsLong()));
+                t[2]++;
+                if (cmp(new BigInteger[]{au, BigInteger.valueOf(beta.flat.length)}, sigma) > 0) t[3]++;
+                if (cmp(star.get(beta.key), sigma) > 0) t[4]++;
+            }
+        }
+        return t;
     }
 
     /** Every subset of positions of every sequence, grouped by the pattern it spells. */

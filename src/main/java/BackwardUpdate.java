@@ -36,13 +36,28 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
  * </ol>
  * Batch 0 (empty database) is the same search with non-strict comparisons, which makes it a full mining.
  *
- * <p>Comparisons that decide pruning use a relative slack of 1e-12 towards keeping more, so that rounding of the
- * double thresholds can only enlarge the candidate set; the final membership test uses the same arithmetic as
- * {@link HAUSP_UB} (u >= xi * totalU * |alpha|).
+ * <p>A sum over sequences of rounded nonnegative quotients carries a relative error up to about m * 2^-53 for m
+ * sequences, so comparisons that decide pruning lower the threshold by a relative {@link #slackFor}, which exceeds
+ * that error: rounding can only enlarge the set of nodes visited. The length test xi * (|sigma| + 1) <= 1, the
+ * common-length bound and every membership test compare integers ({@link ExactThreshold}).
+ *
+ * <p>Two further bounds and one further mode:
+ * <ul>
+ *   <li>bound "common": where the least sum passes, the node is extended only if some common number r of added items
+ *       satisfies h_r >= (|sigma| + r) * threshold, h_r being the sum over sequences of the largest
+ *       u + min(pre[k], r * Mx(k)) over the starts k >= r ({@link CommonBound});</li>
+ *   <li>{@link #scratch}: the same backward search over a database given whole, with no previous result and no
+ *       anchored utilities; a new object mines the accumulated database at every batch.</li>
+ * </ul>
  */
 public class BackwardUpdate {
     static final long NEG = Long.MIN_VALUE / 4;
-    static final double SLACK = 1e-12;
+    /** Relative slack of a comparison with a sum of m rounded quotients. */
+    static double slackFor(long m) { return Math.max(1e-12, (m + 8) * 0x1p-52); }
+    /** {@link #slackFor} of the stored sequences, set for every batch. */
+    private double slack;
+    /** Largest pattern length whose threshold does not exceed the total utility, floor(1 / xi), exact; set for every batch. */
+    private long maxLen;
 
     /** Fault injections for the self-check: "stale" (stored values of H not updated), "noTypeI" (no type-I
      *  extensions), "noStep4" (untouched part not read for promoted patterns). Empty for the real algorithm. */
@@ -59,9 +74,12 @@ public class BackwardUpdate {
     public String pruning = "batch";
     /** "pair": the two-component bound of the earlier arm; "least": {@link #leastBound}, evaluated only at nodes
      *  where the pair bound passes the extension test; "least-eager": {@link #leastBound} at every node (checks and
-     *  probes only). */
+     *  probes only); "common": "least", then {@link CommonBound} at nodes where the least sum passes. */
     public String bound = "pair";
     private boolean least, eager;
+    private CommonBound common;
+    /** Mine the batch as a whole database: no previous result, no anchored utilities (one call per object). */
+    public boolean scratch = false;
     /** Cross-check every candidate of the global pruning against the per-sequence dynamic programme (self-check only;
      *  off in timed runs). */
     public boolean selfCheck = true;
@@ -134,9 +152,14 @@ public class BackwardUpdate {
         nodes = expanded = candidates = cSize = promoted = demoted = kept = keptByOldValue = step4Reads = leastNodes = 0;
         anchoredChecks = scanned = scannedUntouched = untouchedEntries = noAnchorDropped = 0;
         hSizeBefore = H.size();
-        if (!bound.equals("pair") && !bound.equals("least") && !bound.equals("least-eager"))
-            throw new IllegalArgumentException("bound pair|least|least-eager: " + bound);
-        least = bound.equals("least");
+        if (!bound.equals("pair") && !bound.equals("least") && !bound.equals("least-eager") && !bound.equals("common"))
+            throw new IllegalArgumentException("bound pair|least|least-eager|common: " + bound);
+        if (bound.equals("common") && !pruning.equals("global"))
+            throw new IllegalArgumentException("bound common is tested against the threshold of the whole database: pruning global");
+        if (scratch && (!ids.isEmpty() || !pruning.equals("global")))
+            throw new IllegalStateException("scratch mines one database per object, with pruning global");
+        least = bound.equals("least") || bound.equals("common");
+        common = bound.equals("common") ? new CommonBound() : null;
         eager = bound.equals("least-eager");
         // 1. append
         Map<Integer, List<Sequence>> parts = new LinkedHashMap<>();
@@ -166,8 +189,10 @@ public class BackwardUpdate {
             aIset[e.getKey()] = e.getValue()[1];
         }
         final boolean first = batchId == 0 || totalU == uDelta;
-        final double thr = xi * totalU;                       // pruning only, loosened by SLACK
+        final double thr = xi * totalU;                       // pruning only, loosened by slack
         exact = new ExactThreshold(xi, totalU);              // every membership test
+        slack = slackFor(ids.size());
+        maxLen = exact.denominator().divide(exact.numerator()).min(java.math.BigInteger.valueOf(Integer.MAX_VALUE)).longValue();
         final double minDelta = xi * uDelta;
 
         // index: item -> batch sequences holding it at a new position
@@ -217,9 +242,14 @@ public class BackwardUpdate {
                     int L = lens.getInt(s);
                     scanned += L;
                     if (!inBatch) scannedUntouched += L;
+                    if (scratch) {
+                        for (int p = 0; p < L; p++) if (id[p] == item) nb.add(s, p, ut[p]);
+                        continue;
+                    }
                     for (int p = 0; p < L; p++) if (id[p] == item) nb.add(s, p, ut[p], p >= aPos[s] ? ut[p] : NEG);
                 }
-                visitGlobal(new int[][]{{item}}, nb.build(), thr, next);
+                if (scratch) visitScratch(new int[][]{{item}}, nb.build(), thr, next);
+                else visitGlobal(new int[][]{{item}}, nb.build(), thr, next);
             }
             H.clear();
             H.putAll(next);
@@ -409,15 +439,15 @@ public class BackwardUpdate {
             bound += b;
             i = j;
         }
-        boolean accept = first ? sumU >= minDelta * len * (1 - SLACK) : sumU > minDelta * len * (1 - SLACK);
+        boolean accept = first ? sumU >= minDelta * len * (1 - slack) : sumU > minDelta * len * (1 - slack);
         if (accept) {
             candidates++;
             consider(pat, key, len, node, first, thr, minDelta, next);
         }
-        boolean lenOk = xi * (len + 1) <= 1 + SLACK;
-        if (least && lenOk && (first ? bound >= minDelta * (1 - SLACK) : bound > minDelta * (1 - SLACK)))
+        boolean lenOk = len + 1 <= maxLen;
+        if (least && lenOk && (first ? bound >= minDelta * (1 - slack) : bound > minDelta * (1 - slack)))
             bound = leastSum(node, len);
-        boolean extend = (first ? bound >= minDelta * (1 - SLACK) : bound > minDelta * (1 - SLACK)) && lenOk;
+        boolean extend = (first ? bound >= minDelta * (1 - slack) : bound > minDelta * (1 - slack)) && lenOk;
         if (!extend) return;
         expanded++;
         Map<Long, NodeBuilder> children = new LinkedHashMap<>();
@@ -478,14 +508,15 @@ public class BackwardUpdate {
             bound += b;
             i = j;
         }
-        if ((double) sumAll >= thr * len * (1 - SLACK)) {
+        if ((double) sumAll >= thr * len * (1 - slack)) {
             candidates++;
             considerGlobal(pat, key, len, node, sumAll, thr, next);
         }
-        boolean lenOk = xi * (len + 1) <= 1 + SLACK;
-        if (least && lenOk && bound >= thr * (1 - SLACK)) bound = leastSum(node, len);
-        boolean extend = bound >= thr * (1 - SLACK) && lenOk;
+        boolean lenOk = len + 1 <= maxLen;
+        if (least && lenOk && bound >= thr * (1 - slack)) bound = leastSum(node, len);
+        boolean extend = bound >= thr * (1 - slack) && lenOk;
         if (!extend) return;
+        if (common != null && !common.reaches(node, len, pres, pmxs, exact, maxLen)) return;
         expanded++;
         Map<Long, NodeBuilder> children = new LinkedHashMap<>();
         for (int i = 0; i < n; ) {
@@ -522,6 +553,63 @@ public class BackwardUpdate {
             if (!b.anyAnchored) { noAnchorDropped++; continue; }
             long ck = c.getKey();
             visitGlobal(prepend(pat, (int) (ck >> 1), (ck & 1) == 1), b.build(), thr, next);
+        }
+    }
+
+    /** {@link #visitGlobal} without anchored utilities and without a previous result ({@link #scratch}). */
+    private void visitScratch(int[][] pat, Node node, double thr, Map<String, Object[]> next) {
+        if (++nodes > maxNodes) throw new BudgetExceeded(maxNodes);
+        int len = length(pat);
+        long sumAll = 0;
+        double bound = 0;
+        int n = node.seq.length;
+        for (int i = 0; i < n; ) {
+            int s = node.seq[i];
+            long best = 0;
+            double b = 0;
+            long[] pre = pres.get(s), mx = pmxs.get(s);
+            int j = i;
+            for (; j < n && node.seq[j] == s; j++) {
+                long v = node.u[j];
+                best = Math.max(best, v);
+                b = Math.max(b, term(v, len, pre, mx, node.start[j]));
+            }
+            sumAll += best;
+            bound += b;
+            i = j;
+        }
+        if (exact.meets(sumAll, len)) next.put(key(pat), new Object[]{pat, sumAll});
+        if (len + 1 > maxLen || bound < thr * (1 - slack)) return;
+        if (least && leastSum(node, len) < thr * (1 - slack)) return;
+        if (common != null && !common.reaches(node, len, pres, pmxs, exact, maxLen)) return;
+        expanded++;
+        Map<Long, NodeBuilder> children = new LinkedHashMap<>();
+        for (int i = 0; i < n; ) {
+            int s = node.seq[i];
+            int j = i;
+            while (j < n && node.seq[j] == s) j++;
+            int[] id = ids.get(s), td = tids.get(s);
+            long[] ut = uts.get(s);
+            int e = j - 1;
+            long sMax = NEG, inMax = NEG;
+            int curT = Integer.MAX_VALUE;
+            scanned += node.start[j - 1];
+            for (int p = node.start[j - 1] - 1; p >= 0; p--) {
+                int tp = td[p];
+                if (tp < curT) { sMax = Math.max(sMax, inMax); inMax = NEG; curT = tp; }
+                while (e >= i && node.start[e] > p) {
+                    if (td[node.start[e]] == tp) inMax = Math.max(inMax, node.u[e]);
+                    else sMax = Math.max(sMax, node.u[e]);
+                    e--;
+                }
+                if (sMax > NEG) child(children, id[p], false).add(s, p, ut[p] + sMax);
+                if (inMax > NEG) child(children, id[p], true).add(s, p, ut[p] + inMax);
+            }
+            i = j;
+        }
+        for (Map.Entry<Long, NodeBuilder> c : children.entrySet()) {
+            long ck = c.getKey();
+            visitScratch(prepend(pat, (int) (ck >> 1), (ck & 1) == 1), c.getValue().build(), thr, next);
         }
     }
 
@@ -580,7 +668,7 @@ public class BackwardUpdate {
             anchored.add(s);
             i = j;
         }
-        boolean inC = first ? du >= minDelta * len * (1 - SLACK) : du > minDelta * len * (1 - SLACK);
+        boolean inC = first ? du >= minDelta * len * (1 - slack) : du > minDelta * len * (1 - slack);
         if (!inC) return;
         cSize++;
         long u = uTouched;
@@ -646,6 +734,96 @@ public class BackwardUpdate {
             w += ut[p++];
         }
         return w;
+    }
+
+    /**
+     * The common-length test. For r >= 1 let h_r be the sum over the sequences of a node of the largest
+     * v + min(P_k, r * M_k) over its starts k >= r (0 when there is none), v the utility stored with start k, P_k the
+     * prefix utility and M_k the largest single utility before k. A proper backward extension by r items has utility at
+     * most h_r, so a node none of whose h_r reaches (n + r) * threshold is not extended. All integers.
+     */
+    static final class CommonBound {
+        /** Fault injections of the check: "early" (starts k >= r - 1), "uncapped" (r * M_k without the minimum). */
+        String fault = "";
+        /** Second pass values: h_r = c[r] + r * m[r], both as differences over r. */
+        private long[] c = new long[64], m = new long[64];
+        private int[] keep = new int[64];
+
+        /** Fills h[1..R] and returns R = min(largest start, longest admissible length - n). */
+        int fill(Node node, int n, List<long[]> pres, List<long[]> pmxs, long maxLen) {
+            int R = 0, N = node.seq.length;
+            for (int k : node.start) R = Math.max(R, k);
+            if (fault.equals("early")) R++;
+            R = (int) Math.min(R, maxLen - n);
+            if (R <= 0) return 0;
+            if (c.length < R + 2) { c = new long[Math.max(R + 2, 2 * c.length)]; m = new long[c.length]; }
+            for (int i = 0; i < N; ) {
+                int s = node.seq[i], j = i;
+                while (j < N && node.seq[j] == s) j++;
+                long[] pre = pres.get(s), mx = pmxs.get(s);
+                // P and M do not decrease with the start, so a start counts only if no later one has as large a utility
+                int nk = 0;
+                long top = -1;
+                if (keep.length < j - i) keep = new int[Math.max(j - i, 2 * keep.length)];
+                for (int e = j - 1; e >= i; e--) if (node.u[e] > top) { top = node.u[e]; keep[nk++] = e; }
+                if (nk == 1) {
+                    int k = node.start[keep[0]];
+                    add(node.u[keep[0]], pre[k], mx[k], 1, Math.min(R, reach(k)));
+                } else {
+                    // starts descending: on r in (next smaller start, this start] only the starts from this one up count
+                    for (int r = 1, last = nk - 1; last >= 0 && r <= R; last--) {
+                        int hi = Math.min(R, reach(node.start[keep[last]]));
+                        for (; r <= hi; r++) {
+                            long best = 0;
+                            for (int q = 0; q <= last; q++) {
+                                int k = node.start[keep[q]];
+                                best = Math.max(best, node.u[keep[q]] + part(pre[k], mx[k], r));
+                            }
+                            c[r] += best; c[r + 1] -= best;
+                        }
+                    }
+                }
+                i = j;
+            }
+            return R;
+        }
+
+        private int reach(int k) { return fault.equals("early") ? k + 1 : k; }
+        private long part(long p, long mx, int r) { return fault.equals("uncapped") ? r * mx : Math.min(p, r * mx); }
+
+        /** Adds v + min(p, r * mx) for from <= r <= to. */
+        private void add(long v, long p, long mx, int from, int to) {
+            if (to < from) return;
+            c[from] += v; c[to + 1] -= v;
+            int f = mx == 0 || fault.equals("uncapped") ? to : (int) Math.min(to, p / mx);
+            m[from] += mx; m[f + 1] -= mx;
+            if (f < to) { c[f + 1] += p; c[to + 1] -= p; }
+        }
+
+        boolean reaches(Node node, int n, List<long[]> pres, List<long[]> pmxs, ExactThreshold t, long maxLen) {
+            int R = fill(node, n, pres, pmxs, maxLen);
+            boolean hit = false;
+            long a = 0, b = 0;
+            for (int r = 1; r <= R + 1; r++) {
+                a += c[r]; b += m[r];
+                c[r] = 0; m[r] = 0;
+                if (!hit && r <= R && t.meets(a + r * b, n + r)) hit = true;
+            }
+            return hit;
+        }
+
+        /** h_1..h_R (index 0 unused), for the check. */
+        long[] values(Node node, int n, List<long[]> pres, List<long[]> pmxs) {
+            int R = fill(node, n, pres, pmxs, Integer.MAX_VALUE);
+            long[] h = new long[R + 1];
+            long a = 0, b = 0;
+            for (int r = 1; r <= R + 1; r++) {
+                a += c[r]; b += m[r];
+                c[r] = 0; m[r] = 0;
+                if (r <= R) h[r] = a + r * b;
+            }
+            return h;
+        }
     }
 
     static int length(int[][] pat) {

@@ -67,6 +67,15 @@ public class Experiment16Runner {
     static final String BACK_GLOBAL_LEAST = "Backward-global[least]";
     /** The same, with the least term evaluated at every node (no pair-bound test first); probes only. */
     static final String BACK_GLOBAL_LEAST_EAGER = "Backward-global[least-eager]";
+    /** Backward-global[least] with the common-length bound tested where the least sum passes. */
+    static final String BACK_GLOBAL_COMMON = "Backward-global[common]";
+    /** The backward search of Backward-global[least] from scratch: at every batch a new object mines the accumulated
+     *  database, with no previous result and no anchored occurrence required. */
+    static final String BACK_SCRATCH = "Backward-scratch[least]";
+    /** {@link EhausmTruong2020}, re-mining the accumulated database at every batch. */
+    static final String EHAUSM = "EHAUSM-2020";
+    /** An option of the HAUSP-UB arm names: utility-list entries as objects ({@link HAUSP_UB_ObjectList}). */
+    static final String OBJECTS = "+objects]";
     private static final Object WRITE_LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
@@ -123,11 +132,23 @@ public class Experiment16Runner {
         EHAUSM_Remining re = null;
         CandidateTreeAU ct = null;
         BackwardUpdate bu = null;
-        if (arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH) || arm.equals(BACK_GLOBAL_LEAST) || arm.equals(BACK_GLOBAL_LEAST_EAGER)) {
+        EhausmTruong2020 eh = null;
+        HAUSP_UB_ObjectList uo = null;
+        boolean scratch = arm.equals(BACK_SCRATCH);
+        if (scratch) {
+            if (whole) throw new IllegalArgumentException(arm + " is not part of the search-organization study (--whole)");
+        } else if (arm.equals(EHAUSM)) {
+            eh = new EhausmTruong2020(xi);
+        } else if (arm.endsWith(OBJECTS)) {
+            uo = HAUSP_UB_ObjectList.fromArmName(arm.replace(OBJECTS, "]"), props.getPath());
+            uo.setConfig(xi);
+            uo.topK = 0;
+            uo.enableIO = false;
+        } else if (arm.equals(BACK_GLOBAL_COMMON) || arm.equals(BACK_GLOBAL) || arm.equals(BACK_BATCH) || arm.equals(BACK_GLOBAL_LEAST) || arm.equals(BACK_GLOBAL_LEAST_EAGER)) {
             if (whole) throw new IllegalArgumentException(arm + " is not part of the search-organization study (--whole)");
             bu = new BackwardUpdate(xi, "");
             bu.pruning = arm.equals(BACK_BATCH) ? "batch" : "global";
-            bu.bound = arm.equals(BACK_GLOBAL_LEAST) ? "least" : arm.equals(BACK_GLOBAL_LEAST_EAGER) ? "least-eager" : "pair";
+            bu.bound = arm.equals(BACK_GLOBAL_COMMON) ? "common" : arm.equals(BACK_GLOBAL_LEAST) ? "least" : arm.equals(BACK_GLOBAL_LEAST_EAGER) ? "least-eager" : "pair";
             bu.selfCheck = false;
         } else if (arm.equals(TREE)) {
             if (whole) throw new IllegalArgumentException(TREE + " is not part of the search-organization study (--whole)");
@@ -156,7 +177,7 @@ public class Experiment16Runner {
             for (int j = start; j < start + sizes[b]; j++) seen.add(db.get(j).sid);
             List<Sequence> batch = new ArrayList<>(db.subList(start, start + sizes[b]));
             List<Sequence> cumulative = null;
-            if (re != null) {                                   // before the clock: the accumulated database
+            if (re != null || eh != null || scratch) {          // before the clock: the accumulated database
                 for (Sequence part : batch) {
                     Sequence old = accumulated.get(part.sid);
                     accumulated.put(part.sid, join(old, part));
@@ -166,6 +187,13 @@ public class Experiment16Runner {
             start += sizes[b];
             final String okPrefix = String.join(",", dataset, schedule, xiText, arm, Integer.toString(rep),
                     Integer.toString(b), Integer.toString(sizes[b]), Integer.toString(appended));
+            if (scratch) {
+                bu = new BackwardUpdate(xi, "");
+                bu.pruning = "global";
+                bu.bound = "least";
+                bu.selfCheck = false;
+                bu.scratch = true;
+            }
             AtomicBoolean finished = new AtomicBoolean(false);
             Thread watchdog = watchdog(csv, okPrefix, seen.size(), limitS, finished);
             for (MemoryPoolMXBean p : heapPools) p.resetPeakUsage();
@@ -179,9 +207,23 @@ public class Experiment16Runner {
                 searchNs = re.lastSearchNanos;
                 maintGc = -1;                                   // the re-miner reports the collector time of the whole batch
                 searchGc = gc1 - gc0;
+            } else if (eh != null) {
+                long gc0 = HAUSP_UB.gcMillis();
+                r = eh.processBatch(cumulative, b);
+                long gc1 = HAUSP_UB.gcMillis();
+                maintNs = eh.lastBuildNanos;
+                searchNs = eh.lastSearchNanos;
+                maintGc = -1;
+                searchGc = gc1 - gc0;
+            } else if (uo != null) {
+                r = uo.processBatch(batch, b);
+                maintNs = uo.lastMaintNanos;
+                maintGc = uo.lastGcMillis;
+                searchNs = uo.lastSearchNanos;
+                searchGc = uo.lastSearchGcMillis;
             } else if (bu != null) {
                 long gc0 = HAUSP_UB.gcMillis();
-                bu.processBatch(batch, b);
+                bu.processBatch(scratch ? cumulative : batch, b);
                 long gc1 = HAUSP_UB.gcMillis();
                 r = new RunResult();
                 r.hauspFound = bu.result().size();

@@ -717,6 +717,14 @@ public final class ExperimentConfig {
                     "Backward-global[least]",
                     // the same with the least term evaluated at every occurrence (probes only)
                     "Backward-global[least-eager]",
+                    // the same with a common number of added items across sequences
+                    "Backward-global[common]",
+                    // the backward search of "Backward-global[least]" from scratch at every batch
+                    "Backward-scratch[least]",
+                    // the static miner of Truong et al. (2020), re-mining at every batch
+                    "EHAUSM-2020",
+                    // utility-list entries stored as objects, for the two arms the array layout is compared with
+                    "HAUSP-UB[prefix+noEUCS+objects]", "HAUSP-UB[noEUCS+objects]",
                     // the search-organization study (--whole): one design decision changed each
                     "HAUSP-UB[noL2+noEUCS]", "HAUSP-UB[noL2+L3@node+noEUCS]", "HAUSP-UB[nopool+noEUCS]"},
             endToEndRuns());
