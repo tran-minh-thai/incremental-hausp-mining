@@ -1,0 +1,6406 @@
+{
+ "cells": 20,
+ "batches": 130,
+ "constant_policies": {
+  "incremental": {
+   "batches_named_correctly": 76,
+   "batches_backward": 0,
+   "none": {
+    "counts": {
+     "win": 0,
+     "tie": 20,
+     "loss": 0
+    },
+    "part_b": {
+     "datasets_with_a_win": [],
+     "cells_slower": 0,
+     "passed": false
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     }
+    }
+   },
+   "full": {
+    "counts": {
+     "win": 0,
+     "tie": 0,
+     "loss": 20
+    },
+    "part_b": {
+     "datasets_with_a_win": [],
+     "cells_slower": 20,
+     "passed": false
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 1.0344,
+      "ci95": [
+       1.0344,
+       1.0356
+      ],
+      "outcome": "loss"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 1.0146,
+      "ci95": [
+       1.0146,
+       1.0149
+      ],
+      "outcome": "loss"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 1.0262,
+      "ci95": [
+       1.0255,
+       1.0266
+      ],
+      "outcome": "loss"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 1.0062,
+      "ci95": [
+       1.0058,
+       1.0064
+      ],
+      "outcome": "loss"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 1.0024,
+      "ci95": [
+       1.0024,
+       1.0024
+      ],
+      "outcome": "loss"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 1.0046,
+      "ci95": [
+       1.0042,
+       1.0047
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 1.0188,
+      "ci95": [
+       1.0181,
+       1.0188
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.0269,
+      "ci95": [
+       1.0261,
+       1.0296
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 1.0111,
+      "ci95": [
+       1.0103,
+       1.012
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.0146,
+      "ci95": [
+       1.0143,
+       1.0153
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.2586,
+      "ci95": [
+       1.2231,
+       1.3302
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 1.0822,
+      "ci95": [
+       1.0802,
+       1.1116
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 1.2809,
+      "ci95": [
+       1.2599,
+       1.3063
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 1.1362,
+      "ci95": [
+       1.1228,
+       1.1621
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.0322,
+      "ci95": [
+       1.0284,
+       1.0322
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.0388,
+      "ci95": [
+       1.0388,
+       1.0427
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 1.0441,
+      "ci95": [
+       1.0404,
+       1.0455
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 1.0221,
+      "ci95": [
+       1.0216,
+       1.024
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.0293,
+      "ci95": [
+       1.0288,
+       1.0305
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 1.0304,
+      "ci95": [
+       1.0297,
+       1.0326
+      ],
+      "outcome": "loss"
+     }
+    }
+   }
+  },
+  "backward": {
+   "batches_named_correctly": 54,
+   "batches_backward": 130,
+   "none": {
+    "counts": {
+     "win": 8,
+     "tie": 0,
+     "loss": 12
+    },
+    "part_b": {
+     "datasets_with_a_win": [
+      "HM",
+      "REES46_COSMETICS",
+      "REES46_MULTI"
+     ],
+     "cells_slower": 12,
+     "passed": false
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 0.6947,
+      "ci95": [
+       0.6771,
+       0.7045
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 0.9738,
+      "ci95": [
+       0.9517,
+       0.9843
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 1.0595,
+      "ci95": [
+       1.0392,
+       1.074
+      ],
+      "outcome": "loss"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 0.412,
+      "ci95": [
+       0.3744,
+       0.4306
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 0.503,
+      "ci95": [
+       0.5002,
+       0.5099
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 0.627,
+      "ci95": [
+       0.5734,
+       0.6384
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 0.9388,
+      "ci95": [
+       0.9284,
+       0.9581
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.2114,
+      "ci95": [
+       1.1607,
+       1.2448
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 0.9667,
+      "ci95": [
+       0.9508,
+       0.983
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.1098,
+      "ci95": [
+       1.107,
+       1.1349
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.5172,
+      "ci95": [
+       1.3719,
+       1.6776
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 0.9456,
+      "ci95": [
+       0.923,
+       0.9876
+      ],
+      "outcome": "win"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 1.4704,
+      "ci95": [
+       1.3563,
+       1.5329
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 1.0532,
+      "ci95": [
+       1.0261,
+       1.0727
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.0649,
+      "ci95": [
+       1.0483,
+       1.083
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.1372,
+      "ci95": [
+       1.1051,
+       1.1701
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 1.1193,
+      "ci95": [
+       1.0834,
+       1.1391
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 1.0262,
+      "ci95": [
+       1.0128,
+       1.0433
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.0542,
+      "ci95": [
+       1.0453,
+       1.0767
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 1.0516,
+      "ci95": [
+       1.0356,
+       1.0722
+      ],
+      "outcome": "loss"
+     }
+    }
+   },
+   "full": {
+    "counts": {
+     "win": 5,
+     "tie": 2,
+     "loss": 13
+    },
+    "part_b": {
+     "datasets_with_a_win": [
+      "HM",
+      "REES46_COSMETICS"
+     ],
+     "cells_slower": 13,
+     "passed": false
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 0.7374,
+      "ci95": [
+       0.7192,
+       0.748
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 0.9926,
+      "ci95": [
+       0.9695,
+       1.0031
+      ],
+      "outcome": "tie"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 1.0917,
+      "ci95": [
+       1.0715,
+       1.1069
+      ],
+      "outcome": "loss"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 0.4199,
+      "ci95": [
+       0.3814,
+       0.4384
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 0.5059,
+      "ci95": [
+       0.5032,
+       0.513
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 0.6325,
+      "ci95": [
+       0.5786,
+       0.6437
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 0.9748,
+      "ci95": [
+       0.9646,
+       0.9919
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.2693,
+      "ci95": [
+       1.2196,
+       1.2933
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 0.9898,
+      "ci95": [
+       0.9734,
+       1.0067
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.1395,
+      "ci95": [
+       1.1343,
+       1.1641
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.9562,
+      "ci95": [
+       1.8256,
+       2.1105
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 1.0789,
+      "ci95": [
+       1.0613,
+       1.1252
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 2.0404,
+      "ci95": [
+       1.9812,
+       2.1045
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 1.3081,
+      "ci95": [
+       1.2908,
+       1.3286
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.1124,
+      "ci95": [
+       1.0951,
+       1.1322
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.199,
+      "ci95": [
+       1.1651,
+       1.2335
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 1.1903,
+      "ci95": [
+       1.1425,
+       1.2065
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 1.0598,
+      "ci95": [
+       1.0461,
+       1.0765
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.1024,
+      "ci95": [
+       1.09,
+       1.126
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 1.0995,
+      "ci95": [
+       1.0839,
+       1.1188
+      ],
+      "outcome": "loss"
+     }
+    }
+   }
+  },
+  "oracle": {
+   "batches_named_correctly": 130,
+   "batches_backward": 54,
+   "none": {
+    "counts": {
+     "win": 11,
+     "tie": 9,
+     "loss": 0
+    },
+    "part_b": {
+     "datasets_with_a_win": [
+      "HM",
+      "REES46_COSMETICS",
+      "REES46_MULTI",
+      "TAFENG"
+     ],
+     "cells_slower": 0,
+     "passed": true
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 0.6947,
+      "ci95": [
+       0.6771,
+       0.7045
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 0.9078,
+      "ci95": [
+       0.8979,
+       0.9155
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 0.9767,
+      "ci95": [
+       0.9717,
+       0.982
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 0.412,
+      "ci95": [
+       0.3744,
+       0.4306
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 0.503,
+      "ci95": [
+       0.5002,
+       0.5099
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 0.627,
+      "ci95": [
+       0.5734,
+       0.6384
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 0.9117,
+      "ci95": [
+       0.8994,
+       0.9159
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 0.9555,
+      "ci95": [
+       0.938,
+       0.9651
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 0.86,
+      "ci95": [
+       0.8454,
+       0.9
+      ],
+      "outcome": "win"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 0.9549,
+      "ci95": [
+       0.9428,
+       0.9646
+      ],
+      "outcome": "win"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.0054,
+      "ci95": [
+       0.9786,
+       1.03
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 0.9911,
+      "ci95": [
+       0.9866,
+       1.0185
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 0.9706,
+      "ci95": [
+       0.9565,
+       0.9831
+      ],
+      "outcome": "win"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.0039,
+      "ci95": [
+       0.9777,
+       1.0266
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 0.9989,
+      "ci95": [
+       0.9842,
+       1.0148
+      ],
+      "outcome": "tie"
+     }
+    }
+   },
+   "full": {
+    "counts": {
+     "win": 7,
+     "tie": 3,
+     "loss": 10
+    },
+    "part_b": {
+     "datasets_with_a_win": [
+      "HM",
+      "REES46_COSMETICS"
+     ],
+     "cells_slower": 10,
+     "passed": false
+    },
+    "cells": {
+     "HM/L5/2.627801297667858E-4": {
+      "ratio": 0.7374,
+      "ci95": [
+       0.7192,
+       0.748
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/2.6450303651111185E-5": {
+      "ratio": 0.9238,
+      "ci95": [
+       0.9136,
+       0.9315
+      ],
+      "outcome": "win"
+     },
+     "HM/L5/9.702014156824094E-5": {
+      "ratio": 1.0031,
+      "ci95": [
+       0.9978,
+       1.0088
+      ],
+      "outcome": "tie"
+     },
+     "HM/W8/2.627801297667858E-4": {
+      "ratio": 0.4199,
+      "ci95": [
+       0.3814,
+       0.4384
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/2.6450303651111185E-5": {
+      "ratio": 0.5059,
+      "ci95": [
+       0.5032,
+       0.513
+      ],
+      "outcome": "win"
+     },
+     "HM/W8/9.702014156824094E-5": {
+      "ratio": 0.6325,
+      "ci95": [
+       0.5786,
+       0.6437
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/1.5625E-4": {
+      "ratio": 0.9421,
+      "ci95": [
+       0.9312,
+       0.9457
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+      "ratio": 1.0269,
+      "ci95": [
+       1.0261,
+       1.0296
+      ],
+      "outcome": "loss"
+     },
+     "REES46_COSMETICS/W8/1.5625E-4": {
+      "ratio": 0.9728,
+      "ci95": [
+       0.9564,
+       0.9825
+      ],
+      "outcome": "win"
+     },
+     "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+      "ratio": 1.0146,
+      "ci95": [
+       1.0143,
+       1.0153
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/0.0014865088937534012": {
+      "ratio": 1.2586,
+      "ci95": [
+       1.2231,
+       1.3302
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/L5/2.51639114367071E-4": {
+      "ratio": 0.9856,
+      "ci95": [
+       0.9588,
+       1.0327
+      ],
+      "outcome": "tie"
+     },
+     "REES46_MULTI/W8/0.0014865088937534012": {
+      "ratio": 1.2809,
+      "ci95": [
+       1.2599,
+       1.3063
+      ],
+      "outcome": "loss"
+     },
+     "REES46_MULTI/W8/2.51639114367071E-4": {
+      "ratio": 1.1103,
+      "ci95": [
+       1.1012,
+       1.1347
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001006556457468284": {
+      "ratio": 1.0434,
+      "ci95": [
+       1.0165,
+       1.0687
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.001363134665831572": {
+      "ratio": 1.0388,
+      "ci95": [
+       1.0388,
+       1.0427
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/L5/0.0014865088937534012": {
+      "ratio": 1.0521,
+      "ci95": [
+       1.0466,
+       1.0702
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.001006556457468284": {
+      "ratio": 0.9945,
+      "ci95": [
+       0.9814,
+       1.0079
+      ],
+      "outcome": "tie"
+     },
+     "TAFENG/W8/0.001363134665831572": {
+      "ratio": 1.0365,
+      "ci95": [
+       1.012,
+       1.061
+      ],
+      "outcome": "loss"
+     },
+     "TAFENG/W8/0.0014865088937534012": {
+      "ratio": 1.0334,
+      "ci95": [
+       1.018,
+       1.0489
+      ],
+      "outcome": "loss"
+     }
+    }
+   }
+  }
+ },
+ "features": {
+  "share": {
+   "tau_leaving_out": {
+    "HM": 0.04552427654812208,
+    "REES46_COSMETICS": 0.12230315923630514,
+    "REES46_MULTI": 0.09777085845084613,
+    "TAFENG": 0.12230315923630514
+   },
+   "tau_in_sample": 0.04552427654812208,
+   "gate": {
+    "a": false,
+    "b": false,
+    "passed": false
+   },
+   "threshold-lodo": {
+    "batches_named_correctly": 76,
+    "batches_backward": 80,
+    "none": {
+     "counts": {
+      "win": 5,
+      "tie": 8,
+      "loss": 7
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS",
+       "REES46_MULTI"
+      ],
+      "cells_slower": 7,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.412,
+       "ci95": [
+        0.3744,
+        0.4306
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.503,
+       "ci95": [
+        0.5002,
+        0.5099
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.627,
+       "ci95": [
+        0.5734,
+        0.6384
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.991,
+       "ci95": [
+        0.9848,
+        1.0003
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.0945,
+       "ci95": [
+        1.0603,
+        1.1224
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9667,
+       "ci95": [
+        0.9508,
+        0.983
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1098,
+       "ci95": [
+        1.107,
+        1.1349
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.1796,
+       "ci95": [
+        1.147,
+        1.2454
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.8898,
+       "ci95": [
+        0.8768,
+        0.9285
+       ],
+       "outcome": "win"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0212,
+       "ci95": [
+        0.9932,
+        1.0401
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0841,
+       "ci95": [
+        1.054,
+        1.1107
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0629,
+       "ci95": [
+        1.0377,
+        1.0896
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 0.9866,
+       "ci95": [
+        0.9714,
+        1.0005
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0356,
+       "ci95": [
+        1.0274,
+        1.0429
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0301,
+       "ci95": [
+        1.0259,
+        1.0366
+       ],
+       "outcome": "loss"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 3,
+      "tie": 2,
+      "loss": 15
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM"
+      ],
+      "cells_slower": 15,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0344,
+       "ci95": [
+        1.0344,
+        1.0356
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0146,
+       "ci95": [
+        1.0146,
+        1.0149
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0255,
+        1.0266
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.4199,
+       "ci95": [
+        0.3814,
+        0.4384
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.5059,
+       "ci95": [
+        0.5032,
+        0.513
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.6325,
+       "ci95": [
+        0.5786,
+        0.6437
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 1.0158,
+       "ci95": [
+        1.0133,
+        1.0257
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.138,
+       "ci95": [
+        1.1049,
+        1.1613
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9898,
+       "ci95": [
+        0.9734,
+        1.0067
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1395,
+       "ci95": [
+        1.1343,
+        1.1641
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.528,
+       "ci95": [
+        1.4613,
+        1.6234
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.9955,
+       "ci95": [
+        0.9754,
+        1.043
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.2809,
+       "ci95": [
+        1.2599,
+        1.3063
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.1362,
+       "ci95": [
+        1.1228,
+        1.1621
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.062,
+       "ci95": [
+        1.0342,
+        1.0831
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.1385,
+       "ci95": [
+        1.1082,
+        1.1697
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.1337,
+       "ci95": [
+        1.1007,
+        1.1457
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0154,
+       "ci95": [
+        1.0003,
+        1.0298
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0743,
+       "ci95": [
+        1.0668,
+        1.0819
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0723,
+       "ci95": [
+        1.0687,
+        1.0784
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "threshold-in": {
+    "batches_named_correctly": 100,
+    "batches_backward": 26,
+    "none": {
+     "counts": {
+      "win": 4,
+      "tie": 16,
+      "loss": 0
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 0,
+      "passed": true
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.412,
+       "ci95": [
+        0.3744,
+        0.4306
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.503,
+       "ci95": [
+        0.5002,
+        0.5099
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.627,
+       "ci95": [
+        0.5734,
+        0.6384
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9788,
+       "ci95": [
+        0.9722,
+        0.982
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 0.9993,
+       "ci95": [
+        0.9984,
+        1.0046
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 4,
+      "tie": 0,
+      "loss": 16
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 16,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0344,
+       "ci95": [
+        1.0344,
+        1.0356
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0146,
+       "ci95": [
+        1.0146,
+        1.0149
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0255,
+        1.0266
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.4199,
+       "ci95": [
+        0.3814,
+        0.4384
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.5059,
+       "ci95": [
+        0.5032,
+        0.513
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.6325,
+       "ci95": [
+        0.5786,
+        0.6437
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 1.0188,
+       "ci95": [
+        1.0181,
+        1.0188
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.0269,
+       "ci95": [
+        1.0261,
+        1.0296
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9904,
+       "ci95": [
+        0.9834,
+        0.9934
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.0145,
+       "ci95": [
+        1.0139,
+        1.0204
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.2586,
+       "ci95": [
+        1.2231,
+        1.3302
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0822,
+       "ci95": [
+        1.0802,
+        1.1116
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.2809,
+       "ci95": [
+        1.2599,
+        1.3063
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.1362,
+       "ci95": [
+        1.1228,
+        1.1621
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0322,
+       "ci95": [
+        1.0284,
+        1.0322
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0388,
+       "ci95": [
+        1.0388,
+        1.0427
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0441,
+       "ci95": [
+        1.0404,
+        1.0455
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0221,
+       "ci95": [
+        1.0216,
+        1.024
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0293,
+       "ci95": [
+        1.0288,
+        1.0305
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0304,
+       "ci95": [
+        1.0297,
+        1.0326
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "batches": [
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 0.17224516993550232,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8923,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 0.13022362785079072,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8002,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 0.11605736559903104,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6914,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 0.12190279183493363,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6489,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 0.0953136218869114,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5909,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 0.17224516993550232,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3176,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 0.13022362785079072,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1634,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 0.11605736559903104,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0412,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 0.12190279183493363,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9263,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 0.0953136218869114,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7874,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 0.17224516993550232,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3151,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 0.13022362785079072,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1722,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 0.11605736559903104,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 0.12190279183493363,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0125,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 0.0953136218869114,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9227,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 0.009154002154170691,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4654,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 0.008362867921171623,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4397,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 0.00806547983396122,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4224,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 0.00865654241894161,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4156,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 0.010388291856719967,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4056,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 6,
+     "feature": 0.009923633871178075,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3905,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 7,
+     "feature": 0.009899295282711943,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3877,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 8,
+     "feature": 0.009369740421371415,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3788,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 0.009154002154170691,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5794,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 0.008362867921171623,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5495,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 0.00806547983396122,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5267,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 0.00865654241894161,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5208,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 0.010388291856719967,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5029,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 6,
+     "feature": 0.009923633871178075,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4766,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 7,
+     "feature": 0.009899295282711943,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4585,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 8,
+     "feature": 0.009369740421371415,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4375,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 0.009154002154170691,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7106,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 0.008362867921171623,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.671,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 0.00806547983396122,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6557,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 0.00865654241894161,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6461,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 0.010388291856719967,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6216,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 6,
+     "feature": 0.009923633871178075,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5949,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 7,
+     "feature": 0.009899295282711943,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5713,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 8,
+     "feature": 0.009369740421371415,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5596,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 1,
+     "feature": 0.13606919283988872,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6874,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 2,
+     "feature": 0.10811162686974131,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 3,
+     "feature": 0.13864706944014546,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1237,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 4,
+     "feature": 0.11858305229109681,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 5,
+     "feature": 0.11323767121618106,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9586,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 0.13606919283988872,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3275,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 0.10811162686974131,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 0.13864706944014546,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3631,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 0.11858305229109681,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2459,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 0.11323767121618106,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1004,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 1,
+     "feature": 0.0643840557253695,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0571,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 2,
+     "feature": 0.06710567519540017,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9157,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 3,
+     "feature": 0.06109287837817309,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 4,
+     "feature": 0.07028730422028383,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0353,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 5,
+     "feature": 0.054583849972967544,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0246,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 6,
+     "feature": 0.049379055462025576,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 7,
+     "feature": 0.04634564432252754,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9521,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 8,
+     "feature": 0.044702908773716625,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 0.0643840557253695,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2257,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 0.06710567519540017,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 0.06109287837817309,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 0.07028730422028383,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2242,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 0.054583849972967544,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1594,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 6,
+     "feature": 0.049379055462025576,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 7,
+     "feature": 0.04634564432252754,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1026,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 8,
+     "feature": 0.044702908773716625,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0123,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 0.12270352663767665,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.9401,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 0.10475317462585922,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.048,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 0.2275047105743722,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1951,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 0.07373326872554968,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5683,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 0.09106019311868101,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5157,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 0.12270352663767665,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3767,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 0.10475317462585922,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8208,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 0.2275047105743722,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1592,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 0.07373326872554968,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8507,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 0.09106019311868101,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7821,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 0.5827948732802215,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4024,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 0.42305003115586,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0219,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 0.26724864622251876,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2202,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 0.19170369034741797,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3259,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 0.17263961117041943,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.178,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 0.16438030246680915,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4711,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 0.2224434354019542,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.6316,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 0.10387383524458724,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.8795,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 0.5827948732802215,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5279,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 0.42305003115586,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0598,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 0.26724864622251876,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2465,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 0.19170369034741797,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0657,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 0.17263961117041943,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1558,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 6,
+     "feature": 0.16438030246680915,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 7,
+     "feature": 0.2224434354019542,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0851,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 8,
+     "feature": 0.10387383524458724,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8664,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 1,
+     "feature": 0.0915045854330339,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9962,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 2,
+     "feature": 0.24181230432032802,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2739,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 3,
+     "feature": 0.08651627792703019,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0479,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 4,
+     "feature": 0.10022809501478086,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0046,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 5,
+     "feature": 0.12049393399908212,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9898,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 1,
+     "feature": 0.0915045854330339,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0694,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 2,
+     "feature": 0.24181230432032802,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3255,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 3,
+     "feature": 0.08651627792703019,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.12,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 4,
+     "feature": 0.10022809501478086,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1281,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 5,
+     "feature": 0.12049393399908212,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1036,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 0.0915045854330339,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9181,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 0.24181230432032802,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3569,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 0.08651627792703019,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0678,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 0.10022809501478086,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0984,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 0.12049393399908212,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.09,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 1,
+     "feature": 0.055723915752726894,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.133,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 2,
+     "feature": 0.12537651830243612,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3434,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 3,
+     "feature": 0.15636220636115247,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1885,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 4,
+     "feature": 0.056299209206993196,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0429,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 5,
+     "feature": 0.06468527380722114,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.019,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 6,
+     "feature": 0.06435217020905289,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9348,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 7,
+     "feature": 0.0626950900594302,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9517,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 8,
+     "feature": 0.06166493243198382,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9474,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 1,
+     "feature": 0.055723915752726894,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2277,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 2,
+     "feature": 0.12537651830243612,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 3,
+     "feature": 0.15636220636115247,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2097,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 4,
+     "feature": 0.056299209206993196,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9763,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 5,
+     "feature": 0.06468527380722114,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 6,
+     "feature": 0.06435217020905289,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.025,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 7,
+     "feature": 0.0626950900594302,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0385,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 8,
+     "feature": 0.06166493243198382,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.009,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 0.055723915752726894,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1581,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 0.12537651830243612,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9808,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 0.15636220636115247,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1946,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 0.056299209206993196,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0156,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 0.06468527380722114,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.008,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 0.06435217020905289,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0658,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 0.0626950900594302,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0186,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 0.06166493243198382,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0716,
+     "lodo_choice": "Backward-global[least]"
+    }
+   ]
+  },
+  "root-scan": {
+   "tau_leaving_out": {
+    "HM": 0.0,
+    "REES46_COSMETICS": 47.25365587214945,
+    "REES46_MULTI": 30.99349319828445,
+    "TAFENG": "inf"
+   },
+   "tau_in_sample": 30.99349319828445,
+   "gate": {
+    "a": false,
+    "b": false,
+    "passed": false
+   },
+   "threshold-lodo": {
+    "batches_named_correctly": 29,
+    "batches_backward": 91,
+    "none": {
+     "counts": {
+      "win": 3,
+      "tie": 6,
+      "loss": 11
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "REES46_COSMETICS",
+       "REES46_MULTI"
+      ],
+      "cells_slower": 11,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9388,
+       "ci95": [
+        0.9284,
+        0.9581
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2114,
+       "ci95": [
+        1.1607,
+        1.2448
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9667,
+       "ci95": [
+        0.9508,
+        0.983
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1098,
+       "ci95": [
+        1.107,
+        1.1349
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.5172,
+       "ci95": [
+        1.3719,
+        1.6776
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.9456,
+       "ci95": [
+        0.923,
+        0.9876
+       ],
+       "outcome": "win"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.4704,
+       "ci95": [
+        1.3563,
+        1.5329
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0532,
+       "ci95": [
+        1.0261,
+        1.0727
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0649,
+       "ci95": [
+        1.0483,
+        1.083
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.1372,
+       "ci95": [
+        1.1051,
+        1.1701
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.1193,
+       "ci95": [
+        1.0834,
+        1.1391
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0128,
+        1.0433
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0542,
+       "ci95": [
+        1.0453,
+        1.0767
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0516,
+       "ci95": [
+        1.0356,
+        1.0722
+       ],
+       "outcome": "loss"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 1,
+      "tie": 1,
+      "loss": 18
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 18,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0344,
+       "ci95": [
+        1.0344,
+        1.0356
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0146,
+       "ci95": [
+        1.0146,
+        1.0149
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0255,
+        1.0266
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 1.0062,
+       "ci95": [
+        1.0058,
+        1.0064
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 1.0024,
+       "ci95": [
+        1.0024,
+        1.0024
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 1.0046,
+       "ci95": [
+        1.0042,
+        1.0047
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9748,
+       "ci95": [
+        0.9646,
+        0.9919
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2693,
+       "ci95": [
+        1.2196,
+        1.2933
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9898,
+       "ci95": [
+        0.9734,
+        1.0067
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1395,
+       "ci95": [
+        1.1343,
+        1.1641
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.9562,
+       "ci95": [
+        1.8256,
+        2.1105
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0789,
+       "ci95": [
+        1.0613,
+        1.1252
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 2.0404,
+       "ci95": [
+        1.9812,
+        2.1045
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.3081,
+       "ci95": [
+        1.2908,
+        1.3286
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.1124,
+       "ci95": [
+        1.0951,
+        1.1322
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.199,
+       "ci95": [
+        1.1651,
+        1.2335
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.1903,
+       "ci95": [
+        1.1425,
+        1.2065
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0598,
+       "ci95": [
+        1.0461,
+        1.0765
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.1024,
+       "ci95": [
+        1.09,
+        1.126
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0995,
+       "ci95": [
+        1.0839,
+        1.1188
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "threshold-in": {
+    "batches_named_correctly": 76,
+    "batches_backward": 72,
+    "none": {
+     "counts": {
+      "win": 6,
+      "tie": 9,
+      "loss": 5
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS",
+       "REES46_MULTI"
+      ],
+      "cells_slower": 5,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.412,
+       "ci95": [
+        0.3744,
+        0.4306
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.503,
+       "ci95": [
+        0.5002,
+        0.5099
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.627,
+       "ci95": [
+        0.5734,
+        0.6384
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9404,
+       "ci95": [
+        0.9382,
+        0.9475
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.1261,
+       "ci95": [
+        1.1031,
+        1.1443
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9667,
+       "ci95": [
+        0.9508,
+        0.983
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1098,
+       "ci95": [
+        1.107,
+        1.1349
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.5172,
+       "ci95": [
+        1.3719,
+        1.6776
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.9456,
+       "ci95": [
+        0.923,
+        0.9876
+       ],
+       "outcome": "win"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.4704,
+       "ci95": [
+        1.3563,
+        1.5329
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0532,
+       "ci95": [
+        1.0261,
+        1.0727
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 4,
+      "tie": 1,
+      "loss": 15
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 15,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0344,
+       "ci95": [
+        1.0344,
+        1.0356
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0146,
+       "ci95": [
+        1.0146,
+        1.0149
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0255,
+        1.0266
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.4199,
+       "ci95": [
+        0.3814,
+        0.4384
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.5059,
+       "ci95": [
+        0.5032,
+        0.513
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.6325,
+       "ci95": [
+        0.5786,
+        0.6437
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9732,
+       "ci95": [
+        0.9708,
+        0.9795
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.1699,
+       "ci95": [
+        1.1562,
+        1.188
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9898,
+       "ci95": [
+        0.9734,
+        1.0067
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1395,
+       "ci95": [
+        1.1343,
+        1.1641
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.9562,
+       "ci95": [
+        1.8256,
+        2.1105
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0789,
+       "ci95": [
+        1.0613,
+        1.1252
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 2.0404,
+       "ci95": [
+        1.9812,
+        2.1045
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.3081,
+       "ci95": [
+        1.2908,
+        1.3286
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0322,
+       "ci95": [
+        1.0284,
+        1.0322
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0388,
+       "ci95": [
+        1.0388,
+        1.0427
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0441,
+       "ci95": [
+        1.0404,
+        1.0455
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0221,
+       "ci95": [
+        1.0216,
+        1.024
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0293,
+       "ci95": [
+        1.0288,
+        1.0305
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0304,
+       "ci95": [
+        1.0297,
+        1.0326
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "batches": [
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 40.08737552967024,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8923,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 42.75289507302542,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8002,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 44.19577710253078,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6914,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 46.35831184063724,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6489,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 47.0494795260048,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5909,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 40.08737552967024,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3176,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 42.75289507302542,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1634,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 44.19577710253078,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0412,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 46.35831184063724,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9263,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 47.0494795260048,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7874,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 40.08737552967024,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3151,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 42.75289507302542,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1722,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 44.19577710253078,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 46.35831184063724,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0125,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 47.0494795260048,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9227,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 30.71291142716137,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4654,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 29.916882881964565,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4397,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 29.18589922780168,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4224,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 29.52411634707022,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4156,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 28.636528967240316,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4056,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 6,
+     "feature": 27.735600622917904,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3905,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 7,
+     "feature": 27.134007835294284,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3877,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 8,
+     "feature": 26.295282077465597,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3788,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 30.71291142716137,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5794,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 29.916882881964565,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5495,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 29.18589922780168,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5267,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 29.52411634707022,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5208,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 28.636528967240316,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5029,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 6,
+     "feature": 27.735600622917904,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4766,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 7,
+     "feature": 27.134007835294284,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4585,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 8,
+     "feature": 26.295282077465597,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4375,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 30.71291142716137,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7106,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 29.916882881964565,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.671,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 29.18589922780168,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6557,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 29.52411634707022,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6461,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 28.636528967240316,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6216,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 6,
+     "feature": 27.735600622917904,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5949,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 7,
+     "feature": 27.134007835294284,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5713,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 8,
+     "feature": 26.295282077465597,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5596,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 1,
+     "feature": 26.34003096383331,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6874,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 2,
+     "feature": 26.107236985583103,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 3,
+     "feature": 29.292285813936523,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1237,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 4,
+     "feature": 31.274074969407533,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 5,
+     "feature": 33.38578968979103,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9586,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 26.34003096383331,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3275,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 26.107236985583103,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 29.292285813936523,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3631,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 31.274074969407533,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2459,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 33.38578968979103,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1004,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 1,
+     "feature": 23.893994778067885,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0571,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 2,
+     "feature": 25.45269080688733,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9157,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 3,
+     "feature": 25.92665341391662,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 4,
+     "feature": 27.591844356757573,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0353,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 5,
+     "feature": 27.666672388992893,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0246,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 6,
+     "feature": 28.259033350739294,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 7,
+     "feature": 28.47874746778863,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9521,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 8,
+     "feature": 29.503786323473637,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 23.893994778067885,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2257,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 25.45269080688733,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 25.92665341391662,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 27.591844356757573,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2242,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 27.666672388992893,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1594,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 6,
+     "feature": 28.259033350739294,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 7,
+     "feature": 28.47874746778863,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1026,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 8,
+     "feature": 29.503786323473637,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0123,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 3.3776847771567784,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.9401,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 3.50906308039831,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.048,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 3.769879118943825,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1951,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 3.636813099714522,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5683,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 3.9045725350784504,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5157,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 3.3776847771567784,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3767,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 3.50906308039831,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8208,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 3.769879118943825,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1592,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 3.636813099714522,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8507,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 3.9045725350784504,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7821,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 2.5141315294882673,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4024,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 2.907216471049868,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0219,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 3.1070842758031194,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2202,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 3.2802663620238706,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3259,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 3.462700854471195,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.178,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 3.6255828846475273,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4711,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 3.9346998363851564,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.6316,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 3.942062103906103,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.8795,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 2.5141315294882673,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5279,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 2.907216471049868,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0598,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 3.1070842758031194,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2465,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 3.2802663620238706,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0657,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 3.462700854471195,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1558,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 6,
+     "feature": 3.6255828846475273,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 7,
+     "feature": 3.9346998363851564,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0851,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 8,
+     "feature": 3.942062103906103,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8664,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 1,
+     "feature": 34.7895436889135,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9962,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 2,
+     "feature": 46.94319865567868,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2739,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 3,
+     "feature": 46.2031364842353,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0479,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 4,
+     "feature": 50.27338086234673,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0046,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 5,
+     "feature": 55.94237906623246,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9898,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 1,
+     "feature": 34.7895436889135,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0694,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 2,
+     "feature": 46.94319865567868,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3255,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 3,
+     "feature": 46.2031364842353,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.12,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 4,
+     "feature": 50.27338086234673,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1281,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 5,
+     "feature": 55.94237906623246,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1036,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 34.7895436889135,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9181,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 46.94319865567868,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3569,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 46.2031364842353,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0678,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 50.27338086234673,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0984,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 55.94237906623246,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.09,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 1,
+     "feature": 31.344994425110652,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.133,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 2,
+     "feature": 38.51401562252832,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3434,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 3,
+     "feature": 45.369351589512306,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1885,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 4,
+     "feature": 42.04051223367631,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0429,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 5,
+     "feature": 45.37091887899405,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.019,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 6,
+     "feature": 47.4578322182941,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9348,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 7,
+     "feature": 49.77322623197965,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9517,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 8,
+     "feature": 52.334203617037666,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9474,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 1,
+     "feature": 31.344994425110652,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2277,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 2,
+     "feature": 38.51401562252832,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 3,
+     "feature": 45.369351589512306,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2097,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 4,
+     "feature": 42.04051223367631,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9763,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 5,
+     "feature": 45.37091887899405,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 6,
+     "feature": 47.4578322182941,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.025,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 7,
+     "feature": 49.77322623197965,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0385,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 8,
+     "feature": 52.334203617037666,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.009,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 31.344994425110652,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1581,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 38.51401562252832,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9808,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 45.369351589512306,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1946,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 42.04051223367631,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0156,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 45.37091887899405,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.008,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 47.4578322182941,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0658,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 49.77322623197965,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0186,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 52.334203617037666,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0716,
+     "lodo_choice": "Backward-global[least]"
+    }
+   ]
+  },
+  "scan-per-forward": {
+   "tau_leaving_out": {
+    "HM": 1.6360401268875653,
+    "REES46_COSMETICS": 14.474573880054713,
+    "REES46_MULTI": 14.474573880054713,
+    "TAFENG": 17.567384827595802
+   },
+   "tau_in_sample": 14.474573880054713,
+   "gate": {
+    "a": false,
+    "b": false,
+    "passed": false
+   },
+   "threshold-lodo": {
+    "batches_named_correctly": 57,
+    "batches_backward": 75,
+    "none": {
+     "counts": {
+      "win": 4,
+      "tie": 8,
+      "loss": 8
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS",
+       "REES46_MULTI"
+      ],
+      "cells_slower": 8,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.503,
+       "ci95": [
+        0.5002,
+        0.5099
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9388,
+       "ci95": [
+        0.9284,
+        0.9581
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2114,
+       "ci95": [
+        1.1607,
+        1.2448
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9667,
+       "ci95": [
+        0.9508,
+        0.983
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1098,
+       "ci95": [
+        1.107,
+        1.1349
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.9456,
+       "ci95": [
+        0.923,
+        0.9876
+       ],
+       "outcome": "win"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0649,
+       "ci95": [
+        1.0483,
+        1.083
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.1035,
+       "ci95": [
+        1.0723,
+        1.1533
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0823,
+       "ci95": [
+        1.0609,
+        1.0981
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0128,
+        1.0433
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.0542,
+       "ci95": [
+        1.0453,
+        1.0767
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0416,
+       "ci95": [
+        1.0294,
+        1.0603
+       ],
+       "outcome": "loss"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 2,
+      "tie": 1,
+      "loss": 17
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 17,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 1.0344,
+       "ci95": [
+        1.0344,
+        1.0356
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 1.0146,
+       "ci95": [
+        1.0146,
+        1.0149
+       ],
+       "outcome": "loss"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0255,
+        1.0266
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 1.0062,
+       "ci95": [
+        1.0058,
+        1.0064
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.5059,
+       "ci95": [
+        0.5032,
+        0.513
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 1.0046,
+       "ci95": [
+        1.0042,
+        1.0047
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9748,
+       "ci95": [
+        0.9646,
+        0.9919
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2693,
+       "ci95": [
+        1.2196,
+        1.2933
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9898,
+       "ci95": [
+        0.9734,
+        1.0067
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1395,
+       "ci95": [
+        1.1343,
+        1.1641
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.2586,
+       "ci95": [
+        1.2231,
+        1.3302
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0789,
+       "ci95": [
+        1.0613,
+        1.1252
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.2809,
+       "ci95": [
+        1.2599,
+        1.3063
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.1362,
+       "ci95": [
+        1.1228,
+        1.1621
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.1124,
+       "ci95": [
+        1.0951,
+        1.1322
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.1647,
+       "ci95": [
+        1.1318,
+        1.2145
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.147,
+       "ci95": [
+        1.119,
+        1.1749
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0598,
+       "ci95": [
+        1.0461,
+        1.0765
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.1024,
+       "ci95": [
+        1.09,
+        1.126
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.089,
+       "ci95": [
+        1.0755,
+        1.1073
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "threshold-in": {
+    "batches_named_correctly": 80,
+    "batches_backward": 100,
+    "none": {
+     "counts": {
+      "win": 8,
+      "tie": 3,
+      "loss": 9
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS",
+       "REES46_MULTI"
+      ],
+      "cells_slower": 9,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 0.6947,
+       "ci95": [
+        0.6771,
+        0.7045
+       ],
+       "outcome": "win"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 0.9738,
+       "ci95": [
+        0.9517,
+        0.9843
+       ],
+       "outcome": "win"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0595,
+       "ci95": [
+        1.0392,
+        1.074
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.412,
+       "ci95": [
+        0.3744,
+        0.4306
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.503,
+       "ci95": [
+        0.5002,
+        0.5099
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.627,
+       "ci95": [
+        0.5734,
+        0.6384
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9388,
+       "ci95": [
+        0.9284,
+        0.9581
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2114,
+       "ci95": [
+        1.1607,
+        1.2448
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9667,
+       "ci95": [
+        0.9508,
+        0.983
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1098,
+       "ci95": [
+        1.107,
+        1.1349
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 0.9456,
+       "ci95": [
+        0.923,
+        0.9876
+       ],
+       "outcome": "win"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "outcome": "tie"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.0649,
+       "ci95": [
+        1.0483,
+        1.083
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.0843,
+       "ci95": [
+        1.0334,
+        1.114
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.0521,
+       "ci95": [
+        1.0295,
+        1.0818
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0262,
+       "ci95": [
+        1.0128,
+        1.0433
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.057,
+       "ci95": [
+        1.0349,
+        1.0796
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0318,
+       "ci95": [
+        1.023,
+        1.0475
+       ],
+       "outcome": "loss"
+      }
+     }
+    },
+    "full": {
+     "counts": {
+      "win": 5,
+      "tie": 2,
+      "loss": 13
+     },
+     "part_b": {
+      "datasets_with_a_win": [
+       "HM",
+       "REES46_COSMETICS"
+      ],
+      "cells_slower": 13,
+      "passed": false
+     },
+     "cells": {
+      "HM/L5/2.627801297667858E-4": {
+       "ratio": 0.7374,
+       "ci95": [
+        0.7192,
+        0.748
+       ],
+       "outcome": "win"
+      },
+      "HM/L5/2.6450303651111185E-5": {
+       "ratio": 0.9926,
+       "ci95": [
+        0.9695,
+        1.0031
+       ],
+       "outcome": "tie"
+      },
+      "HM/L5/9.702014156824094E-5": {
+       "ratio": 1.0917,
+       "ci95": [
+        1.0715,
+        1.1069
+       ],
+       "outcome": "loss"
+      },
+      "HM/W8/2.627801297667858E-4": {
+       "ratio": 0.4199,
+       "ci95": [
+        0.3814,
+        0.4384
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/2.6450303651111185E-5": {
+       "ratio": 0.5059,
+       "ci95": [
+        0.5032,
+        0.513
+       ],
+       "outcome": "win"
+      },
+      "HM/W8/9.702014156824094E-5": {
+       "ratio": 0.6325,
+       "ci95": [
+        0.5786,
+        0.6437
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/1.5625E-4": {
+       "ratio": 0.9748,
+       "ci95": [
+        0.9646,
+        0.9919
+       ],
+       "outcome": "win"
+      },
+      "REES46_COSMETICS/L5/2.2097086912079613E-4": {
+       "ratio": 1.2693,
+       "ci95": [
+        1.2196,
+        1.2933
+       ],
+       "outcome": "loss"
+      },
+      "REES46_COSMETICS/W8/1.5625E-4": {
+       "ratio": 0.9898,
+       "ci95": [
+        0.9734,
+        1.0067
+       ],
+       "outcome": "tie"
+      },
+      "REES46_COSMETICS/W8/2.2097086912079613E-4": {
+       "ratio": 1.1395,
+       "ci95": [
+        1.1343,
+        1.1641
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/0.0014865088937534012": {
+       "ratio": 1.2586,
+       "ci95": [
+        1.2231,
+        1.3302
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/L5/2.51639114367071E-4": {
+       "ratio": 1.0789,
+       "ci95": [
+        1.0613,
+        1.1252
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/0.0014865088937534012": {
+       "ratio": 1.2809,
+       "ci95": [
+        1.2599,
+        1.3063
+       ],
+       "outcome": "loss"
+      },
+      "REES46_MULTI/W8/2.51639114367071E-4": {
+       "ratio": 1.1362,
+       "ci95": [
+        1.1228,
+        1.1621
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001006556457468284": {
+       "ratio": 1.1124,
+       "ci95": [
+        1.0951,
+        1.1322
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.001363134665831572": {
+       "ratio": 1.1406,
+       "ci95": [
+        1.0912,
+        1.1733
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/L5/0.0014865088937534012": {
+       "ratio": 1.1241,
+       "ci95": [
+        1.0858,
+        1.1455
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001006556457468284": {
+       "ratio": 1.0598,
+       "ci95": [
+        1.0461,
+        1.0765
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.001363134665831572": {
+       "ratio": 1.1014,
+       "ci95": [
+        1.0801,
+        1.126
+       ],
+       "outcome": "loss"
+      },
+      "TAFENG/W8/0.0014865088937534012": {
+       "ratio": 1.0767,
+       "ci95": [
+        1.0676,
+        1.0914
+       ],
+       "outcome": "loss"
+      }
+     }
+    }
+   },
+   "batches": [
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 7.296490668849281,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8923,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 8.957516860815879,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8002,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 10.442019618928484,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6914,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 12.639118745696658,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6489,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 14.208400018227909,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5909,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 2.3067941000799075,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3176,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 2.831929482773548,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1634,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 3.3012567743969563,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0412,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 3.9958722454421416,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9263,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 4.492002364034054,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7874,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 4.51754800439006,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3151,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 5.545955481260272,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1722,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 6.465070269010802,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 7.825381852489336,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0125,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/L5/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 8.796986395385064,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9227,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 1,
+     "feature": 3.301058452907219,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4654,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 2,
+     "feature": 3.2468924550378664,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4397,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 3,
+     "feature": 3.195584367425772,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4224,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 4,
+     "feature": 3.2601634400551,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4156,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 5,
+     "feature": 3.1916845342011504,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4056,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 6,
+     "feature": 3.117969419487369,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3905,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 7,
+     "feature": 3.0753887596337037,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3877,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.627801297667858E-4",
+     "batch": 8,
+     "feature": 3.003110553475934,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.3788,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 1,
+     "feature": 0.6332290940448189,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5794,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 2,
+     "feature": 0.6228386431490959,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5495,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 3,
+     "feature": 0.6129964139673723,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5267,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 4,
+     "feature": 0.625384364147203,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5208,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 5,
+     "feature": 0.6122483242576678,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5029,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 6,
+     "feature": 0.5981078429624915,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4766,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 7,
+     "feature": 0.5899397620128131,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4585,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/2.6450303651111185E-5",
+     "batch": 8,
+     "feature": 0.5760749172494126,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.4375,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 1,
+     "feature": 1.9503075046283187,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7106,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 2,
+     "feature": 1.91830554112257,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.671,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 3,
+     "feature": 1.8879920675062918,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6557,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 4,
+     "feature": 1.9261462086060936,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6461,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 5,
+     "feature": 1.8856879962172546,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6216,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 6,
+     "feature": 1.8421361647420464,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5949,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 7,
+     "feature": 1.8169789669373573,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5713,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "HM/W8/9.702014156824094E-5",
+     "batch": 8,
+     "feature": 1.7742760793933865,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.5596,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 1,
+     "feature": 0.2616244955833345,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.6874,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 2,
+     "feature": 0.28888192863404627,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 3,
+     "feature": 0.3762355686028743,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1237,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 4,
+     "feature": 0.4550053325917885,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/1.5625E-4",
+     "batch": 5,
+     "feature": 0.5468911493044577,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9586,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 1.855961112920646,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3275,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 2.0493250243057903,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 2.669010724961348,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3631,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 3.227802509772626,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2459,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/L5/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 3.8796394192616592,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1004,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 1,
+     "feature": 0.7675474419149746,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0571,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 2,
+     "feature": 0.8770512378248128,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9157,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 3,
+     "feature": 0.9506393689325281,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9797,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 4,
+     "feature": 1.0864297821746667,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0353,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 5,
+     "feature": 1.1516738019411097,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0246,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 6,
+     "feature": 1.2375262579954966,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9588,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 7,
+     "feature": 1.30599262256201,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9521,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/1.5625E-4",
+     "batch": 8,
+     "feature": 1.4161191408544849,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 1,
+     "feature": 1.9195560558750904,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2257,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 2,
+     "feature": 2.1934136223280634,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0699,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 3,
+     "feature": 2.377449859040573,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 4,
+     "feature": 2.7170475123379476,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2242,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 5,
+     "feature": 2.88021599732416,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1594,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 6,
+     "feature": 3.0949240309015873,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1172,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 7,
+     "feature": 3.266151263969431,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1026,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_COSMETICS/W8/2.2097086912079613E-4",
+     "batch": 8,
+     "feature": 3.5415661941180434,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0123,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 78.99696255564284,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.9401,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 91.96970411102383,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.048,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 127.23741817229642,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1951,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 133.36485991097146,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5683,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 158.2935585231736,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5157,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 2.826294360890281,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3767,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 3.290423425060753,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8208,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 4.552205373988934,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1592,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 4.771428410830418,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8507,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/L5/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 5.663308782336773,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.7821,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 130.22571369891148,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4024,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 258.68494557403983,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0219,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 377.7592934894229,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2202,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 493.00739371534195,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3259,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 635.2082563154652,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.178,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 792.9981515711645,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.4711,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 1114.264325323475,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.6316,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 1253.4964058328198,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.8795,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 1,
+     "feature": 20.926369636963695,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.5279,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 2,
+     "feature": 41.56887788778878,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0598,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 3,
+     "feature": 60.703300330033,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2465,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 4,
+     "feature": 79.22287128712871,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0657,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 5,
+     "feature": 102.07356435643564,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1558,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 6,
+     "feature": 127.42930693069307,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 7,
+     "feature": 179.05455445544555,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0851,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "REES46_MULTI/W8/2.51639114367071E-4",
+     "batch": 8,
+     "feature": 201.42818481848184,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.8664,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 1,
+     "feature": 4.31864554177398,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9962,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 2,
+     "feature": 7.503967078288461,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2739,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 3,
+     "feature": 8.072807167903687,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0479,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 4,
+     "feature": 9.843514807267573,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0046,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001006556457468284",
+     "batch": 5,
+     "feature": 12.526191259832128,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9898,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 1,
+     "feature": 6.467208691644428,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0694,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 2,
+     "feature": 11.237254977537729,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3255,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 3,
+     "feature": 12.089097884331192,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.12,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 4,
+     "feature": 14.740747741881517,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1281,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.001363134665831572",
+     "batch": 5,
+     "feature": 18.758078708981138,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1036,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 1,
+     "feature": 7.233263960038046,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9181,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 2,
+     "feature": 12.568332848729222,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3569,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 3,
+     "feature": 13.521078444411629,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0678,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 4,
+     "feature": 16.486822131334748,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0984,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/L5/0.0014865088937534012",
+     "batch": 5,
+     "feature": 20.98001489584375,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.09,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 1,
+     "feature": 3.695274186712723,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.133,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 2,
+     "feature": 5.107553770379316,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.3434,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 3,
+     "feature": 7.0629186994201545,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1885,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 4,
+     "feature": 6.906993362415915,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0429,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 5,
+     "feature": 8.025405037086134,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.019,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 6,
+     "feature": 9.011502118524797,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9348,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 7,
+     "feature": 10.099641831756522,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9517,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001006556457468284",
+     "batch": 8,
+     "feature": 11.364253492193484,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9474,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 1,
+     "feature": 5.525499878298787,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2277,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 2,
+     "feature": 7.637264871471211,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9656,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 3,
+     "feature": 10.561098971872925,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.2097,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 4,
+     "feature": 10.327945655743205,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9763,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 5,
+     "feature": 12.000293432939058,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0804,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 6,
+     "feature": 13.474792760505117,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.025,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 7,
+     "feature": 15.101875231043696,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0385,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.001363134665831572",
+     "batch": 8,
+     "feature": 16.992834121446293,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.009,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 1,
+     "feature": 6.1838536327193365,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1581,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 2,
+     "feature": 8.547231772635145,
+     "winner": "Backward-global[least]",
+     "median_backward_over_incremental": 0.9808,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 3,
+     "feature": 11.819435649473258,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.1946,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 4,
+     "feature": 11.55850251895381,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0156,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 5,
+     "feature": 13.430107641559783,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.008,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 6,
+     "feature": 15.080291013931678,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0658,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 7,
+     "feature": 16.90123754687627,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0186,
+     "lodo_choice": "Backward-global[least]"
+    },
+    {
+     "cell": "TAFENG/W8/0.0014865088937534012",
+     "batch": 8,
+     "feature": 19.017500918750464,
+     "winner": "HAUSP-UB[prefix+noEUCS]",
+     "median_backward_over_incremental": 1.0716,
+     "lodo_choice": "HAUSP-UB[prefix+noEUCS]"
+    }
+   ]
+  }
+ },
+ "self_check": {
+  "cells_compared": 20,
+  "mismatches": [],
+  "always_backward_counts": {
+   "win": 8,
+   "tie": 0,
+   "loss": 12
+  }
+ }
+}

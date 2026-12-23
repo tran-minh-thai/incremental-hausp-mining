@@ -1,0 +1,14 @@
+{
+ "command": "python3 analysis/simulate_selector.py",
+ "kind": "probe",
+ "tool_sha256": "6ead8bb782b62e70084ef9d27145ea1a9dc44dedadb54f6b2c7fe5d00e5e8fba",
+ "git_commit": "78731c492511f69e65f8fe842773417b9681601a",
+ "tree": "clean",
+ "inputs": {
+  "results-gen2/end-to-end-backward-paired/exp16/experiment16_end_to_end.csv": "e5e79847b4685728de31550845559482cc3dee139abd7c21782f8c2deea3091c",
+  "results-gen2/end-to-end-backward-paired/ties/exp16/experiment16_end_to_end.csv": "324f7945a078b6f4f1d46fe417f36f7943fed41ff2094e3264d0d741a3c4b14a",
+  "results-gen2/end-to-end-backward-paired/exp16/analysis.json": "c17434e4f4ff32e95aae778ca0f5ce4749470aa892b0fd24e1a463cd492fbdef"
+ },
+ "data_manifest_sha256": "9392acb59a6afa69256c257ba27640869e28f36dfd147082fe8fffcb81021cea",
+ "python": "3.9.6"
+}
