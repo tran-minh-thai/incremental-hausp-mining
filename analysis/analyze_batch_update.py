@@ -13,7 +13,8 @@ bootstrap interval (common.bootstrap_ratio). Batch 0, the load of the base datab
 Integrity checks (exit 1 if one fails): every row OK; one clean commit and one environment; every planned cell, arm and
 repetition with every batch; deterministic columns equal across repetitions and, for the counts of patterns, across arms;
 these counts equal to the recorded results (results-probe/inchausp-bt-results), whose digests must agree with
-EHAUSM's; no change under src/ between the commit of those results and the commit measured; phases not above the total.
+EHAUSM's; no change, between the commit of the results of an arm and the commit measured, of a source file that arm can run
+(EHAUSM runs everything but the tree and its checker); phases not above the total.
 
 Usage: python3 analysis/analyze_batch_update.py [--dir DIR] [--partial]
        --partial: the plan's other cells may be missing (probe twin); everything present is still checked
@@ -83,15 +84,18 @@ def main() -> int:
                 problems.append(f"recorded results of {c} {x} {m}: incomplete or different from the other arms")
             if rows:
                 p, _ = ae.read(res.where(c, x, m) / "exp17" / "experiment17_results.csv")
-                src |= {(k[0], k[4]) for k in p}
+                src |= {(k[0], k[4], m == EHAUSM) for k in p}
         known[(c, float(x))] = {b: v[0] for b, v in ref.items()}
-    if len(src) != 1 or next(iter(src))[1] != "clean":
+    if not src or any(k[1] != "clean" for k in src):
         problems.append(f"recorded results come from {sorted(src)}")
     elif len(prov) == 1:
         measured = next(iter(prov))[0]
-        d = subprocess.run(["git", "diff", "--quiet", next(iter(src))[0], measured, "--", "src", "pom.xml"], cwd=ROOT)
-        if d.returncode != 0:
-            problems.append(f"src/ differs, or cannot be compared, between the recorded results ({next(iter(src))[0]}) and the measured commit ({measured})")
+        for commit, _, remining in sorted(src):
+            tree = [":(exclude)src/main/java/IncHAUSP_BT.java", ":(exclude)src/main/java/IncHAUSP_BTCheck.java"] if remining else []
+            d = subprocess.run(["git", "diff", "--quiet", commit, measured, "--", "src", "pom.xml", *tree], cwd=ROOT)
+            if d.returncode != 0:
+                problems.append(f"the code of {'EHAUSM' if remining else 'the tree arms'} differs, or cannot be compared, between the "
+                                f"recorded results ({commit}) and the measured commit ({measured})")
     for key, t in tables.items():
         for k, reps in want[key].items():
             if k not in t:
