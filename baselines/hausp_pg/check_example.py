@@ -4,12 +4,12 @@
 
 Example: Table 1 of Cao, Duan, Gan, "Dual Pruning and Sorting-Free Overestimation for Average-Utility Sequential
 Pattern Mining" (arXiv:2510.04014v1), external utilities a:2 b:1 c:4 d:3 e:6 f:5 g:8, threshold xi = 12 %, so that
-xi x u(D) = 36 (Section 4.3).
+xi x u(D) = 36 (their running example).
 
 Three checks:
 1. the enumeration below, written from the definitions of the paper (au(s) = sum over q-sequences of the largest
    utility of an instance divided by the number of items of s), reproduces the average utilities the paper states:
-   the seven 1-sequences of Figure 5 and the five extensions of <{a,c},{b}> in Section 4.3;
+   the seven 1-sequences of Figure 5 and the five extensions of <{a,c},{b}> in its running example;
 2. HAUSP-PG (through HauspPgDriver) reports the same number of patterns as the enumeration;
 3. the experiment-16 reference miner (ExactnessProbe, HAUSP-UB against the independent re-miner) agrees with the
    enumeration on the same database.
@@ -40,7 +40,7 @@ TABLE1 = [  # itemsets of (item, quantity)
 XI = 0.12
 STATED = {  # pattern (itemsets as strings) -> average utility stated in the paper
     ("a",): 8, ("b",): 15, ("c",): 48, ("d",): 48, ("e",): 66, ("f",): 30, ("g",): 40,   # Figure 5
-    ("ac", "bg"): 15.75, ("ac", "bg", "e"): 19.8, ("ac", "bg", "d", "e"): 20,            # Section 4.3
+    ("ac", "bg"): 15.75, ("ac", "bg", "e"): 19.8, ("ac", "bg", "d", "e"): 20,            # running example
     ("ac", "b", "e"): 26, ("ac", "be"): 17.5,
 }
 # The paper prints 26 for <{a,c},{b},{e}>; its definitions give (36 + 4 + 6 + 14 + 9 + 36) / 4 = 105 / 4 = 26.25 (QS1:
