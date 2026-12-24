@@ -1,0 +1,28 @@
+# commit 8ec1aed15c221d68d79c041384e900285b48d418, jar sha256 4f53a94e7f0be3d9, size limit 10
+batch	patterns	entering	leaving	absent_from_base	digest
+0	7064615	0	0	0	d07a577a0c90efe5a5473896afe9548a054c264fab8feb2f334d50cecfd38750
+1	33510	31552	7062657	31552	96ffa868a5607d389dac834f49d9e82e183a4947e900b3787de1f0d0fc6d8149
+2	4729	2079	30860	2774	634f444c3d3a3291da8dd6aed351d2d49065bc7a3d43ba58fdf38b22b587718c
+3	4112	688	1305	2193	4601f6498424efa4a4a1103a82b1b409e828fb554b73f4c5e0fb5942ba94c1a6
+4	4654	777	235	2760	e8ad875cf1f22a60af3703825a7fa46dcecd23209a50fb75d786471b4c0fd5ed
+5	5066	665	253	3181	9174a80ea50dd21b360cd2dd5f70c4e7d6a8adbc16fe5ae2a7496d30b4360771
+6	5286	486	266	3433	7be715a6ea768ec45a41dc5623762a7428abc9bbc4cf493ed1695d07b32e09a9
+7	5523	628	391	3696	828d6f0b0cfd55ce8a72cc4865dd65c2e3e83409f050beb14f7606f0186f54fa
+8	6114	702	111	4291	d9bb32a3d26e806d49af8396b570c7f78ff25e2f9042451e16de18b3a4098639
+# base_one_customer 7062185
+# base_top_customer 800
+# base_top_customer_patterns 7056232
+# final_one_customer 0
+# final_top_customer none
+# final_top_customer_patterns 0
+# example_eligible 680
+# example_pattern <(87)(87)(19)(19)(87)(19)>
+# example_utility 34048722
+# example_length 6
+# example_customers 38
+# example_ratio 1.4379279330281693
+# total_utility 50515239277
+# top_occurrence_utility 5473639
+# top_occurrence_customer 230571
+# top_occurrence_item 31
+# top_occurrence_batch 7

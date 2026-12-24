@@ -7,6 +7,7 @@ Writes results-gen2/paper-bt/numbers.json: numbers, counts and cell lists keyed 
 Sources, all inside the repository:
   results-gen2/batch-update/                    experiment 17 (analysis/analyze_batch_update.py must report no problem)
   results-invariant/update-work/                nodes computed from the stored sequences (analysis/count_update_work.py)
+  results-invariant/result-change/              how the result changes per batch, patterns of one customer (analysis/count_result_change.py)
   results-probe/inchausp-bt-results/summary.json   every pattern set against EHAUSM's; no times
   results-invariant/inchausp-bt-check/          the class against the definitions on random databases, with injected faults
   results-invariant/ehausm-check/               EHAUSM against an exhaustive enumeration on random databases
@@ -35,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
 import analyze_batch_update as abu  # noqa: E402
 import common  # noqa: E402
+import count_result_change as change  # noqa: E402
 import count_update_work as work  # noqa: E402
 import export_paper_v2 as v2  # noqa: E402
 import run_batch_update_results as res  # noqa: E402
@@ -111,6 +113,21 @@ def datasets():
                 profiles[cell] = {"inputs_sha256": digests, "profile": v2.dataset_cell(name, s, digests)}
             out.setdefault(name, {})[s] = v2.stored_profile(cell, digests, profiles)
     store.write_bytes((json.dumps(profiles, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+    return out
+
+
+def result_change():
+    """Per cell, medians over the update batches, the empty one included: the share of R_t that was not in R_(t-1), and the
+    share of R_(t-1) that is not in R_t; and the counts of the first and the last result."""
+    out = {}
+    for cell, xi in res.CELLS:
+        rows, facts = change.load(cell, xi)
+        n = [int(r["patterns"]) for r in rows]
+        median = lambda col, of: statistics.median(int(rows[b][col]) / of(b) for b in range(1, len(rows)))
+        out[f"{cell}/{float(xi)}"] = {
+            "entering_median": median("entering", lambda b: n[b]), "leaving_median": median("leaving", lambda b: n[b - 1]),
+            "patterns_first": n[0], "patterns_last": n[-1], "absent_from_first": int(rows[-1]["absent_from_base"]),
+            **{k: int(v) if v.isdigit() else v for k, v in facts.items() if not k.startswith("example_")}}
     return out
 
 
@@ -197,6 +214,8 @@ def main():
     subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_batch_update.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
     if work.compare():
         fail("the counts of update work do not match the timed runs")
+    if change.compare():
+        fail("the counts of the changes of the result do not match the recorded results")
     analysis = json.loads((BASE / "analysis.json").read_text(encoding="utf-8"))
     if analysis["problems"]:
         fail("the analysis of experiment 17 reports a problem")
@@ -204,7 +223,7 @@ def main():
     if len(prov) != 1:
         fail(f"more than one environment: {prov}")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), "datasets": datasets(),
+    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), "result_change": result_change(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(f"export_paper_bt: wrote {(OUT / 'numbers.json').relative_to(ROOT).as_posix()}, {len(data['cells'])} cells")

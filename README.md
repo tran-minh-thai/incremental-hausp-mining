@@ -19,6 +19,7 @@ extended sequence whose new part does not hold the last item of the pattern.
 | `IncHAUSP_BTCheck` | The tree against the definitions on random databases, with injected faults |
 | `EhausmCheck` | EHAUSM against exhaustive enumeration |
 | `UpdateWork` | Counts of the nodes and positions a batch touches |
+| `ResultChange` | Patterns that enter and leave with each batch, and patterns of one customer |
 
 | Label in the CSVs | Meaning |
 |---|---|
@@ -36,6 +37,7 @@ mvn -q -DskipTests package
 python3 analysis/check_inchausp_bt.py                 # the stored tree against the definitions, and injected faults
 java -cp build/incremental-hausp-mining-1.0.0.jar EhausmCheck random 2000 20261224   # EHAUSM against exhaustive enumeration
 python3 analysis/run_batch_update_results.py --check  # recorded result digests of the three arms, compared cell by cell
+python3 analysis/count_result_change.py --check        # the change of the result, against the digests of EHAUSM
 ```
 
 ### Rebuilding the numbers
@@ -56,6 +58,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
 | Live heap | `results-gen2/live-mem/` | `analyze_live_heap.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
+| Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
 | Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/` | `run_batch_update_results.py`, `check_inchausp_bt.py` |
 | Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
 

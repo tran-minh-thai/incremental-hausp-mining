@@ -1,0 +1,28 @@
+# commit 8ec1aed15c221d68d79c041384e900285b48d418, jar sha256 4f53a94e7f0be3d9, size limit 10
+batch	patterns	entering	leaving	absent_from_base	digest
+0	1797	0	0	0	8dd8b4b0869375e7ff030f2c9b03753b27d3d54f1a17cc6acb241e1e6502b69a
+1	1788	55	64	55	39925f5f39f42c696cf711a946ef88c414bc6a0c148dbb15c84b0cb648d0665c
+2	1773	60	75	89	756a2694e62f568231545baf4500704f9c485f69eee9c57d3fdf449e6f00a94b
+3	1779	55	49	118	2d2997a5d88142b68a9828bacc73e7ffff0c1ba6c9a5e2620218132b61026cbc
+4	1795	74	58	156	c6f4c4f6c8029e6593a4c814c7333f7621c59c22bb255798ef8932ba2efcacbf
+5	1774	40	61	165	fbc80e23d3798d3604a64de772e3d2fb33bcc72c39e5256174050317a3e99eb2
+6	1774	41	41	178	8cb6244ba93ee135896e9bf5a30f82ee172f91b80959cd3248305bbd70e6f0aa
+7	1782	34	26	195	74078f99c69b1472d25030b884df419caf21e5bdafaef7fe68c8a30df5f4052c
+8	1764	26	44	191	0e35165215b8706b0b94f3625c35efca7d928084106d83cdebc690e835be7d73
+# base_one_customer 0
+# base_top_customer none
+# base_top_customer_patterns 0
+# final_one_customer 0
+# final_top_customer none
+# final_top_customer_patterns 0
+# example_eligible 8
+# example_pattern <(15829)(56)>
+# example_utility 177255
+# example_length 2
+# example_customers 8
+# example_ratio 1.2628872677185734
+# total_utility 635183029
+# top_occurrence_utility 59962
+# top_occurrence_customer 85033
+# top_occurrence_item 5164
+# top_occurrence_batch 8

@@ -5,11 +5,10 @@
 The counts do not depend on the machine and no time is recorded. Outputs, under results-invariant/result-change/:
   <CELL>_<minUtil>.tsv   a row per batch; the first line names the commit and the JAR, the lines "# name value" at the end hold
                          the patterns of one customer, the largest item occurrence and the example of an entering pattern
-  example.json           the items of the example on H&M in the words of the source (--names)
 
 The example is chosen by a rule that was fixed before any result was seen: H&M, middle threshold, weekly batches; among the
 patterns present after batch 8 and not after batch 7, with at least two baskets and at least two customers, the one with
-the largest average utility, printed as product_type_name.
+the largest average utility. No pattern satisfies it (example_eligible 0), and the rule was not changed, so the paper has no example.
 
 --check compares, without running an arm, and exits 1 on any problem:
   * the digest of every batch with the one EHAUSM gave (results-probe/inchausp-bt-results), and the number of patterns
@@ -20,12 +19,10 @@ the largest average utility, printed as product_type_name.
 
 Usage: python3 analysis/count_result_change.py [--jobs 3] [--heap 8g] [--only NAME-SCHEDULE ...] [--check]
        python3 analysis/count_result_change.py --recount TAFENG-W8 0.0014865088937534012 ...
-       python3 analysis/count_result_change.py --names TRANSACTIONS.csv ARTICLES.csv
 """
 import argparse
 import csv
 import hashlib
-import json
 import re
 import subprocess
 import sys
@@ -40,8 +37,6 @@ import run_batch_update_results as res  # noqa: E402
 
 OUT = ROOT / "results-invariant" / "result-change"
 TIMED = ROOT / "results-gen2" / "batch-update" / "exp17" / "experiment17_batch_update.csv"
-EXAMPLE = ("HM-W8", "9.702014156824094E-5")
-HM_SCALE = 10 ** 6
 
 
 def path(cell, xi):
@@ -167,46 +162,6 @@ def recount(jar, heap, cell, xi):
     return 0 if ok else 1
 
 
-# ------------------------------------------------------------------ the words of the example
-def names(transactions, articles):
-    """Items are numbered in order of first appearance among the lines of positive utility (analysis/update_profile.py)."""
-    import pandas as pd
-    _, facts = load(*EXAMPLE)
-    if facts["example_pattern"] == "none":
-        print("count_result_change: no pattern satisfies the rule")
-        return 1
-    code, total = {}, Counter()
-    for ch in pd.read_csv(transactions, usecols=["article_id", "price"], dtype=str, chunksize=2_000_000):
-        u = (ch["price"].astype(float) * HM_SCALE).round().astype("int64")
-        ch = ch.assign(u=u)[u > 0]
-        for a in ch["article_id"].drop_duplicates():
-            code.setdefault(a, len(code) + 1)
-        for a, v in ch.groupby("article_id")["u"].sum().items():
-            total[a] += int(v)
-    baskets = [[int(i) for i in s.split(",")] for s in facts["example_pattern"][2:-2].split(")(")]
-    back = {c: a for a, c in code.items()}
-    want = {i for s in baskets for i in s}
-    # the numbering is right when the items have, in the batch files, the utility the source gives them
-    have = Counter()
-    rx = re.compile(r"(?<!\d)(%s)\[(\d+)\]" % "|".join(map(str, sorted(want))))
-    with (ROOT / "datasets" / "maint" / EXAMPLE[0] / "db_seq.txt").open() as fh:
-        for line in fh:
-            for i, u in rx.findall(line):
-                have[int(i)] += int(u)
-    wrong = [i for i in want if have[i] != total[back[i]]]
-    if wrong:
-        print(f"count_result_change: the utilities of items {wrong} differ from the source")
-        return 1
-    art = pd.read_csv(articles, dtype=str).set_index("article_id")
-    out = {"cell": EXAMPLE[0], "minUtil": EXAMPLE[1], "pattern": facts["example_pattern"], "eligible": int(facts["example_eligible"]),
-           "ratio": float(facts["example_ratio"]), "customers": int(facts["example_customers"]), "items_checked": len(want),
-           "baskets": [[{"item": i, "article_id": back[i], "product_type_name": art.loc[back[i], "product_type_name"],
-                         "prod_name": art.loc[back[i], "prod_name"]} for i in s] for s in baskets]}
-    (OUT / "example.json").write_bytes((json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
-    print(json.dumps(out, ensure_ascii=False))
-    return 0
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=3)
@@ -214,12 +169,9 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--recount", nargs="*")
-    ap.add_argument("--names", nargs=2)
     a = ap.parse_args()
     if a.check:
         return compare()
-    if a.names:
-        return names(*a.names)
     git = lambda *x: subprocess.run(["git", *x], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if git("status", "--porcelain", "--", "src"):
         print("count_result_change: src/ has uncommitted changes; the commit written into the files would not describe the code")
