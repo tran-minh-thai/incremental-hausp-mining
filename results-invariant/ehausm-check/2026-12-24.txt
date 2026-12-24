@@ -1,0 +1,26 @@
+# commit 8c7425015bbf28e6a97757b321f1592a809feb69, jar sha256 ed0435d06ff14999; class EhausmCheck: example | random 2000 20261224 | printed 2000 20261224 | random 300 7 FAULT
+## example
+compared 76 stated values; disagreements: 0
+exit 0
+## random
+fault '': compared 20000 result sets (4276546 patterns) and 10788200 bound values; wrong sets 0, node counts 0, bounds 0
+exit 0
+## printed line of the paper
+printed last line: 4669 of 10000 result sets incomplete, 1259340 of 2138273 patterns lost; first: database 0 minUtil 0.02 <(1)(2,3)(2,5)>
+Table 2 of the paper, mu=126: 3 results by the theorem, 3 by the printed line
+Table 2 of the paper, mu=75: 18 results by the theorem, 12 by the printed line
+Table 2 of the paper, mu=50: 42 results by the theorem, 27 by the printed line
+Table 2 of the paper, mu=30: 91 results by the theorem, 61 by the printed line
+exit 0
+## fault biub
+fault 'biub': compared 3000 result sets (618302 patterns) and 1573174 bound values; wrong sets 1798, node counts 0, bounds 313442
+exit 1
+## fault twaub
+fault 'twaub': compared 3000 result sets (618302 patterns) and 1573174 bound values; wrong sets 1412, node counts 0, bounds 40878
+exit 1
+## fault cmap
+fault 'cmap': compared 3000 result sets (618302 patterns) and 224604 bound values; wrong sets 1702, node counts 0, bounds 297
+exit 1
+## fault amub
+fault 'amub': compared 3000 result sets (618302 patterns) and 1573174 bound values; wrong sets 1202, node counts 0, bounds 0
+exit 1
