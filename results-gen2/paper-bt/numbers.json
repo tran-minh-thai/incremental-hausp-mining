@@ -7272,6 +7272,8 @@
    ]
   },
   "cells": 23,
+  "ehausm_databases": 2000,
+  "ehausm_results": 20000,
   "faults": [
    "cap",
    "enter",
@@ -7318,68 +7320,8 @@
   "3": 0.2622,
   "5": 0.0648
  },
- "live_heap_mb": {
-  "HM-W8/0.0002627801297667858": {
-   "EHAUSM-2020": 2611.9,
-   "IncHAUSP-BT": 3198.6,
-   "IncHAUSP-BT[forward]": 3187.5
-  },
-  "HM-W8/2.6450303651111185e-05": {
-   "EHAUSM-2020": 3261.2,
-   "IncHAUSP-BT": 9267.5,
-   "IncHAUSP-BT[forward]": 9238.0
-  },
-  "HM-W8/9.702014156824094e-05": {
-   "EHAUSM-2020": 2852.7,
-   "IncHAUSP-BT": 4151.7,
-   "IncHAUSP-BT[forward]": 4115.5
-  },
-  "REES46_COSMETICS-W8/0.00011048543456039807": {
-   "EHAUSM-2020": 146.5,
-   "IncHAUSP-BT": 272.2,
-   "IncHAUSP-BT[forward]": 285.1
-  },
-  "REES46_COSMETICS-W8/0.00015625": {
-   "EHAUSM-2020": 135.3,
-   "IncHAUSP-BT": 215.6,
-   "IncHAUSP-BT[forward]": 229.3
-  },
-  "REES46_COSMETICS-W8/0.00022097086912079613": {
-   "EHAUSM-2020": 121.3,
-   "IncHAUSP-BT": 171.1,
-   "IncHAUSP-BT[forward]": 195.2
-  },
-  "REES46_MULTI-W8/0.000251639114367071": {
-   "EHAUSM-2020": 281.4,
-   "IncHAUSP-BT": 307.4,
-   "IncHAUSP-BT[forward]": 314.2
-  },
-  "REES46_MULTI-W8/0.0014865088937534012": {
-   "EHAUSM-2020": 308.6,
-   "IncHAUSP-BT": 294.9,
-   "IncHAUSP-BT[forward]": 295.2
-  },
-  "REES46_MULTI-W8/7.8125e-05": {
-   "EHAUSM-2020": 189.3,
-   "IncHAUSP-BT": 359.4,
-   "IncHAUSP-BT[forward]": 361.5
-  },
-  "TAFENG-W8/0.001006556457468284": {
-   "EHAUSM-2020": 69.2,
-   "IncHAUSP-BT": 76.5,
-   "IncHAUSP-BT[forward]": 184.4
-  },
-  "TAFENG-W8/0.001363134665831572": {
-   "EHAUSM-2020": 63.4,
-   "IncHAUSP-BT": 53.8,
-   "IncHAUSP-BT[forward]": 67.1
-  },
-  "TAFENG-W8/0.0014865088937534012": {
-   "EHAUSM-2020": 66.9,
-   "IncHAUSP-BT": 52.5,
-   "IncHAUSP-BT[forward]": 51.0
-  }
- },
+ "live_heap_mb": null,
+ "live_heap_repetitions": null,
  "protocol": {
   "commands": 471,
   "limit_s": [
@@ -7424,8 +7366,20 @@
     "xi": 0.00022097086912079613
    }
   ],
+  "cosmetics_first_batch_decides": true,
   "cosmetics_grid_start": 0.02,
   "cosmetics_min_patterns": 10,
-  "cosmetics_rule": "sqrt2+first-batch"
+  "cosmetics_rule": "sqrt2+first-batch",
+  "selection_limit_s": 1800,
+  "tafeng_around_target": [
+   {
+    "patterns": 1911,
+    "xi": 0.0010511205190671432
+   },
+   {
+    "patterns": 38829,
+    "xi": 0.001006556457468284
+   }
+  ]
  }
 }

@@ -9,10 +9,13 @@ Sources, all inside the repository:
   results-invariant/update-work/                nodes computed from the stored sequences (analysis/count_update_work.py)
   results-probe/inchausp-bt-results/summary.json   every pattern set against EHAUSM's; no times
   results-invariant/inchausp-bt-check/          the class against the definitions on random databases, with injected faults
+  results-invariant/ehausm-check/               EHAUSM against an exhaustive enumeration on random databases
+  results-gen2/live-mem/                        live heap (analysis/analyze_live_heap.py); null in the output until it is measured
   results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
   datasets/maint/<NAME>-<W8|D56>/               the inputs, checked against MANIFEST.sha256; results-gen2/paper-bt/
                                                 dataset_profiles.json holds what was measured from them
-  scripts/plans/batch-update.json, MEASUREMENT_MACHINE.txt, the threshold registration of REES46 cosmetics
+  scripts/plans/batch-update.json, MEASUREMENT_MACHINE.txt, results-probe/select-xi/ and results-probe/first-batch-static/
+                                                (the registered choice of the thresholds)
 
 Two statistics are computed here, by the rule of the analysis (median over repetitions, percentile bootstrap over paired
 repetitions): the comparison with EHAUSM when reading the input is left out of both arms, and when the load of the base
@@ -128,6 +131,46 @@ def exactness():
             "faults": sorted(faults), "file": files[-1].name}
 
 
+def ehausm_enumeration():
+    """Runs of EHAUSM compared with an exhaustive enumeration on random databases, without a fault."""
+    text = sorted((ROOT / "results-invariant" / "ehausm-check").glob("*.txt"))[-1].read_text(encoding="utf-8")
+    m = re.search(r"random (\d+) \d+ \|", text.splitlines()[0])
+    n = re.search(r"^fault '': compared (\d+) result sets .*wrong sets 0, node counts 0, bounds 0$", text, re.M)
+    faults = re.findall(r"^fault '\w+': .*wrong sets (\d+)", text, re.M)
+    if not m or not n or len(faults) != 4 or "0" in faults:
+        fail("the comparison of EHAUSM with the enumeration failed, or a fault was not caught")
+    return {"ehausm_databases": int(m.group(1)), "ehausm_results": int(n.group(1))}
+
+
+def live_heap():
+    """Median over the repetitions of the plan live-heap; None until its runs are in."""
+    f = ROOT / "results-gen2" / "live-mem" / "analysis.json"
+    if not f.exists():
+        return {"live_heap_mb": None, "live_heap_repetitions": None}
+    subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_live_heap.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+    d = json.loads(f.read_text(encoding="utf-8"))["live_heap_mb"]
+    runs = {v["runs"] for c in d.values() for v in c.values()}
+    if len(runs) != 1:
+        fail(f"live heap: numbers of repetitions differ: {runs}")
+    return {"live_heap_mb": {k: {m: v["median"] for m, v in c.items()} for k, c in d.items()}, "live_heap_repetitions": runs.pop()}
+
+
+def thresholds():
+    """The registered choice: neighbours of the target of 10^4 on Ta-Feng, and what limited the grid of REES46 cosmetics."""
+    out = v2.thresholds()
+    probe = lambda f: json.loads((ROOT / "results-probe" / f).read_text(encoding="utf-8"))
+    ok = sorted((r for r in probe("select-xi/20261111-101639/runs.json")["TAFENG"] if r["status"] == "OK"), key=lambda r: -r["xi"])
+    i = next(i for i, r in enumerate(ok) if r["patterns"] > 10 ** 4)
+    out["tafeng_around_target"] = [{k: r[k] for k in ("xi", "patterns")} for r in ok[i - 1:i + 1]]
+    first, meta = (probe("first-batch-static/20261123-201951/" + f) for f in ("runs.json", "run_meta.json"))
+    out["selection_limit_s"] = meta["limit_seconds"]
+    whole = [r["xi"] for r in next(iter(probe("select-xi/20261123-215223/runs.json").values())) if r["status"] == "OK"]
+    timed_out = [r["xi"] for r in first["W8"] if r["status"] == "OT"]
+    lowest = min(a["xi"] for a in out["cosmetics_accepted"])
+    out["cosmetics_first_batch_decides"] = min(whole) in timed_out and min(whole) < lowest and all(x in timed_out for x in whole if x < lowest)
+    return out
+
+
 def false_difference():
     """The larger rate over the two kinds of simulated run times, without a second round of runs."""
     rows = json.loads((ROOT / "results-invariant" / "pair-count-simulation" / "result.json").read_text(encoding="utf-8"))["rows"]
@@ -158,8 +201,8 @@ def main():
     if len(prov) != 1:
         fail(f"more than one environment: {prov}")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], "live_heap_mb": analysis["live_heap_mb"], "datasets": datasets(),
-            "exactness": exactness(), "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": v2.thresholds()}
+    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), "datasets": datasets(),
+            "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(f"export_paper_bt: wrote {(OUT / 'numbers.json').relative_to(ROOT).as_posix()}, {len(data['cells'])} cells")
 
