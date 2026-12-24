@@ -7320,8 +7320,72 @@
   "3": 0.2622,
   "5": 0.0648
  },
- "live_heap_mb": null,
- "live_heap_repetitions": null,
+ "live_heap_mb": {
+  "HM-W8/0.0002627801297667858": {
+   "EHAUSM-2020": 2649.3,
+   "IncHAUSP-BT": 3238.9,
+   "IncHAUSP-BT[forward]": 3208.5
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "EHAUSM-2020": 3380.2,
+   "IncHAUSP-BT": 9287.0,
+   "IncHAUSP-BT[forward]": 9227.9
+  },
+  "HM-W8/9.702014156824094e-05": {
+   "EHAUSM-2020": 2903.5,
+   "IncHAUSP-BT": 4092.5,
+   "IncHAUSP-BT[forward]": 4120.4
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "EHAUSM-2020": 152.5,
+   "IncHAUSP-BT": 281.4,
+   "IncHAUSP-BT[forward]": 292.1
+  },
+  "REES46_COSMETICS-W8/0.00015625": {
+   "EHAUSM-2020": 134.6,
+   "IncHAUSP-BT": 223.9,
+   "IncHAUSP-BT[forward]": 236.5
+  },
+  "REES46_COSMETICS-W8/0.00022097086912079613": {
+   "EHAUSM-2020": 126.9,
+   "IncHAUSP-BT": 179.8,
+   "IncHAUSP-BT[forward]": 190.0
+  },
+  "REES46_MULTI-W8/0.000251639114367071": {
+   "EHAUSM-2020": 313.4,
+   "IncHAUSP-BT": 338.0,
+   "IncHAUSP-BT[forward]": 339.5
+  },
+  "REES46_MULTI-W8/0.0014865088937534012": {
+   "EHAUSM-2020": 312.7,
+   "IncHAUSP-BT": 326.9,
+   "IncHAUSP-BT[forward]": 328.4
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "EHAUSM-2020": 311.6,
+   "IncHAUSP-BT": 360.1,
+   "IncHAUSP-BT[forward]": 369.9
+  },
+  "TAFENG-W8/0.001006556457468284": {
+   "EHAUSM-2020": 74.0,
+   "IncHAUSP-BT": 77.7,
+   "IncHAUSP-BT[forward]": 186.7
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "EHAUSM-2020": 67.7,
+   "IncHAUSP-BT": 58.4,
+   "IncHAUSP-BT[forward]": 68.0
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "EHAUSM-2020": 66.5,
+   "IncHAUSP-BT": 55.5,
+   "IncHAUSP-BT[forward]": 59.4
+  }
+ },
+ "live_heap_overlap": [
+  "REES46_MULTI-W8/0.0014865088937534012"
+ ],
+ "live_heap_repetitions": 3,
  "protocol": {
   "commands": 471,
   "limit_s": [

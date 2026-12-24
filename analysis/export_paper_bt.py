@@ -146,13 +146,16 @@ def live_heap():
     """Median over the repetitions of the plan live-heap; None until its runs are in."""
     f = ROOT / "results-gen2" / "live-mem" / "analysis.json"
     if not f.exists():
-        return {"live_heap_mb": None, "live_heap_repetitions": None}
+        return {"live_heap_mb": None, "live_heap_repetitions": None, "live_heap_overlap": None}
     subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_live_heap.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
     d = json.loads(f.read_text(encoding="utf-8"))["live_heap_mb"]
     runs = {v["runs"] for c in d.values() for v in c.values()}
     if len(runs) != 1:
         fail(f"live heap: numbers of repetitions differ: {runs}")
-    return {"live_heap_mb": {k: {m: v["median"] for m, v in c.items()} for k, c in d.items()}, "live_heap_repetitions": runs.pop()}
+    bt, eh = "IncHAUSP-BT", "EHAUSM-2020"
+    overlap = sorted(k for k, c in d.items() if c[bt]["min"] <= c[eh]["max"] and c[eh]["min"] <= c[bt]["max"])
+    return {"live_heap_mb": {k: {m: v["median"] for m, v in c.items()} for k, c in d.items()}, "live_heap_repetitions": runs.pop(),
+            "live_heap_overlap": overlap}        # cells where the runs of the two arms do not separate
 
 
 def thresholds():

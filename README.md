@@ -1,14 +1,94 @@
 # incremental-hausp-mining
 
-Java implementation of IncHAUSP-PU (Incremental HAUSP mining with Prefix Utilities), an algorithm for incremental
-high-average-utility sequential pattern mining on quantitative sequence databases that grow in batches of new
-sequences and of itemsets appended to stored sequences. The result files and the source still use the earlier name
-HAUSP-UB for the arms (`HAUSP-UB[...]`); the labels are kept as recorded.
+Java implementation of IncHAUSP-BT, an incremental algorithm for high-average-utility sequential pattern mining on
+quantitative sequence databases that grow in batches of new sequences and of itemsets appended to stored sequences. It
+keeps a tree of candidates over the reversed sequences between batches, so that a stored value stays valid in every
+extended sequence whose new part does not hold the last item of the pattern.
 
-The section "Paper on the mixed update model" below covers everything behind that paper. The sections after it
-describe the earlier insert-only study (experiments 1 to 14), which is frozen.
+- "IncHAUSP-BT" below covers the algorithm, its measurements and how to rebuild every number of the paper.
+- "Earlier algorithm: IncHAUSP-PU" covers the version released as v1.0.1.
+- The sections after it describe the first, insert-only study (experiments 1 to 14), which is frozen.
 
-## Paper on the mixed update model
+## IncHAUSP-BT
+
+| Class | Role |
+|---|---|
+| `IncHAUSP_BT` | The algorithm; its class comment describes the tree, the bounds and the size limit |
+| `EhausmTruong2020` | Re-mining by EHAUSM, written from Truong et al., 2020 |
+| `Experiment17Runner` | One arm, one cell, one repetition; its class comment says what the clock covers |
+| `IncHAUSP_BTCheck` | The tree against the definitions on random databases, with injected faults |
+| `EhausmCheck` | EHAUSM against exhaustive enumeration |
+| `UpdateWork` | Counts of the nodes and positions a batch touches |
+
+| Label in the CSVs | Meaning |
+|---|---|
+| `IncHAUSP-BT` | the algorithm |
+| `IncHAUSP-BT[forward]` | the same code over the sequences in their own order |
+| `EHAUSM-2020` | re-mining by EHAUSM at every batch |
+
+The clock includes reading the input: the new part for the two incremental arms, the accumulated database for EHAUSM.
+Schedules: `W8` (eight weekly batches) and `D56` (the same eight weeks, one batch per day).
+
+### Build and check
+
+```bash
+mvn -q -DskipTests package
+python3 analysis/check_inchausp_bt.py                 # the stored tree against the definitions, and injected faults
+java -cp build/incremental-hausp-mining-1.0.0.jar EhausmCheck random 2000 20261224   # EHAUSM against exhaustive enumeration
+python3 analysis/run_batch_update_results.py --check  # recorded result digests of the three arms, compared cell by cell
+```
+
+### Rebuilding the numbers
+
+```bash
+python3 -m pip install -r analysis/requirements.txt
+python3 analysis/rebuild_paper_numbers.py           # every analysis behind the paper, then results-gen2/paper-bt/numbers.json
+python3 analysis/rebuild_paper_numbers.py --check   # rebuild and compare byte for byte with the committed outputs
+```
+
+Use a full clone (`git clone`, without `--depth`): the analyses compare the commits the runs were measured at. The batch
+inputs under `datasets/maint/` are not needed; without them the dataset table is read from
+`results-gen2/paper-bt/dataset_profiles.json`, measured from the inputs whose SHA-256 it records.
+
+| In the paper | Measured in | Analysis |
+|---|---|---|
+| Update time, load, forward tree | `results-gen2/batch-update/exp17/` | `analyze_batch_update.py` |
+| Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
+| Live heap | `results-gen2/live-mem/` | `analyze_live_heap.py` |
+| Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
+| Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/` | `run_batch_update_results.py`, `check_inchausp_bt.py` |
+| Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
+
+`results-gen2/batch-update/live-mem/` holds a first set of live-heap runs that no number uses; the file `SUPERSEDED.md`
+there says why.
+
+### Repeating the measurements
+
+The plans are `scripts/plans/batch-update.json` (471 commands) and `scripts/plans/live-heap.json` (108 commands), run by
+`scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
+inputs have to be built first:
+
+### Data preparation
+
+The raw datasets are not redistributed; the paper cites the source of each. The SHA-256 of the raw files of Ta-Feng,
+REES46 multi-category, H&M, Online Retail II and Dunnhumby used here are in
+`results-invariant/update-profile/20261111-095621/summary.json`. `analysis/build_raw_sequences.py --data NAME=PATH`
+turns each raw file into one sequence per customer (baskets in order of day,
+a row utility per item occurrence, scaled to an integer by the per-dataset factor of `analysis/update_profile.py`);
+`analysis/export_maintenance_inputs.py` splits each dataset into a base database and batches under the two
+schedules (half: the base holds the baskets up to the day at which half of them are reached, the rest is five
+batches of equal numbers of days; weekly: the base holds everything before the last eight weeks, one batch per week)
+and writes `datasets/maint/<DATASET>-<SCHEDULE>/`. Every file it writes is listed with its SHA-256 in
+`datasets/maint/MANIFEST.sha256`; the maintenance and end-to-end runners refuse inputs whose digests differ.
+`datasets/maint/INPUTS.md`, generated by `analysis/describe_maint_inputs.py` from the built rows, gives for each
+dataset the source file and its SHA-256, the columns used for customer, basket, item and utility, the integer
+scale, the day range, the day range and number of lines of every batch under both schedules, the SHA-256 of every
+input file, and the exact threshold strings measured on each cell.
+
+## Earlier algorithm: IncHAUSP-PU
+
+The result files and the source still use an earlier name, HAUSP-UB, for the arms (`HAUSP-UB[...]`); the labels are kept as
+recorded. "The paper" in this section is the manuscript that release v1.0.1 belongs to.
 
 ### Arm labels
 
@@ -31,43 +111,12 @@ above. The maintenance campaign also measured a half sample of Valued Shoppers (
 `results-gen2/maintenance-v2/exp15/experiment15_maintenance.csv`); the authors left it out of the paper on
 2026-12-10, and `analysis/export_paper_v2.py` drops it (`EXCLUDED`).
 
-### IncHAUSP-BT (experiment 17)
-
-`IncHAUSP_BT` keeps a tree of candidates over the reversed sequences between batches; its class comment describes the
-algorithm. `Experiment17Runner` compares it with the same code over the sequences in their own order
-(`IncHAUSP-BT[forward]`) and with re-mining by EHAUSM at every batch (`EHAUSM-2020`, class `EhausmTruong2020`, written
-from Truong et al., 2020). The clock includes reading the input: the new part for the incremental arms, the accumulated
-database for the re-mining arm. The option `--mode` selects times, live heap or a digest of the result, each written to
-its own file. Schedules: `W8` (eight weekly batches) and `D56` (the same eight weeks, one batch per day).
-
-```bash
-python3 analysis/check_inchausp_bt.py               # the stored tree against the definitions, and injected faults
-python3 analysis/run_batch_update_results.py        # result digests of the three arms on every cell of experiment 17
-```
-
-### Data preparation
-
-The raw datasets are not redistributed; the paper cites the source of each. The SHA-256 of the raw files of Ta-Feng,
-REES46 multi-category, H&M, Online Retail II and Dunnhumby used here are in
-`results-invariant/update-profile/20261111-095621/summary.json`. `analysis/build_raw_sequences.py --data NAME=PATH`
-turns each raw file into one sequence per customer (baskets in order of day,
-a row utility per item occurrence, scaled to an integer by the per-dataset factor of `analysis/update_profile.py`);
-`analysis/export_maintenance_inputs.py` splits each dataset into a base database and batches under the two
-schedules (half: the base holds the baskets up to the day at which half of them are reached, the rest is five
-batches of equal numbers of days; weekly: the base holds everything before the last eight weeks, one batch per week)
-and writes `datasets/maint/<DATASET>-<SCHEDULE>/`. Every file it writes is listed with its SHA-256 in
-`datasets/maint/MANIFEST.sha256`; the maintenance and end-to-end runners refuse inputs whose digests differ.
-`datasets/maint/INPUTS.md`, generated by `analysis/describe_maint_inputs.py` from the built rows, gives for each
-dataset the source file and its SHA-256, the columns used for customer, basket, item and utility, the integer
-scale, the day range, the day range and number of lines of every batch under both schedules, the SHA-256 of every
-input file, and the exact threshold strings measured on each cell.
-
 ### Rebuilding the numbers
 
 ```bash
 python3 -m pip install -r analysis/requirements.txt
-python3 analysis/rebuild_paper_numbers.py           # every analysis behind the paper, then results-gen2/paper-v2/numbers.json
-python3 analysis/rebuild_paper_numbers.py --check   # rebuild and compare byte for byte with the committed outputs
+python3 analysis/rebuild_paper_numbers.py --earlier           # every analysis behind it, then results-gen2/paper-v2/numbers.json
+python3 analysis/rebuild_paper_numbers.py --earlier --check   # rebuild and compare byte for byte with the committed outputs
 ```
 
 Use a full clone (`git clone`, without `--depth`): the analyses compare the commits the runs were measured at. The
@@ -112,7 +161,8 @@ datasets/                MANIFEST.sha256 and a toy database; the real datasets a
 results/                 Raw measurement logs: one CSV per campaign experiment, each opened by a
                          provenance line; live-heap runs are under results/mem/
 results-invariant/       Machine-independent results (pattern-set comparisons)
-results-probe/           Feasibility and verification runs; no number in the paper comes from here
+results-gen2/            Measurements of IncHAUSP-BT and IncHAUSP-PU, with their analyses
+results-probe/           Feasibility and verification runs; no time or memory in the paper comes from here
 analysis_out/            Generated tables and figures
 MEASUREMENT_MACHINE.txt  The machine every timing comes from
 COMMIT_MAP.tsv           Old commit identifiers mapped to current ones (see "Checks")
@@ -121,7 +171,7 @@ provenance_map.json      Commit recorded in each result file mapped to its curre
 
 | Class | Role |
 |---|---|
-| `HAUSP_UB` | The proposed algorithm. Its variants are the same class under an arm name (`HAUSP-UB`, `HAUSP-UB-L1`, `HAUSP-UB-L1L3`, or `HAUSP-UB[opt+opt]`); any other name is refused. |
+| `HAUSP_UB` | The algorithm of the insert-only study, and IncHAUSP-PU. Its variants are the same class under an arm name (`HAUSP-UB`, `HAUSP-UB-L1`, `HAUSP-UB-L1L3`, or `HAUSP-UB[opt+opt]`); any other name is refused. |
 | `EHAUSM_Remining` | Re-mining baseline and the reference for exactness checks |
 | `EHAUSM_Inc` | Incremental baseline that keeps a pattern tree across batches |
 | `Pre_HUSPM_adapt` | Pre-large baseline |
@@ -303,9 +353,9 @@ values. The table is generated from the sources by `analysis/default_parameters.
 | `RunIsolation.TEARDOWN_WAIT_SEC` | `5` | `src/main/java/RunIsolation.java:40` | Time allowed for a timed-out arm to stop before the run is marked `OT`. |
 | `HEAP` | `24g` | `scripts/run.sh:32` | JVM heap ceiling (`-Xmx`). Part of the identity of a measurement: numbers taken under different ceilings do not compare. |
 | `ALGO_TIMEOUT_MIN` | `90` | `scripts/run.sh:33` | Per-batch time limit in minutes passed as `--timeout`. |
-| `HEAP` (measurement campaign) | `24g` | `scripts/campaign.py:68` | Ceiling of every measurement, set by the campaign driver on the measurement machine. Below 32g so the JVM keeps compressing object references for every arm; a larger ceiling inflates the object-heavy baselines more than the proposed algorithm (`results-probe/oops-test`). A measurement under a different ceiling is not comparable, and B14 of `audit_results.py` refuses a tree that mixes them. |
-| `TIMEOUT_MIN` (measurement campaign) | `90` | `scripts/campaign.py:69` | Per-batch time limit the campaign driver passes as `--timeout`; the limit the paper states. |
-| garbage collector (measurement campaign) | `-XX:+UseG1GC` | `scripts/campaign.py:70` | Collector the campaign driver selects; it has to equal the development launcher's. |
+| `HEAP` (measurement campaign) | `24g` | `scripts/campaign.py:76` | Ceiling of every measurement, set by the campaign driver on the measurement machine. Below 32g so the JVM keeps compressing object references for every arm; a larger ceiling inflates the object-heavy baselines more than the proposed algorithm (`results-probe/oops-test`). A measurement under a different ceiling is not comparable, and B14 of `audit_results.py` refuses a tree that mixes them. |
+| `TIMEOUT_MIN` (measurement campaign) | `90` | `scripts/campaign.py:77` | Per-batch time limit the campaign driver passes as `--timeout`; the limit the paper states. |
+| garbage collector (measurement campaign) | `-XX:+UseG1GC` | `scripts/campaign.py:78` | Collector the campaign driver selects; it has to equal the development launcher's. |
 | garbage collector | `-XX:+UseG1GC` | `scripts/run.sh:97` | Collector selected on the command line; it changes both timing and the memory series. |
 
 Every per-experiment value (participating datasets, minimum-utility thresholds,
@@ -477,7 +527,7 @@ and `check_provenance.py --table` prints the mapping.
 
 ## Citation
 
-If you use this code or the parameters in `ExperimentConfig.java`, please cite the HAUSP-UB paper.
+If you use this code, please cite the paper it accompanies.
 
 ## License
 

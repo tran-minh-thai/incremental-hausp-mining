@@ -1,0 +1,247 @@
+{
+ "problems": [],
+ "values_compared": 9720,
+ "fewest_samples": 44,
+ "live_heap_mb": {
+  "TAFENG-W8/0.001006556457468284": {
+   "IncHAUSP-BT": {
+    "median": 77.7,
+    "min": 77.5,
+    "max": 77.8,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 186.7,
+    "min": 186.5,
+    "max": 188.3,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 74.0,
+    "min": 71.5,
+    "max": 74.1,
+    "runs": 3
+   }
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "IncHAUSP-BT": {
+    "median": 58.4,
+    "min": 58.3,
+    "max": 58.6,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 68.0,
+    "min": 67.2,
+    "max": 68.3,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 67.7,
+    "min": 67.6,
+    "max": 68.6,
+    "runs": 3
+   }
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "IncHAUSP-BT": {
+    "median": 55.5,
+    "min": 55.2,
+    "max": 55.7,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 59.4,
+    "min": 59.3,
+    "max": 60.0,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 66.5,
+    "min": 66.5,
+    "max": 66.7,
+    "runs": 3
+   }
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "IncHAUSP-BT": {
+    "median": 281.4,
+    "min": 280.6,
+    "max": 283.6,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 292.1,
+    "min": 291.2,
+    "max": 292.8,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 152.5,
+    "min": 152.2,
+    "max": 152.7,
+    "runs": 3
+   }
+  },
+  "REES46_COSMETICS-W8/0.00015625": {
+   "IncHAUSP-BT": {
+    "median": 223.9,
+    "min": 223.7,
+    "max": 223.9,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 236.5,
+    "min": 236.2,
+    "max": 237.8,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 134.6,
+    "min": 134.2,
+    "max": 134.8,
+    "runs": 3
+   }
+  },
+  "REES46_COSMETICS-W8/0.00022097086912079613": {
+   "IncHAUSP-BT": {
+    "median": 179.8,
+    "min": 178.3,
+    "max": 180.3,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 190.0,
+    "min": 189.7,
+    "max": 190.1,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 126.9,
+    "min": 126.6,
+    "max": 127.1,
+    "runs": 3
+   }
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "IncHAUSP-BT": {
+    "median": 360.1,
+    "min": 358.2,
+    "max": 360.2,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 369.9,
+    "min": 368.2,
+    "max": 372.8,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 311.6,
+    "min": 311.5,
+    "max": 349.8,
+    "runs": 3
+   }
+  },
+  "REES46_MULTI-W8/0.000251639114367071": {
+   "IncHAUSP-BT": {
+    "median": 338.0,
+    "min": 336.1,
+    "max": 338.2,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 339.5,
+    "min": 339.4,
+    "max": 340.6,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 313.4,
+    "min": 311.7,
+    "max": 334.2,
+    "runs": 3
+   }
+  },
+  "REES46_MULTI-W8/0.0014865088937534012": {
+   "IncHAUSP-BT": {
+    "median": 326.9,
+    "min": 326.6,
+    "max": 329.4,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 328.4,
+    "min": 325.2,
+    "max": 330.7,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 312.7,
+    "min": 312.2,
+    "max": 327.3,
+    "runs": 3
+   }
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "IncHAUSP-BT": {
+    "median": 9287.0,
+    "min": 9284.5,
+    "max": 9290.9,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 9227.9,
+    "min": 9174.8,
+    "max": 9240.0,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 3380.2,
+    "min": 3292.4,
+    "max": 3393.6,
+    "runs": 3
+   }
+  },
+  "HM-W8/9.702014156824094e-05": {
+   "IncHAUSP-BT": {
+    "median": 4092.5,
+    "min": 4089.4,
+    "max": 4098.7,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 4120.4,
+    "min": 4110.8,
+    "max": 4126.2,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 2903.5,
+    "min": 2879.4,
+    "max": 2903.6,
+    "runs": 3
+   }
+  },
+  "HM-W8/0.0002627801297667858": {
+   "IncHAUSP-BT": {
+    "median": 3238.9,
+    "min": 3215.7,
+    "max": 3247.3,
+    "runs": 3
+   },
+   "IncHAUSP-BT[forward]": {
+    "median": 3208.5,
+    "min": 3204.9,
+    "max": 3214.3,
+    "runs": 3
+   },
+   "EHAUSM-2020": {
+    "median": 2649.3,
+    "min": 2618.5,
+    "max": 2653.3,
+    "runs": 3
+   }
+  }
+ }
+}
