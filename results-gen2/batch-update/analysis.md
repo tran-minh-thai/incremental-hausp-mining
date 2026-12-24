@@ -41,21 +41,4 @@ Size limit: total time over that of the limit 10 (same campaign block), and batc
 | REES46_MULTI-W8/7.8125e-05 | 0.9841 (2) | 0.9771 (2) | 0.9641 (2) | 1 (2) | 0.9763 (2) |
 | HM-W8/0.0002627801297667858 | 0.9973 (0) | 0.9835 (0) | 0.9861 (0) | 1 (0) | 0.9772 (0) |
 
-Largest live heap over the batches, MB (one run, collections forced throughout).
-
-| cell | IncHAUSP-BT | forward | EHAUSM |
-|---|---|---|---|
-| TAFENG-W8/0.001006556457468284 | 76.5 | 184.4 | 69.2 |
-| TAFENG-W8/0.001363134665831572 | 53.8 | 67.1 | 63.4 |
-| TAFENG-W8/0.0014865088937534012 | 52.5 | 51.0 | 66.9 |
-| REES46_COSMETICS-W8/0.00011048543456039807 | 272.2 | 285.1 | 146.5 |
-| REES46_COSMETICS-W8/0.00015625 | 215.6 | 229.3 | 135.3 |
-| REES46_COSMETICS-W8/0.00022097086912079613 | 171.1 | 195.2 | 121.3 |
-| REES46_MULTI-W8/7.8125e-05 | 359.4 | 361.5 | 189.3 |
-| REES46_MULTI-W8/0.000251639114367071 | 307.4 | 314.2 | 281.4 |
-| REES46_MULTI-W8/0.0014865088937534012 | 294.9 | 295.2 | 308.6 |
-| HM-W8/2.6450303651111185e-05 | 9267.5 | 9238.0 | 3261.2 |
-| HM-W8/9.702014156824094e-05 | 4151.7 | 4115.5 | 2852.7 |
-| HM-W8/0.0002627801297667858 | 3198.6 | 3187.5 | 2611.9 |
-
-Integrity: 0 problems; 28638 values compared.
+Integrity: 0 problems; 27990 values compared.

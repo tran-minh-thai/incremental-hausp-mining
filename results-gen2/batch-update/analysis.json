@@ -3,7 +3,7 @@
  "commits": [
   "6001121"
  ],
- "values_compared": 28638,
+ "values_compared": 27990,
  "problems": [],
  "counts": {
   "daily_vs_ehausm": {
@@ -581,68 +581,6 @@
      "repetitions_above_1": 2
     }
    }
-  }
- },
- "live_heap_mb": {
-  "TAFENG-W8/0.001006556457468284": {
-   "IncHAUSP-BT": 76.5,
-   "IncHAUSP-BT[forward]": 184.4,
-   "EHAUSM-2020": 69.2
-  },
-  "TAFENG-W8/0.001363134665831572": {
-   "IncHAUSP-BT": 53.8,
-   "IncHAUSP-BT[forward]": 67.1,
-   "EHAUSM-2020": 63.4
-  },
-  "TAFENG-W8/0.0014865088937534012": {
-   "IncHAUSP-BT": 52.5,
-   "IncHAUSP-BT[forward]": 51.0,
-   "EHAUSM-2020": 66.9
-  },
-  "REES46_COSMETICS-W8/0.00011048543456039807": {
-   "IncHAUSP-BT": 272.2,
-   "IncHAUSP-BT[forward]": 285.1,
-   "EHAUSM-2020": 146.5
-  },
-  "REES46_COSMETICS-W8/0.00015625": {
-   "IncHAUSP-BT": 215.6,
-   "IncHAUSP-BT[forward]": 229.3,
-   "EHAUSM-2020": 135.3
-  },
-  "REES46_COSMETICS-W8/0.00022097086912079613": {
-   "IncHAUSP-BT": 171.1,
-   "IncHAUSP-BT[forward]": 195.2,
-   "EHAUSM-2020": 121.3
-  },
-  "REES46_MULTI-W8/7.8125e-05": {
-   "IncHAUSP-BT": 359.4,
-   "IncHAUSP-BT[forward]": 361.5,
-   "EHAUSM-2020": 189.3
-  },
-  "REES46_MULTI-W8/0.000251639114367071": {
-   "IncHAUSP-BT": 307.4,
-   "IncHAUSP-BT[forward]": 314.2,
-   "EHAUSM-2020": 281.4
-  },
-  "REES46_MULTI-W8/0.0014865088937534012": {
-   "IncHAUSP-BT": 294.9,
-   "IncHAUSP-BT[forward]": 295.2,
-   "EHAUSM-2020": 308.6
-  },
-  "HM-W8/2.6450303651111185e-05": {
-   "IncHAUSP-BT": 9267.5,
-   "IncHAUSP-BT[forward]": 9238.0,
-   "EHAUSM-2020": 3261.2
-  },
-  "HM-W8/9.702014156824094e-05": {
-   "IncHAUSP-BT": 4151.7,
-   "IncHAUSP-BT[forward]": 4115.5,
-   "EHAUSM-2020": 2852.7
-  },
-  "HM-W8/0.0002627801297667858": {
-   "IncHAUSP-BT": 3198.6,
-   "IncHAUSP-BT[forward]": 3187.5,
-   "EHAUSM-2020": 2611.9
   }
  },
  "cells": {

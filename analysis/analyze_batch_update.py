@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Experiment 17: IncHAUSP-BT, the same code over the sequences in their own order, and re-mining by EHAUSM.
 
-Reads a campaign directory (default results-gen2/batch-update): the timed runs, cap/ (the size limit) and live-mem/ (the
-live heap), and writes analysis.json and analysis.md into it.
+Reads a campaign directory (default results-gen2/batch-update): the timed runs and cap/ (the size limit), and
+writes analysis.json and analysis.md into it. Its live-mem/ is not read: the sampler of those runs slept 200 ms between two
+readings and read nothing during many short batches. analysis/analyze_live_heap.py reads the runs that replace them.
 
 Statistic: the median over the repetitions of the total time of batches 1..k, reading included. In every repetition the
 arms ran back to back, the order changing with the repetition, so repetition r of one arm is paired with repetition r of
@@ -35,7 +36,7 @@ import run_batch_update_results as res  # noqa: E402
 BT, FORWARD, EHAUSM = res.ARMS
 DET = ("lines", "appended", "sequences", "patterns", "nodes", "tree_size", "occurrences", "mined_again", "positions_changed", "positions_evaluated")
 PHASES = ("read_ns", "build_ns", "update_ns", "search_ns")
-REPS, CAP_REPS, CAPS = range(1, 6), range(1, 4), ("1.0", "2.0", "5.0", "10.0", "20.0")
+REPS, CAP_REPS, MEM_REPS, CAPS = range(1, 6), range(1, 4), range(1, 4), ("1.0", "2.0", "5.0", "10.0", "20.0")
 CAP_CELLS = [("TAFENG-D56", "0.001006556457468284"), ("REES46_COSMETICS-D56", "2.2097086912079613E-4"),
              ("REES46_MULTI-D56", "2.51639114367071E-4"), ("REES46_COSMETICS-W8", "1.1048543456039807E-4"),
              ("REES46_MULTI-W8", "7.8125E-5"), ("HM-W8", "2.627801297667858E-4")]
@@ -57,8 +58,7 @@ def main() -> int:
     a = ap.parse_args()
     base = ROOT / a.dir
     problems, prov, tables, compared = [], collections.Counter(), {}, 0
-    for key, f in (("time", "exp17/experiment17_batch_update.csv"), ("cap", "cap/exp17/experiment17_batch_update.csv"),
-                   ("mem", "live-mem/exp17/experiment17_live_heap.csv")):
+    for key, f in (("time", "exp17/experiment17_batch_update.csv"), ("cap", "cap/exp17/experiment17_batch_update.csv")):
         if not (base / f).exists():
             problems.append(f"{f} is missing")
             continue
@@ -71,8 +71,7 @@ def main() -> int:
     if len(prov) != 1 or any(k[4] != "clean" for k in prov):
         problems.append(f"not one clean commit and environment: {sorted(map(str, prov))}")
     want = {"time": {((c, float(x)), m, "0" if m == EHAUSM else "10.0"): REPS for c, x in res.CELLS for m in res.ARMS},
-            "cap": {((c, float(x)), BT, k): CAP_REPS for c, x in CAP_CELLS for k in CAPS},
-            "mem": {((c, float(x)), m, "0" if m == EHAUSM else "10.0"): range(1, 2) for c, x in MEM_CELLS for m in res.ARMS}}
+            "cap": {((c, float(x)), BT, k): CAP_REPS for c, x in CAP_CELLS for k in CAPS}}
     known, src = {}, set()
     for c, x in res.CELLS:
         ref = {}
@@ -115,7 +114,7 @@ def main() -> int:
                         problems.append(f"{key}: {k} rep {rp} batch {b}: deterministic columns differ")
                     if r["patterns"] != known[k[0]].get(b):
                         problems.append(f"{key}: {k} rep {rp} batch {b}: {r['patterns']} patterns, recorded {known[k[0]].get(b)}")
-                    if key != "mem" and sum(int(r[p]) for p in PHASES) > int(r["total_ns"]):
+                    if sum(int(r[p]) for p in PHASES) > int(r["total_ns"]):
                         problems.append(f"{key}: {k} rep {rp} batch {b}: phases above the total")
         for k in set(t) - set(want[key]):
             problems.append(f"{key}: unplanned run {k}")
@@ -176,16 +175,6 @@ def main() -> int:
             out["cap"][f"{c[0]}/{c[1]}"] = row
             lines.append(f"| {c[0]}/{c[1]} | " + " | ".join(
                 (f"{row[k]['vs_10']['ratio_of_medians']}" if k != "10.0" else "1") + f" ({row[k]['mined_again']})" for k in CAPS) + " |")
-        out["live_heap_mb"] = {}
-        lines += ["", "Largest live heap over the batches, MB (one run, collections forced throughout).", "",
-                  "| cell | IncHAUSP-BT | forward | EHAUSM |", "|---|---|---|---|"]
-        for c, x in MEM_CELLS:
-            c = (c, float(x))
-            if (c, BT, "10.0") not in tables["mem"]:
-                continue
-            v = {m: round(max(int(r["live_peak_bytes"]) for r in tables["mem"][(c, m, "0" if m == EHAUSM else "10.0")][1].values()) / 1e6, 1) for m in res.ARMS}
-            out["live_heap_mb"][f"{c[0]}/{c[1]}"] = v
-            lines.append(f"| {c[0]}/{c[1]} | {v[BT]} | {v[FORWARD]} | {v[EHAUSM]} |")
         out["cells"] = detail
     lines += ["", f"Integrity: {len(problems)} problems; {compared} values compared."] + [f"- {p}" for p in problems[:30]]
     (base / "analysis.json").write_bytes((json.dumps(out, indent=1) + "\n").encode("utf-8"))
