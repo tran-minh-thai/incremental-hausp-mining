@@ -115,6 +115,7 @@ public final class IncHAUSP_BTCheck {
         String fault = a.length > 3 ? a[3] : "";
         double[] xis = {0.02, 0.05, 0.1, 0.15, 0.25};
         if (!example(fault)) { resultWrong++; System.out.println("example: result differs"); }
+        for (int k = 0; k < WHAT.length; k++) if (!batches(k, fault)) { resultWrong++; System.out.println("example with " + WHAT[k] + ": result differs"); }
         for (int c = 0, done = 0; done < n; c++) {
             List<List<Sequence>> batches = BackwardUpdateCheck.randomBatches(new Random(seed * 1_000_003 + c));
             Map<Integer, Integer> items = new LinkedHashMap<>();
@@ -226,6 +227,42 @@ public final class IncHAUSP_BTCheck {
         t.processBatch(Arrays.asList(seq(3, 1, 10, 2, 10)), 1);
         results++;
         return Long.valueOf(40).equals(t.results().get("<(1)(2)>"));
+    }
+
+    private static final String[] WHAT = {"an item that enters while stored nodes gain its extensions", "a node that was not expanded before the batch"};
+
+    /** Two batches whose result is lost when the difference step treats recorded items wrongly; items 1 to 3 stand for a, b, c. */
+    private static boolean batches(int k, String fault) {
+        double xi = k == 0 ? 0.225 : 0.25;
+        List<List<Sequence>> parts = k == 0
+                ? Arrays.asList(Arrays.asList(baskets(1, new int[]{4, 1}, new int[]{2, 0})),
+                                Arrays.asList(baskets(2, new int[]{1, 2, 2, 2})))
+                : Arrays.asList(Arrays.asList(baskets(1, new int[]{3, 0}, new int[]{2, 16, 3, 26})),
+                                Arrays.asList(baskets(1, new int[]{1, 6, 2, 1, 3, 2}), baskets(2, new int[]{2, 6})));
+        IncHAUSP_BT t = new IncHAUSP_BT(xi);
+        t.fault = fault;
+        Map<Integer, Sequence> acc = new LinkedHashMap<>();
+        Map<String, Long> want = null;
+        for (int b = 0; b < parts.size(); b++) {
+            for (Sequence p : parts.get(b)) acc.put(p.sid, ArmDigest.join(acc.get(p.sid), p));
+            t.processBatch(parts.get(b), b);
+            EhausmTruong2020 e = new EhausmTruong2020(xi);
+            e.collect = true;
+            e.processBatch(new ArrayList<>(acc.values()), b);
+            want = new TreeMap<>(e.results);
+        }
+        return want.equals(new TreeMap<>(t.results())) && Long.valueOf(k == 0 ? 4 : 43).equals(want.get(k == 0 ? "<(1,2)>" : "<(2,3)(2)>"));
+    }
+
+    /** Each array is a basket: item, utility, item, utility, ... */
+    private static Sequence baskets(int sid, int[]... parts) {
+        Sequence s = new Sequence(sid);
+        for (int[] x : parts) {
+            Itemset e = new Itemset();
+            for (int i = 0; i < x.length; i += 2) e.items.add(new ItemQ(x[i], x[i + 1], x[i + 1]));
+            s.addItemset(e);
+        }
+        return s;
     }
 
     private static Sequence seq(int sid, int... itemUtility) {
