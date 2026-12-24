@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Export, as data, every measured quantity the manuscript on IncHAUSP-BT quotes.
+
+Writes results-gen2/paper-bt/numbers.json: numbers, counts and cell lists keyed by CSV names; no wording, no markup.
+
+Sources, all inside the repository:
+  results-gen2/batch-update/                    experiment 17 (analysis/analyze_batch_update.py must report no problem)
+  results-invariant/update-work/                nodes computed from the stored sequences (analysis/count_update_work.py)
+  results-probe/inchausp-bt-results/summary.json   every pattern set against EHAUSM's; no times
+  results-invariant/inchausp-bt-check/          the class against the definitions on random databases, with injected faults
+  results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
+  datasets/maint/<NAME>-<W8|D56>/               the inputs, checked against MANIFEST.sha256; results-gen2/paper-bt/
+                                                dataset_profiles.json holds what was measured from them
+  scripts/plans/batch-update.json, MEASUREMENT_MACHINE.txt, the threshold registration of REES46 cosmetics
+
+Two statistics are computed here, by the rule of the analysis (median over repetitions, percentile bootstrap over paired
+repetitions): the comparison with EHAUSM when reading the input is left out of both arms, and when the load of the base
+database is added to both.
+
+    python3 analysis/export_paper_bt.py
+"""
+import csv
+import json
+import re
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "analysis"))
+import analyze_batch_update as abu  # noqa: E402
+import common  # noqa: E402
+import count_update_work as work  # noqa: E402
+import export_paper_v2 as v2  # noqa: E402
+import run_batch_update_results as res  # noqa: E402
+
+OUT = ROOT / "results-gen2" / "paper-bt"
+BASE = ROOT / "results-gen2" / "batch-update"
+BT, FORWARD, EHAUSM = res.ARMS
+SCHEDULES = ("W8", "D56")
+
+
+def fail(msg):
+    print(f"export_paper_bt: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def timed():
+    """{(cell, xi, arm): {repetition: {batch: row}}} of the timed runs."""
+    out = {}
+    with open(BASE / "exp17" / "experiment17_batch_update.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            if r["dataset"] != "dataset":
+                out.setdefault((f"{r['dataset']}-{r['schedule']}", float(r["xi"]), r["arm"]), {}).setdefault(int(r["rep"]), {})[int(r["batch"])] = r
+    return out
+
+
+def cells(analysis, rows):
+    out = {}
+    for cell, xi in res.CELLS:
+        k = f"{cell}/{float(xi)}"
+        a = analysis["cells"][k]
+        total = lambda arm, f: {rp: sum(f(b, r) for b, r in v.items()) for rp, v in rows[(cell, float(xi), arm)].items()}
+        update = lambda b, r: int(r["total_ns"]) if b else 0
+        no_read = lambda b, r: int(r["total_ns"]) - int(r["read_ns"]) if b else 0
+        whole = lambda b, r: int(r["total_ns"])
+        ratio = lambda f, name: common.bootstrap_ratio(total(BT, f), total(EHAUSM, f), f"{k} {name}")
+        share = lambda arm: statistics.median(
+            sum(int(r["read_ns"]) for b, r in v.items() if b) / sum(int(r["total_ns"]) for b, r in v.items() if b)
+            for v in rows[(cell, float(xi), arm)].values())
+        w = {int(r["batch"]): r for r in work.table(work.path(cell, xi))}
+        if len(w) != res.batches(cell):
+            fail(f"{k}: update-work covers {len(w)} of {res.batches(cell)} batches; run analysis/count_update_work.py")
+        bt = rows[(cell, float(xi), BT)][1]
+        kept = [b for b in w if b and w[b]["mined_again"] == "0"]
+        out[k] = {
+            "dataset": cell.rsplit("-", 1)[0], "schedule": cell.rsplit("-", 1)[1], "xi": xi, "batches": a["batches"],
+            "patterns_last": a["patterns_last"], "update_ms": a["update_ms"], "load_ms": a["load_ms"], "phases_ms": a["phases_ms"],
+            "vs_ehausm": a["vs_ehausm"], "vs_forward": a["vs_forward"], "load_vs_ehausm": a["load_vs_ehausm"],
+            "vs_ehausm_without_reading": ratio(no_read, "without reading"), "vs_ehausm_with_load": ratio(whole, "with the load"),
+            "read_share": {BT: round(share(BT), 4), EHAUSM: round(share(EHAUSM), 4)},
+            "batches_faster": a["batches_faster"], "mined_again": a["mined_again"],
+            "tree_per_occurrence_max": max(int(r["tree_size"]) / int(r["occurrences"]) for r in bt.values()),
+            "nodes_stored_sum": sum(int(w[b]["nodes"]) for b in kept), "nodes_computed_sum": sum(int(w[b]["nodes_computed"]) for b in kept),
+            "batches_kept": len(kept), "occurrences_sum": sum(int(w[b]["occurrences"]) for b in kept),
+            "positions_changed_sum": sum(int(w[b]["positions_changed"]) for b in kept),
+            "positions_evaluated_sum": sum(int(w[b]["positions_evaluated"]) for b in kept),
+            "forward_positions_changed_sum": sum(int(r["positions_changed"]) for b, r in rows[(cell, float(xi), FORWARD)][1].items() if b),
+            "forward_positions_evaluated_sum": sum(int(r["positions_evaluated"]) for b, r in rows[(cell, float(xi), FORWARD)][1].items() if b),
+            "series_ms": {arm: [statistics.median(int(v[b]["total_ns"]) for v in rows[(cell, float(xi), arm)].values()) / 1e6
+                                for b in range(a["batches"] + 1)] for arm in res.ARMS}}
+        if a["update_ms"][BT] != round(statistics.median(total(BT, update).values()) / 1e6, 3):
+            fail(f"{k}: the totals read here differ from the analysis")
+    return out
+
+
+def datasets():
+    man, store = v2.manifest(), OUT / "dataset_profiles.json"
+    profiles = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    out = {}
+    for name in v2.E2E_DATASETS:
+        for s in SCHEDULES:
+            cell = f"{name}-{s}"
+            digests = v2.manifest_digests(cell, man)
+            if all((ROOT / "datasets" / "maint" / cell / f).exists() for f in v2.INPUT_FILES):
+                profiles[cell] = {"inputs_sha256": digests, "profile": v2.dataset_cell(name, s, digests)}
+            out.setdefault(name, {})[s] = v2.stored_profile(cell, digests, profiles)
+    store.write_bytes((json.dumps(profiles, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+    return out
+
+
+def exactness():
+    s = json.loads((ROOT / "results-probe" / "inchausp-bt-results" / "summary.json").read_text(encoding="utf-8"))
+    if s["cells"] != len(res.CELLS) or any(d for _, d in s["compared_and_different"].values()):
+        fail(f"the comparison with EHAUSM is incomplete or differs: {s['compared_and_different']}")
+    files = sorted((ROOT / "results-invariant" / "inchausp-bt-check").glob("*.txt"))
+    text = files[-1].read_text(encoding="utf-8")
+    total = {k: int(v) for k, v in re.findall(r"'([a-z ]+)': (\d+)", text.splitlines()[-1])}
+    faults = dict(re.findall(r"'(\w+)': (True|False)", text.splitlines()[-1]))
+    wrong = [int(x) for l in text.splitlines() if "fault=none" in l for x in re.findall(r"wrong (\d+)|over (\d+)", l) for x in x if x]
+    if any(wrong) or not wrong or set(faults.values()) != {"True"}:
+        fail(f"{files[-1].name}: a check without a fault failed, or a fault was not caught")
+    return {"cells": s["cells"], "batches_compared": s["compared_and_different"],
+            "max_length": {k: v["max_length"] for k, v in s["detail"].items()},
+            "random_databases": sum(int(m) for m in re.findall(r"^databases=(\d+) .*fault=none", text, re.M)), "random_compared": total,
+            "faults": sorted(faults), "file": files[-1].name}
+
+
+def false_difference():
+    """The larger rate over the two kinds of simulated run times, without a second round of runs."""
+    rows = json.loads((ROOT / "results-invariant" / "pair-count-simulation" / "result.json").read_text(encoding="utf-8"))["rows"]
+    return {str(n): max(r["false"] for r in rows if r["pairs"] == n) for n in (3, 5)}
+
+
+def protocol(prov):
+    plan = json.loads((ROOT / "scripts" / "plans" / "batch-update.json").read_text(encoding="utf-8"))
+    get = lambda c, k: c["args"][c["args"].index(k) + 1]
+    reps, limits = {}, set()
+    for c in plan["commands"]:
+        d = c["results_dir"].split("/")[-1]
+        reps.setdefault(d, set()).add(int(get(c, "--rep")))
+        limits.add(int(get(c, "--limit-s")))
+    machine = dict(re.findall(r"^(\w+)\s*=\s*(.+?)\s*$", (ROOT / "MEASUREMENT_MACHINE.txt").read_text(encoding="utf-8"), re.M))
+    return {"commands": len(plan["commands"]), "repetitions": {k: len(v) for k, v in reps.items()}, "limit_s": sorted(limits),
+            "machine": machine, "provenance": prov}
+
+
+def main():
+    subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_batch_update.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+    if work.compare():
+        fail("the counts of update work do not match the timed runs")
+    analysis = json.loads((BASE / "analysis.json").read_text(encoding="utf-8"))
+    if analysis["problems"]:
+        fail("the analysis of experiment 17 reports a problem")
+    prov, _ = abu.ae.read(BASE / "exp17" / "experiment17_batch_update.csv")
+    if len(prov) != 1:
+        fail(f"more than one environment: {prov}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], "live_heap_mb": analysis["live_heap_mb"], "datasets": datasets(),
+            "exactness": exactness(), "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": v2.thresholds()}
+    (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+    print(f"export_paper_bt: wrote {(OUT / 'numbers.json').relative_to(ROOT).as_posix()}, {len(data['cells'])} cells")
+
+
+if __name__ == "__main__":
+    main()

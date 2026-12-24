@@ -1,0 +1,7431 @@
+{
+ "cap": {
+  "HM-W8/0.0002627801297667858": {
+   "1.0": {
+    "mined_again": 0,
+    "update_ms": 2919.669,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9748,
+      1.0435
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0435,
+      0.9748,
+      0.9916
+     ],
+     "per_rep_sd": 0.0358,
+     "ratio_of_medians": 0.9973,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 2927.502
+   },
+   "2.0": {
+    "mined_again": 0,
+    "update_ms": 2879.168,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9835,
+      1.0069
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0069,
+      0.9835,
+      0.9994
+     ],
+     "per_rep_sd": 0.0119,
+     "ratio_of_medians": 0.9835,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 2860.688,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9716,
+      1.0079
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0053,
+      1.0079,
+      0.9716
+     ],
+     "per_rep_sd": 0.0202,
+     "ratio_of_medians": 0.9772,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "5.0": {
+    "mined_again": 0,
+    "update_ms": 2886.692,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9591,
+      1.0294
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0294,
+      0.9966,
+      0.9591
+     ],
+     "per_rep_sd": 0.0352,
+     "ratio_of_medians": 0.9861,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   }
+  },
+  "REES46_COSMETICS-D56/0.00022097086912079613": {
+   "1.0": {
+    "mined_again": 57,
+    "update_ms": 16195.072,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      11.6545,
+      12.0503
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      12.0503,
+      12.0192,
+      11.6545
+     ],
+     "per_rep_sd": 0.2201,
+     "ratio_of_medians": 12.0362,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 1345.534
+   },
+   "2.0": {
+    "mined_again": 57,
+    "update_ms": 19164.228,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      13.7531,
+      14.3274
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      14.2428,
+      14.3274,
+      13.7531
+     ],
+     "per_rep_sd": 0.31,
+     "ratio_of_medians": 14.2428,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 1333.05,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.964,
+      0.9985
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.964,
+      0.9915,
+      0.9985
+     ],
+     "per_rep_sd": 0.0182,
+     "ratio_of_medians": 0.9907,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    }
+   },
+   "5.0": {
+    "mined_again": 0,
+    "update_ms": 1341.635,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9724,
+      1.0063
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.9724,
+      0.9979,
+      1.0063
+     ],
+     "per_rep_sd": 0.0177,
+     "ratio_of_medians": 0.9971,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   }
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "1.0": {
+    "mined_again": 9,
+    "update_ms": 3887.123,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      2.5795,
+      2.6291
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      2.6163,
+      2.5795,
+      2.6291
+     ],
+     "per_rep_sd": 0.0257,
+     "ratio_of_medians": 2.6291,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 1478.494
+   },
+   "2.0": {
+    "mined_again": 9,
+    "update_ms": 4379.585,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      2.8306,
+      2.9955
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      2.9955,
+      2.8306,
+      2.9482
+     ],
+     "per_rep_sd": 0.0849,
+     "ratio_of_medians": 2.9622,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 1503.53,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9922,
+      1.0169
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0003,
+      0.9922,
+      1.0169
+     ],
+     "per_rep_sd": 0.0126,
+     "ratio_of_medians": 1.0169,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "5.0": {
+    "mined_again": 6,
+    "update_ms": 4987.121,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      3.2994,
+      3.4108
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      3.4108,
+      3.2994,
+      3.3731
+     ],
+     "per_rep_sd": 0.0567,
+     "ratio_of_medians": 3.3731,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   }
+  },
+  "REES46_MULTI-D56/0.000251639114367071": {
+   "1.0": {
+    "mined_again": 0,
+    "update_ms": 2315.506,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9483,
+      1.0594
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.963,
+      0.9483,
+      1.0594
+     ],
+     "per_rep_sd": 0.0603,
+     "ratio_of_medians": 0.963,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 2404.349
+   },
+   "2.0": {
+    "mined_again": 0,
+    "update_ms": 2395.116,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9353,
+      1.0367
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.9962,
+      0.9353,
+      1.0367
+     ],
+     "per_rep_sd": 0.051,
+     "ratio_of_medians": 0.9962,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 2264.734,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9387,
+      0.9785
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.9387,
+      0.9499,
+      0.9785
+     ],
+     "per_rep_sd": 0.0205,
+     "ratio_of_medians": 0.9419,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    }
+   },
+   "5.0": {
+    "mined_again": 0,
+    "update_ms": 2340.93,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.956,
+      1.0195
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.956,
+      1.0195,
+      1.0114
+     ],
+     "per_rep_sd": 0.0346,
+     "ratio_of_medians": 0.9736,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   }
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "1.0": {
+    "mined_again": 2,
+    "update_ms": 3042.713,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9636,
+      1.0167
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0108,
+      1.0167,
+      0.9636
+     ],
+     "per_rep_sd": 0.0291,
+     "ratio_of_medians": 0.9841,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "10.0": {
+    "mined_again": 2,
+    "update_ms": 3091.881
+   },
+   "2.0": {
+    "mined_again": 2,
+    "update_ms": 3021.003,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9617,
+      1.0129
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.9658,
+      1.0129,
+      0.9617
+     ],
+     "per_rep_sd": 0.0285,
+     "ratio_of_medians": 0.9771,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "20.0": {
+    "mined_again": 2,
+    "update_ms": 3018.531,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9653,
+      1.012
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      0.9653,
+      1.012,
+      0.9757
+     ],
+     "per_rep_sd": 0.0245,
+     "ratio_of_medians": 0.9763,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "5.0": {
+    "mined_again": 2,
+    "update_ms": 2980.749,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9557,
+      0.9994
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.9557,
+      0.9994,
+      0.9593
+     ],
+     "per_rep_sd": 0.0243,
+     "ratio_of_medians": 0.9641,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    }
+   }
+  },
+  "TAFENG-D56/0.001006556457468284": {
+   "1.0": {
+    "mined_again": 0,
+    "update_ms": 1272.544,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9615,
+      1.0302
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0202,
+      0.9615,
+      1.0302
+     ],
+     "per_rep_sd": 0.0371,
+     "ratio_of_medians": 0.9949,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 1279.031
+   },
+   "2.0": {
+    "mined_again": 0,
+    "update_ms": 1308.783,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9861,
+      1.0538
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0538,
+      1.0116,
+      0.9861
+     ],
+     "per_rep_sd": 0.0342,
+     "ratio_of_medians": 1.0233,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 1251.014,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.961,
+      1.0485
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0029,
+      0.961,
+      1.0485
+     ],
+     "per_rep_sd": 0.0438,
+     "ratio_of_medians": 0.9781,
+     "repetitions": 3,
+     "repetitions_above_1": 2
+    }
+   },
+   "5.0": {
+    "mined_again": 0,
+    "update_ms": 1267.939,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.98,
+      0.9935
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.9935,
+      0.98,
+      0.9914
+     ],
+     "per_rep_sd": 0.0073,
+     "ratio_of_medians": 0.9913,
+     "repetitions": 3,
+     "repetitions_above_1": 0
+    }
+   }
+  }
+ },
+ "cells": {
+  "HM-D56/0.0002627801297667858": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 77747241,
+   "forward_positions_evaluated_sum": 5052636,
+   "load_ms": {
+    "EHAUSM-2020": 3151.137,
+    "IncHAUSP-BT": 5172.604,
+    "IncHAUSP-BT[forward]": 5206.245
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.6185,
+     1.707
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.6804,
+     1.6332,
+     1.707,
+     1.651,
+     1.6185
+    ],
+    "per_rep_sd": 0.0358,
+    "ratio_of_medians": 1.6415,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 124,
+   "nodes_stored_sum": 94277,
+   "occurrences_sum": 1548503558,
+   "patterns_last": 100,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 78932.895,
+     "read": 44653.532,
+     "search": 37684.205,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 1283.127,
+     "read": 62.547,
+     "search": 118.778,
+     "update": 1360.489
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 1275.049,
+     "read": 63.339,
+     "search": 76.892,
+     "update": 4649.675
+    }
+   },
+   "positions_changed_sum": 25313047,
+   "positions_evaluated_sum": 7775217,
+   "read_share": {
+    "EHAUSM-2020": 0.2759,
+    "IncHAUSP-BT": 0.0221
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     3151.1367,
+     2916.1237,
+     2970.6477,
+     2908.5455,
+     2874.3748,
+     2782.9036,
+     2881.7943,
+     2879.351,
+     2827.8216,
+     2832.3748,
+     2778.4072,
+     2773.757,
+     2851.7475,
+     2822.5921,
+     2829.7645,
+     2875.12,
+     2796.0195,
+     2793.8354,
+     2841.2849,
+     2836.049,
+     2899.1136,
+     2930.6348,
+     2800.9223,
+     2777.8928,
+     2786.4174,
+     2900.6314,
+     2881.9893,
+     2856.3667,
+     2808.865,
+     2805.0616,
+     2899.7421,
+     2824.048,
+     2895.8751,
+     2900.633,
+     2858.4175,
+     2855.2514,
+     2880.665,
+     2914.0149,
+     2844.1506,
+     2931.5306,
+     2907.2634,
+     2828.713,
+     2833.7449,
+     2873.7361,
+     2854.2092,
+     2904.8057,
+     2882.2149,
+     2888.7847,
+     2865.0302,
+     2866.3899,
+     2863.468,
+     2871.2087,
+     3003.1338,
+     2918.7183,
+     2974.1725,
+     2977.8687,
+     3019.4278
+    ],
+    "IncHAUSP-BT": [
+     5172.6044,
+     126.2228,
+     195.6506,
+     53.0465,
+     66.6742,
+     28.9777,
+     58.9059,
+     58.557,
+     77.4901,
+     68.1113,
+     25.9096,
+     51.5169,
+     30.7552,
+     75.0521,
+     37.5509,
+     128.7982,
+     57.97,
+     68.199,
+     19.2007,
+     47.9785,
+     20.2157,
+     38.0308,
+     34.2533,
+     72.4853,
+     39.6586,
+     56.0529,
+     21.6817,
+     56.3897,
+     56.0247,
+     27.6464,
+     62.1616,
+     40.856,
+     43.4252,
+     22.4699,
+     52.0723,
+     40.7571,
+     38.8401,
+     87.4921,
+     25.6985,
+     43.1735,
+     20.82,
+     62.6888,
+     22.1838,
+     43.0538,
+     73.5106,
+     33.5046,
+     43.9192,
+     56.8043,
+     18.4481,
+     16.7597,
+     18.6321,
+     73.2249,
+     52.1606,
+     24.7395,
+     18.2588,
+     56.1245,
+     20.5181
+    ],
+    "IncHAUSP-BT[forward]": [
+     5206.2453,
+     220.6567,
+     253.0421,
+     107.1818,
+     107.1416,
+     73.7007,
+     117.2848,
+     126.1175,
+     155.2306,
+     154.2292,
+     81.3356,
+     97.4709,
+     60.2149,
+     134.5495,
+     96.9455,
+     244.5092,
+     118.4612,
+     128.7609,
+     60.8909,
+     81.266,
+     66.4036,
+     87.4358,
+     78.3635,
+     133.733,
+     92.3533,
+     114.5219,
+     62.8921,
+     109.5857,
+     121.5168,
+     93.1985,
+     134.4814,
+     102.8515,
+     106.1219,
+     66.0675,
+     111.4916,
+     99.5348,
+     88.7074,
+     165.0783,
+     84.2974,
+     109.0446,
+     80.0276,
+     132.6764,
+     74.3239,
+     107.4955,
+     146.4645,
+     90.9348,
+     101.5801,
+     111.2407,
+     59.2155,
+     52.6908,
+     53.9032,
+     142.4793,
+     117.8596,
+     74.4976,
+     59.0671,
+     106.9209,
+     65.7745
+    ]
+   },
+   "tree_per_occurrence_max": 0.016057658890391072,
+   "update_ms": {
+    "EHAUSM-2020": 161392.478,
+    "IncHAUSP-BT": 2819.053,
+    "IncHAUSP-BT[forward]": 6077.001
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0174,
+     0.0179
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0179,
+     0.0174,
+     0.0174,
+     0.0175,
+     0.0174
+    ],
+    "per_rep_sd": 0.0002,
+    "ratio_of_medians": 0.0175,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0483,
+     0.0493
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0493,
+     0.0484,
+     0.0491,
+     0.0488,
+     0.0483
+    ],
+    "ratio_of_medians": 0.0487,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0234,
+     0.0243
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0243,
+     0.0235,
+     0.0235,
+     0.0237,
+     0.0234
+    ],
+    "ratio_of_medians": 0.0236,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4585,
+     0.4814
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4731,
+     0.4606,
+     0.4814,
+     0.4585,
+     0.4639
+    ],
+    "per_rep_sd": 0.0096,
+    "ratio_of_medians": 0.4639,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.627801297667858E-4"
+  },
+  "HM-D56/2.6450303651111185e-05": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 6673416830,
+   "forward_positions_evaluated_sum": 675318234,
+   "load_ms": {
+    "EHAUSM-2020": 19979.211,
+    "IncHAUSP-BT": 23770.71,
+    "IncHAUSP-BT[forward]": 23700.72
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1695,
+     1.2105
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.2105,
+     1.1695,
+     1.2012,
+     1.1832,
+     1.1836
+    ],
+    "per_rep_sd": 0.0162,
+    "ratio_of_medians": 1.1898,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 11157,
+   "nodes_stored_sum": 1890715,
+   "occurrences_sum": 1548503558,
+   "patterns_last": 10183,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 397411.866,
+     "read": 45153.994,
+     "search": 666320.312,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 2162.112,
+     "read": 66.894,
+     "search": 6683.794,
+     "update": 41072.103
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 2128.409,
+     "read": 62.038,
+     "search": 6770.533,
+     "update": 99683.605
+    }
+   },
+   "positions_changed_sum": 3439210218,
+   "positions_evaluated_sum": 663941227,
+   "read_share": {
+    "EHAUSM-2020": 0.0407,
+    "IncHAUSP-BT": 0.0013
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     19979.2113,
+     19272.8352,
+     19142.4005,
+     19144.429,
+     19150.8576,
+     19071.55,
+     19170.7872,
+     19164.9783,
+     18981.0554,
+     19130.8348,
+     18948.8259,
+     19170.6672,
+     19290.3508,
+     19351.3701,
+     19327.6111,
+     19475.7821,
+     19339.208,
+     19467.5709,
+     19383.4962,
+     19567.4192,
+     19656.2575,
+     19625.1722,
+     19476.8537,
+     19603.5158,
+     19575.6335,
+     19659.7435,
+     19621.4354,
+     19798.4977,
+     19748.3305,
+     19755.0782,
+     19694.0345,
+     19854.0146,
+     19983.7057,
+     19877.5114,
+     20028.0099,
+     20015.3787,
+     20087.1769,
+     20081.4252,
+     19874.5871,
+     20045.1407,
+     20153.4516,
+     20104.7317,
+     20168.0283,
+     20222.5822,
+     20305.1574,
+     20388.316,
+     20299.0931,
+     20438.2177,
+     20328.3049,
+     20347.6713,
+     20519.8281,
+     20404.7067,
+     20514.9648,
+     20663.2486,
+     20625.8473,
+     20559.0687,
+     20688.4423
+    ],
+    "IncHAUSP-BT": [
+     23770.7099,
+     1223.5894,
+     1408.9991,
+     660.6573,
+     815.107,
+     938.8251,
+     857.3533,
+     1043.1527,
+     1191.901,
+     955.3322,
+     834.56,
+     618.0274,
+     625.2492,
+     841.0373,
+     1031.5728,
+     1494.2677,
+     1074.3142,
+     781.2997,
+     538.3039,
+     398.8129,
+     959.1625,
+     848.6352,
+     759.2309,
+     1003.146,
+     742.8484,
+     751.983,
+     887.3282,
+     858.6394,
+     941.2351,
+     935.9383,
+     1166.3722,
+     884.4747,
+     1014.7144,
+     919.7808,
+     719.6815,
+     1121.0768,
+     687.7138,
+     1129.2007,
+     790.8378,
+     817.8903,
+     1011.2672,
+     1069.0484,
+     837.2536,
+     1155.0754,
+     1006.3773,
+     1073.0362,
+     921.8207,
+     1116.2413,
+     601.1897,
+     680.7472,
+     540.4954,
+     860.2773,
+     899.0824,
+     867.9629,
+     699.5646,
+     566.7144,
+     808.3497
+    ],
+    "IncHAUSP-BT[forward]": [
+     23700.7203,
+     2221.8049,
+     2559.2945,
+     1550.8279,
+     1785.0834,
+     1756.6603,
+     1900.4582,
+     2330.5797,
+     2444.0429,
+     2238.2632,
+     1841.3136,
+     1461.3634,
+     1255.8537,
+     1680.3302,
+     2173.5784,
+     3187.6588,
+     2000.4017,
+     1687.6075,
+     1239.0071,
+     953.1968,
+     1914.8463,
+     1818.7675,
+     1704.2724,
+     1996.3254,
+     1648.672,
+     1626.4449,
+     1766.0937,
+     1846.5126,
+     2090.0845,
+     2197.0594,
+     2471.4562,
+     2119.5425,
+     2215.3025,
+     1900.6608,
+     1750.2318,
+     2319.467,
+     1623.9664,
+     2475.3208,
+     1946.7529,
+     2079.3761,
+     1901.2699,
+     2191.3104,
+     1868.9158,
+     2513.0972,
+     2267.215,
+     2272.2848,
+     2046.7494,
+     2316.4972,
+     1495.3255,
+     1518.7145,
+     1240.0105,
+     2202.2722,
+     2185.1836,
+     1932.1113,
+     1655.5348,
+     1476.3305,
+     1858.5654
+    ]
+   },
+   "tree_per_occurrence_max": 9.5470517334025,
+   "update_ms": {
+    "EHAUSM-2020": 1107640.164,
+    "IncHAUSP-BT": 50022.908,
+    "IncHAUSP-BT[forward]": 108699.8
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0446,
+     0.0462
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0448,
+     0.045,
+     0.0446,
+     0.0462,
+     0.0455
+    ],
+    "per_rep_sd": 0.0006,
+    "ratio_of_medians": 0.0452,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0649,
+     0.0662
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0651,
+     0.0651,
+     0.0649,
+     0.0662,
+     0.0658
+    ],
+    "ratio_of_medians": 0.0654,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0464,
+     0.0481
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0466,
+     0.0468,
+     0.0464,
+     0.0481,
+     0.0474
+    ],
+    "ratio_of_medians": 0.047,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4537,
+     0.4675
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.46,
+     0.4641,
+     0.4537,
+     0.4675,
+     0.4561
+    ],
+    "per_rep_sd": 0.0056,
+    "ratio_of_medians": 0.4602,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.6450303651111185E-5"
+  },
+  "HM-D56/9.702014156824094e-05": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 1595242300,
+   "forward_positions_evaluated_sum": 39951314,
+   "load_ms": {
+    "EHAUSM-2020": 8756.689,
+    "IncHAUSP-BT": 11760.417,
+    "IncHAUSP-BT[forward]": 12046.714
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.3254,
+     1.3587
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.3587,
+     1.3437,
+     1.3477,
+     1.3254,
+     1.346
+    ],
+    "per_rep_sd": 0.012,
+    "ratio_of_medians": 1.343,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 862,
+   "nodes_stored_sum": 519625,
+   "occurrences_sum": 1548503558,
+   "patterns_last": 1015,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 198932.605,
+     "read": 45010.638,
+     "search": 250711.357,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 1876.798,
+     "read": 62.747,
+     "search": 539.407,
+     "update": 13502.663
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 1835.528,
+     "read": 63.243,
+     "search": 452.333,
+     "update": 34077.056
+    }
+   },
+   "positions_changed_sum": 771473100,
+   "positions_evaluated_sum": 49960443,
+   "read_share": {
+    "EHAUSM-2020": 0.0909,
+    "IncHAUSP-BT": 0.0039
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     8756.6885,
+     9039.0426,
+     8753.8261,
+     8898.1455,
+     8705.3263,
+     8690.1901,
+     8491.0765,
+     8834.7033,
+     8711.8431,
+     8571.9413,
+     8618.3625,
+     8725.4326,
+     8758.1931,
+     8677.3558,
+     8738.9734,
+     8689.3878,
+     8755.3347,
+     8760.5748,
+     8878.2534,
+     8813.2338,
+     8847.2252,
+     8816.8581,
+     8735.2015,
+     8807.7494,
+     8682.2579,
+     8711.9688,
+     8920.4639,
+     8912.8351,
+     8806.9649,
+     8723.8709,
+     8736.0256,
+     8793.2181,
+     8884.6408,
+     8963.3913,
+     8871.6172,
+     8735.9844,
+     8850.1081,
+     8910.7537,
+     8808.371,
+     8994.5111,
+     8859.383,
+     8823.0843,
+     8877.6052,
+     8846.244,
+     8870.4835,
+     8903.5668,
+     8968.3265,
+     9010.7294,
+     8854.0804,
+     8909.9976,
+     8963.8919,
+     8862.7634,
+     9032.8855,
+     9116.9546,
+     8978.8026,
+     9027.754,
+     8902.6305
+    ],
+    "IncHAUSP-BT": [
+     11760.417,
+     496.0703,
+     386.0732,
+     367.2754,
+     353.8959,
+     208.418,
+     352.2145,
+     494.9086,
+     362.7181,
+     290.8176,
+     369.7238,
+     269.1036,
+     159.3642,
+     218.343,
+     197.6672,
+     626.9063,
+     267.322,
+     211.4953,
+     290.098,
+     107.9861,
+     126.6703,
+     237.5836,
+     247.1864,
+     187.2322,
+     90.1033,
+     445.8426,
+     49.1721,
+     80.8744,
+     406.4068,
+     289.6864,
+     303.087,
+     228.5242,
+     266.6722,
+     253.6844,
+     302.4958,
+     387.8212,
+     210.4208,
+     376.1893,
+     170.1326,
+     227.8452,
+     157.4638,
+     402.7013,
+     262.0622,
+     450.1597,
+     329.8628,
+     335.3751,
+     371.2247,
+     296.1225,
+     241.2043,
+     147.6423,
+     203.1867,
+     301.6165,
+     492.7733,
+     244.3756,
+     286.7701,
+     257.1623,
+     243.5953
+    ],
+    "IncHAUSP-BT[forward]": [
+     12046.7141,
+     966.4167,
+     756.3143,
+     658.1363,
+     688.7144,
+     497.3406,
+     761.7844,
+     1016.6318,
+     852.7533,
+     779.8981,
+     739.542,
+     550.4272,
+     346.0317,
+     536.8367,
+     569.2908,
+     1303.4105,
+     631.6391,
+     533.3583,
+     575.6659,
+     281.4401,
+     427.2848,
+     573.9043,
+     613.1122,
+     531.1686,
+     366.8643,
+     813.2294,
+     291.926,
+     391.2649,
+     845.4735,
+     734.0914,
+     750.8665,
+     602.2014,
+     663.7706,
+     566.7228,
+     655.2904,
+     753.4683,
+     554.7234,
+     848.3551,
+     549.0849,
+     667.9184,
+     457.4393,
+     828.048,
+     607.3946,
+     842.9364,
+     743.3417,
+     722.9602,
+     785.1876,
+     715.4602,
+     539.9225,
+     418.9168,
+     452.3143,
+     769.5933,
+     951.9285,
+     607.9134,
+     579.7676,
+     556.6165,
+     604.2378
+    ]
+   },
+   "tree_per_occurrence_max": 1.2018082435859907,
+   "update_ms": {
+    "EHAUSM-2020": 494185.225,
+    "IncHAUSP-BT": 15993.137,
+    "IncHAUSP-BT[forward]": 36429.761
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.032,
+     0.0327
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0327,
+     0.0321,
+     0.0323,
+     0.032,
+     0.0324
+    ],
+    "per_rep_sd": 0.0003,
+    "ratio_of_medians": 0.0324,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0548,
+     0.0554
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0554,
+     0.0549,
+     0.0552,
+     0.0548,
+     0.0553
+    ],
+    "ratio_of_medians": 0.0552,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0351,
+     0.0358
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0358,
+     0.0354,
+     0.0354,
+     0.0351,
+     0.0354
+    ],
+    "ratio_of_medians": 0.0354,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4331,
+     0.4445
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4445,
+     0.441,
+     0.4331,
+     0.4345,
+     0.4377
+    ],
+    "per_rep_sd": 0.0047,
+    "ratio_of_medians": 0.439,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "9.702014156824094E-5"
+  },
+  "HM-W8/0.0002627801297667858": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 59785308,
+   "forward_positions_evaluated_sum": 4776380,
+   "load_ms": {
+    "EHAUSM-2020": 3058.341,
+    "IncHAUSP-BT": 5162.02,
+    "IncHAUSP-BT[forward]": 5285.957
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.6681,
+     1.7117
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.683,
+     1.6804,
+     1.7117,
+     1.6996,
+     1.6681
+    ],
+    "per_rep_sd": 0.0171,
+    "ratio_of_medians": 1.6878,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 111,
+   "nodes_stored_sum": 13446,
+   "occurrences_sum": 222019962,
+   "patterns_last": 100,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 11873.779,
+     "read": 6477.944,
+     "search": 5354.569,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 1008.638,
+     "read": 52.517,
+     "search": 96.835,
+     "update": 1755.019
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 959.054,
+     "read": 53.177,
+     "search": 66.8,
+     "update": 5737.983
+    }
+   },
+   "positions_changed_sum": 23571211,
+   "positions_evaluated_sum": 7266148,
+   "read_share": {
+    "EHAUSM-2020": 0.2725,
+    "IncHAUSP-BT": 0.018
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     3058.3411,
+     3039.4657,
+     2899.2197,
+     3003.563,
+     2924.9113,
+     2892.4952,
+     2918.8053,
+     2960.4941,
+     2911.0745
+    ],
+    "IncHAUSP-BT": [
+     5162.0201,
+     603.3768,
+     425.9778,
+     443.4227,
+     326.7417,
+     243.9004,
+     293.6962,
+     276.649,
+     246.9402
+    ],
+    "IncHAUSP-BT[forward]": [
+     5285.9567,
+     1075.1525,
+     899.2361,
+     909.654,
+     810.529,
+     789.8753,
+     852.3997,
+     761.9409,
+     721.7502
+    ]
+   },
+   "tree_per_occurrence_max": 0.01603369736356865,
+   "update_ms": {
+    "EHAUSM-2020": 23722.161,
+    "IncHAUSP-BT": 2897.796,
+    "IncHAUSP-BT[forward]": 6816.928
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1195,
+     0.1306
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1232,
+     0.1235,
+     0.1195,
+     0.1306,
+     0.1195
+    ],
+    "per_rep_sd": 0.0045,
+    "ratio_of_medians": 0.1222,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2976,
+     0.3152
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.3032,
+     0.3002,
+     0.2987,
+     0.3152,
+     0.2976
+    ],
+    "ratio_of_medians": 0.3012,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1611,
+     0.1789
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1668,
+     0.1663,
+     0.1611,
+     0.1789,
+     0.1612
+    ],
+    "ratio_of_medians": 0.1645,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.416,
+     0.4392
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4255,
+     0.4203,
+     0.4263,
+     0.4392,
+     0.416
+    ],
+    "per_rep_sd": 0.0087,
+    "ratio_of_medians": 0.4251,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.627801297667858E-4"
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 3988325063,
+   "forward_positions_evaluated_sum": 396927691,
+   "load_ms": {
+    "EHAUSM-2020": 19855.956,
+    "IncHAUSP-BT": 23700.056,
+    "IncHAUSP-BT[forward]": 23795.647
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1833,
+     1.2087
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.1833,
+     1.2087,
+     1.2078,
+     1.184,
+     1.1976
+    ],
+    "per_rep_sd": 0.0123,
+    "ratio_of_medians": 1.1936,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 6527,
+   "nodes_stored_sum": 270613,
+   "occurrences_sum": 222019962,
+   "patterns_last": 10183,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 57452.974,
+     "read": 6502.91,
+     "search": 95537.708,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 1599.957,
+     "read": 60.386,
+     "search": 3132.091,
+     "update": 41917.896
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 1542.348,
+     "read": 56.87,
+     "search": 3612.977,
+     "update": 78122.12
+    }
+   },
+   "positions_changed_sum": 2550566371,
+   "positions_evaluated_sum": 334753876,
+   "read_share": {
+    "EHAUSM-2020": 0.0404,
+    "IncHAUSP-BT": 0.0013
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     19855.9562,
+     19396.9189,
+     19573.3406,
+     19923.6898,
+     19691.2638,
+     20073.5461,
+     19982.7952,
+     20344.4867,
+     20561.1257
+    ],
+    "IncHAUSP-BT": [
+     23700.0557,
+     6305.8579,
+     5861.3516,
+     5658.487,
+     5479.8134,
+     6441.7504,
+     5755.3964,
+     6303.8598,
+     5026.2053
+    ],
+    "IncHAUSP-BT[forward]": [
+     23795.6467,
+     11003.8869,
+     10280.0006,
+     9834.3559,
+     9786.6279,
+     11010.2415,
+     10719.5336,
+     10833.8207,
+     9904.5665
+    ]
+   },
+   "tree_per_occurrence_max": 9.544374732177806,
+   "update_ms": {
+    "EHAUSM-2020": 159190.652,
+    "IncHAUSP-BT": 46734.492,
+    "IncHAUSP-BT[forward]": 83344.048
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2936,
+     0.2948
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2939,
+     0.2948,
+     0.2936,
+     0.2936,
+     0.2942
+    ],
+    "per_rep_sd": 0.0005,
+    "ratio_of_medians": 0.2936,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.3916,
+     0.3949
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.3936,
+     0.3948,
+     0.3928,
+     0.3916,
+     0.3949
+    ],
+    "ratio_of_medians": 0.3936,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.3055,
+     0.3068
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.3062,
+     0.3068,
+     0.3055,
+     0.3056,
+     0.3065
+    ],
+    "ratio_of_medians": 0.3055,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5561,
+     0.5689
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5602,
+     0.5689,
+     0.5642,
+     0.5646,
+     0.5561
+    ],
+    "per_rep_sd": 0.0048,
+    "ratio_of_medians": 0.5607,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.6450303651111185E-5"
+  },
+  "HM-W8/9.702014156824094e-05": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "HM",
+   "forward_positions_changed_sum": 1069763902,
+   "forward_positions_evaluated_sum": 34866144,
+   "load_ms": {
+    "EHAUSM-2020": 8790.862,
+    "IncHAUSP-BT": 11724.879,
+    "IncHAUSP-BT[forward]": 11968.159
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.2937,
+     1.3522
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.3522,
+     1.2937,
+     1.3299,
+     1.3367,
+     1.335
+    ],
+    "per_rep_sd": 0.0217,
+    "ratio_of_medians": 1.3338,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 727,
+   "nodes_stored_sum": 74201,
+   "occurrences_sum": 222019962,
+   "patterns_last": 1015,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 29470.788,
+     "read": 6863.31,
+     "search": 35325.441,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 1453.175,
+     "read": 53.853,
+     "search": 422.214,
+     "update": 15474.461
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 1381.213,
+     "read": 53.246,
+     "search": 327.572,
+     "update": 31346.173
+    }
+   },
+   "positions_changed_sum": 632478461,
+   "positions_evaluated_sum": 44018136,
+   "read_share": {
+    "EHAUSM-2020": 0.0955,
+    "IncHAUSP-BT": 0.0031
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     8790.8619,
+     9084.0844,
+     9134.806,
+     8949.1888,
+     9130.6956,
+     8853.622,
+     8889.4648,
+     8870.3651,
+     9010.5201
+    ],
+    "IncHAUSP-BT": [
+     11724.8792,
+     2811.9952,
+     2045.5483,
+     2122.3826,
+     1603.26,
+     2199.2761,
+     1964.8847,
+     2463.8163,
+     2193.8943
+    ],
+    "IncHAUSP-BT[forward]": [
+     11968.1593,
+     4723.6887,
+     4022.7887,
+     4113.9956,
+     3682.3384,
+     4220.7582,
+     4061.4745,
+     4172.7012,
+     4030.5993
+    ]
+   },
+   "tree_per_occurrence_max": 1.2007612156684748,
+   "update_ms": {
+    "EHAUSM-2020": 71639.233,
+    "IncHAUSP-BT": 17398.696,
+    "IncHAUSP-BT[forward]": 33098.924
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2385,
+     0.2449
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2449,
+     0.2385,
+     0.2424,
+     0.2429,
+     0.2425
+    ],
+    "per_rep_sd": 0.0023,
+    "ratio_of_medians": 0.2429,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.3567,
+     0.3657
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.3657,
+     0.3567,
+     0.3611,
+     0.3622,
+     0.3625
+    ],
+    "ratio_of_medians": 0.3611,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.262,
+     0.2704
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2704,
+     0.262,
+     0.266,
+     0.2682,
+     0.2673
+    ],
+    "ratio_of_medians": 0.267,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5214,
+     0.526
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.526,
+     0.5214,
+     0.5248,
+     0.5257,
+     0.5234
+    ],
+    "per_rep_sd": 0.0019,
+    "ratio_of_medians": 0.5257,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "9.702014156824094E-5"
+  },
+  "REES46_COSMETICS-D56/0.00011048543456039807": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 96184102,
+   "forward_positions_evaluated_sum": 156329177,
+   "load_ms": {
+    "EHAUSM-2020": 474.904,
+    "IncHAUSP-BT": 492.156,
+    "IncHAUSP-BT[forward]": 496.377
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.9517,
+     1.0619
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     1.0168,
+     1.0619,
+     0.9517,
+     1.0385,
+     1.0016
+    ],
+    "per_rep_sd": 0.0416,
+    "ratio_of_medians": 1.0363,
+    "repetitions": 5,
+    "repetitions_above_1": 4
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 17980,
+   "nodes_stored_sum": 628692,
+   "occurrences_sum": 58550965,
+   "patterns_last": 1764,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 6323.329,
+     "read": 2529.688,
+     "search": 13479.98,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 137.483,
+     "read": 23.384,
+     "search": 709.689,
+     "update": 1350.5
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 126.945,
+     "read": 25.374,
+     "search": 1401.592,
+     "update": 1906.3
+    }
+   },
+   "positions_changed_sum": 59339780,
+   "positions_evaluated_sum": 69536900,
+   "read_share": {
+    "EHAUSM-2020": 0.1138,
+    "IncHAUSP-BT": 0.0105
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     474.9039,
+     380.2599,
+     335.0314,
+     327.6129,
+     321.7538,
+     331.7411,
+     326.4114,
+     325.3218,
+     325.8619,
+     329.5855,
+     331.6218,
+     337.1779,
+     336.1086,
+     338.9488,
+     345.6085,
+     350.6168,
+     352.378,
+     343.0118,
+     362.8527,
+     356.0393,
+     359.6789,
+     372.8314,
+     378.6454,
+     368.2306,
+     380.9297,
+     382.6996,
+     388.3314,
+     384.9164,
+     385.8574,
+     392.1463,
+     397.9669,
+     404.7645,
+     409.0885,
+     418.3303,
+     390.8979,
+     413.6866,
+     399.6453,
+     431.4844,
+     409.8029,
+     442.7333,
+     418.0784,
+     439.5169,
+     430.0978,
+     449.817,
+     443.2505,
+     450.6965,
+     463.2187,
+     466.7347,
+     470.574,
+     461.233,
+     468.6007,
+     471.3431,
+     481.0555,
+     480.9416,
+     475.8094,
+     490.0781,
+     522.9924
+    ],
+    "IncHAUSP-BT": [
+     492.1561,
+     104.0422,
+     64.7785,
+     49.4385,
+     56.4524,
+     45.6156,
+     53.3707,
+     35.6996,
+     47.7766,
+     37.0713,
+     37.3698,
+     32.4498,
+     40.8811,
+     27.6453,
+     22.2208,
+     30.4149,
+     29.2158,
+     28.7856,
+     38.8856,
+     31.6766,
+     34.0786,
+     39.492,
+     32.1085,
+     55.7726,
+     53.5532,
+     30.1576,
+     32.1545,
+     29.0902,
+     44.7871,
+     40.56,
+     35.2344,
+     42.1621,
+     36.6332,
+     40.5286,
+     35.4197,
+     39.4672,
+     43.0566,
+     31.5555,
+     41.8869,
+     48.3373,
+     30.2893,
+     32.9429,
+     27.5338,
+     39.7066,
+     32.024,
+     31.6877,
+     31.0844,
+     41.5731,
+     38.3289,
+     26.8886,
+     28.2999,
+     37.7133,
+     39.4003,
+     40.2409,
+     43.672,
+     41.2704,
+     43.5587
+    ],
+    "IncHAUSP-BT[forward]": [
+     496.3774,
+     100.8271,
+     100.8979,
+     92.4712,
+     90.9262,
+     61.7371,
+     56.748,
+     48.3552,
+     61.3081,
+     56.4951,
+     54.9318,
+     52.376,
+     61.4771,
+     48.4134,
+     31.8286,
+     50.2876,
+     45.839,
+     50.5899,
+     57.1766,
+     51.4165,
+     59.1478,
+     55.4799,
+     44.4886,
+     83.8786,
+     84.1935,
+     50.1939,
+     50.7324,
+     46.2394,
+     69.0632,
+     63.383,
+     60.7799,
+     62.9364,
+     63.2442,
+     58.7951,
+     52.5777,
+     58.9126,
+     69.7175,
+     54.8049,
+     62.8109,
+     76.0715,
+     48.8497,
+     62.2768,
+     50.735,
+     65.9949,
+     58.1811,
+     59.7013,
+     53.4935,
+     68.2993,
+     60.865,
+     48.6238,
+     49.794,
+     65.4039,
+     72.3265,
+     69.1542,
+     75.9662,
+     73.9156,
+     70.5975
+    ]
+   },
+   "tree_per_occurrence_max": 5.544399971163761,
+   "update_ms": {
+    "EHAUSM-2020": 22341.179,
+    "IncHAUSP-BT": 2212.446,
+    "IncHAUSP-BT[forward]": 3468.438
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0978,
+     0.1043
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0978,
+     0.0986,
+     0.0994,
+     0.102,
+     0.1043
+    ],
+    "per_rep_sd": 0.0027,
+    "ratio_of_medians": 0.099,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1168,
+     0.1244
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1168,
+     0.1181,
+     0.1183,
+     0.1215,
+     0.1244
+    ],
+    "ratio_of_medians": 0.1184,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1089,
+     0.117
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1089,
+     0.11,
+     0.1113,
+     0.1137,
+     0.117
+    ],
+    "ratio_of_medians": 0.1104,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6336,
+     0.6543
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6336,
+     0.6403,
+     0.6379,
+     0.6543,
+     0.6543
+    ],
+    "per_rep_sd": 0.0096,
+    "ratio_of_medians": 0.6379,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "1.1048543456039807E-4"
+  },
+  "REES46_COSMETICS-D56/0.00015625": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 68112724,
+   "forward_positions_evaluated_sum": 77622151,
+   "load_ms": {
+    "EHAUSM-2020": 469.099,
+    "IncHAUSP-BT": 446.005,
+    "IncHAUSP-BT[forward]": 449.468
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6983,
+     1.1406
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     1.1406,
+     1.0729,
+     0.9071,
+     0.8507,
+     0.6983
+    ],
+    "per_rep_sd": 0.1769,
+    "ratio_of_medians": 0.9508,
+    "repetitions": 5,
+    "repetitions_above_1": 2
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 7653,
+   "nodes_stored_sum": 400177,
+   "occurrences_sum": 58550965,
+   "patterns_last": 1082,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 5614.991,
+     "read": 2869.497,
+     "search": 8905.845,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 125.001,
+     "read": 22.147,
+     "search": 405.812,
+     "update": 1044.225
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 121.13,
+     "read": 23.489,
+     "search": 759.489,
+     "update": 1484.511
+    }
+   },
+   "positions_changed_sum": 43438229,
+   "positions_evaluated_sum": 34915365,
+   "read_share": {
+    "EHAUSM-2020": 0.1647,
+    "IncHAUSP-BT": 0.0139
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     469.0995,
+     272.6179,
+     275.803,
+     258.6967,
+     254.886,
+     243.4574,
+     242.8647,
+     243.5425,
+     248.1896,
+     253.2434,
+     251.9781,
+     255.9799,
+     258.7911,
+     260.5665,
+     261.9288,
+     266.4512,
+     270.1855,
+     270.5698,
+     278.1656,
+     285.6294,
+     277.4109,
+     284.7859,
+     280.7547,
+     285.9302,
+     296.6253,
+     304.2215,
+     305.2206,
+     307.2682,
+     308.1192,
+     299.7879,
+     308.4638,
+     309.3533,
+     320.9742,
+     325.5007,
+     329.2447,
+     330.7916,
+     328.4461,
+     328.3528,
+     335.8193,
+     342.5583,
+     339.2309,
+     347.43,
+     357.8296,
+     354.0179,
+     358.6522,
+     365.4344,
+     359.1929,
+     359.8623,
+     366.1961,
+     369.7975,
+     367.483,
+     375.8804,
+     374.7206,
+     378.3498,
+     366.2931,
+     366.7695,
+     372.4499
+    ],
+    "IncHAUSP-BT": [
+     446.0049,
+     58.2751,
+     43.6425,
+     40.5495,
+     29.3797,
+     41.1187,
+     53.7532,
+     23.4607,
+     34.466,
+     31.2714,
+     30.1551,
+     26.4096,
+     35.691,
+     21.1244,
+     16.4768,
+     26.3804,
+     23.4374,
+     18.4713,
+     29.7572,
+     24.2987,
+     24.7045,
+     29.4007,
+     26.1027,
+     42.2939,
+     42.994,
+     21.1315,
+     20.1796,
+     19.9372,
+     33.6826,
+     27.0698,
+     25.2703,
+     24.0231,
+     27.0687,
+     27.5392,
+     22.7025,
+     24.0716,
+     31.1454,
+     25.7574,
+     35.8176,
+     27.5193,
+     23.7673,
+     26.5164,
+     18.6044,
+     28.7986,
+     25.5657,
+     24.4325,
+     18.8156,
+     30.1604,
+     24.6237,
+     18.9614,
+     17.8211,
+     22.795,
+     25.9481,
+     27.8671,
+     26.595,
+     35.818,
+     25.733
+    ],
+    "IncHAUSP-BT[forward]": [
+     449.4681,
+     91.7384,
+     61.9755,
+     78.1207,
+     51.6209,
+     34.3413,
+     41.3971,
+     33.9535,
+     50.7573,
+     45.4541,
+     45.4201,
+     42.015,
+     48.7477,
+     34.3974,
+     24.1444,
+     35.2709,
+     33.6922,
+     32.0474,
+     38.573,
+     39.2881,
+     37.9656,
+     40.058,
+     34.9592,
+     62.8625,
+     59.7675,
+     31.4829,
+     29.8764,
+     30.5063,
+     48.3661,
+     39.8345,
+     41.6053,
+     37.1702,
+     46.9494,
+     41.626,
+     36.1456,
+     39.834,
+     45.1739,
+     40.0,
+     51.161,
+     44.9598,
+     35.9191,
+     42.1882,
+     32.5231,
+     44.0947,
+     42.1546,
+     44.0245,
+     33.4013,
+     48.0855,
+     37.4371,
+     31.5384,
+     30.736,
+     33.152,
+     47.8749,
+     47.4532,
+     42.9656,
+     48.5375,
+     40.8133
+    ]
+   },
+   "tree_per_occurrence_max": 3.8698662876164027,
+   "update_ms": {
+    "EHAUSM-2020": 17423.374,
+    "IncHAUSP-BT": 1598.739,
+    "IncHAUSP-BT[forward]": 2389.05
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0907,
+     0.0949
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.0909,
+     0.0907,
+     0.0919,
+     0.0949,
+     0.0913
+    ],
+    "per_rep_sd": 0.0017,
+    "ratio_of_medians": 0.0918,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1128,
+     0.1181
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.114,
+     0.1134,
+     0.1132,
+     0.1181,
+     0.1128
+    ],
+    "ratio_of_medians": 0.1139,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1069,
+     0.1126
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1072,
+     0.1069,
+     0.1082,
+     0.1126,
+     0.1081
+    ],
+    "ratio_of_medians": 0.1083,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.651,
+     0.675
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6705,
+     0.675,
+     0.6721,
+     0.6639,
+     0.651
+    ],
+    "per_rep_sd": 0.0096,
+    "ratio_of_medians": 0.6692,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "1.5625E-4"
+  },
+  "REES46_COSMETICS-D56/0.00022097086912079613": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 49000960,
+   "forward_positions_evaluated_sum": 35712280,
+   "load_ms": {
+    "EHAUSM-2020": 330.698,
+    "IncHAUSP-BT": 377.879,
+    "IncHAUSP-BT[forward]": 403.97
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.9102,
+     1.2442
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     1.0774,
+     1.1939,
+     1.1465,
+     1.2442,
+     0.9102
+    ],
+    "per_rep_sd": 0.1297,
+    "ratio_of_medians": 1.1427,
+    "repetitions": 5,
+    "repetitions_above_1": 4
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 3810,
+   "nodes_stored_sum": 261128,
+   "occurrences_sum": 58550965,
+   "patterns_last": 646,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 5018.167,
+     "read": 2809.771,
+     "search": 5825.462,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 131.377,
+     "read": 23.562,
+     "search": 236.853,
+     "update": 952.01
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 134.444,
+     "read": 23.211,
+     "search": 407.67,
+     "update": 1256.113
+    }
+   },
+   "positions_changed_sum": 31420603,
+   "positions_evaluated_sum": 17342604,
+   "read_share": {
+    "EHAUSM-2020": 0.2048,
+    "IncHAUSP-BT": 0.0175
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     330.6976,
+     252.0033,
+     200.6226,
+     208.5542,
+     200.3182,
+     193.2166,
+     191.4282,
+     203.1364,
+     198.1557,
+     200.55,
+     202.9091,
+     203.8898,
+     207.4481,
+     209.1911,
+     210.7787,
+     211.5525,
+     215.002,
+     215.4115,
+     219.6307,
+     222.3733,
+     220.2633,
+     218.4618,
+     222.0069,
+     221.0697,
+     226.2252,
+     226.6144,
+     227.8764,
+     230.6406,
+     230.6466,
+     268.8969,
+     238.6253,
+     239.9575,
+     241.2992,
+     247.5966,
+     256.3975,
+     255.3603,
+     260.2949,
+     261.1602,
+     262.4815,
+     269.5342,
+     271.8463,
+     272.1956,
+     273.7182,
+     277.6638,
+     279.9608,
+     287.2029,
+     287.7313,
+     293.8231,
+     291.8091,
+     298.5778,
+     291.4204,
+     295.5534,
+     294.1758,
+     296.371,
+     307.0562,
+     305.7908,
+     320.3007
+    ],
+    "IncHAUSP-BT": [
+     377.8788,
+     76.0245,
+     32.4526,
+     39.4089,
+     25.6748,
+     41.4729,
+     27.9566,
+     22.6982,
+     23.906,
+     23.7174,
+     20.7835,
+     17.5772,
+     28.7272,
+     18.3913,
+     10.7472,
+     20.0514,
+     14.8034,
+     19.7771,
+     23.1187,
+     31.0978,
+     22.2731,
+     19.9206,
+     20.233,
+     32.3773,
+     25.4737,
+     18.0003,
+     35.9255,
+     31.3959,
+     43.5016,
+     31.7156,
+     43.7913,
+     24.9982,
+     16.5037,
+     25.6927,
+     13.8643,
+     22.438,
+     21.4786,
+     15.2163,
+     27.6192,
+     17.3464,
+     21.3012,
+     19.6495,
+     12.837,
+     18.9544,
+     19.3442,
+     22.0331,
+     13.8675,
+     27.2419,
+     17.4402,
+     14.4174,
+     15.6574,
+     14.3363,
+     20.7151,
+     19.4264,
+     16.6831,
+     21.2799,
+     24.4337
+    ],
+    "IncHAUSP-BT[forward]": [
+     403.9696,
+     63.2254,
+     46.2752,
+     62.0784,
+     34.246,
+     46.402,
+     38.4033,
+     27.1103,
+     30.7967,
+     32.084,
+     27.5639,
+     27.4711,
+     37.5775,
+     27.7417,
+     19.936,
+     25.2202,
+     21.3776,
+     29.2047,
+     30.5513,
+     37.2081,
+     30.9607,
+     24.212,
+     26.0419,
+     42.1103,
+     39.183,
+     26.601,
+     24.7082,
+     22.3535,
+     34.0794,
+     28.1313,
+     64.6464,
+     56.4834,
+     30.5683,
+     31.5691,
+     20.5067,
+     29.7366,
+     32.6109,
+     23.1594,
+     35.5429,
+     31.2553,
+     29.8602,
+     28.1972,
+     20.6575,
+     28.9588,
+     28.3139,
+     31.805,
+     22.3356,
+     39.2303,
+     26.6082,
+     23.0762,
+     26.3477,
+     22.1887,
+     34.2123,
+     34.9487,
+     28.2262,
+     30.0534,
+     34.1396
+    ]
+   },
+   "tree_per_occurrence_max": 2.465214720272816,
+   "update_ms": {
+    "EHAUSM-2020": 13709.956,
+    "IncHAUSP-BT": 1348.225,
+    "IncHAUSP-BT[forward]": 1835.13
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.0951,
+     0.1006
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1003,
+     0.0983,
+     0.0971,
+     0.0951,
+     0.1006
+    ],
+    "per_rep_sd": 0.0023,
+    "ratio_of_medians": 0.0983,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1201,
+     0.1241
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.124,
+     0.1241,
+     0.1218,
+     0.1201,
+     0.1231
+    ],
+    "ratio_of_medians": 0.123,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.117,
+     0.1248
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.124,
+     0.1213,
+     0.12,
+     0.117,
+     0.1248
+    ],
+    "ratio_of_medians": 0.1213,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.713,
+     0.7688
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7433,
+     0.7347,
+     0.713,
+     0.7397,
+     0.7688
+    ],
+    "per_rep_sd": 0.02,
+    "ratio_of_medians": 0.7347,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.2097086912079613E-4"
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 65577934,
+   "forward_positions_evaluated_sum": 48894408,
+   "load_ms": {
+    "EHAUSM-2020": 504.987,
+    "IncHAUSP-BT": 488.13,
+    "IncHAUSP-BT[forward]": 517.296
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.9082,
+     1.0782
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     0.9082,
+     0.9478,
+     0.9578,
+     0.9707,
+     1.0782
+    ],
+    "per_rep_sd": 0.0635,
+    "ratio_of_medians": 0.9666,
+    "repetitions": 5,
+    "repetitions_above_1": 1
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 9052,
+   "nodes_stored_sum": 89956,
+   "occurrences_sum": 8558654,
+   "patterns_last": 1764,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 991.827,
+     "read": 368.223,
+     "search": 1973.95,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 99.66,
+     "read": 12.749,
+     "search": 268.227,
+     "update": 1096.328
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 95.237,
+     "read": 12.363,
+     "search": 443.716,
+     "update": 1459.44
+    }
+   },
+   "positions_changed_sum": 42881318,
+   "positions_evaluated_sum": 27707193,
+   "read_share": {
+    "EHAUSM-2020": 0.1113,
+    "IncHAUSP-BT": 0.0085
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     504.9874,
+     404.5951,
+     354.5437,
+     367.7818,
+     396.9623,
+     402.1258,
+     453.9369,
+     456.7429,
+     493.6165
+    ],
+    "IncHAUSP-BT": [
+     488.1295,
+     282.3932,
+     235.7243,
+     161.174,
+     174.4748,
+     160.2066,
+     152.9284,
+     146.9231,
+     165.271
+    ],
+    "IncHAUSP-BT[forward]": [
+     517.2963,
+     334.3779,
+     271.2411,
+     227.8388,
+     232.1798,
+     222.1609,
+     220.1929,
+     235.8928,
+     248.7252
+    ]
+   },
+   "tree_per_occurrence_max": 5.52517137188404,
+   "update_ms": {
+    "EHAUSM-2020": 3338.382,
+    "IncHAUSP-BT": 1470.273,
+    "IncHAUSP-BT[forward]": 2012.823
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4303,
+     0.4651
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4404,
+     0.4651,
+     0.4389,
+     0.4303,
+     0.4592
+    ],
+    "per_rep_sd": 0.0147,
+    "ratio_of_medians": 0.4404,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4992,
+     0.5354
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5061,
+     0.5306,
+     0.5071,
+     0.4992,
+     0.5354
+    ],
+    "ratio_of_medians": 0.5112,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4815,
+     0.5147
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4903,
+     0.5147,
+     0.4898,
+     0.4815,
+     0.5122
+    ],
+    "ratio_of_medians": 0.4915,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7284,
+     0.7688
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.749,
+     0.7358,
+     0.7284,
+     0.7284,
+     0.7688
+    ],
+    "per_rep_sd": 0.0171,
+    "ratio_of_medians": 0.7305,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "1.1048543456039807E-4"
+  },
+  "REES46_COSMETICS-W8/0.00015625": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 46462883,
+   "forward_positions_evaluated_sum": 27355642,
+   "load_ms": {
+    "EHAUSM-2020": 408.014,
+    "IncHAUSP-BT": 429.204,
+    "IncHAUSP-BT[forward]": 454.26
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7682,
+     1.1268
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     1.1268,
+     1.0528,
+     0.7682,
+     1.0582,
+     0.9473
+    ],
+    "per_rep_sd": 0.1399,
+    "ratio_of_medians": 1.0519,
+    "repetitions": 5,
+    "repetitions_above_1": 3
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 4322,
+   "nodes_stored_sum": 57342,
+   "occurrences_sum": 8558654,
+   "patterns_last": 1082,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 900.527,
+     "read": 398.195,
+     "search": 1354.333,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 104.774,
+     "read": 12.87,
+     "search": 176.958,
+     "update": 885.093
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 104.295,
+     "read": 13.632,
+     "search": 256.26,
+     "update": 1203.592
+    }
+   },
+   "positions_changed_sum": 31147454,
+   "positions_evaluated_sum": 16557642,
+   "read_share": {
+    "EHAUSM-2020": 0.147,
+    "IncHAUSP-BT": 0.0109
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     408.0139,
+     280.6256,
+     291.0984,
+     303.5793,
+     321.4297,
+     320.0301,
+     345.9041,
+     371.4946,
+     388.7392
+    ],
+    "IncHAUSP-BT": [
+     429.2043,
+     193.5846,
+     235.1658,
+     127.2046,
+     146.2954,
+     121.3163,
+     123.1467,
+     120.0021,
+     125.9975
+    ],
+    "IncHAUSP-BT[forward]": [
+     454.26,
+     264.6591,
+     275.7301,
+     168.8079,
+     181.0648,
+     163.2219,
+     168.6681,
+     167.6493,
+     175.2626
+    ]
+   },
+   "tree_per_occurrence_max": 3.8523827509144537,
+   "update_ms": {
+    "EHAUSM-2020": 2661.565,
+    "IncHAUSP-BT": 1182.697,
+    "IncHAUSP-BT[forward]": 1577.888
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4292,
+     0.4692
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4692,
+     0.4692,
+     0.4292,
+     0.4466,
+     0.4375
+    ],
+    "per_rep_sd": 0.0183,
+    "ratio_of_medians": 0.4444,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4887,
+     0.5548
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5548,
+     0.5494,
+     0.4887,
+     0.5267,
+     0.5113
+    ],
+    "ratio_of_medians": 0.5192,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4978,
+     0.5501
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5407,
+     0.5501,
+     0.4978,
+     0.5149,
+     0.5104
+    ],
+    "ratio_of_medians": 0.5182,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7379,
+     0.7788
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7465,
+     0.7788,
+     0.7519,
+     0.7431,
+     0.7379
+    ],
+    "per_rep_sd": 0.016,
+    "ratio_of_medians": 0.7495,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "1.5625E-4"
+  },
+  "REES46_COSMETICS-W8/0.00022097086912079613": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "REES46_COSMETICS",
+   "forward_positions_changed_sum": 33382787,
+   "forward_positions_evaluated_sum": 14885431,
+   "load_ms": {
+    "EHAUSM-2020": 327.93,
+    "IncHAUSP-BT": 368.905,
+    "IncHAUSP-BT[forward]": 393.601
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.9561,
+     1.2124
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     0.9561,
+     1.2124,
+     1.1298,
+     1.0776,
+     1.1718
+    ],
+    "per_rep_sd": 0.0993,
+    "ratio_of_medians": 1.1249,
+    "repetitions": 5,
+    "repetitions_above_1": 4
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 2260,
+   "nodes_stored_sum": 37459,
+   "occurrences_sum": 8558654,
+   "patterns_last": 646,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 802.074,
+     "read": 410.925,
+     "search": 939.87,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 111.426,
+     "read": 13.85,
+     "search": 117.041,
+     "update": 831.747
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 106.883,
+     "read": 13.305,
+     "search": 162.944,
+     "update": 1007.35
+    }
+   },
+   "positions_changed_sum": 22497599,
+   "positions_evaluated_sum": 9483865,
+   "read_share": {
+    "EHAUSM-2020": 0.1922,
+    "IncHAUSP-BT": 0.0129
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     327.9305,
+     251.4287,
+     240.4961,
+     228.9472,
+     241.9611,
+     299.7414,
+     272.5523,
+     290.6371,
+     319.0189
+    ],
+    "IncHAUSP-BT": [
+     368.9049,
+     188.2146,
+     138.7908,
+     178.0622,
+     112.4503,
+     168.8015,
+     103.585,
+     92.4003,
+     93.3953
+    ],
+    "IncHAUSP-BT[forward]": [
+     393.6011,
+     208.2604,
+     186.4043,
+     158.5863,
+     156.2508,
+     143.1659,
+     172.6089,
+     126.6809,
+     134.5865
+    ]
+   },
+   "tree_per_occurrence_max": 2.4481370849697375,
+   "update_ms": {
+    "EHAUSM-2020": 2152.71,
+    "IncHAUSP-BT": 1069.23,
+    "IncHAUSP-BT[forward]": 1292.094
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.4829,
+     0.5386
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.4829,
+     0.4963,
+     0.512,
+     0.4861,
+     0.5386
+    ],
+    "per_rep_sd": 0.0228,
+    "ratio_of_medians": 0.4967,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5507,
+     0.6214
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5507,
+     0.5868,
+     0.5952,
+     0.5643,
+     0.6214
+    ],
+    "ratio_of_medians": 0.5868,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5861,
+     0.6582
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5861,
+     0.6079,
+     0.6278,
+     0.5862,
+     0.6582
+    ],
+    "ratio_of_medians": 0.6093,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8157,
+     0.8729
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8157,
+     0.8296,
+     0.8359,
+     0.8359,
+     0.8729
+    ],
+    "per_rep_sd": 0.0212,
+    "ratio_of_medians": 0.8275,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.2097086912079613E-4"
+  },
+  "REES46_MULTI-D56/0.000251639114367071": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "REES46_MULTI",
+   "forward_positions_changed_sum": 60813567,
+   "forward_positions_evaluated_sum": 36582095,
+   "load_ms": {
+    "EHAUSM-2020": 72.457,
+    "IncHAUSP-BT": 131.636,
+    "IncHAUSP-BT[forward]": 122.719
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.3033,
+     2.0998
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.8869,
+     1.8167,
+     1.3033,
+     2.0998,
+     1.611
+    ],
+    "per_rep_sd": 0.3017,
+    "ratio_of_medians": 1.8167,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 11299,
+   "nodes_stored_sum": 87260,
+   "occurrences_sum": 44289728,
+   "patterns_last": 1007,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 3277.289,
+     "read": 3257.704,
+     "search": 3019.808,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 573.854,
+     "read": 73.517,
+     "search": 1128.281,
+     "update": 507.792
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 529.339,
+     "read": 73.43,
+     "search": 1172.762,
+     "update": 1277.811
+    }
+   },
+   "positions_changed_sum": 19551886,
+   "positions_evaluated_sum": 34538822,
+   "read_share": {
+    "EHAUSM-2020": 0.3396,
+    "IncHAUSP-BT": 0.0322
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     72.4567,
+     63.6627,
+     52.4906,
+     50.8062,
+     42.4208,
+     70.9629,
+     79.7517,
+     68.7249,
+     75.375,
+     77.6184,
+     82.1182,
+     85.3247,
+     98.8254,
+     104.5674,
+     109.7247,
+     113.0855,
+     115.9118,
+     124.417,
+     121.9365,
+     125.3011,
+     128.4219,
+     134.6893,
+     141.2587,
+     140.6977,
+     145.123,
+     155.4199,
+     156.0753,
+     157.5518,
+     145.4611,
+     165.5219,
+     157.5211,
+     155.9769,
+     162.8053,
+     177.5698,
+     184.5277,
+     182.6685,
+     188.0826,
+     196.4731,
+     193.8096,
+     208.5611,
+     205.6095,
+     208.7097,
+     221.9615,
+     253.7627,
+     251.712,
+     260.9073,
+     263.3706,
+     258.4184,
+     278.4847,
+     285.6728,
+     290.2082,
+     285.088,
+     302.6269,
+     310.6726,
+     314.5318,
+     318.1638,
+     325.8255
+    ],
+    "IncHAUSP-BT": [
+     131.6356,
+     38.2695,
+     25.5874,
+     28.2437,
+     24.4248,
+     23.8618,
+     23.5732,
+     23.5419,
+     38.8218,
+     35.4485,
+     27.3725,
+     32.009,
+     27.1915,
+     27.4821,
+     26.4282,
+     26.7464,
+     29.5639,
+     27.2113,
+     28.2579,
+     30.105,
+     28.5043,
+     26.1121,
+     30.4631,
+     31.1096,
+     28.7786,
+     33.4542,
+     29.7781,
+     30.7275,
+     34.7804,
+     33.4374,
+     39.6501,
+     40.7157,
+     40.8192,
+     36.8041,
+     44.8685,
+     34.7766,
+     42.0325,
+     43.0923,
+     44.4294,
+     41.1078,
+     46.5745,
+     0.8259,
+     43.4726,
+     134.1581,
+     58.6335,
+     52.9771,
+     54.9172,
+     50.6416,
+     54.69,
+     55.092,
+     56.6073,
+     65.2683,
+     61.6022,
+     72.5317,
+     69.6612,
+     74.694,
+     68.1284
+    ],
+    "IncHAUSP-BT[forward]": [
+     122.7188,
+     34.0802,
+     24.0129,
+     22.8903,
+     22.7155,
+     23.287,
+     28.9408,
+     38.2802,
+     40.2414,
+     36.3462,
+     35.4125,
+     37.1358,
+     35.973,
+     32.4646,
+     33.4699,
+     33.3003,
+     37.4374,
+     37.9567,
+     37.0889,
+     39.5335,
+     34.9187,
+     37.4682,
+     37.7595,
+     42.9175,
+     43.6833,
+     44.7356,
+     45.3334,
+     45.7872,
+     45.2676,
+     46.1784,
+     57.3567,
+     57.0551,
+     53.6465,
+     59.5704,
+     59.4233,
+     58.3467,
+     60.2651,
+     66.6482,
+     62.8879,
+     66.133,
+     64.5591,
+     0.866,
+     67.6552,
+     146.251,
+     79.2125,
+     74.1843,
+     68.822,
+     81.8453,
+     88.273,
+     85.7413,
+     87.8247,
+     87.1889,
+     90.5073,
+     98.5922,
+     99.3915,
+     101.4506,
+     100.7052
+    ]
+   },
+   "tree_per_occurrence_max": 0.09907364126970637,
+   "update_ms": {
+    "EHAUSM-2020": 9550.217,
+    "IncHAUSP-BT": 2283.271,
+    "IncHAUSP-BT[forward]": 3049.19
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2341,
+     0.2475
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2475,
+     0.2374,
+     0.2394,
+     0.2341,
+     0.2383
+    ],
+    "per_rep_sd": 0.005,
+    "ratio_of_medians": 0.2391,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2479,
+     0.2598
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2598,
+     0.2492,
+     0.2495,
+     0.2479,
+     0.2489
+    ],
+    "ratio_of_medians": 0.2514,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.3421,
+     0.3625
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.3625,
+     0.3499,
+     0.3502,
+     0.3421,
+     0.3501
+    ],
+    "ratio_of_medians": 0.3502,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7055,
+     0.7627
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7627,
+     0.7543,
+     0.7216,
+     0.7055,
+     0.7473
+    ],
+    "per_rep_sd": 0.0239,
+    "ratio_of_medians": 0.7488,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.51639114367071E-4"
+  },
+  "REES46_MULTI-D56/0.0014865088937534012": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "REES46_MULTI",
+   "forward_positions_changed_sum": 10341508,
+   "forward_positions_evaluated_sum": 2159846,
+   "load_ms": {
+    "EHAUSM-2020": 61.282,
+    "IncHAUSP-BT": 112.337,
+    "IncHAUSP-BT[forward]": 112.125
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.7748,
+     2.0561
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.7863,
+     1.8331,
+     1.7748,
+     2.0461,
+     2.0561
+    ],
+    "per_rep_sd": 0.1403,
+    "ratio_of_medians": 1.8331,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 262,
+   "nodes_stored_sum": 7815,
+   "occurrences_sum": 44289728,
+   "patterns_last": 102,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 2926.189,
+     "read": 3184.097,
+     "search": 1051.389,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 623.865,
+     "read": 70.141,
+     "search": 110.717,
+     "update": 197.374
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 574.885,
+     "read": 71.309,
+     "search": 92.609,
+     "update": 414.209
+    }
+   },
+   "positions_changed_sum": 3511506,
+   "positions_evaluated_sum": 2562757,
+   "read_share": {
+    "EHAUSM-2020": 0.4449,
+    "IncHAUSP-BT": 0.0701
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     61.2825,
+     64.9695,
+     33.8106,
+     47.6562,
+     38.0485,
+     56.4404,
+     66.182,
+     52.0105,
+     62.9445,
+     68.0645,
+     72.7357,
+     77.3825,
+     79.4938,
+     85.2883,
+     89.647,
+     92.8421,
+     95.8585,
+     95.9539,
+     98.4201,
+     96.9552,
+     102.9998,
+     105.051,
+     109.9825,
+     111.858,
+     115.7889,
+     114.0257,
+     116.9533,
+     119.6257,
+     120.4126,
+     121.9441,
+     124.6512,
+     127.8881,
+     127.2545,
+     129.9651,
+     136.3786,
+     134.5411,
+     134.1238,
+     150.185,
+     149.0847,
+     142.6468,
+     152.0336,
+     143.0949,
+     166.8353,
+     181.726,
+     185.684,
+     188.0328,
+     195.3549,
+     199.6751,
+     206.098,
+     213.7387,
+     206.8734,
+     219.4199,
+     202.1848,
+     210.8287,
+     210.6784,
+     212.4726,
+     231.32
+    ],
+    "IncHAUSP-BT": [
+     112.337,
+     25.2601,
+     13.1172,
+     12.498,
+     15.2839,
+     11.3018,
+     13.4158,
+     12.748,
+     16.2731,
+     26.4266,
+     21.2644,
+     22.9014,
+     15.4334,
+     16.0362,
+     17.1967,
+     25.1678,
+     21.0093,
+     15.4455,
+     14.4185,
+     14.1034,
+     13.7595,
+     15.2074,
+     15.4067,
+     17.6923,
+     15.104,
+     15.2432,
+     14.2165,
+     12.9464,
+     13.6289,
+     11.7706,
+     15.7041,
+     19.9137,
+     15.2682,
+     14.7498,
+     14.0107,
+     11.6574,
+     14.7824,
+     12.9543,
+     14.1698,
+     11.9995,
+     17.7938,
+     0.5816,
+     25.1306,
+     102.1981,
+     24.0793,
+     13.937,
+     17.9401,
+     19.9796,
+     13.2322,
+     21.1395,
+     14.1945,
+     18.0376,
+     13.2583,
+     23.7496,
+     15.0239,
+     23.1455,
+     17.0891
+    ],
+    "IncHAUSP-BT[forward]": [
+     112.1251,
+     26.1821,
+     14.727,
+     23.5462,
+     13.3814,
+     16.0607,
+     14.5738,
+     14.0135,
+     17.7574,
+     22.3578,
+     20.9577,
+     23.4171,
+     18.3555,
+     16.0019,
+     16.2056,
+     18.1218,
+     16.8199,
+     18.584,
+     17.5818,
+     16.919,
+     16.9723,
+     16.1114,
+     16.4265,
+     18.6875,
+     17.6098,
+     18.2634,
+     18.3933,
+     14.4001,
+     18.0533,
+     13.8111,
+     17.2923,
+     23.7077,
+     15.5742,
+     16.8102,
+     19.36,
+     14.954,
+     17.4004,
+     22.6718,
+     15.9604,
+     15.2146,
+     15.5844,
+     0.6688,
+     30.2247,
+     109.2187,
+     23.7643,
+     22.2616,
+     23.0691,
+     21.6139,
+     23.2513,
+     28.1822,
+     18.3843,
+     23.9161,
+     20.0355,
+     23.5521,
+     22.5289,
+     28.5413,
+     23.6611
+    ]
+   },
+   "tree_per_occurrence_max": 0.02051343094076102,
+   "update_ms": {
+    "EHAUSM-2020": 7216.15,
+    "IncHAUSP-BT": 1007.689,
+    "IncHAUSP-BT[forward]": 1157.722
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1344,
+     0.1515
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1344,
+     0.1448,
+     0.1355,
+     0.1515,
+     0.1425
+    ],
+    "per_rep_sd": 0.007,
+    "ratio_of_medians": 0.1396,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1483,
+     0.1674
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1483,
+     0.1592,
+     0.1493,
+     0.1674,
+     0.1589
+    ],
+    "ratio_of_medians": 0.1558,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2229,
+     0.2558
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2229,
+     0.2443,
+     0.2264,
+     0.2558,
+     0.2405
+    ],
+    "ratio_of_medians": 0.2318,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8377,
+     0.9631
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8378,
+     0.8945,
+     0.8377,
+     0.9631,
+     0.8687
+    ],
+    "per_rep_sd": 0.052,
+    "ratio_of_medians": 0.8704,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.0014865088937534012"
+  },
+  "REES46_MULTI-W8/0.000251639114367071": {
+   "batches": 8,
+   "batches_faster": 5,
+   "batches_kept": 8,
+   "dataset": "REES46_MULTI",
+   "forward_positions_changed_sum": 17413889,
+   "forward_positions_evaluated_sum": 12934241,
+   "load_ms": {
+    "EHAUSM-2020": 76.524,
+    "IncHAUSP-BT": 121.978,
+    "IncHAUSP-BT[forward]": 117.388
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.3002,
+     2.2756
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.6391,
+     1.3062,
+     1.3002,
+     2.2756,
+     1.6812
+    ],
+    "per_rep_sd": 0.3977,
+    "ratio_of_medians": 1.594,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 5440,
+   "nodes_stored_sum": 13030,
+   "occurrences_sum": 6894444,
+   "patterns_last": 1007,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 597.537,
+     "read": 490.158,
+     "search": 520.609,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 500.888,
+     "read": 65.532,
+     "search": 415.129,
+     "update": 398.932
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 494.13,
+     "read": 66.518,
+     "search": 415.029,
+     "update": 672.568
+    }
+   },
+   "positions_changed_sum": 10122900,
+   "positions_evaluated_sum": 12694095,
+   "read_share": {
+    "EHAUSM-2020": 0.3016,
+    "IncHAUSP-BT": 0.047
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     76.5236,
+     112.941,
+     151.0525,
+     148.1092,
+     154.6747,
+     189.6769,
+     222.3066,
+     291.7061,
+     352.064
+    ],
+    "IncHAUSP-BT": [
+     121.9775,
+     143.3213,
+     172.6945,
+     153.4641,
+     138.6564,
+     144.27,
+     149.527,
+     253.2901,
+     221.0769
+    ],
+    "IncHAUSP-BT[forward]": [
+     117.3883,
+     166.094,
+     178.0344,
+     200.3922,
+     171.4594,
+     179.3998,
+     188.4765,
+     297.2429,
+     268.2001
+    ]
+   },
+   "tree_per_occurrence_max": 0.0985795341824386,
+   "update_ms": {
+    "EHAUSM-2020": 1612.766,
+    "IncHAUSP-BT": 1382.282,
+    "IncHAUSP-BT[forward]": 1665.751
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8387,
+     0.8847
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8387,
+     0.8847,
+     0.8528,
+     0.8464,
+     0.8536
+    ],
+    "per_rep_sd": 0.0175,
+    "ratio_of_medians": 0.8571,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8742,
+     0.9071
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8742,
+     0.9071,
+     0.8764,
+     0.9047,
+     0.8893
+    ],
+    "ratio_of_medians": 0.8855,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1442,
+     1.2069
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.1442,
+     1.2069,
+     1.1608,
+     1.1662,
+     1.1654
+    ],
+    "ratio_of_medians": 1.1696,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8231,
+     0.862
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8486,
+     0.862,
+     0.8257,
+     0.8419,
+     0.8231
+    ],
+    "per_rep_sd": 0.0162,
+    "ratio_of_medians": 0.8298,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "2.51639114367071E-4"
+  },
+  "REES46_MULTI-W8/0.0014865088937534012": {
+   "batches": 8,
+   "batches_faster": 7,
+   "batches_kept": 8,
+   "dataset": "REES46_MULTI",
+   "forward_positions_changed_sum": 3803662,
+   "forward_positions_evaluated_sum": 2011104,
+   "load_ms": {
+    "EHAUSM-2020": 63.433,
+    "IncHAUSP-BT": 129.86,
+    "IncHAUSP-BT[forward]": 112.454
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.6758,
+     2.1422
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.7024,
+     2.0877,
+     1.6758,
+     1.904,
+     2.1422
+    ],
+    "per_rep_sd": 0.214,
+    "ratio_of_medians": 2.0472,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 189,
+   "nodes_stored_sum": 1131,
+   "occurrences_sum": 6894444,
+   "patterns_last": 102,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 575.074,
+     "read": 497.807,
+     "search": 204.874,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 502.39,
+     "read": 67.691,
+     "search": 99.424,
+     "update": 194.526
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 497.355,
+     "read": 65.956,
+     "search": 102.422,
+     "update": 294.452
+    }
+   },
+   "positions_changed_sum": 2113427,
+   "positions_evaluated_sum": 1883828,
+   "read_share": {
+    "EHAUSM-2020": 0.3832,
+    "IncHAUSP-BT": 0.079
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     63.4329,
+     128.9384,
+     108.5197,
+     140.4714,
+     133.6728,
+     149.175,
+     169.6236,
+     208.1109,
+     244.1691
+    ],
+    "IncHAUSP-BT": [
+     129.8596,
+     110.9126,
+     112.0925,
+     105.8079,
+     78.0306,
+     111.5702,
+     74.0492,
+     158.0909,
+     99.0985
+    ],
+    "IncHAUSP-BT[forward]": [
+     112.4543,
+     133.1429,
+     142.5795,
+     119.1139,
+     94.4407,
+     84.4891,
+     96.5638,
+     179.1882,
+     114.5468
+    ]
+   },
+   "tree_per_occurrence_max": 0.02051343094076102,
+   "update_ms": {
+    "EHAUSM-2020": 1296.269,
+    "IncHAUSP-BT": 863.772,
+    "IncHAUSP-BT[forward]": 968.586
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6583,
+     0.7179
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6664,
+     0.7179,
+     0.6583,
+     0.6799,
+     0.6629
+    ],
+    "per_rep_sd": 0.0242,
+    "ratio_of_medians": 0.6664,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7085,
+     0.7817
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7147,
+     0.7817,
+     0.7085,
+     0.7402,
+     0.7309
+    ],
+    "ratio_of_medians": 0.7269,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.9798,
+     1.1189
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     0.9945,
+     1.1189,
+     0.9798,
+     1.0219,
+     0.9834
+    ],
+    "ratio_of_medians": 0.9916,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.871,
+     0.9517
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9093,
+     0.9099,
+     0.871,
+     0.9517,
+     0.8829
+    ],
+    "per_rep_sd": 0.0311,
+    "ratio_of_medians": 0.8918,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.0014865088937534012"
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "batches": 8,
+   "batches_faster": 2,
+   "batches_kept": 7,
+   "dataset": "REES46_MULTI",
+   "forward_positions_changed_sum": 119546743,
+   "forward_positions_evaluated_sum": 58848705,
+   "load_ms": {
+    "EHAUSM-2020": 821.917,
+    "IncHAUSP-BT": 1117.673,
+    "IncHAUSP-BT[forward]": 1154.544
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.3393,
+     1.4267
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.4267,
+     1.3575,
+     1.3778,
+     1.3531,
+     1.3393
+    ],
+    "per_rep_sd": 0.0341,
+    "ratio_of_medians": 1.3598,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [
+    0,
+    1
+   ],
+   "nodes_computed_sum": 129855,
+   "nodes_stored_sum": 194057,
+   "occurrences_sum": 6642242,
+   "patterns_last": 6114,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 607.651,
+     "read": 472.519,
+     "search": 1596.839,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 464.046,
+     "read": 63.741,
+     "search": 1264.274,
+     "update": 1231.902
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 485.745,
+     "read": 60.7,
+     "search": 1477.553,
+     "update": 2168.992
+    }
+   },
+   "positions_changed_sum": 65914410,
+   "positions_evaluated_sum": 51721150,
+   "read_share": {
+    "EHAUSM-2020": 0.1742,
+    "IncHAUSP-BT": 0.0211
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     821.9168,
+     129.5716,
+     209.904,
+     181.2933,
+     248.4282,
+     325.2349,
+     398.2205,
+     521.7879,
+     640.0587
+    ],
+    "IncHAUSP-BT": [
+     1117.6727,
+     215.5421,
+     189.7358,
+     305.6314,
+     327.8989,
+     367.5516,
+     417.773,
+     555.489,
+     629.6548
+    ],
+    "IncHAUSP-BT[forward]": [
+     1154.5437,
+     224.1901,
+     311.5408,
+     476.5379,
+     383.7477,
+     483.437,
+     612.6572,
+     780.0243,
+     913.1972
+    ]
+   },
+   "tree_per_occurrence_max": 0.5183187342035107,
+   "update_ms": {
+    "EHAUSM-2020": 2690.878,
+    "IncHAUSP-BT": 3025.195,
+    "IncHAUSP-BT[forward]": 4172.99
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.0973,
+     1.1628
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.114,
+     1.1201,
+     1.1573,
+     1.0973,
+     1.1628
+    ],
+    "per_rep_sd": 0.0285,
+    "ratio_of_medians": 1.1242,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1568,
+     1.2089
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.184,
+     1.1761,
+     1.2089,
+     1.1568,
+     1.2051
+    ],
+    "ratio_of_medians": 1.1835,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.2999,
+     1.3944
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.3276,
+     1.3246,
+     1.3668,
+     1.2999,
+     1.3944
+    ],
+    "ratio_of_medians": 1.3297,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7089,
+     0.7373
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7249,
+     0.7373,
+     0.7301,
+     0.7155,
+     0.7089
+    ],
+    "per_rep_sd": 0.0113,
+    "ratio_of_medians": 0.7249,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "7.8125E-5"
+  },
+  "TAFENG-D56/0.001006556457468284": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 74203267,
+   "forward_positions_evaluated_sum": 21837359,
+   "load_ms": {
+    "EHAUSM-2020": 182.021,
+    "IncHAUSP-BT": 221.979,
+    "IncHAUSP-BT[forward]": 218.656
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.0769,
+     1.2515
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.0769,
+     1.2467,
+     1.1978,
+     1.2515,
+     1.2452
+    ],
+    "per_rep_sd": 0.0741,
+    "ratio_of_medians": 1.2195,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 40831,
+   "nodes_stored_sum": 556599,
+   "occurrences_sum": 34573655,
+   "patterns_last": 38829,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 3075.735,
+     "read": 1509.86,
+     "search": 2615.775,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 157.057,
+     "read": 21.707,
+     "search": 150.731,
+     "update": 952.904
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 147.03,
+     "read": 22.797,
+     "search": 651.321,
+     "update": 1670.317
+    }
+   },
+   "positions_changed_sum": 37705316,
+   "positions_evaluated_sum": 14330217,
+   "read_share": {
+    "EHAUSM-2020": 0.2085,
+    "IncHAUSP-BT": 0.0167
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     182.0214,
+     100.1711,
+     86.029,
+     74.4861,
+     79.4774,
+     77.5847,
+     76.8186,
+     77.8787,
+     79.7837,
+     80.5967,
+     81.4718,
+     85.8013,
+     87.1523,
+     86.0599,
+     87.0914,
+     87.1135,
+     88.8514,
+     95.2996,
+     99.7751,
+     106.5051,
+     111.0789,
+     112.817,
+     112.0968,
+     112.3841,
+     113.6662,
+     115.7743,
+     115.3736,
+     117.3396,
+     117.7749,
+     118.1336,
+     121.0518,
+     121.4561,
+     124.3396,
+     123.4578,
+     124.9124,
+     127.9737,
+     126.9568,
+     130.0646,
+     131.2583,
+     134.7933,
+     135.9569,
+     141.7202,
+     140.5593,
+     144.8373,
+     146.9996,
+     199.6543,
+     201.6425,
+     192.5232,
+     197.6573,
+     200.3697,
+     198.7269,
+     202.9398,
+     201.6971,
+     214.1045,
+     210.9427,
+     206.7529,
+     216.3187
+    ],
+    "IncHAUSP-BT": [
+     221.9793,
+     9.7799,
+     11.8401,
+     18.1406,
+     35.857,
+     18.4563,
+     21.9407,
+     10.3631,
+     27.814,
+     13.1759,
+     23.4286,
+     49.4027,
+     24.9581,
+     28.4715,
+     24.3019,
+     23.6464,
+     19.6244,
+     40.3615,
+     39.409,
+     42.1391,
+     21.2334,
+     7.4815,
+     5.0522,
+     8.6465,
+     11.7644,
+     11.2808,
+     7.9329,
+     21.0737,
+     10.4114,
+     6.7701,
+     17.5966,
+     20.9121,
+     24.1478,
+     21.0166,
+     10.9527,
+     10.5638,
+     12.0433,
+     20.6091,
+     26.414,
+     28.281,
+     28.2303,
+     14.7443,
+     12.6889,
+     57.6027,
+     26.5607,
+     39.3686,
+     37.9283,
+     25.7224,
+     27.8957,
+     21.694,
+     22.3211,
+     16.1237,
+     20.3435,
+     48.1435,
+     20.0912,
+     38.2747,
+     31.8682
+    ],
+    "IncHAUSP-BT[forward]": [
+     218.6558,
+     16.6985,
+     11.0354,
+     22.6989,
+     35.9568,
+     33.3465,
+     31.6281,
+     23.7499,
+     37.9021,
+     15.6551,
+     27.3972,
+     40.8874,
+     23.8957,
+     25.5981,
+     32.4809,
+     32.5441,
+     29.2779,
+     49.5472,
+     51.9045,
+     59.3829,
+     35.0363,
+     15.9968,
+     10.9744,
+     17.486,
+     23.0758,
+     25.4388,
+     27.8267,
+     33.4991,
+     26.8764,
+     20.1931,
+     30.6329,
+     36.8873,
+     41.157,
+     34.0257,
+     26.3569,
+     25.109,
+     28.7892,
+     35.401,
+     42.0901,
+     48.3548,
+     44.0179,
+     33.8254,
+     28.0027,
+     80.4385,
+     46.3648,
+     150.9324,
+     89.2936,
+     79.853,
+     87.8457,
+     77.1377,
+     78.2619,
+     77.0501,
+     76.3132,
+     106.1476,
+     76.4653,
+     95.2179,
+     85.5953
+    ]
+   },
+   "tree_per_occurrence_max": 0.9809702535732576,
+   "update_ms": {
+    "EHAUSM-2020": 7218.952,
+    "IncHAUSP-BT": 1290.76,
+    "IncHAUSP-BT[forward]": 2508.06
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1739,
+     0.1803
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1739,
+     0.1783,
+     0.18,
+     0.1803,
+     0.1743
+    ],
+    "per_rep_sd": 0.0031,
+    "ratio_of_medians": 0.1788,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1968,
+     0.2067
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1968,
+     0.2039,
+     0.2052,
+     0.2067,
+     0.2002
+    ],
+    "ratio_of_medians": 0.2045,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2143,
+     0.2244
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2143,
+     0.2214,
+     0.224,
+     0.2244,
+     0.2158
+    ],
+    "ratio_of_medians": 0.2214,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5027,
+     0.5215
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5027,
+     0.5065,
+     0.5215,
+     0.5162,
+     0.506
+    ],
+    "per_rep_sd": 0.0079,
+    "ratio_of_medians": 0.5146,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.001006556457468284"
+  },
+  "TAFENG-D56/0.001363134665831572": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 40163368,
+   "forward_positions_evaluated_sum": 9345067,
+   "load_ms": {
+    "EHAUSM-2020": 142.76,
+    "IncHAUSP-BT": 186.789,
+    "IncHAUSP-BT[forward]": 200.697
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1785,
+     1.3928
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.2641,
+     1.3537,
+     1.3928,
+     1.3053,
+     1.1785
+    ],
+    "per_rep_sd": 0.083,
+    "ratio_of_medians": 1.3084,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 2907,
+   "nodes_stored_sum": 79717,
+   "occurrences_sum": 34573655,
+   "patterns_last": 1880,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 2492.831,
+     "read": 1493.956,
+     "search": 1434.842,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 147.202,
+     "read": 22.239,
+     "search": 83.716,
+     "update": 599.113
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 148.426,
+     "read": 21.931,
+     "search": 129.267,
+     "update": 1130.719
+    }
+   },
+   "positions_changed_sum": 18572683,
+   "positions_evaluated_sum": 8092324,
+   "read_share": {
+    "EHAUSM-2020": 0.2736,
+    "IncHAUSP-BT": 0.0266
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     142.7597,
+     85.0679,
+     68.1373,
+     75.5488,
+     73.3399,
+     53.8884,
+     65.4175,
+     51.2897,
+     64.9753,
+     52.2437,
+     69.4542,
+     72.2427,
+     72.5996,
+     72.8215,
+     71.515,
+     76.5499,
+     74.8425,
+     77.3083,
+     78.6744,
+     87.1956,
+     91.7793,
+     88.0417,
+     88.1688,
+     88.6744,
+     90.8802,
+     91.6962,
+     92.8078,
+     92.6848,
+     95.5463,
+     95.0901,
+     97.5535,
+     99.6803,
+     101.3052,
+     105.7345,
+     103.8751,
+     106.5829,
+     105.0369,
+     105.9653,
+     107.4241,
+     109.7948,
+     109.6505,
+     110.436,
+     110.5116,
+     115.4384,
+     114.6239,
+     121.8808,
+     123.8453,
+     126.768,
+     127.5698,
+     129.071,
+     130.6577,
+     133.4262,
+     134.6925,
+     137.2207,
+     141.7208,
+     140.2306,
+     142.644
+    ],
+    "IncHAUSP-BT": [
+     186.789,
+     9.2516,
+     4.9407,
+     13.106,
+     22.7754,
+     11.6657,
+     13.6109,
+     7.762,
+     15.4607,
+     5.2279,
+     18.3568,
+     29.1406,
+     9.8641,
+     7.4811,
+     18.5919,
+     20.7608,
+     16.6089,
+     32.3246,
+     32.3356,
+     33.7452,
+     15.5203,
+     4.923,
+     9.934,
+     4.0459,
+     8.9384,
+     13.3095,
+     14.1961,
+     8.5772,
+     11.4106,
+     8.0067,
+     4.4756,
+     22.4289,
+     14.3527,
+     16.8007,
+     6.5223,
+     13.1306,
+     13.285,
+     9.2679,
+     20.6524,
+     22.499,
+     12.3525,
+     10.033,
+     9.5812,
+     32.2243,
+     10.3933,
+     25.8136,
+     8.5651,
+     17.2862,
+     6.6549,
+     17.2808,
+     22.4216,
+     29.483,
+     12.9699,
+     25.6659,
+     6.0655,
+     12.7241,
+     19.9385
+    ],
+    "IncHAUSP-BT[forward]": [
+     200.6967,
+     15.6102,
+     7.5156,
+     20.3967,
+     28.5918,
+     26.4499,
+     25.767,
+     18.409,
+     25.5031,
+     13.5027,
+     28.564,
+     29.5847,
+     13.0173,
+     15.7484,
+     24.0148,
+     24.0443,
+     19.7455,
+     36.7416,
+     37.6771,
+     41.7818,
+     25.0776,
+     9.5873,
+     12.6103,
+     9.874,
+     14.5115,
+     20.4786,
+     23.9444,
+     18.792,
+     18.7587,
+     15.3288,
+     11.7337,
+     32.7152,
+     23.5298,
+     26.4339,
+     15.3081,
+     20.2023,
+     22.4395,
+     18.219,
+     30.3936,
+     34.1803,
+     22.3116,
+     22.7926,
+     18.0017,
+     45.8041,
+     23.4597,
+     52.2631,
+     27.2968,
+     35.2958,
+     25.0835,
+     35.5368,
+     37.5689,
+     44.9091,
+     32.5115,
+     44.0681,
+     21.9755,
+     31.3403,
+     40.6551
+    ]
+   },
+   "tree_per_occurrence_max": 0.36478175852745554,
+   "update_ms": {
+    "EHAUSM-2020": 5483.589,
+    "IncHAUSP-BT": 853.996,
+    "IncHAUSP-BT[forward]": 1437.156
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1507,
+     0.1735
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1507,
+     0.1556,
+     0.1735,
+     0.1565,
+     0.152
+    ],
+    "per_rep_sd": 0.0092,
+    "ratio_of_medians": 0.1557,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.18,
+     0.2042
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.18,
+     0.1852,
+     0.2042,
+     0.1858,
+     0.1809
+    ],
+    "ratio_of_medians": 0.185,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.2019,
+     0.2321
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2019,
+     0.2084,
+     0.2321,
+     0.2102,
+     0.2044
+    ],
+    "ratio_of_medians": 0.2093,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.5652,
+     0.6647
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.5652,
+     0.6107,
+     0.6647,
+     0.5876,
+     0.6028
+    ],
+    "per_rep_sd": 0.037,
+    "ratio_of_medians": 0.5942,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.001363134665831572"
+  },
+  "TAFENG-D56/0.0014865088937534012": {
+   "batches": 56,
+   "batches_faster": 56,
+   "batches_kept": 56,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 33392929,
+   "forward_positions_evaluated_sum": 8652777,
+   "load_ms": {
+    "EHAUSM-2020": 142.366,
+    "IncHAUSP-BT": 185.311,
+    "IncHAUSP-BT[forward]": 189.369
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1393,
+     1.3402
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.1393,
+     1.2851,
+     1.3196,
+     1.2906,
+     1.3402
+    ],
+    "per_rep_sd": 0.0791,
+    "ratio_of_medians": 1.3017,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 2723,
+   "nodes_stored_sum": 56554,
+   "occurrences_sum": 34573655,
+   "patterns_last": 100,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 2352.228,
+     "read": 1482.293,
+     "search": 1225.486,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 147.074,
+     "read": 22.616,
+     "search": 70.412,
+     "update": 523.313
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 132.729,
+     "read": 21.692,
+     "search": 113.462,
+     "update": 970.469
+    }
+   },
+   "positions_changed_sum": 15400314,
+   "positions_evaluated_sum": 6424487,
+   "read_share": {
+    "EHAUSM-2020": 0.2891,
+    "IncHAUSP-BT": 0.03
+   },
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     142.3656,
+     77.8211,
+     81.4023,
+     65.3909,
+     71.0694,
+     53.6131,
+     62.3794,
+     49.3507,
+     63.2317,
+     50.8368,
+     66.2507,
+     58.1463,
+     75.9333,
+     73.2126,
+     74.7223,
+     73.4403,
+     58.5561,
+     71.7524,
+     75.4889,
+     82.5529,
+     83.0449,
+     82.4845,
+     83.1935,
+     85.3839,
+     85.4887,
+     85.5373,
+     86.4032,
+     87.8723,
+     88.392,
+     89.7438,
+     89.2016,
+     91.8249,
+     94.0934,
+     95.6388,
+     96.5926,
+     96.2337,
+     98.1124,
+     99.8174,
+     100.8589,
+     101.8525,
+     103.0863,
+     105.8047,
+     105.9325,
+     107.9748,
+     109.9686,
+     115.2228,
+     117.3859,
+     120.7504,
+     117.9961,
+     118.8111,
+     122.5642,
+     122.0118,
+     123.491,
+     123.9091,
+     126.8426,
+     126.1013,
+     128.8066
+    ],
+    "IncHAUSP-BT": [
+     185.3115,
+     8.8093,
+     2.3456,
+     8.7896,
+     15.1967,
+     14.4381,
+     10.1374,
+     6.3502,
+     13.0154,
+     8.6228,
+     9.6669,
+     23.1605,
+     7.1386,
+     7.2953,
+     18.4045,
+     17.6378,
+     21.6969,
+     32.115,
+     31.5718,
+     25.0681,
+     15.0169,
+     4.984,
+     4.627,
+     8.0172,
+     9.5422,
+     15.6417,
+     8.9395,
+     4.2356,
+     7.7018,
+     3.0448,
+     3.2667,
+     10.8069,
+     22.9165,
+     16.0733,
+     12.7651,
+     9.4625,
+     10.5874,
+     6.8056,
+     12.9828,
+     24.4765,
+     11.581,
+     21.3625,
+     9.6567,
+     24.0377,
+     9.7394,
+     28.8498,
+     13.3852,
+     16.0324,
+     8.742,
+     11.8522,
+     8.8857,
+     20.6611,
+     18.9349,
+     22.9638,
+     13.7754,
+     10.551,
+     18.4843
+    ],
+    "IncHAUSP-BT[forward]": [
+     189.3695,
+     14.0716,
+     4.2972,
+     12.2929,
+     18.4762,
+     20.7084,
+     16.8201,
+     11.2152,
+     19.2728,
+     14.3052,
+     19.1934,
+     28.6619,
+     14.7988,
+     19.5099,
+     29.3915,
+     20.9507,
+     20.616,
+     30.546,
+     30.7879,
+     31.1156,
+     21.4644,
+     8.7423,
+     7.1839,
+     11.3894,
+     13.8667,
+     19.3853,
+     18.3167,
+     13.5032,
+     15.084,
+     10.1068,
+     9.275,
+     18.0505,
+     28.8293,
+     20.88,
+     18.055,
+     17.5117,
+     17.4681,
+     14.9558,
+     19.7788,
+     32.8618,
+     21.5842,
+     29.3633,
+     17.8098,
+     37.6762,
+     20.9613,
+     53.1757,
+     29.1087,
+     35.9313,
+     24.0929,
+     28.5722,
+     24.5397,
+     36.2194,
+     31.3653,
+     36.3457,
+     28.7072,
+     26.2737,
+     34.5238
+    ]
+   },
+   "tree_per_occurrence_max": 0.2831556690932704,
+   "update_ms": {
+    "EHAUSM-2020": 5127.202,
+    "IncHAUSP-BT": 762.578,
+    "IncHAUSP-BT[forward]": 1238.848
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1475,
+     0.1535
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1486,
+     0.1512,
+     0.1475,
+     0.1535,
+     0.1488
+    ],
+    "per_rep_sd": 0.0024,
+    "ratio_of_medians": 0.1487,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.1785,
+     0.1842
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.1792,
+     0.1819,
+     0.1785,
+     0.1842,
+     0.1805
+    ],
+    "ratio_of_medians": 0.1795,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.201,
+     0.2101
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.2027,
+     0.2064,
+     0.201,
+     0.2101,
+     0.2025
+    ],
+    "ratio_of_medians": 0.2031,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.571,
+     0.6411
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6149,
+     0.6144,
+     0.571,
+     0.6411,
+     0.6099
+    ],
+    "per_rep_sd": 0.0252,
+    "ratio_of_medians": 0.6156,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.0014865088937534012"
+  },
+  "TAFENG-W8/0.001006556457468284": {
+   "batches": 8,
+   "batches_faster": 7,
+   "batches_kept": 8,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 29033924,
+   "forward_positions_evaluated_sum": 11293793,
+   "load_ms": {
+    "EHAUSM-2020": 167.584,
+    "IncHAUSP-BT": 202.203,
+    "IncHAUSP-BT[forward]": 205.696
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.1372,
+     1.2454
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.2375,
+     1.2454,
+     1.2066,
+     1.1372,
+     1.1951
+    ],
+    "per_rep_sd": 0.043,
+    "ratio_of_medians": 1.2066,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 40209,
+   "nodes_stored_sum": 90758,
+   "occurrences_sum": 5111378,
+   "patterns_last": 38829,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 510.015,
+     "read": 244.564,
+     "search": 425.772,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 106.234,
+     "read": 13.212,
+     "search": 85.378,
+     "update": 652.758
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 102.773,
+     "read": 12.663,
+     "search": 230.537,
+     "update": 896.331
+    }
+   },
+   "positions_changed_sum": 19872598,
+   "positions_evaluated_sum": 8477450,
+   "read_share": {
+    "EHAUSM-2020": 0.2055,
+    "IncHAUSP-BT": 0.0157
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     167.5843,
+     107.5913,
+     109.2752,
+     137.231,
+     132.4738,
+     127.5515,
+     136.8135,
+     210.4449,
+     213.6187
+    ],
+    "IncHAUSP-BT": [
+     202.2028,
+     89.9741,
+     99.8238,
+     141.6188,
+     68.5177,
+     89.319,
+     94.9879,
+     145.9634,
+     110.8585
+    ],
+    "IncHAUSP-BT[forward]": [
+     205.6964,
+     103.2198,
+     116.6576,
+     204.7741,
+     92.353,
+     118.342,
+     125.1345,
+     280.1538,
+     206.1752
+    ]
+   },
+   "tree_per_occurrence_max": 0.9656822881572528,
+   "update_ms": {
+    "EHAUSM-2020": 1201.458,
+    "IncHAUSP-BT": 859.537,
+    "IncHAUSP-BT[forward]": 1254.076
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6937,
+     0.7322
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7223,
+     0.7322,
+     0.7139,
+     0.6984,
+     0.6937
+    ],
+    "per_rep_sd": 0.0161,
+    "ratio_of_medians": 0.7154,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.749,
+     0.7892
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7861,
+     0.7892,
+     0.7755,
+     0.749,
+     0.7558
+    ],
+    "ratio_of_medians": 0.7861,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8505,
+     0.8961
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8948,
+     0.8961,
+     0.8908,
+     0.8823,
+     0.8505
+    ],
+    "ratio_of_medians": 0.8948,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6683,
+     0.7288
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6854,
+     0.7288,
+     0.6777,
+     0.6683,
+     0.6874
+    ],
+    "per_rep_sd": 0.0232,
+    "ratio_of_medians": 0.6854,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.001006556457468284"
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 16342515,
+   "forward_positions_evaluated_sum": 6026901,
+   "load_ms": {
+    "EHAUSM-2020": 144.987,
+    "IncHAUSP-BT": 174.549,
+    "IncHAUSP-BT[forward]": 180.661
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.06,
+     1.3581
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.1612,
+     1.3204,
+     1.3581,
+     1.06,
+     1.1313
+    ],
+    "per_rep_sd": 0.1276,
+    "ratio_of_medians": 1.2039,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 2616,
+   "nodes_stored_sum": 12019,
+   "occurrences_sum": 5111378,
+   "patterns_last": 1880,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 479.313,
+     "read": 253.084,
+     "search": 244.244,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 120.481,
+     "read": 13.955,
+     "search": 54.583,
+     "update": 455.613
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 103.0,
+     "read": 12.883,
+     "search": 77.71,
+     "update": 656.792
+    }
+   },
+   "positions_changed_sum": 10663915,
+   "positions_evaluated_sum": 5402145,
+   "read_share": {
+    "EHAUSM-2020": 0.2591,
+    "IncHAUSP-BT": 0.0226
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     144.9872,
+     92.4409,
+     92.8081,
+     184.345,
+     109.4481,
+     110.9408,
+     114.8297,
+     130.5063,
+     142.3179
+    ],
+    "IncHAUSP-BT": [
+     174.549,
+     75.9139,
+     76.1978,
+     109.1874,
+     59.7299,
+     83.577,
+     70.9423,
+     90.0086,
+     88.0202
+    ],
+    "IncHAUSP-BT[forward]": [
+     180.6606,
+     81.8031,
+     80.8449,
+     141.4372,
+     71.5521,
+     89.5485,
+     95.5376,
+     127.3954,
+     135.3598
+    ]
+   },
+   "tree_per_occurrence_max": 0.3547626938113657,
+   "update_ms": {
+    "EHAUSM-2020": 967.005,
+    "IncHAUSP-BT": 637.785,
+    "IncHAUSP-BT[forward]": 859.909
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6396,
+     0.8208
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.6699,
+     0.6581,
+     0.6396,
+     0.8208,
+     0.653
+    ],
+    "per_rep_sd": 0.0749,
+    "ratio_of_medians": 0.6595,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7172,
+     0.8572
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7334,
+     0.7423,
+     0.7272,
+     0.8572,
+     0.7172
+    ],
+    "ratio_of_medians": 0.7427,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8322,
+     1.122
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     0.8853,
+     0.8513,
+     0.8322,
+     1.122,
+     0.8905
+    ],
+    "ratio_of_medians": 0.861,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7188,
+     0.9756
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7288,
+     0.8107,
+     0.7386,
+     0.9756,
+     0.7188
+    ],
+    "per_rep_sd": 0.1075,
+    "ratio_of_medians": 0.7417,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.001363134665831572"
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "batches": 8,
+   "batches_faster": 8,
+   "batches_kept": 8,
+   "dataset": "TAFENG",
+   "forward_positions_changed_sum": 13645968,
+   "forward_positions_evaluated_sum": 5366747,
+   "load_ms": {
+    "EHAUSM-2020": 142.281,
+    "IncHAUSP-BT": 174.892,
+    "IncHAUSP-BT[forward]": 165.332
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.0971,
+     1.3466
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.3466,
+     1.0971,
+     1.2976,
+     1.1612,
+     1.2292
+    ],
+    "per_rep_sd": 0.1006,
+    "ratio_of_medians": 1.2292,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [],
+   "nodes_computed_sum": 732,
+   "nodes_stored_sum": 7415,
+   "occurrences_sum": 5111378,
+   "patterns_last": 100,
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 473.688,
+     "read": 255.728,
+     "search": 215.388,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 141.309,
+     "read": 14.293,
+     "search": 48.143,
+     "update": 380.559
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 117.912,
+     "read": 13.313,
+     "search": 57.236,
+     "update": 530.037
+    }
+   },
+   "positions_changed_sum": 8738734,
+   "positions_evaluated_sum": 4943953,
+   "read_share": {
+    "EHAUSM-2020": 0.27,
+    "IncHAUSP-BT": 0.0246
+   },
+   "schedule": "W8",
+   "series_ms": {
+    "EHAUSM-2020": [
+     142.2811,
+     89.9357,
+     92.0571,
+     182.4391,
+     106.9528,
+     105.4196,
+     113.8468,
+     124.1238,
+     132.1582
+    ],
+    "IncHAUSP-BT": [
+     174.8921,
+     61.962,
+     61.7903,
+     102.7965,
+     52.0295,
+     71.2914,
+     66.3591,
+     85.3398,
+     79.8503
+    ],
+    "IncHAUSP-BT[forward]": [
+     165.3321,
+     69.1916,
+     74.8014,
+     106.1564,
+     67.6707,
+     78.8307,
+     88.3708,
+     111.8982,
+     115.8472
+    ]
+   },
+   "tree_per_occurrence_max": 0.27716966619015065,
+   "update_ms": {
+    "EHAUSM-2020": 948.827,
+    "IncHAUSP-BT": 584.526,
+    "IncHAUSP-BT[forward]": 716.768
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6044,
+     0.7312
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.7312,
+     0.6471,
+     0.6161,
+     0.6044,
+     0.6661
+    ],
+    "per_rep_sd": 0.0501,
+    "ratio_of_medians": 0.6161,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.6759,
+     0.8126
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.8126,
+     0.7119,
+     0.7049,
+     0.6759,
+     0.7386
+    ],
+    "ratio_of_medians": 0.7049,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7998,
+     0.9769
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9769,
+     0.8975,
+     0.8239,
+     0.7998,
+     0.896
+    ],
+    "ratio_of_medians": 0.8239,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.7017,
+     0.9634
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9634,
+     0.7761,
+     0.7017,
+     0.8239,
+     0.8864
+    ],
+    "per_rep_sd": 0.1005,
+    "ratio_of_medians": 0.8155,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "xi": "0.0014865088937534012"
+  }
+ },
+ "datasets": {
+  "HM": {
+   "D56": {
+    "base_lines": 1319403,
+    "base_positions": 26601134,
+    "baskets": 9080179,
+    "batch_lines": [
+     14974,
+     15841,
+     11508,
+     12564,
+     10646,
+     13593,
+     16413,
+     15669,
+     15676,
+     13023,
+     10448,
+     7434,
+     10799,
+     12392,
+     17899,
+     12651,
+     11687,
+     10051,
+     6809,
+     10303,
+     11231,
+     11838,
+     12435,
+     11331,
+     11454,
+     9350,
+     11719,
+     13108,
+     14128,
+     14584,
+     13385,
+     13358,
+     10700,
+     11878,
+     12323,
+     11157,
+     13184,
+     13221,
+     14149,
+     10426,
+     11716,
+     11422,
+     13075,
+     13172,
+     12731,
+     13186,
+     11423,
+     9286,
+     8287,
+     8752,
+     13203,
+     12924,
+     12233,
+     9384,
+     10119,
+     10528
+    ],
+    "batch_positions": [
+     44336,
+     47349,
+     35549,
+     38212,
+     34773,
+     41210,
+     49925,
+     48301,
+     47914,
+     39520,
+     30779,
+     23986,
+     33335,
+     38709,
+     62915,
+     36110,
+     32586,
+     27209,
+     20188,
+     29413,
+     31841,
+     33954,
+     34738,
+     31084,
+     32119,
+     29801,
+     34041,
+     37718,
+     41606,
+     40545,
+     36390,
+     37941,
+     32475,
+     34398,
+     34674,
+     29913,
+     36674,
+     36080,
+     39497,
+     31611,
+     34193,
+     32877,
+     37695,
+     36422,
+     34150,
+     36886,
+     35550,
+     26787,
+     23490,
+     24396,
+     36843,
+     35588,
+     33699,
+     27980,
+     28800,
+     29486
+    ],
+    "customers": 1362281,
+    "items": 104547,
+    "positions": 28575395,
+    "returning_share_median": 0.9363539511443624,
+    "returning_share_per_batch": [
+     0.9429678108721784,
+     0.9450792247964144,
+     0.9442127215849844,
+     0.9476281439032156,
+     0.9384745444298328,
+     0.9364378724343412,
+     0.9362700298543837,
+     0.9409024187886911,
+     0.9427787700944118,
+     0.9401059663671965,
+     0.9380742725880551,
+     0.9253430185633575,
+     0.9340679692564127,
+     0.9388315041962556,
+     0.949829599418962,
+     0.942376096751245,
+     0.9484897749636348,
+     0.9477663914038404,
+     0.934792186811573,
+     0.9406968844026011,
+     0.9432819873564242,
+     0.9412907585740835,
+     0.9404905508644954,
+     0.9481069631983056,
+     0.9417670682730924,
+     0.933048128342246,
+     0.933782745968086,
+     0.9347726579188282,
+     0.9350934314835787,
+     0.933763027975864,
+     0.938662682106836,
+     0.940260518041623,
+     0.9283177570093458,
+     0.9314699444350901,
+     0.93045524628743,
+     0.94030653401452,
+     0.938182645631068,
+     0.9329097647681719,
+     0.9337762386034348,
+     0.9323805869940534,
+     0.9247183339023558,
+     0.9280336193311154,
+     0.9378967495219885,
+     0.9347859095050106,
+     0.9370041630665306,
+     0.9361443955710602,
+     0.9271644926901864,
+     0.927740684902003,
+     0.9303728731748522,
+     0.9257312614259597,
+     0.9278194349768992,
+     0.9389507892293407,
+     0.935338837570506,
+     0.9267902813299232,
+     0.9205455084494515,
+     0.9147036474164134
+    ]
+   },
+   "W8": {
+    "base_lines": 1319403,
+    "base_positions": 26601134,
+    "baskets": 9080179,
+    "batch_lines": [
+     82802,
+     74833,
+     71094,
+     72035,
+     80253,
+     75822,
+     72019,
+     68984
+    ],
+    "batch_positions": [
+     291354,
+     262544,
+     240262,
+     233455,
+     258029,
+     240845,
+     230980,
+     216792
+    ],
+    "customers": 1362281,
+    "items": 104547,
+    "positions": 28575395,
+    "returning_share_median": 0.9329647753239507,
+    "returning_share_per_batch": [
+     0.9377845696521839,
+     0.9348790393370864,
+     0.9414865250337959,
+     0.9362590016618453,
+     0.931050511310815,
+     0.9296863090002931,
+     0.9301010349926072,
+     0.923907548319355
+    ]
+   }
+  },
+  "REES46_COSMETICS": {
+   "D56": {
+    "base_lines": 73837,
+    "base_positions": 801442,
+    "baskets": 155617,
+    "batch_lines": [
+     843,
+     806,
+     882,
+     952,
+     1075,
+     1028,
+     885,
+     1001,
+     1264,
+     1215,
+     1185,
+     1090,
+     1015,
+     778,
+     930,
+     1122,
+     1162,
+     1100,
+     1081,
+     991,
+     795,
+     923,
+     1990,
+     1978,
+     984,
+     952,
+     955,
+     864,
+     999,
+     1161,
+     1093,
+     1110,
+     1075,
+     961,
+     799,
+     1002,
+     1126,
+     1125,
+     1131,
+     1017,
+     830,
+     804,
+     857,
+     1151,
+     1043,
+     1064,
+     936,
+     869,
+     759,
+     716,
+     930,
+     1092,
+     1077,
+     1108,
+     990,
+     864
+    ],
+    "batch_positions": [
+     7089,
+     6264,
+     7438,
+     7528,
+     8599,
+     8404,
+     7326,
+     7954,
+     9999,
+     10102,
+     9679,
+     9116,
+     9143,
+     6092,
+     8018,
+     8891,
+     9019,
+     8938,
+     8555,
+     8680,
+     6616,
+     7908,
+     17837,
+     16996,
+     7494,
+     7455,
+     7197,
+     7128,
+     8523,
+     9635,
+     8827,
+     9209,
+     8957,
+     7683,
+     7035,
+     8554,
+     8775,
+     9344,
+     9321,
+     8946,
+     6738,
+     5898,
+     7206,
+     8820,
+     8524,
+     8719,
+     8261,
+     7365,
+     6043,
+     6029,
+     7884,
+     9552,
+     8883,
+     9417,
+     8213,
+     6904
+    ],
+    "customers": 110518,
+    "items": 40772,
+    "positions": 1276172,
+    "returning_share_median": 0.3606114043153506,
+    "returning_share_per_batch": [
+     0.32712456344586727,
+     0.3450363196125908,
+     0.35738068812430634,
+     0.3463917525773196,
+     0.33,
+     0.3652007648183556,
+     0.31808035714285715,
+     0.3228346456692913,
+     0.3621621621621622,
+     0.3570274636510501,
+     0.34221482098251454,
+     0.3237150586113616,
+     0.33430232558139533,
+     0.3493670886075949,
+     0.3491561181434599,
+     0.37709251101321584,
+     0.34295415959252973,
+     0.3437779767233662,
+     0.33121019108280253,
+     0.336283185840708,
+     0.3598014888337469,
+     0.3386243386243386,
+     0.41015625,
+     0.4176528599605523,
+     0.35194416749750745,
+     0.3185108583247156,
+     0.29713114754098363,
+     0.36312217194570134,
+     0.3479960899315738,
+     0.34856175972927245,
+     0.3449508489722967,
+     0.3835978835978836,
+     0.3684692942254812,
+     0.3614213197969543,
+     0.36784409257003653,
+     0.3477406679764244,
+     0.35964912280701755,
+     0.4006908462867012,
+     0.3585069444444444,
+     0.38269230769230766,
+     0.3785377358490566,
+     0.3740831295843521,
+     0.37657864523536166,
+     0.4013722126929674,
+     0.3888888888888889,
+     0.3686635944700461,
+     0.37407797681770283,
+     0.3887005649717514,
+     0.37305699481865284,
+     0.39373297002724794,
+     0.39915966386554624,
+     0.42019837691614065,
+     0.3908256880733945,
+     0.38746690203000883,
+     0.3649851632047478,
+     0.4036281179138322
+    ]
+   },
+   "W8": {
+    "base_lines": 73837,
+    "base_positions": 801442,
+    "baskets": 155617,
+    "batch_lines": [
+     6279,
+     7333,
+     6972,
+     8368,
+     6992,
+     6830,
+     6474,
+     6565
+    ],
+    "batch_positions": [
+     52648,
+     62085,
+     58717,
+     72015,
+     59869,
+     57576,
+     54938,
+     56882
+    ],
+    "customers": 110518,
+    "items": 40772,
+    "positions": 1276172,
+    "returning_share_median": 0.3510590429776262,
+    "returning_share_per_batch": [
+     0.3278266141254926,
+     0.3279520895716704,
+     0.33534246575342463,
+     0.3562309343576997,
+     0.3458871515975527,
+     0.35837747421243377,
+     0.3703976435935199,
+     0.38388076978729563
+    ]
+   }
+  },
+  "REES46_MULTI": {
+   "D56": {
+    "base_lines": 66467,
+    "base_positions": 100812,
+    "baskets": 1402758,
+    "batch_lines": [
+     16095,
+     15435,
+     16586,
+     16415,
+     15957,
+     18813,
+     18368,
+     21315,
+     19382,
+     18575,
+     21991,
+     19395,
+     18384,
+     17896,
+     18193,
+     18343,
+     18289,
+     17889,
+     17292,
+     17197,
+     16511,
+     16919,
+     15313,
+     14762,
+     15158,
+     14827,
+     16372,
+     16186,
+     16549,
+     19912,
+     18282,
+     18456,
+     18242,
+     18840,
+     16796,
+     17024,
+     18155,
+     16371,
+     16331,
+     15990,
+     0,
+     46705,
+     113887,
+     20009,
+     17603,
+     17634,
+     17944,
+     17275,
+     15791,
+     16445,
+     17473,
+     17232,
+     17489,
+     17408,
+     22970,
+     20060
+    ],
+    "batch_positions": [
+     20610,
+     19776,
+     21426,
+     21135,
+     20475,
+     24339,
+     23629,
+     27605,
+     26463,
+     24539,
+     29131,
+     26456,
+     23885,
+     22964,
+     23260,
+     23367,
+     23381,
+     23031,
+     22338,
+     22239,
+     21112,
+     21682,
+     19577,
+     19005,
+     19411,
+     18758,
+     20972,
+     20408,
+     20807,
+     25196,
+     23219,
+     23500,
+     23238,
+     24043,
+     21395,
+     21507,
+     23241,
+     21293,
+     21110,
+     20594,
+     0,
+     64033,
+     174157,
+     26517,
+     23317,
+     23294,
+     23467,
+     22436,
+     20698,
+     21610,
+     23113,
+     22539,
+     22852,
+     22771,
+     30158,
+     26353
+    ],
+    "customers": 697470,
+    "items": 68076,
+    "positions": 1548244,
+    "returning_share_median": 0.4818691588785047,
+    "returning_share_per_batch": [
+     0.2693227091633466,
+     0.3125796266548496,
+     0.3221308544869503,
+     0.33985811195691573,
+     0.3548681106583744,
+     0.34467528955788906,
+     0.34136973623322536,
+     0.3349595430747263,
+     0.42399768058316767,
+     0.4323853743470691,
+     0.404595706146474,
+     0.446383314637085,
+     0.4412198948048353,
+     0.4232371104409019,
+     0.41969447708578145,
+     0.44566333675660535,
+     0.4468095103843624,
+     0.45375226470868696,
+     0.46075774745036213,
+     0.468128078817734,
+     0.4512144702842377,
+     0.4533964449368045,
+     0.48317052749092937,
+     0.4809798270893372,
+     0.4831073446327684,
+     0.4928406466512702,
+     0.4918809201623816,
+     0.47879914984059513,
+     0.47432954189710946,
+     0.48536407662966613,
+     0.4818691588785047,
+     0.4863058211865194,
+     0.49413249801299736,
+     0.49140038019371773,
+     0.48923469387755103,
+     0.48520859671302147,
+     0.4994362491778634,
+     0.5117470503001449,
+     0.5185494827045668,
+     0.5084818322898271,
+     0.3218023614959671,
+     0.3316212683364802,
+     0.552848575712144,
+     0.5575397767751128,
+     0.550326364582348,
+     0.5464866380115866,
+     0.5547841392460764,
+     0.5596232070220509,
+     0.5558166862514688,
+     0.5580265726939379,
+     0.5718203633870415,
+     0.5798457882740895,
+     0.5837998344935015,
+     0.5442835891295671,
+     0.5495363182409466
+    ]
+   },
+   "W8": {
+    "base_lines": 66467,
+    "base_positions": 100812,
+    "baskets": 1402758,
+    "batch_lines": [
+     96926,
+     111178,
+     101777,
+     90592,
+     105139,
+     115005,
+     189945,
+     105025
+    ],
+    "batch_positions": [
+     151390,
+     181043,
+     158728,
+     139813,
+     161398,
+     171778,
+     313886,
+     169396
+    ],
+    "customers": 697470,
+    "items": 68076,
+    "positions": 1548244,
+    "returning_share_median": 0.3886019185470502,
+    "returning_share_per_batch": [
+     0.2165114781614684,
+     0.3200497301231124,
+     0.3760869565217391,
+     0.41450951021236093,
+     0.4181007783253885,
+     0.3977038658479102,
+     0.3794999712461901,
+     0.5037154747406332
+    ]
+   }
+  },
+  "TAFENG": {
+   "D56": {
+    "base_lines": 24168,
+    "base_positions": 419988,
+    "baskets": 119578,
+    "batch_lines": [
+     299,
+     222,
+     511,
+     577,
+     843,
+     660,
+     696,
+     804,
+     786,
+     1362,
+     1641,
+     836,
+     989,
+     1169,
+     1488,
+     1259,
+     1591,
+     2079,
+     2232,
+     1348,
+     389,
+     391,
+     674,
+     843,
+     891,
+     861,
+     802,
+     878,
+     730,
+     776,
+     1396,
+     1490,
+     955,
+     970,
+     849,
+     921,
+     856,
+     1228,
+     1491,
+     847,
+     960,
+     1052,
+     1131,
+     858,
+     1050,
+     1213,
+     1149,
+     1211,
+     1358,
+     1205,
+     1312,
+     1372,
+     1531,
+     965,
+     883,
+     1292
+    ],
+    "batch_positions": [
+     1418,
+     1142,
+     3713,
+     4884,
+     4984,
+     3726,
+     4100,
+     4437,
+     4961,
+     10917,
+     15352,
+     5173,
+     6689,
+     7923,
+     9769,
+     9483,
+     13618,
+     21129,
+     20939,
+     9444,
+     2460,
+     1984,
+     4512,
+     5623,
+     6375,
+     4781,
+     4479,
+     4699,
+     4283,
+     4617,
+     10501,
+     11820,
+     5578,
+     5684,
+     4931,
+     5448,
+     5309,
+     9971,
+     11993,
+     4601,
+     5632,
+     6002,
+     6719,
+     5372,
+     8089,
+     9849,
+     6513,
+     6021,
+     6501,
+     6014,
+     6202,
+     9612,
+     12914,
+     4680,
+     4808,
+     9375
+    ],
+    "customers": 32266,
+    "items": 23812,
+    "positions": 817741,
+    "returning_share_median": 0.8668491127460288,
+    "returning_share_per_batch": [
+     0.8528428093645485,
+     0.8738738738738738,
+     0.8277886497064579,
+     0.7850953206239168,
+     0.8137603795966786,
+     0.8484848484848485,
+     0.8390804597701149,
+     0.8582089552238806,
+     0.8702290076335878,
+     0.8061674008810573,
+     0.7915904936014625,
+     0.8767942583732058,
+     0.846309403437816,
+     0.844311377245509,
+     0.8440860215053764,
+     0.8419380460683081,
+     0.830923947203017,
+     0.784992784992785,
+     0.8230286738351255,
+     0.8612759643916914,
+     0.8329048843187661,
+     0.8618925831202046,
+     0.8367952522255193,
+     0.8196915776986952,
+     0.856341189674523,
+     0.8989547038327527,
+     0.8765586034912718,
+     0.8792710706150342,
+     0.8849315068493151,
+     0.8814432989690721,
+     0.8567335243553008,
+     0.838255033557047,
+     0.8785340314136125,
+     0.8824742268041237,
+     0.8904593639575972,
+     0.8925081433224755,
+     0.8691588785046729,
+     0.8501628664495114,
+     0.8571428571428571,
+     0.8902007083825265,
+     0.9229166666666667,
+     0.8954372623574145,
+     0.9151193633952255,
+     0.8869463869463869,
+     0.8904761904761904,
+     0.8656224237427865,
+     0.886858137510879,
+     0.9190751445086706,
+     0.8961708394698086,
+     0.8937759336099586,
+     0.8742378048780488,
+     0.8680758017492711,
+     0.8621815806662312,
+     0.917098445595855,
+     0.9173272933182333,
+     0.881578947368421
+    ]
+   },
+   "W8": {
+    "base_lines": 24168,
+    "base_positions": 419988,
+    "baskets": 119578,
+    "batch_lines": [
+     3329,
+     6278,
+     8324,
+     4450,
+     5966,
+     6138,
+     6503,
+     7038
+    ],
+    "batch_positions": [
+     23967,
+     55452,
+     86842,
+     32453,
+     47414,
+     48956,
+     49064,
+     53605
+    ],
+    "customers": 32266,
+    "items": 23812,
+    "positions": 817741,
+    "returning_share_median": 0.8604384416214312,
+    "returning_share_per_batch": [
+     0.823266806722689,
+     0.8268090154211151,
+     0.8141729250914693,
+     0.8580524344569288,
+     0.8628244487859336,
+     0.874643099932019,
+     0.8909661229611041,
+     0.8768691588785047
+    ]
+   }
+  }
+ },
+ "exactness": {
+  "batches_compared": {
+   "IncHAUSP-BT": [
+    735,
+    0
+   ],
+   "IncHAUSP-BT[forward]": [
+    735,
+    0
+   ]
+  },
+  "cells": 23,
+  "faults": [
+   "cap",
+   "enter",
+   "gain",
+   "kids",
+   "old"
+  ],
+  "file": "2026-12-23.txt",
+  "max_length": {
+   "HM-D56 2.627801297667858E-4": 2,
+   "HM-D56 2.6450303651111185E-5": 4,
+   "HM-D56 9.702014156824094E-5": 2,
+   "HM-W8 2.627801297667858E-4": 2,
+   "HM-W8 2.6450303651111185E-5": 4,
+   "HM-W8 9.702014156824094E-5": 2,
+   "REES46_COSMETICS-D56 1.1048543456039807E-4": 4,
+   "REES46_COSMETICS-D56 1.5625E-4": 3,
+   "REES46_COSMETICS-D56 2.2097086912079613E-4": 3,
+   "REES46_COSMETICS-W8 1.1048543456039807E-4": 4,
+   "REES46_COSMETICS-W8 1.5625E-4": 3,
+   "REES46_COSMETICS-W8 2.2097086912079613E-4": 3,
+   "REES46_MULTI-D56 0.0014865088937534012": 4,
+   "REES46_MULTI-D56 2.51639114367071E-4": 11,
+   "REES46_MULTI-W8 0.0014865088937534012": 4,
+   "REES46_MULTI-W8 2.51639114367071E-4": 11,
+   "REES46_MULTI-W8 7.8125E-5": 25,
+   "TAFENG-D56 0.001006556457468284": 4,
+   "TAFENG-D56 0.001363134665831572": 3,
+   "TAFENG-D56 0.0014865088937534012": 3,
+   "TAFENG-W8 0.001006556457468284": 4,
+   "TAFENG-W8 0.001363134665831572": 3,
+   "TAFENG-W8 0.0014865088937534012": 3
+  },
+  "random_compared": {
+   "append terms": 168839,
+   "results": 9610,
+   "sizes": 8000,
+   "stored children": 368215,
+   "stored values": 1570484
+  },
+  "random_databases": 2400
+ },
+ "false_difference": {
+  "3": 0.2622,
+  "5": 0.0648
+ },
+ "live_heap_mb": {
+  "HM-W8/0.0002627801297667858": {
+   "EHAUSM-2020": 2611.9,
+   "IncHAUSP-BT": 3198.6,
+   "IncHAUSP-BT[forward]": 3187.5
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "EHAUSM-2020": 3261.2,
+   "IncHAUSP-BT": 9267.5,
+   "IncHAUSP-BT[forward]": 9238.0
+  },
+  "HM-W8/9.702014156824094e-05": {
+   "EHAUSM-2020": 2852.7,
+   "IncHAUSP-BT": 4151.7,
+   "IncHAUSP-BT[forward]": 4115.5
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "EHAUSM-2020": 146.5,
+   "IncHAUSP-BT": 272.2,
+   "IncHAUSP-BT[forward]": 285.1
+  },
+  "REES46_COSMETICS-W8/0.00015625": {
+   "EHAUSM-2020": 135.3,
+   "IncHAUSP-BT": 215.6,
+   "IncHAUSP-BT[forward]": 229.3
+  },
+  "REES46_COSMETICS-W8/0.00022097086912079613": {
+   "EHAUSM-2020": 121.3,
+   "IncHAUSP-BT": 171.1,
+   "IncHAUSP-BT[forward]": 195.2
+  },
+  "REES46_MULTI-W8/0.000251639114367071": {
+   "EHAUSM-2020": 281.4,
+   "IncHAUSP-BT": 307.4,
+   "IncHAUSP-BT[forward]": 314.2
+  },
+  "REES46_MULTI-W8/0.0014865088937534012": {
+   "EHAUSM-2020": 308.6,
+   "IncHAUSP-BT": 294.9,
+   "IncHAUSP-BT[forward]": 295.2
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "EHAUSM-2020": 189.3,
+   "IncHAUSP-BT": 359.4,
+   "IncHAUSP-BT[forward]": 361.5
+  },
+  "TAFENG-W8/0.001006556457468284": {
+   "EHAUSM-2020": 69.2,
+   "IncHAUSP-BT": 76.5,
+   "IncHAUSP-BT[forward]": 184.4
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "EHAUSM-2020": 63.4,
+   "IncHAUSP-BT": 53.8,
+   "IncHAUSP-BT[forward]": 67.1
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "EHAUSM-2020": 66.9,
+   "IncHAUSP-BT": 52.5,
+   "IncHAUSP-BT[forward]": 51.0
+  }
+ },
+ "protocol": {
+  "commands": 471,
+  "limit_s": [
+   3600
+  ],
+  "machine": {
+   "cpu": "AMD Ryzen 9 9950X (32 logical processors)",
+   "heap": "24g   (-Xmx of every run, fixed in scripts/campaign.py; part of what an OOM means).",
+   "host": "PC-THAI",
+   "jvm": "Eclipse Temurin 25.0.4.1+1 LTS (OpenJDK 64-Bit Server VM)",
+   "maven": "Apache Maven 3.9.16",
+   "memory": "64 GB (61.6 GB visible to the operating system)",
+   "os": "Windows 11, version 10.0.26200",
+   "python": "3.13.15 (campaign driver only)"
+  },
+  "provenance": [
+   "6001121",
+   "25.0.4.1",
+   "24g",
+   "PC-THAI",
+   "clean",
+   "51a0304d3d57"
+  ],
+  "repetitions": {
+   "batch-update": 5,
+   "cap": 3,
+   "live-mem": 1
+  }
+ },
+ "thresholds": {
+  "cosmetics_accepted": [
+   {
+    "patterns": 1764,
+    "xi": 0.00011048543456039807
+   },
+   {
+    "patterns": 1082,
+    "xi": 0.00015625
+   },
+   {
+    "patterns": 646,
+    "xi": 0.00022097086912079613
+   }
+  ],
+  "cosmetics_grid_start": 0.02,
+  "cosmetics_min_patterns": 10,
+  "cosmetics_rule": "sqrt2+first-batch"
+ }
+}
