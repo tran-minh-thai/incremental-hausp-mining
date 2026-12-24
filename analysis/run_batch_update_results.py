@@ -45,7 +45,13 @@ def rows(cell, xi, arm):
 
 
 def batches(cell):
-    return len((ROOT / "datasets" / "maint" / cell / "sizes.txt").read_text().split(","))
+    """Batches of a cell, the load of the base included: 1 + 8 weeks or 1 + 56 days. The inputs are not in the repository;
+    where they are present, their number must be the same."""
+    n = 1 + {"W8": 8, "D56": 56}[cell.rsplit("-", 1)[1]]
+    f = ROOT / "datasets" / "maint" / cell / "sizes.txt"
+    if f.exists() and len(f.read_text(encoding="utf-8").split(",")) != n:
+        raise SystemExit(f"run_batch_update_results: {cell} does not have {n} batches in {f.relative_to(ROOT).as_posix()}")
+    return n
 
 
 def main() -> int:
