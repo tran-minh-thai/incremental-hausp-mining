@@ -14,6 +14,8 @@ the largest average utility. No pattern satisfies it (example_eligible 0), and t
   * the digest of every batch with the one EHAUSM gave (results-probe/inchausp-bt-results), and the number of patterns
     with the timed runs (results-gen2/batch-update);
   * |R_t| = |R_(t-1)| - leaving + entering;
+  * the patterns of one customer that were not in the base result are counted, unless no final pattern is of one customer
+    (then there is nothing to count, and the line may be absent);
   * the base result, the final result and what is derived from them, between the two schedules of a dataset.
 --recount CELL MINUTIL counts the rows and the patterns of one customer again, in Python, from the list of patterns and the batch files.
 
@@ -37,6 +39,9 @@ import run_batch_update_results as res  # noqa: E402
 
 OUT = ROOT / "results-invariant" / "result-change"
 TIMED = ROOT / "results-gen2" / "batch-update" / "exp17" / "experiment17_batch_update.csv"
+
+
+ABSENT = "final_one_customer_absent_from_base"
 
 
 def path(cell, xi):
@@ -73,6 +78,10 @@ def problems(cells, reference, timed):
                 seen += 1
                 if int(r["patterns"]) != int(before["patterns"]) - int(r["leaving"]) + int(r["entering"]):
                     bad.append(f"{name} batch {r['batch']}: entering and leaving do not add up")
+        seen += 1
+        one, absent = int(facts["final_one_customer"]), facts.get(ABSENT)
+        if absent is None and one or absent is not None and not 0 <= int(absent) <= min(one, int(rows[-1]["absent_from_base"])):
+            bad.append(f"{name}: {one} final patterns of one customer, {absent} of them not in the base result")
         other = cells.get((cell.replace("-D56", "-W8"), xi))
         if cell.endswith("-D56") and other and other[0]:
             for what, a, b in [("base digest", rows[0]["digest"], other[0][0]["digest"]), ("final digest", rows[-1]["digest"], other[0][-1]["digest"]),
@@ -145,17 +154,18 @@ def recount(jar, heap, cell, xi):
     for k, h in history.items():
         for i in set(h.replace("/", " ").split()):
             holders[i].add(k)
-    sole = Counter()
+    sole, absent = Counter(), 0
     for pat in r[n - 1]:
         sets = [s.split(",") for s in pat[2:-2].split(")(")]
         rx = re.compile(r"/.*?".join("(?: [^/]*?)?".join(f" {i}(?= )" for i in s) + "[^/]*" for s in sets))
         who = [k for k in set.intersection(*(holders[i] for s in sets for i in s)) if rx.search(history[k])]
         if len(who) == 1:
             sole[who[0]] += 1
+            absent += pat not in r[0]
     top = sole.most_common(1)[0] if sole else ("none", 0)
     got, facts = load(cell, xi)
     bad = [(a, b) for a, b in zip(rows, got) if any(a[c] != b[c] for c in a)]
-    pairs = [("final_one_customer", sum(sole.values())), ("final_top_customer", top[0]), ("final_top_customer_patterns", top[1])]
+    pairs = [("final_one_customer", sum(sole.values())), ("final_top_customer", top[0]), ("final_top_customer_patterns", top[1])] + ([(ABSENT, absent)] if sole else [])
     bad += [(n, v, facts.get(n)) for n, v in pairs if str(v) != facts.get(n)]
     ok = len(got) == n and not bad
     print(f"count_result_change: recount of {cell} {xi}: {n} batches, {len(r[n - 1])} final patterns, {pairs}; {'PASS' if ok else f'FAIL {bad[:3]}'}")
