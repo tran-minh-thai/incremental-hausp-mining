@@ -22,7 +22,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Experiment 17: cost of one batch with the reading of its input inside the clock.
@@ -43,8 +42,11 @@ import java.util.concurrent.atomic.AtomicLong;
  * <p>{@code --mode}, a run each:
  * <ul>
  *   <li>{@code time} (default): the phases of every batch, System.nanoTime;</li>
- *   <li>{@code memory}: the largest live heap over the batch and the live heap after it. A thread collects and reads the
- *       heap over and over, so the run has no usable time and its file has no time column;</li>
+ *   <li>{@code memory}: the largest live heap over the batch and the live heap after it, each read right after a forced
+ *       collection. The arm itself is sampled after reading the input and at the end of the batch; in between, a thread
+ *       takes a sample whenever the arm has run {@code --sample-growth} (default 0.1) longer than at the sample before,
+ *       collections not counted, starting at 0.2 ms. The number of samples does not depend much on the length of a batch
+ *       that way, and it has its own column. The run has no usable time and its file has no time column;</li>
  *   <li>{@code result}: the number of patterns, their number by length and a SHA-256 over the sorted lines
  *       "pattern TAB utility"; no time column either.</li>
  * </ul>
@@ -56,7 +58,7 @@ public class Experiment17Runner {
     static final String CELL = "dataset,schedule,xi,arm,cap,rep,batch,lines,appended,sequences,patterns,";
     static final String WORK = "nodes,tree_size,occurrences,mined_again,positions_changed,positions_evaluated,";
     static final String TIME = CELL + WORK + "read_ns,build_ns,update_ns,search_ns,total_ns,gc_ms,status";
-    static final String MEMORY = CELL + WORK + "live_peak_bytes,live_end_bytes,status";
+    static final String MEMORY = CELL + WORK + "live_peak_bytes,live_end_bytes,samples,status";
     static final String RESULT = CELL + WORK + "digest,lengths,status";
     static final String BT = "IncHAUSP-BT", FORWARD = "IncHAUSP-BT[forward]", EHAUSM = "EHAUSM-2020";
     private static final Object WRITE_LOCK = new Object();
@@ -66,11 +68,13 @@ public class Experiment17Runner {
         int rep = 1;
         double xi = Double.NaN, limitS = 3600, cap = 10;
         String mode = "time";
+        double growth = 0.1;
         for (int i = 0; i + 1 < args.length; i++) {
             if (args[i].equals("--rep")) rep = Integer.parseInt(args[i + 1]);
             if (args[i].equals("--xi")) xi = Double.parseDouble(args[i + 1]);
             if (args[i].equals("--cap")) cap = Double.parseDouble(args[i + 1]);
             if (args[i].equals("--mode")) mode = args[i + 1];
+            if (args[i].equals("--sample-growth")) growth = Double.parseDouble(args[i + 1]);
             if (args[i].equals("--limit-s")) limitS = Double.parseDouble(args[i + 1]);
         }
         if (Double.isNaN(xi) || xi <= 0) throw new IllegalArgumentException("experiment 17 needs --xi X (X > 0)");
@@ -117,9 +121,8 @@ public class Experiment17Runner {
         input.deleteOnExit();
         spare.deleteOnExit();
         Set<Integer> seen = new HashSet<>();
-        AtomicLong peak = new AtomicLong();
         long base = memory ? live() : 0;
-        if (memory) sampler(peak);
+        Sampler sampler = memory ? new Sampler(growth) : null;
         int line = 0;
         try (BufferedReader in = new BufferedReader(new FileReader(dir.resolve("db_seq.txt").toFile(), StandardCharsets.US_ASCII), 1 << 20)) {
             for (int b = 0; b < sizes.length; b++) {
@@ -140,10 +143,11 @@ public class Experiment17Runner {
                 Thread watchdog = watchdog(csv, header, prefix, limitS, finished, input, spare);
                 System.gc();
                 if (memory && remine) base = live();
-                peak.set(0);
+                if (memory) sampler.begin();
                 long gc0 = HAUSP_UB.gcMillis(), t0 = System.nanoTime();
                 List<Sequence> db = read(input);
                 long t1 = System.nanoTime();
+                if (memory) sampler.take();
                 EhausmTruong2020 eh = null;
                 RunResult r;
                 if (remine) {
@@ -151,6 +155,7 @@ public class Experiment17Runner {
                     eh.collect = result;
                     r = eh.processBatch(db, b);
                 } else r = bt.processBatch(db, b);
+                if (memory) sampler.finish();
                 long t2 = System.nanoTime(), gc1 = HAUSP_UB.gcMillis();
                 synchronized (WRITE_LOCK) { finished.set(true); }   // from here the watchdog writes nothing
                 watchdog.interrupt();
@@ -161,7 +166,7 @@ public class Experiment17Runner {
                 if (memory) {
                     eh = null; r = null; db = null;
                     long end = live();
-                    row += "," + (Math.max(peak.get(), end) - base) + "," + (end - base);
+                    row += "," + (Math.max(sampler.peak, end) - base) + "," + (end - base) + "," + sampler.samples;
                 } else if (result) {
                     row += "," + digest(remine ? eh.results : bt.results(), r.hauspFound);
                 } else {
@@ -268,15 +273,41 @@ public class Experiment17Runner {
         return Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
     }
 
-    private static void sampler(AtomicLong peak) {
-        Thread t = new Thread(() -> {
-            while (true) {
-                peak.accumulateAndGet(live(), Math::max);
-                try { Thread.sleep(200); } catch (InterruptedException e) { return; }
-            }
-        }, "exp17-heap");
-        t.setDaemon(true);
-        t.start();
+    /** Reads the live heap during a batch; the time between two samples grows with the time the arm has run. */
+    private static final class Sampler {
+        static final long FIRST = 200_000;       // ns
+        final double growth;
+        long peak, samples, ran, last;           // guarded by this; ran: time outside samples since begin
+        boolean on;
+
+        Sampler(double growth) {
+            this.growth = growth;
+            Thread t = new Thread(() -> {
+                for (long next = FIRST; ; ) {
+                    synchronized (this) {
+                        if (!on) next = FIRST;
+                        else if (ran + System.nanoTime() - last >= next) {
+                            sample();
+                            next = Math.max(ran + FIRST, (long) (ran * (1 + this.growth)));
+                        }
+                    }
+                    Thread.onSpinWait();
+                }
+            }, "exp17-heap");
+            t.setDaemon(true);
+            t.start();
+        }
+
+        synchronized void begin() { peak = samples = ran = 0; on = true; last = System.nanoTime(); }
+        synchronized void take() { sample(); }
+        synchronized void finish() { sample(); on = false; }
+
+        private void sample() {
+            ran += System.nanoTime() - last;
+            peak = Math.max(peak, live());
+            samples++;
+            last = System.nanoTime();
+        }
     }
 
     private static void write(File csv, String header, String row) {
