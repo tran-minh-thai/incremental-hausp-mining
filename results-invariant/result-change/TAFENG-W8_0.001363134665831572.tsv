@@ -1,4 +1,4 @@
-# commit 8ec1aed15c221d68d79c041384e900285b48d418, jar sha256 4f53a94e7f0be3d9, size limit 10
+# commit 3cf952f80a8ea741492e4a1aaaa6b6d6304ee70c, jar sha256 b932ec56ac49093b, size limit 10
 batch	patterns	entering	leaving	absent_from_base	digest
 0	68	0	0	0	7b566beff037d22f69e0caef55f7b7ccb67f46ecdbb78a3da45d5ca5d3947b0d
 1	66	1	3	1	39161386362d27150b64c6e58e52ebb33e511ab5411878f8684bcd4ee1a24911
@@ -15,6 +15,8 @@ batch	patterns	entering	leaving	absent_from_base	digest
 # final_one_customer 1805
 # final_top_customer 1620
 # final_top_customer_patterns 1805
+# final_one_customer_absent_from_base 1805
+# final_one_customer_with_top_item 1805
 # example_eligible 0
 # example_pattern none
 # total_utility 107840076
