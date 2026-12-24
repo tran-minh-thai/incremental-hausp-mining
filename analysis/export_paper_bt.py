@@ -127,6 +127,7 @@ def result_change():
         out[f"{cell}/{float(xi)}"] = {
             "entering_median": median("entering", lambda b: n[b]), "leaving_median": median("leaving", lambda b: n[b - 1]),
             "patterns_first": n[0], "patterns_last": n[-1], "absent_from_first": int(rows[-1]["absent_from_base"]),
+            change.ABSENT: 0, change.WITH_TOP: 0,  # replaced below where a final pattern is of one customer
             **{k: int(v) if v.isdigit() else v for k, v in facts.items() if not k.startswith("example_")}}
     return out
 

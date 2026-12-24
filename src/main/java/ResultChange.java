@@ -23,7 +23,8 @@ import java.util.TreeMap;
  *
  * <p>Lines "S TAB name TAB value" follow. For the base result over the base database, and for the final result over the final
  * database: the patterns that occur in the history of exactly one customer, the customer that holds most of them, and how many
- * it holds. For the final result, also how many of the patterns of one customer were not in R_0. Then the largest utility of an item occurrence, and the example of a pattern that enters with the last batch:
+ * it holds. For the final result, also how many of the patterns of one customer were not in R_0, and how many hold the
+ * item of the largest item occurrence. Then the largest utility of an item occurrence, and the example of a pattern that enters with the last batch:
  * among the patterns of R_T \ R_{T-1} with at least two itemsets that occur in the histories of at least two customers, the
  * one with the largest average utility (ties: the first in the order of the pattern strings).
  * <pre>java -cp JAR ResultChange DIRECTORY MINUTIL CAP [FILE]</pre>
@@ -181,7 +182,7 @@ public final class ResultChange {
     private void owners(String name, Iterable<String> result, Map<String, Long> base, StringBuilder last) {
         Map<Integer, int[]> h = holders();
         int[] sole = new int[ids.size()];
-        long one = 0, absent = 0;
+        long one = 0, absent = 0, withTop = 0;
         for (String p : result) {
             List<Integer> c = customers(p, h, 2);
             if (c.isEmpty()) throw new IllegalStateException("no history holds " + p);
@@ -189,13 +190,15 @@ public final class ResultChange {
                 one++;
                 sole[c.get(0)]++;
                 if (base != null && !base.containsKey(p)) absent++;
+                if (Arrays.stream(parse(p)).flatMapToInt(Arrays::stream).anyMatch(i -> i == topItem)) withTop++;
             }
         }
         int top = 0;
         for (int c = 1; c < sole.length; c++) if (sole[c] > sole[top]) top = c;
         last.append("S\t").append(name).append("_one_customer\t").append(one).append("\nS\t").append(name).append("_top_customer\t")
                 .append(one == 0 ? "none" : keys.get(top)).append("\nS\t").append(name).append("_top_customer_patterns\t").append(sole[top]).append("\n");
-        if (base != null) last.append("S\t").append(name).append("_one_customer_absent_from_base\t").append(absent).append("\n");
+        if (base != null) last.append("S\t").append(name).append("_one_customer_absent_from_base\t").append(absent).append("\nS\t").append(name)
+                .append("_one_customer_with_top_item\t").append(withTop).append("\n");
     }
 
     private void example(Map<String, Long> now, Map<String, Long> before, double xi, StringBuilder last) {
