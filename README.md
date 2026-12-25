@@ -63,6 +63,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Update time, load, forward tree | `results-gen2/batch-update/exp17/` | `analyze_batch_update.py` |
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
 | Live heap | `results-gen2/live-mem/` | `analyze_live_heap.py` |
+| U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
 | Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/`, `results-invariant/uhpausm-check/` | `run_batch_update_results.py`, `run_uhpausm_results.py`, `check_inchausp_bt.py`, `check_uhpausm.py` |
@@ -73,7 +74,8 @@ there says why.
 
 ### Repeating the measurements
 
-The plans are `scripts/plans/batch-update.json` (471 commands) and `scripts/plans/live-heap.json` (108 commands), run by
+The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/live-heap.json` (108 commands) and
+`scripts/plans/static-miners.json` (345 commands), run by
 `scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
 inputs have to be built first:
 
