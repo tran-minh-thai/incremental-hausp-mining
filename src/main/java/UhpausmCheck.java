@@ -127,7 +127,7 @@ public class UhpausmCheck {
         eq("au(b>d>c), Example 5", 79 / 3.0, after.node.get(key("b>d>c"))[0] / 3, EPS);
         eq("AMUBau(d>ce) before removal", 22, before.node.get(key("d>ce"))[2], EPS);
         eq("AMUBau(d>ce) after removal", 38 / 3.0, after.node.get(key("d>ce"))[2], EPS);
-        // Table 3 prints 96 for the pair b>c, the sum of the largest utilities; Fig. 6 prints 90, which is Definition 6.
+        // Table 3 prints 96 for the pair b>c, the sum of the largest utilities; Fig. 6 prints 90, which is what the definition gives.
         // The result of Example 12: mu = 64.1 without probabilities, then the patterns of probability at least 0.70
         for (boolean printed : new boolean[]{false, true}) {
             List<Sequence> db = table2("afg");

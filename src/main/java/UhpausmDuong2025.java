@@ -9,14 +9,14 @@ import java.util.TreeMap;
  * U-HPAUSM, the static miner of Duong, Truong, Hoang and Le, "U-HPAUSM: Mining high probability average utility
  * sequences in uncertain quantitative sequential databases", Engineering Applications of Artificial Intelligence 141
  * (2025) 109742, written from the paper alone, for databases without probabilities: every probability test holds, which
- * is the setting in which the paper compares it with EHAUSM (its Section 6.3.1). It mines the database it is given from
+ * is the setting in which the paper compares it with EHAUSM (its experiments without the probability factor). It mines the database it is given from
  * scratch and keeps nothing between calls.
  *
  * <p>Bounds on the average utility of a pattern a of length l:
  * <ul>
- *   <li>AMUBau(a), Definition 6: the sum, over the sequences holding a, of the average of their l largest utilities. It
+ *   <li>AMUBau(a): the sum, over the sequences holding a, of the average of their l largest utilities. It
  *       bounds every super-pattern of a;</li>
- *   <li>TWUBau(a), Definition 8: the sum, over the sequences with an item left after some ending of a, of the largest,
+ *   <li>TWUBau(a): the sum, over the sequences with an item left after some ending of a, of the largest,
  *       over these endings, of the largest average (u + x_1 + ... + x_k) / (l + k), k at least 1, where u is the utility
  *       of a at the ending and x_1, x_2, ... are the utilities left after it in decreasing order (add terms
  *       while the next one is above the average so far). It bounds the proper forward extensions of a only.</li>

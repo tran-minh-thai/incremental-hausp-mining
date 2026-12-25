@@ -1,0 +1,148 @@
+{
+ "cells": 23,
+ "provenance": [
+  "git=011cda0",
+  "tree=clean"
+ ],
+ "batches_compared": 735,
+ "detail": {
+  "TAFENG-W8 0.001006556457468284": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 1296213,
+   "nodes_ehausm": 1295403
+  },
+  "TAFENG-W8 0.001363134665831572": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 86174,
+   "nodes_ehausm": 85873
+  },
+  "TAFENG-W8 0.0014865088937534012": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 8426,
+   "nodes_ehausm": 8261
+  },
+  "TAFENG-D56 0.001006556457468284": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 7786606,
+   "nodes_ehausm": 7781214
+  },
+  "TAFENG-D56 0.001363134665831572": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 521862,
+   "nodes_ehausm": 519925
+  },
+  "TAFENG-D56 0.0014865088937534012": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 149047,
+   "nodes_ehausm": 168258
+  },
+  "REES46_COSMETICS-W8 1.1048543456039807E-4": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 122798,
+   "nodes_ehausm": 103912
+  },
+  "REES46_COSMETICS-W8 1.5625E-4": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 68704,
+   "nodes_ehausm": 61279
+  },
+  "REES46_COSMETICS-W8 2.2097086912079613E-4": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 39553,
+   "nodes_ehausm": 36566
+  },
+  "REES46_COSMETICS-D56 1.1048543456039807E-4": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 860382,
+   "nodes_ehausm": 727555
+  },
+  "REES46_COSMETICS-D56 1.5625E-4": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 480123,
+   "nodes_ehausm": 428450
+  },
+  "REES46_COSMETICS-D56 2.2097086912079613E-4": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 276147,
+   "nodes_ehausm": 255335
+  },
+  "REES46_MULTI-W8 7.8125E-5": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 182606,
+   "nodes_ehausm": 705595
+  },
+  "REES46_MULTI-W8 2.51639114367071E-4": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 13701,
+   "nodes_ehausm": 12606
+  },
+  "REES46_MULTI-W8 0.0014865088937534012": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 1124,
+   "nodes_ehausm": 1077
+  },
+  "REES46_MULTI-D56 2.51639114367071E-4": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 91573,
+   "nodes_ehausm": 84548
+  },
+  "REES46_MULTI-D56 0.0014865088937534012": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 7746,
+   "nodes_ehausm": 7421
+  },
+  "HM-W8 2.6450303651111185E-5": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 273822,
+   "nodes_ehausm": 259165
+  },
+  "HM-W8 9.702014156824094E-5": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 55332,
+   "nodes_ehausm": 54865
+  },
+  "HM-W8 2.627801297667858E-4": {
+   "compared": 9,
+   "different": 0,
+   "nodes": 4563,
+   "nodes_ehausm": 4537
+  },
+  "HM-D56 2.6450303651111185E-5": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 1913557,
+   "nodes_ehausm": 1810836
+  },
+  "HM-D56 9.702014156824094E-5": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 388293,
+   "nodes_ehausm": 385035
+  },
+  "HM-D56 2.627801297667858E-4": {
+   "compared": 57,
+   "different": 0,
+   "nodes": 32096,
+   "nodes_ehausm": 31926
+  }
+ }
+}
