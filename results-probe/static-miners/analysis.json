@@ -1,0 +1,529 @@
+{
+ "source": "results-probe/static-miners",
+ "commits": [
+  "513590c"
+ ],
+ "values_compared": 3168,
+ "problems": [],
+ "counts": {
+  "daily_vs_ehausm": {
+   "win": 3
+  },
+  "weekly_vs_ehausm": {
+   "win": 3
+  },
+  "daily_vs_uhpausm": {
+   "win": 3
+  },
+  "weekly_vs_uhpausm": {
+   "win": 3
+  },
+  "daily_uhpausm_vs_ehausm": {
+   "win": 3
+  },
+  "weekly_uhpausm_vs_ehausm": {
+   "win": 3
+  }
+ },
+ "same_number_of_wins": true,
+ "cells": {
+  "TAFENG-W8/0.001006556457468284": {
+   "update_ms": {
+    "IncHAUSP-BT": 820.768,
+    "EHAUSM-2020": 983.488,
+    "U-HPAUSM-2025": 830.876
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 10.294,
+     "build": 85.0,
+     "update": 640.449,
+     "search": 84.909
+    },
+    "EHAUSM-2020": {
+     "read": 176.398,
+     "build": 421.213,
+     "update": 0.0,
+     "search": 385.651
+    },
+    "U-HPAUSM-2025": {
+     "read": 166.931,
+     "build": 421.947,
+     "update": 0.0,
+     "search": 241.857
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.8345,
+    "repetitions": 2,
+    "ci95": [
+     0.8079,
+     0.8632
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8079,
+     0.8632
+    ],
+    "per_rep_sd": 0.0391,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.9878,
+    "repetitions": 2,
+    "ci95": [
+     0.9795,
+     0.9964
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.9795,
+     0.9964
+    ],
+    "per_rep_sd": 0.012,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.8448,
+    "repetitions": 2,
+    "ci95": [
+     0.8248,
+     0.8663
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8248,
+     0.8663
+    ],
+    "per_rep_sd": 0.0293,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 1295403,
+    "U-HPAUSM-2025": 1296213
+   },
+   "node_ratio": 1.0006
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "update_ms": {
+    "IncHAUSP-BT": 583.986,
+    "EHAUSM-2020": 730.34,
+    "U-HPAUSM-2025": 652.79
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 10.069,
+     "build": 80.814,
+     "update": 446.829,
+     "search": 46.164
+    },
+    "EHAUSM-2020": {
+     "read": 180.515,
+     "build": 347.42,
+     "update": 0.0,
+     "search": 202.163
+    },
+    "U-HPAUSM-2025": {
+     "read": 178.261,
+     "build": 369.707,
+     "update": 0.0,
+     "search": 104.654
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.7996,
+    "repetitions": 2,
+    "ci95": [
+     0.7632,
+     0.8395
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.7632,
+     0.8395
+    ],
+    "per_rep_sd": 0.054,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.8946,
+    "repetitions": 2,
+    "ci95": [
+     0.8724,
+     0.9181
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.9181,
+     0.8724
+    ],
+    "per_rep_sd": 0.0323,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.8938,
+    "repetitions": 2,
+    "ci95": [
+     0.8313,
+     0.9622
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8313,
+     0.9622
+    ],
+    "per_rep_sd": 0.0926,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 85873,
+    "U-HPAUSM-2025": 86174
+   },
+   "node_ratio": 1.0035
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "update_ms": {
+    "IncHAUSP-BT": 574.907,
+    "EHAUSM-2020": 681.932,
+    "U-HPAUSM-2025": 633.344
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 10.076,
+     "build": 94.832,
+     "update": 421.167,
+     "search": 48.71
+    },
+    "EHAUSM-2020": {
+     "read": 181.744,
+     "build": 324.43,
+     "update": 0.0,
+     "search": 175.502
+    },
+    "U-HPAUSM-2025": {
+     "read": 180.999,
+     "build": 364.621,
+     "update": 0.0,
+     "search": 87.564
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.8431,
+    "repetitions": 2,
+    "ci95": [
+     0.8115,
+     0.8792
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8115,
+     0.8792
+    ],
+    "per_rep_sd": 0.0479,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.9077,
+    "repetitions": 2,
+    "ci95": [
+     0.9006,
+     0.9145
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.9145,
+     0.9006
+    ],
+    "per_rep_sd": 0.0098,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.9288,
+    "repetitions": 2,
+    "ci95": [
+     0.8873,
+     0.9762
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8873,
+     0.9762
+    ],
+    "per_rep_sd": 0.0629,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 8261,
+    "U-HPAUSM-2025": 8426
+   },
+   "node_ratio": 1.02
+  },
+  "TAFENG-D56/0.001006556457468284": {
+   "update_ms": {
+    "IncHAUSP-BT": 1293.597,
+    "EHAUSM-2020": 6019.914,
+    "U-HPAUSM-2025": 5057.153
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 12.852,
+     "build": 130.588,
+     "update": 1001.119,
+     "search": 148.504
+    },
+    "EHAUSM-2020": {
+     "read": 1139.828,
+     "build": 2422.463,
+     "update": 0.0,
+     "search": 2450.89
+    },
+    "U-HPAUSM-2025": {
+     "read": 1066.373,
+     "build": 2587.021,
+     "update": 0.0,
+     "search": 1403.211
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.2149,
+    "repetitions": 2,
+    "ci95": [
+     0.2012,
+     0.2286
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.2286,
+     0.2012
+    ],
+    "per_rep_sd": 0.0194,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.2558,
+    "repetitions": 2,
+    "ci95": [
+     0.2407,
+     0.2708
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.2708,
+     0.2407
+    ],
+    "per_rep_sd": 0.0213,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.8401,
+    "repetitions": 2,
+    "ci95": [
+     0.8359,
+     0.8443
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8443,
+     0.8359
+    ],
+    "per_rep_sd": 0.0059,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 7781214,
+    "U-HPAUSM-2025": 7786606
+   },
+   "node_ratio": 1.0007
+  },
+  "TAFENG-D56/0.001363134665831572": {
+   "update_ms": {
+    "IncHAUSP-BT": 842.97,
+    "EHAUSM-2020": 4350.034,
+    "U-HPAUSM-2025": 3879.074
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 12.851,
+     "build": 127.247,
+     "update": 624.324,
+     "search": 77.978
+    },
+    "EHAUSM-2020": {
+     "read": 1149.775,
+     "build": 1967.929,
+     "update": 0.0,
+     "search": 1223.181
+    },
+    "U-HPAUSM-2025": {
+     "read": 1174.213,
+     "build": 2088.661,
+     "update": 0.0,
+     "search": 615.656
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.1938,
+    "repetitions": 2,
+    "ci95": [
+     0.1922,
+     0.1953
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.1922,
+     0.1953
+    ],
+    "per_rep_sd": 0.0022,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.2173,
+    "repetitions": 2,
+    "ci95": [
+     0.2132,
+     0.2214
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.2132,
+     0.2214
+    ],
+    "per_rep_sd": 0.0058,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.8917,
+    "repetitions": 2,
+    "ci95": [
+     0.882,
+     0.9016
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.9016,
+     0.882
+    ],
+    "per_rep_sd": 0.0139,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 519925,
+    "U-HPAUSM-2025": 521862
+   },
+   "node_ratio": 1.0037
+  },
+  "TAFENG-D56/0.0014865088937534012": {
+   "update_ms": {
+    "IncHAUSP-BT": 760.653,
+    "EHAUSM-2020": 4021.242,
+    "U-HPAUSM-2025": 3609.023
+   },
+   "phases_ms": {
+    "IncHAUSP-BT": {
+     "read": 13.205,
+     "build": 126.635,
+     "update": 555.014,
+     "search": 65.179
+    },
+    "EHAUSM-2020": {
+     "read": 1151.054,
+     "build": 1820.0,
+     "update": 0.0,
+     "search": 1039.465
+    },
+    "U-HPAUSM-2025": {
+     "read": 1158.896,
+     "build": 1931.32,
+     "update": 0.0,
+     "search": 518.202
+    }
+   },
+   "vs_ehausm": {
+    "ratio_of_medians": 0.1892,
+    "repetitions": 2,
+    "ci95": [
+     0.1829,
+     0.1954
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.1829,
+     0.1954
+    ],
+    "per_rep_sd": 0.0088,
+    "repetitions_above_1": 0
+   },
+   "vs_uhpausm": {
+    "ratio_of_medians": 0.2108,
+    "repetitions": 2,
+    "ci95": [
+     0.2035,
+     0.218
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.2035,
+     0.218
+    ],
+    "per_rep_sd": 0.0103,
+    "repetitions_above_1": 0
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.8975,
+    "repetitions": 2,
+    "ci95": [
+     0.8965,
+     0.8984
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.8984,
+     0.8965
+    ],
+    "per_rep_sd": 0.0013,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 168258,
+    "U-HPAUSM-2025": 149047
+   },
+   "node_ratio": 0.8858
+  }
+ }
+}
