@@ -97,6 +97,9 @@ def main() -> int:
             "phases_ms": {m: {k[:-3]: med([sum(int(r[k]) for b, r in t.items() if b) for t in runs[m].values()]) for k in abu.PHASES} for m in ARMS},
             "vs_ehausm": abu.ae.compare(total, cell, BT, EHAUSM), "vs_uhpausm": abu.ae.compare(total, cell, BT, UHPAUSM),
             "uhpausm_vs_ehausm": abu.ae.compare(total, cell, UHPAUSM, EHAUSM),
+            "batches_ms": {m: [med([int(t[b]["total_ns"]) for t in runs[m].values()]) for b in range(n)] for m in ARMS},
+            "batches_search_ms": {m: [med([int(t[b]["search_ns"]) for t in runs[m].values()]) for b in range(n)] for m in (EHAUSM, UHPAUSM)},
+            "batches_nodes": {m: [int(rec[m][b]["nodes"]) for b in range(n)] for m in (EHAUSM, UHPAUSM)},
             "nodes": nodes, "node_ratio": round(nodes[UHPAUSM] / nodes[EHAUSM], 4)}
     problems += [f"unplanned run {k}" for k in set(table) - planned]
     out = {"source": a.dir, "commits": sorted({str(k[0]) for k in prov}), "values_compared": compared, "problems": problems}
@@ -104,8 +107,10 @@ def main() -> int:
     if not problems and detail:
         count = lambda name, s: dict(collections.Counter(d[name]["outcome"] for k, d in detail.items() if f"-{s}/" in k))
         out["counts"] = {f"{n}_{name}": count(name, s) for name in ("vs_ehausm", "vs_uhpausm", "uhpausm_vs_ehausm") for n, s in (("daily", "D56"), ("weekly", "W8"))}
-        wins = lambda name: [out["counts"][f"{n}_{name}"].get("win", 0) for n in ("daily", "weekly")]
-        out["same_number_of_wins"] = wins("vs_ehausm") == wins("vs_uhpausm")
+        main = json.loads((MAIN.parents[1] / "analysis.json").read_text(encoding="utf-8"))["cells"]
+        differ = lambda f: {k: [f(k, d)["outcome"], d["vs_ehausm"]["outcome"]] for k, d in detail.items() if f(k, d)["outcome"] != d["vs_ehausm"]["outcome"]}
+        out["outcome_differs_from_main_campaign"] = differ(lambda k, d: main[k]["vs_ehausm"])
+        out["outcome_differs_between_miners"] = differ(lambda k, d: d["vs_uhpausm"])
         out["cells"] = detail
         f = lambda r: f"{r['ratio_of_medians']} [{r['ci95'][0]}, {r['ci95'][1]}] {r['outcome']}"
         lines += ["Total time of the update batches, medians, all from this campaign. A ratio below 1: the arm named first is faster.", "",
@@ -113,7 +118,10 @@ def main() -> int:
                   "|---|---|---|---|---|---|---|---|"]
         lines += [f"| {k} | {d['update_ms'][BT]} | {d['update_ms'][EHAUSM]} | {d['update_ms'][UHPAUSM]} | {f(d['vs_ehausm'])} | {f(d['vs_uhpausm'])} | "
                   f"{f(d['uhpausm_vs_ehausm'])} | {d['node_ratio']} |" for k, d in detail.items()]
-        lines += ["", f"Outcomes: {json.dumps(out['counts'])}", f"Same number of wins against both static miners: {out['same_number_of_wins']}"]
+        lines += ["", f"Outcomes: {json.dumps(out['counts'])}", "Cells where the outcome against EHAUSM is another one than in the main campaign [main, here]: "
+                  + (json.dumps(out["outcome_differs_from_main_campaign"]) if out["outcome_differs_from_main_campaign"] else "none"),
+                  "Cells where the outcome against U-HPAUSM is another one than against EHAUSM [U-HPAUSM, EHAUSM]: "
+                  + (json.dumps(out["outcome_differs_between_miners"]) if out["outcome_differs_between_miners"] else "none")]
     lines += ["", f"Integrity: {len(problems)} problems; {compared} values compared."] + [f"- {p}" for p in problems[:30]]
     (base / "analysis.json").write_bytes((json.dumps(out, indent=1) + "\n").encode("utf-8"))
     (base / "analysis.md").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))

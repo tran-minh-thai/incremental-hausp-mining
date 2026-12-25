@@ -7877,6 +7877,7 @@
    "total_utility": 107840076
   }
  },
+ "static_miners": null,
  "thresholds": {
   "cosmetics_accepted": [
    {

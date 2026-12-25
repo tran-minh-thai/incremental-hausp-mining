@@ -12,6 +12,7 @@ Total time of the update batches, medians, all from this campaign. A ratio below
 | TAFENG-D56/0.0014865088937534012 | 760.653 | 4021.242 | 3609.023 | 0.1892 [0.1829, 0.1954] win | 0.2108 [0.2035, 0.218] win | 0.8975 [0.8965, 0.8984] win | 0.8858 |
 
 Outcomes: {"daily_vs_ehausm": {"win": 3}, "weekly_vs_ehausm": {"win": 3}, "daily_vs_uhpausm": {"win": 3}, "weekly_vs_uhpausm": {"win": 3}, "daily_uhpausm_vs_ehausm": {"win": 3}, "weekly_uhpausm_vs_ehausm": {"win": 3}}
-Same number of wins against both static miners: True
+Cells where the outcome against EHAUSM is another one than in the main campaign [main, here]: none
+Cells where the outcome against U-HPAUSM is another one than against EHAUSM [U-HPAUSM, EHAUSM]: none
 
 Integrity: 0 problems; 3168 values compared.

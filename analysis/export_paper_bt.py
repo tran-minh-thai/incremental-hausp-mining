@@ -12,6 +12,7 @@ Sources, all inside the repository:
   results-invariant/inchausp-bt-check/          the class against the definitions on random databases, with injected faults
   results-invariant/ehausm-check/               EHAUSM against an exhaustive enumeration on random databases
   results-gen2/live-mem/                        live heap (analysis/analyze_live_heap.py); null in the output until it is measured
+  results-gen2/static-miners/                   two static miners in one campaign (analysis/analyze_static_miners.py); null until it is measured
   results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
   datasets/maint/<NAME>-<W8|D56>/               the inputs, checked against MANIFEST.sha256; results-gen2/paper-bt/
                                                 dataset_profiles.json holds what was measured from them
@@ -176,6 +177,20 @@ def live_heap():
             "live_heap_overlap": overlap}        # cells where the runs of the two arms do not separate
 
 
+def static_miners():
+    """IncHAUSP-BT, EHAUSM and U-HPAUSM of the plan static-miners; None until its runs are in."""
+    f = ROOT / "results-gen2" / "static-miners" / "analysis.json"
+    if not f.exists():
+        return {"static_miners": None}
+    subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_static_miners.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+    d = json.loads(f.read_text(encoding="utf-8"))
+    if len(d["cells"]) != len(res.CELLS):
+        fail(f"static miners: {len(d['cells'])} cells")
+    keep = ("update_ms", "vs_ehausm", "vs_uhpausm", "uhpausm_vs_ehausm", "nodes")
+    return {"static_miners": {"cells": {k: {x: c[x] for x in keep} for k, c in d["cells"].items()},
+                              "outcome_differs_from_main_campaign": d["outcome_differs_from_main_campaign"]}}
+
+
 def thresholds():
     """The registered choice: neighbours of the target of 10^4 on Ta-Feng, and what limited the grid of REES46 cosmetics."""
     out = v2.thresholds()
@@ -224,7 +239,7 @@ def main():
     if len(prov) != 1:
         fail(f"more than one environment: {prov}")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), "result_change": result_change(), "datasets": datasets(),
+    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), **static_miners(), "result_change": result_change(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(f"export_paper_bt: wrote {(OUT / 'numbers.json').relative_to(ROOT).as_posix()}, {len(data['cells'])} cells")

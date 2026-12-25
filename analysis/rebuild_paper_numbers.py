@@ -31,6 +31,9 @@ E15 = "exp15/experiment15_maintenance.csv"
 STEPS_BT = [["analysis/analyze_batch_update.py"], ["analysis/analyze_live_heap.py"], ["analysis/export_paper_bt.py"]]
 OUTPUTS_BT = [f"{G}/{c}/analysis.{x}" for c in ("batch-update", "live-mem") for x in ("json", "md")] + [
     f"{G}/paper-bt/numbers.json", f"{G}/paper-bt/dataset_profiles.json"]
+if (ROOT / G / "static-miners" / "analysis.json").exists():         # measured after the others
+    STEPS_BT.insert(2, ["analysis/analyze_static_miners.py"])
+    OUTPUTS_BT += [f"{G}/static-miners/analysis.{x}" for x in ("json", "md")]
 STEPS = [
     ["analysis/analyze_end_to_end.py", "--csv", f"{G}/end-to-end/{E16}", f"{G}/end-to-end-ties/{E16}"],
     ["analysis/analyze_end_to_end.py", "--csv", f"{G}/end-to-end-dear/{E16}"],
