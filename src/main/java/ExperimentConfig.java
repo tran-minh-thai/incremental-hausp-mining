@@ -746,7 +746,7 @@ public final class ExperimentConfig {
             17, "Cost per batch with the input read inside the clock",
             "exp17", "experiment17_batch_update.csv",
             0, false,
-            new String[]{"IncHAUSP-BT", "IncHAUSP-BT[forward]", "EHAUSM-2020"},
+            new String[]{"IncHAUSP-BT", "IncHAUSP-BT[forward]", "EHAUSM-2020", "U-HPAUSM-2025"},
             batchUpdateRuns());
 
     public static final ExperimentSpec[] EXTRA_EXPERIMENTS = {EXP9, EXP10, EXP11, EXP12, EXP13, EXP14, EXP15, EXP16, EXP17};

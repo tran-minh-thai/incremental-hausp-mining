@@ -27,11 +27,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Experiment 17: cost of one batch with the reading of its input inside the clock.
  *
  * <p>Arms: {@code IncHAUSP-BT} ({@link IncHAUSP_BT}); {@code IncHAUSP-BT[forward]}, the same code over the sequences in
- * their own order; {@code EHAUSM-2020} ({@link EhausmTruong2020}), which keeps nothing between batches and mines the
- * accumulated database at every batch.
+ * their own order; {@code EHAUSM-2020} ({@link EhausmTruong2020}) and {@code U-HPAUSM-2025} ({@link UhpausmDuong2025}),
+ * which keep nothing between batches and mine the accumulated database at every batch.
  *
  * <p>What the clock covers, from its start to the result in memory: the incremental arms read the new part of the batch
- * from a file, change the structures of the changed sequences, and update the tree; the re-mining arm reads the whole
+ * from a file, change the structures of the changed sequences, and update the tree; a re-mining arm reads the whole
  * accumulated database from a file, builds its structures and searches. All arms use the same reader ({@link #read}). The
  * file holds one line per customer, was written and flushed to the device just before the clock starts, and is in the
  * page cache for every arm. Writing it, and a forced collection before every batch, are outside the clock, and so is any
@@ -60,7 +60,8 @@ public class Experiment17Runner {
     static final String TIME = CELL + WORK + "read_ns,build_ns,update_ns,search_ns,total_ns,gc_ms,status";
     static final String MEMORY = CELL + WORK + "live_peak_bytes,live_end_bytes,samples,status";
     static final String RESULT = CELL + WORK + "digest,lengths,status";
-    static final String BT = "IncHAUSP-BT", FORWARD = "IncHAUSP-BT[forward]", EHAUSM = "EHAUSM-2020";
+    static final String BT = "IncHAUSP-BT", FORWARD = "IncHAUSP-BT[forward]", EHAUSM = "EHAUSM-2020",
+            UHPAUSM = "U-HPAUSM-2025";
     private static final Object WRITE_LOCK = new Object();
 
     public static void main(String[] args) throws Exception {
@@ -89,7 +90,7 @@ public class Experiment17Runner {
                     + " arm(s) and " + runs.size() + " dataset(s); give --algo and --dataset");
         }
         String arm = arms[0];
-        boolean remine = arm.equals(EHAUSM), memory = mode.equals("memory"), result = mode.equals("result");
+        boolean uhpausm = arm.equals(UHPAUSM), remine = uhpausm || arm.equals(EHAUSM), memory = mode.equals("memory"), result = mode.equals("result");
         String header = memory ? MEMORY : result ? RESULT : TIME;
         File csv = new File(spec.outputDir(), memory ? "experiment17_live_heap.csv" : result ? "experiment17_results.csv" : spec.logFileName);
         csv.getAbsoluteFile().getParentFile().mkdirs();
@@ -149,8 +150,13 @@ public class Experiment17Runner {
                 long t1 = System.nanoTime();
                 if (memory) sampler.take();
                 EhausmTruong2020 eh = null;
+                UhpausmDuong2025 uh = null;
                 RunResult r;
-                if (remine) {
+                if (uhpausm) {
+                    uh = new UhpausmDuong2025(xi);
+                    uh.collect = result;
+                    r = uh.processBatch(db, b);
+                } else if (remine) {
                     eh = new EhausmTruong2020(xi);
                     eh.collect = result;
                     r = eh.processBatch(db, b);
@@ -160,18 +166,18 @@ public class Experiment17Runner {
                 synchronized (WRITE_LOCK) { finished.set(true); }   // from here the watchdog writes nothing
                 watchdog.interrupt();
                 String row = prefix + "," + r.hauspFound + "," + (remine
-                        ? String.join(",", Long.toString(eh.nodes), "0", "0", "0", "0", "0")
+                        ? String.join(",", Long.toString(uhpausm ? uh.nodes : eh.nodes), "0", "0", "0", "0", "0")
                         : String.join(",", Long.toString(bt.nodes), Long.toString(bt.size), Long.toString(bt.stored), bt.remined ? "1" : "0",
                                 Long.toString(bt.readDelta), Long.toString(bt.readFull)));
                 if (memory) {
-                    eh = null; r = null; db = null;
+                    eh = null; uh = null; r = null; db = null;
                     long end = live();
                     row += "," + (Math.max(sampler.peak, end) - base) + "," + (end - base) + "," + sampler.samples;
                 } else if (result) {
-                    row += "," + digest(remine ? eh.results : bt.results(), r.hauspFound);
+                    row += "," + digest(uhpausm ? uh.results : remine ? eh.results : bt.results(), r.hauspFound);
                 } else {
-                    long build = remine ? eh.lastBuildNanos : bt.lastMaintNanos, update = remine ? 0 : bt.lastDeltaNanos;
-                    long search = remine ? eh.lastSearchNanos : bt.lastFullNanos;
+                    long build = uhpausm ? uh.lastBuildNanos : remine ? eh.lastBuildNanos : bt.lastMaintNanos, update = remine ? 0 : bt.lastDeltaNanos;
+                    long search = uhpausm ? uh.lastSearchNanos : remine ? eh.lastSearchNanos : bt.lastFullNanos;
                     row += "," + String.join(",", Long.toString(t1 - t0), Long.toString(build), Long.toString(update), Long.toString(search),
                             Long.toString(t2 - t0), Long.toString(gc1 - gc0));
                 }

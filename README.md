@@ -15,9 +15,11 @@ extended sequence whose new part does not hold the last item of the pattern.
 |---|---|
 | `IncHAUSP_BT` | The algorithm; its class comment describes the tree, the bounds and the size limit |
 | `EhausmTruong2020` | Re-mining by EHAUSM, written from Truong et al., 2020 |
+| `UhpausmDuong2025` | Re-mining by U-HPAUSM without probabilities, written from Duong et al., 2025 |
 | `Experiment17Runner` | One arm, one cell, one repetition; its class comment says what the clock covers |
 | `IncHAUSP_BTCheck` | The tree against the definitions on random databases, with injected faults |
 | `EhausmCheck` | EHAUSM against exhaustive enumeration |
+| `UhpausmCheck` | U-HPAUSM against the example of its paper and exhaustive enumeration, with injected faults |
 | `UpdateWork` | Counts of the nodes and positions a batch touches |
 | `ResultChange` | Patterns that enter and leave with each batch, and patterns of one customer |
 
@@ -26,8 +28,10 @@ extended sequence whose new part does not hold the last item of the pattern.
 | `IncHAUSP-BT` | the algorithm |
 | `IncHAUSP-BT[forward]` | the same code over the sequences in their own order |
 | `EHAUSM-2020` | re-mining by EHAUSM at every batch |
+| `U-HPAUSM-2025` | re-mining by U-HPAUSM, without probabilities, at every batch |
 
-The clock includes reading the input: the new part for the two incremental arms, the accumulated database for EHAUSM.
+The clock includes reading the input: the new part for the two incremental arms, the accumulated database for EHAUSM
+and U-HPAUSM.
 Schedules: `W8` (eight weekly batches) and `D56` (the same eight weeks, one batch per day).
 
 ### Build and check
@@ -35,8 +39,10 @@ Schedules: `W8` (eight weekly batches) and `D56` (the same eight weeks, one batc
 ```bash
 mvn -q -DskipTests package
 python3 analysis/check_inchausp_bt.py                 # the stored tree against the definitions, and injected faults
+python3 analysis/check_uhpausm.py                     # U-HPAUSM against its paper and exhaustive enumeration, and injected faults
 java -cp build/incremental-hausp-mining-1.0.0.jar EhausmCheck random 2000 20261224   # EHAUSM against exhaustive enumeration
 python3 analysis/run_batch_update_results.py --check  # recorded result digests of the three arms, compared cell by cell
+python3 analysis/run_uhpausm_results.py --check       # those of U-HPAUSM against those of EHAUSM
 python3 analysis/count_result_change.py --check        # the change of the result, against the digests of EHAUSM
 ```
 
@@ -59,7 +65,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Live heap | `results-gen2/live-mem/` | `analyze_live_heap.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
-| Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/` | `run_batch_update_results.py`, `check_inchausp_bt.py` |
+| Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/`, `results-invariant/uhpausm-check/` | `run_batch_update_results.py`, `run_uhpausm_results.py`, `check_inchausp_bt.py`, `check_uhpausm.py` |
 | Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
 
 `results-gen2/batch-update/live-mem/` holds a first set of live-heap runs that no number uses; the file `SUPERSEDED.md`
