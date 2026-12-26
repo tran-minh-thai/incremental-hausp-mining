@@ -187,7 +187,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.27,
    "label": "live heap exp17 TAFENG-W8 xi=0.001006556457468284 IncHAUSP-BT rep 1 --cap 10"
   },
@@ -208,7 +208,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.32,
    "label": "live heap exp17 TAFENG-W8 xi=0.001006556457468284 IncHAUSP-BT[forward] rep 1 --cap 10"
   },
@@ -227,7 +227,7 @@
     "--mode",
     "memory"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.26,
    "label": "live heap exp17 TAFENG-W8 xi=0.001006556457468284 EHAUSM-2020 rep 1"
   },
@@ -248,7 +248,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.24,
    "label": "live heap exp17 TAFENG-W8 xi=0.001363134665831572 IncHAUSP-BT rep 1 --cap 10"
   },
@@ -269,7 +269,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.26,
    "label": "live heap exp17 TAFENG-W8 xi=0.001363134665831572 IncHAUSP-BT[forward] rep 1 --cap 10"
   },
@@ -288,7 +288,7 @@
     "--mode",
     "memory"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.23,
    "label": "live heap exp17 TAFENG-W8 xi=0.001363134665831572 EHAUSM-2020 rep 1"
   },
@@ -309,7 +309,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.24,
    "label": "live heap exp17 TAFENG-W8 xi=0.0014865088937534012 IncHAUSP-BT rep 1 --cap 10"
   },
@@ -330,7 +330,7 @@
     "--cap",
     "10"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.25,
    "label": "live heap exp17 TAFENG-W8 xi=0.0014865088937534012 IncHAUSP-BT[forward] rep 1 --cap 10"
   },
@@ -349,7 +349,7 @@
     "--mode",
     "memory"
    ],
-   "results_dir": "results-probe/live-heap-phases",
+   "results_dir": "results-probe/added-cells/live-mem",
    "est_min": 0.23,
    "label": "live heap exp17 TAFENG-W8 xi=0.0014865088937534012 EHAUSM-2020 rep 1"
   }

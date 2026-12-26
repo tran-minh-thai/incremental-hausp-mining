@@ -11,7 +11,7 @@ the timed runs; between their commits, no source file changed but those listed i
 with every batch; at least MIN_SAMPLES readings in every batch; in every batch, read <= build, end <= work, peak the larger of
 build and work; every deterministic column equal to the timed runs.
 
-Usage: python3 analysis/analyze_live_heap.py [--dir results-gen2/live-heap-phases] [--partial]
+Usage: python3 analysis/analyze_live_heap.py [--dir results-gen2/added-cells/live-mem] [--partial]
        --partial: a probe twin; cells and repetitions may be missing and the environment may differ
 """
 import argparse
@@ -37,7 +37,7 @@ VALUES = {"peak": "live_peak_bytes", "build": "live_build_bytes", "work": "live_
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="results-gen2/live-heap-phases")
+    ap.add_argument("--dir", default="results-gen2/added-cells/live-mem")
     ap.add_argument("--partial", action="store_true")
     a = ap.parse_args()
     base, problems, compared = ROOT / a.dir, [], 0

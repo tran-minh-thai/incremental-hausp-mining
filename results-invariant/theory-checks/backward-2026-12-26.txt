@@ -1,0 +1,10 @@
+# commit e0404a734888b31e498a0e262e77725b88eae0de, script sha256 82aa6371c91c170c, --dbs 400
+invariance as stated              as expected: cells 30062, compared 83418, violations 0, last_item_appended 5330, absent_before 264197
+hiding     as stated              as expected: cells 15453, compared 87504, violations 0
+invariance fault equal_itemset    as expected: cells 196470, compared 916546, violations 166408, last_item_appended 171738, absent_before 264197
+invariance fault item_set         as expected: cells 28983, compared 78788, violations 20113, last_item_appended 5435, absent_before 272280
+invariance fault extension_front  as expected: cells 30062, compared 323650, violations 29314, last_item_appended 5330, absent_before 264197
+hiding     fault repeated_items   as expected: cells 11269, compared 92542, violations 3463
+hiding     fault single_item      as expected: cells 3625, compared 2944, violations 3625
+hiding     fault parity           as expected: cells 15453, compared 78584, violations 15453
+check_backward_theory: PASS

@@ -1,0 +1,15 @@
+# commit e0404a734888b31e498a0e262e77725b88eae0de, 0 modified files under src, jar sha256 16e681810987ed88
+EhausmCheck random 300 5 | exit 0 | fault '': compared 3000 result sets (627312 patterns) and 1477398 bound values; wrong sets 0, node counts 0, bounds 0
+EhausmCheck random 300 6 | exit 0 | fault '': compared 3000 result sets (606448 patterns) and 1489970 bound values; wrong sets 0, node counts 0, bounds 0
+UhpausmCheck random 200 5 | exit 0 | fault '': compared 2000 result sets (413124 patterns) and 1188791 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 27805 nodes; printed procedure visits more nodes in 542 runs
+UhpausmCheck random 200 6 | exit 0 | fault '': compared 2000 result sets (403860 patterns) and 1193302 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 26675 nodes; printed procedure visits more nodes in 549 runs
+IncHAUSP_BTCheck 200 5 0 | exit 0 | append terms 40599 wrong 0 (control 88015 moved 51748); stored values 378774 wrong 0; stored children 96864 wrong 0; results 801 wrong 0; sizes 0 over 0; batches kept 800 mined again 0 rebuilt 0; items entering later 194
+IncHAUSP_BTCheck 200 6 5 | exit 0 | append terms 3897 wrong 0 (control 7155 moved 4861); stored values 35833 wrong 0; stored children 7159 wrong 0; results 801 wrong 0; sizes 800 over 0; batches kept 490 mined again 310 rebuilt 30; items entering later 145
+IncHAUSP_BTCheck 200 7 10 | exit 0 | append terms 11657 wrong 0 (control 18070 moved 10213); stored values 85472 wrong 0; stored children 18911 wrong 0; results 801 wrong 0; sizes 800 over 0; batches kept 614 mined again 186 rebuilt 27; items entering later 93
+EhausmCheck random 50 5 zero | exit 1 | Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+UhpausmCheck random 50 5 zero | exit 1 | Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+TAFENG-W8: 817741 item occurrences, 0 of utility 0
+REES46_MULTI-W8: 1548244 item occurrences, 0 of utility 0
+REES46_COSMETICS-W8: 1276172 item occurrences, 0 of utility 0
+HM-W8: 28575395 item occurrences, 0 of utility 0
+9 configurations, 2 with the fault; not as expected: 0

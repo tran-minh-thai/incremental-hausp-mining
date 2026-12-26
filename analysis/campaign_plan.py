@@ -1242,7 +1242,7 @@ def write_static_miners() -> None:
         print(f"wrote scripts/plans/{name}.json: {len(sel)} commands, estimate {sum(c['est_min'] for c in sel) / 60:.1f} h")
 
 
-LIVE_PHASES_DIR = "results-gen2/live-heap-phases"
+LIVE_PHASES_DIR = "results-gen2/added-cells/live-mem"
 
 
 def write_added_cells() -> None:

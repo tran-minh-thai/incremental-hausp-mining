@@ -26,6 +26,7 @@ database is added to both.
     python3 analysis/export_paper_bt.py
 """
 import csv
+import datetime
 import json
 import re
 import statistics
@@ -40,6 +41,7 @@ import common  # noqa: E402
 import count_result_change as change  # noqa: E402
 import count_update_work as work  # noqa: E402
 import export_paper_v2 as v2  # noqa: E402
+import rank_correlations  # noqa: E402
 import run_batch_update_results as res  # noqa: E402
 
 OUT = ROOT / "results-gen2" / "paper-bt"
@@ -72,10 +74,13 @@ def cells(analysis, rows):
         update = lambda b, r: int(r["total_ns"]) if b else 0
         no_read = lambda b, r: int(r["total_ns"]) - int(r["read_ns"]) if b else 0
         whole = lambda b, r: int(r["total_ns"])
+        search = lambda b, r: int(r["search_ns"]) if b else 0
         ratio = lambda f, name: common.bootstrap_ratio(total(BT, f), total(EHAUSM, f), f"{k} {name}")
         share = lambda arm: statistics.median(
             sum(int(r["read_ns"]) for b, r in v.items() if b) / sum(int(r["total_ns"]) for b, r in v.items() if b)
             for v in rows[(cell, float(xi), arm)].values())
+        phase = lambda arm, p: statistics.median(sum(int(r[p]) for b, r in v.items() if b) / sum(int(r["total_ns"]) for b, r in v.items() if b)
+                                                 for v in rows[(cell, float(xi), arm)].values())
         w = {int(r["batch"]): r for r in work.table(work.path(cell, xi))}
         if len(w) != res.batches(cell):
             fail(f"{k}: update-work covers {len(w)} of {res.batches(cell)} batches; run analysis/count_update_work.py")
@@ -86,10 +91,17 @@ def cells(analysis, rows):
             "patterns_last": a["patterns_last"], "update_ms": a["update_ms"], "load_ms": a["load_ms"], "phases_ms": a["phases_ms"],
             "vs_ehausm": a["vs_ehausm"], "vs_forward": a["vs_forward"], "load_vs_ehausm": a["load_vs_ehausm"],
             "vs_ehausm_without_reading": ratio(no_read, "without reading"), "vs_ehausm_with_load": ratio(whole, "with the load"),
+            # everything but reading in IncHAUSP-BT, over the search phase alone of EHAUSM (its reading and building left out)
+            "vs_ehausm_search_only": common.bootstrap_ratio(total(BT, no_read), total(EHAUSM, search), f"{k} search only"),
+            "phase_share": {arm: {p[:-3]: round(phase(arm, p), 4) for p in abu.PHASES} for arm in (BT, EHAUSM)},
             "read_share": {BT: round(share(BT), 4), EHAUSM: round(share(EHAUSM), 4)},
             "batches_faster": a["batches_faster"], "mined_again": a["mined_again"],
             "tree_per_occurrence_max": max(int(r["tree_size"]) / int(r["occurrences"]) for r in bt.values()),
             "nodes_stored_sum": sum(int(w[b]["nodes"]) for b in kept), "nodes_computed_sum": sum(int(w[b]["nodes_computed"]) for b in kept),
+            "nodes_new_sum": sum(int(w[b]["nodes_new"]) for b in kept), "nodes_resummed_sum": sum(int(w[b]["nodes_resummed"]) for b in kept),
+            "recorded_per_tree_max": max((int(r["items_recorded"]) / int(r["tree_size"]) for r in w.values() if int(r["tree_size"])), default=0),
+            "referred_per_tree_max": max((int(r["items_referred"]) / int(r["tree_size"]) for r in w.values() if int(r["tree_size"])), default=0),
+            "items_entered": [int(w[b]["items_entered"]) for b in sorted(w)],
             "batches_kept": len(kept), "occurrences_sum": sum(int(w[b]["occurrences"]) for b in kept),
             "positions_changed_sum": sum(int(w[b]["positions_changed"]) for b in kept),
             "positions_evaluated_sum": sum(int(w[b]["positions_evaluated"]) for b in kept),
@@ -117,6 +129,17 @@ def datasets():
     return out
 
 
+def initial_days():
+    """Days covered by the initial database of the weekly schedule, first and last included, from the generated datasets/maint/INPUTS.md."""
+    text, out = (ROOT / "datasets" / "maint" / "INPUTS.md").read_text(encoding="utf-8"), {}
+    for name in v2.E2E_DATASETS:
+        part = re.search(rf"^### .*\(`{name}`\)$(.*?)(?=^### |\Z)", text, re.M | re.S).group(1)
+        first = re.search(r"; days (\S+) to ", part).group(1)
+        end = re.search(r"Schedule weekly \(`W8`\): base database before (\S+),", part).group(1)
+        out[name] = (datetime.date.fromisoformat(end) - datetime.date.fromisoformat(first)).days
+    return out
+
+
 def result_change():
     """Per cell, medians over the update batches, the empty one included: the share of R_t that was not in R_(t-1), and the
     share of R_(t-1) that is not in R_t; and the counts of the first and the last result."""
@@ -127,7 +150,7 @@ def result_change():
         median = lambda col, of: statistics.median(int(rows[b][col]) / of(b) for b in range(1, len(rows)))
         out[f"{cell}/{float(xi)}"] = {
             "entering_median": median("entering", lambda b: n[b]), "leaving_median": median("leaving", lambda b: n[b - 1]),
-            "patterns_first": n[0], "patterns_last": n[-1], "absent_from_first": int(rows[-1]["absent_from_base"]),
+            "patterns": n, "patterns_first": n[0], "patterns_last": n[-1], "absent_from_first": int(rows[-1]["absent_from_base"]),
             change.ABSENT: 0, change.WITH_TOP: 0,  # replaced below where a final pattern is of one customer
             **{k: int(v) if v.isdigit() else v for k, v in facts.items() if not k.startswith("example_")}}
     return out
@@ -236,8 +259,9 @@ def main():
     if len(prov) != 1:
         fail(f"more than one environment: {prov}")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"cells": cells(analysis, timed()), "cap": analysis["cap"], **live_heap(), **static_miners(), "result_change": result_change(), "datasets": datasets(),
+    data = {"cells": cells(analysis, timed()), "rank_correlations": None, "cap": analysis["cap"], **live_heap(), **static_miners(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
+    data["rank_correlations"] = rank_correlations.coefficients(data["cells"])
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(f"export_paper_bt: wrote {(OUT / 'numbers.json').relative_to(ROOT).as_posix()}, {len(data['cells'])} cells")
 

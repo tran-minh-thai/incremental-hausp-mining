@@ -1,0 +1,17 @@
+# commit e0404a734888b31e498a0e262e77725b88eae0de, 0 modified files under src, jar sha256 16e681810987ed88
+example | exit 0 | fault '': compared 62 stated values; disagreements: 0
+random 500 20261225 | exit 0 | fault '': compared 5000 result sets (1067960 patterns) and 3230053 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 90315 nodes; printed procedure visits more nodes in 925 runs
+random 500 1 | exit 0 | fault '': compared 5000 result sets (1108166 patterns) and 3395931 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 94827 nodes; printed procedure visits more nodes in 940 runs
+random 500 2 | exit 0 | fault '': compared 5000 result sets (1066570 patterns) and 3207156 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 90610 nodes; printed procedure visits more nodes in 963 runs
+random 500 3 | exit 0 | fault '': compared 5000 result sets (1081618 patterns) and 3246232 bound values; wrong sets 0, bounds 0; depth bound below that of EHAUSM at 92802 nodes; printed procedure visits more nodes in 950 runs
+example reduce | exit 1 | fault 'reduce': compared 62 stated values; disagreements: 2
+example cmap | exit 1 | fault 'cmap': compared 62 stated values; disagreements: 12
+example width | exit 1 | fault 'width': compared 62 stated values; disagreements: 1
+example depth | exit 1 | fault 'depth': compared 62 stated values; disagreements: 18
+example depth1 | exit 1 | fault 'depth1': compared 62 stated values; disagreements: 8
+random 100 7 reduce | exit 1 | fault 'reduce': compared 1000 result sets (191638 patterns) and 555709 bound values; wrong sets 416, bounds 0; depth bound below that of EHAUSM at 16220 nodes; printed procedure visits more nodes in 131 runs
+random 100 7 cmap | exit 1 | fault 'cmap': compared 1000 result sets (191638 patterns) and 81229 bound values; wrong sets 576, bounds 99; depth bound below that of EHAUSM at 4731 nodes; printed procedure visits more nodes in 142 runs
+random 100 7 width | exit 1 | fault 'width': compared 1000 result sets (191638 patterns) and 555709 bound values; wrong sets 259, bounds 92204; depth bound below that of EHAUSM at 16220 nodes; printed procedure visits more nodes in 310 runs
+random 100 7 depth | exit 1 | fault 'depth': compared 1000 result sets (191638 patterns) and 555709 bound values; wrong sets 552, bounds 90262; depth bound below that of EHAUSM at 45940 nodes; printed procedure visits more nodes in 120 runs
+random 100 7 depth1 | exit 1 | fault 'depth1': compared 1000 result sets (191638 patterns) and 555709 bound values; wrong sets 86, bounds 12639; depth bound below that of EHAUSM at 16567 nodes; printed procedure visits more nodes in 168 runs
+15 configurations, 10 with a fault; not as expected: 0
