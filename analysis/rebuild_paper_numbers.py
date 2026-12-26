@@ -9,7 +9,7 @@ use a fixed seed (analysis/common.py). --earlier does the same for the earlier a
   python3 analysis/rebuild_paper_numbers.py            # rewrite the outputs in place
   python3 analysis/rebuild_paper_numbers.py --check    # rebuild, compare byte for byte with the committed outputs, restore them; exit 1 on a difference
 
-Outputs: results-gen2/{batch-update,live-mem}/analysis.{json,md} and results-gen2/paper-bt/{numbers,dataset_profiles}.json;
+Outputs: results-gen2/{batch-update,static-miners}/analysis.{json,md} and results-gen2/paper-bt/{numbers,dataset_profiles}.json;
 with --earlier, results-gen2/<campaign>/exp1*/analysis.{json,md} and results-gen2/paper-v2/{numbers,dataset_profiles}.json.
 The export measures the dataset table from the batch inputs under datasets/maint/ (built by
 analysis/export_maintenance_inputs.py, checked against datasets/maint/MANIFEST.sha256). The inputs are not
@@ -28,11 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 G = "results-gen2"
 E16 = "exp16/experiment16_end_to_end.csv"
 E15 = "exp15/experiment15_maintenance.csv"
-STEPS_BT = [["analysis/analyze_batch_update.py"], ["analysis/analyze_live_heap.py"], ["analysis/export_paper_bt.py"]]
-OUTPUTS_BT = [f"{G}/{c}/analysis.{x}" for c in ("batch-update", "live-mem") for x in ("json", "md")] + [
+STEPS_BT = [["analysis/analyze_batch_update.py"], ["analysis/export_paper_bt.py"]]
+OUTPUTS_BT = [f"{G}/{c}/analysis.{x}" for c in ("batch-update",) for x in ("json", "md")] + [
     f"{G}/paper-bt/numbers.json", f"{G}/paper-bt/dataset_profiles.json"]
 if (ROOT / G / "static-miners" / "analysis.json").exists():         # measured after the others
-    STEPS_BT.insert(2, ["analysis/analyze_static_miners.py"])
+    STEPS_BT.insert(1, ["analysis/analyze_static_miners.py"])
     OUTPUTS_BT += [f"{G}/static-miners/analysis.{x}" for x in ("json", "md")]
 STEPS = [
     ["analysis/analyze_end_to_end.py", "--csv", f"{G}/end-to-end/{E16}", f"{G}/end-to-end-ties/{E16}"],

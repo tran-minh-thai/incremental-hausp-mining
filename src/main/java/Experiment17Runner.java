@@ -46,19 +46,23 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *       collection. The arm itself is sampled after reading the input and at the end of the batch; in between, a thread
  *       takes a sample whenever the arm has run {@code --sample-growth} (default 0.1) longer than at the sample before,
  *       collections not counted, starting at 0.2 ms. The number of samples does not depend much on the length of a batch
- *       that way, and it has its own column. The run has no usable time and its file has no time column;</li>
+ *       that way, and it has its own column. The list of objects read from the file is emptied as soon as the arm has built its
+ *       structures from it, in every arm. Four columns: the heap once the file is read (live_read_bytes), the largest value until it is emptied
+ *       (live_build_bytes), the largest value after that (live_work_bytes), and the larger of the last two (live_peak_bytes).
+ *       The run has no usable time and its file has no time column;</li>
  *   <li>{@code result}: the number of patterns, their number by length and a SHA-256 over the sorted lines
  *       "pattern TAB utility"; no time column either.</li>
  * </ul>
  *
  * <p>One JVM runs one arm, one cell and one repetition: {@code --algo ARM --dataset name-schedule --xi X --rep K
- * [--cap C] [--mode M] [--limit-s S]}. A batch over the limit gets a row with status OT and ends the run.
+ * [--cap C] [--mode M] [--limit-s S]}. A batch over the limit gets a row with status OT and ends the run,
+ * and so does a batch that runs out of heap, with status OOM.
  */
 public class Experiment17Runner {
     static final String CELL = "dataset,schedule,xi,arm,cap,rep,batch,lines,appended,sequences,patterns,";
     static final String WORK = "nodes,tree_size,occurrences,mined_again,positions_changed,positions_evaluated,";
     static final String TIME = CELL + WORK + "read_ns,build_ns,update_ns,search_ns,total_ns,gc_ms,status";
-    static final String MEMORY = CELL + WORK + "live_peak_bytes,live_end_bytes,samples,status";
+    static final String MEMORY = CELL + WORK + "live_peak_bytes,live_read_bytes,live_build_bytes,live_work_bytes,live_end_bytes,samples,status";
     static final String RESULT = CELL + WORK + "digest,lengths,status";
     static final String BT = "IncHAUSP-BT", FORWARD = "IncHAUSP-BT[forward]", EHAUSM = "EHAUSM-2020",
             UHPAUSM = "U-HPAUSM-2025";
@@ -146,21 +150,38 @@ public class Experiment17Runner {
                 if (memory && remine) base = live();
                 if (memory) sampler.begin();
                 long gc0 = HAUSP_UB.gcMillis(), t0 = System.nanoTime();
-                List<Sequence> db = read(input);
-                long t1 = System.nanoTime();
-                if (memory) sampler.take();
+                List<Sequence> db = null;
                 EhausmTruong2020 eh = null;
                 UhpausmDuong2025 uh = null;
-                RunResult r;
-                if (uhpausm) {
-                    uh = new UhpausmDuong2025(xi);
-                    uh.collect = result;
-                    r = uh.processBatch(db, b);
-                } else if (remine) {
-                    eh = new EhausmTruong2020(xi);
-                    eh.collect = result;
-                    r = eh.processBatch(db, b);
-                } else r = bt.processBatch(db, b);
+                RunResult r = null;
+                long t1 = 0, readBytes = 0;
+                try {
+                    db = read(input);
+                    t1 = System.nanoTime();
+                    Runnable onLoaded = null;
+                    if (memory) {
+                        readBytes = sampler.take();
+                        List<Sequence> list = db;
+                        onLoaded = () -> sampler.release(list);
+                    }
+                    if (uhpausm) {
+                        uh = new UhpausmDuong2025(xi);
+                        uh.collect = result;
+                        uh.onLoaded = onLoaded;
+                        r = uh.processBatch(db, b);
+                    } else if (remine) {
+                        eh = new EhausmTruong2020(xi);
+                        eh.collect = result;
+                        eh.onLoaded = onLoaded;
+                        r = eh.processBatch(db, b);
+                    } else {
+                        bt.onLoaded = onLoaded;
+                        r = bt.processBatch(db, b);
+                    }
+                } catch (OutOfMemoryError e) {
+                    bt = null; eh = null; uh = null; db = null;
+                    stop(csv, header, prefix, "OOM", finished, input, spare);
+                }
                 if (memory) sampler.finish();
                 long t2 = System.nanoTime(), gc1 = HAUSP_UB.gcMillis();
                 synchronized (WRITE_LOCK) { finished.set(true); }   // from here the watchdog writes nothing
@@ -172,7 +193,9 @@ public class Experiment17Runner {
                 if (memory) {
                     eh = null; uh = null; r = null; db = null;
                     long end = live();
-                    row += "," + (Math.max(sampler.peak, end) - base) + "," + (end - base) + "," + sampler.samples;
+                    long build = sampler.peak[0] - base, after = Math.max(sampler.peak[1], end) - base;
+                    row += "," + String.join(",", Long.toString(Math.max(build, after)), Long.toString(readBytes - base), Long.toString(build),
+                            Long.toString(after), Long.toString(end - base), Long.toString(sampler.samples));
                 } else if (result) {
                     row += "," + digest(uhpausm ? uh.results : remine ? eh.results : bt.results(), r.hauspFound);
                 } else {
@@ -274,6 +297,12 @@ public class Experiment17Runner {
         return h.toString();
     }
 
+    /** Drops the sequences of a list, and its array. */
+    static void empty(List<Sequence> list) {
+        list.clear();
+        ((ArrayList<Sequence>) list).trimToSize();
+    }
+
     private static long live() {
         System.gc();
         return Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
@@ -283,7 +312,9 @@ public class Experiment17Runner {
     private static final class Sampler {
         static final long FIRST = 200_000;       // ns
         final double growth;
-        long peak, samples, ran, last;           // guarded by this; ran: time outside samples since begin
+        final long[] peak = new long[2];         // before and after the input list is emptied
+        int phase;
+        long samples, ran, last;                 // all guarded by this; ran: time outside samples since begin
         boolean on;
 
         Sampler(double growth) {
@@ -304,15 +335,24 @@ public class Experiment17Runner {
             t.start();
         }
 
-        synchronized void begin() { peak = samples = ran = 0; on = true; last = System.nanoTime(); }
-        synchronized void take() { sample(); }
+        synchronized void begin() { peak[0] = peak[1] = samples = ran = phase = 0; on = true; last = System.nanoTime(); }
+        synchronized long take() { return sample(); }
+        /** Ends the first phase: a last sample with the input list on the heap, then one without it. */
+        synchronized void release(List<Sequence> list) {
+            sample();
+            empty(list);
+            phase = 1;
+            sample();
+        }
         synchronized void finish() { sample(); on = false; }
 
-        private void sample() {
+        private long sample() {
             ran += System.nanoTime() - last;
-            peak = Math.max(peak, live());
+            long now = live();
+            peak[phase] = Math.max(peak[phase], now);
             samples++;
             last = System.nanoTime();
+            return now;
         }
     }
 
@@ -335,22 +375,27 @@ public class Experiment17Runner {
             } catch (InterruptedException e) {
                 return;
             }
-            StringBuilder row = new StringBuilder(prefix);
-            int fields = header.split(",").length - prefix.split(",").length - 1;
-            for (int i = 0; i < fields; i++) row.append(",-1");
-            row.append(",OT");
-            synchronized (WRITE_LOCK) {
-                if (finished.get()) return;
-                write(csv, header, row.toString());
-                System.out.println("[exp17] " + row);
-                System.out.flush();
-                input.delete();
-                spare.delete();
-                Runtime.getRuntime().halt(0);
-            }
+            stop(csv, header, prefix, "OT", finished, input, spare);
         }, "exp17-watchdog");
         t.setDaemon(true);
         t.start();
         return t;
+    }
+
+    /** Writes the row of a batch that did not finish, with this status and -1 in every measured column, and halts the JVM. */
+    private static void stop(File csv, String header, String prefix, String status, AtomicBoolean finished, File input, File spare) {
+        synchronized (WRITE_LOCK) {
+            if (finished.get()) return;
+            StringBuilder row = new StringBuilder(prefix);
+            int fields = header.split(",").length - prefix.split(",").length - 1;
+            for (int i = 0; i < fields; i++) row.append(",-1");
+            row.append(',').append(status);
+            write(csv, header, row.toString());
+            System.out.println("[exp17] " + row);
+            System.out.flush();
+            input.delete();
+            spare.delete();
+            Runtime.getRuntime().halt(0);
+        }
     }
 }

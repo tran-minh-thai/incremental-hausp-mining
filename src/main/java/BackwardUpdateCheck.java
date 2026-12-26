@@ -180,8 +180,12 @@ public class BackwardUpdateCheck {
         return out;
     }
 
+    /** -Dcheck.zeros=true: a third of the sequences have utilities 0 only, and a third of the other items utility 0. */
+    static final boolean ZEROS = Boolean.getBoolean("check.zeros");
+
     static Sequence randomSeq(Random rnd, int sid) {
         Sequence s = new Sequence(sid);
+        boolean allZero = ZEROS && rnd.nextInt(3) == 0;
         int n = 1 + rnd.nextInt(3);
         for (int t = 0; t < n; t++) {
             Itemset is = new Itemset();
@@ -190,7 +194,9 @@ public class BackwardUpdateCheck {
             while (items.size() < k) items.add(1 + rnd.nextInt(5));
             for (int it : items) {
                 int q = 1 + rnd.nextInt(4);
-                is.addItem(new ItemQ(it, q, q * (1 + rnd.nextInt(5))));
+                long u = q * (1 + rnd.nextInt(5));
+                if (ZEROS && (allZero || rnd.nextInt(3) == 0)) u = 0;
+                is.addItem(new ItemQ(it, q, u));
             }
             s.addItemset(is);
         }

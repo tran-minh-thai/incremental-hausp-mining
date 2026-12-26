@@ -6,7 +6,7 @@ keeps a tree of candidates over the reversed sequences between batches, so that 
 extended sequence whose new part does not hold the last item of the pattern.
 
 - "IncHAUSP-BT" below covers the algorithm, its measurements and how to rebuild every number of the paper.
-- "Earlier algorithm: IncHAUSP-PU" covers the version released as v1.0.1.
+- "Earlier version: IncHAUSP-PU" covers the version released as v1.0.1, replaced by IncHAUSP-BT.
 - The sections after it describe the first, insert-only study (experiments 1 to 14), which is frozen.
 
 ## IncHAUSP-BT
@@ -22,6 +22,7 @@ extended sequence whose new part does not hold the last item of the pattern.
 | `UhpausmCheck` | U-HPAUSM against the example of its paper and exhaustive enumeration, with injected faults |
 | `UpdateWork` | Counts of the nodes and positions a batch touches |
 | `ResultChange` | Patterns that enter and leave with each batch, and patterns of one customer |
+| `StreamedResult` | The same comparison of arms for a result too large to hold as strings |
 
 | Label in the CSVs | Meaning |
 |---|---|
@@ -41,6 +42,8 @@ mvn -q -DskipTests package
 python3 analysis/check_inchausp_bt.py                 # the stored tree against the definitions, and injected faults
 python3 analysis/check_uhpausm.py                     # U-HPAUSM against its paper and exhaustive enumeration, and injected faults
 java -cp build/incremental-hausp-mining-1.0.0.jar EhausmCheck random 2000 20261224   # EHAUSM against exhaustive enumeration
+python3 analysis/check_zero_utility.py                # the three miners on data with utilities of 0; zeros in the datasets
+python3 analysis/check_backward_theory.py             # invariance under appends and insufficiency of the batch, from the definitions
 python3 analysis/run_batch_update_results.py --check  # recorded result digests of the three arms, compared cell by cell
 python3 analysis/run_uhpausm_results.py --check       # those of U-HPAUSM against those of EHAUSM
 python3 analysis/count_result_change.py --check        # the change of the result, against the digests of EHAUSM
@@ -62,7 +65,8 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 |---|---|---|
 | Update time, load, forward tree | `results-gen2/batch-update/exp17/` | `analyze_batch_update.py` |
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
-| Live heap | `results-gen2/live-mem/` | `analyze_live_heap.py` |
+| Live heap | `results-gen2/live-mem/`; measured again by the plan `added-cells` | `analyze_live_heap.py` |
+| One more daily cell and size limits | plan `added-cells` | `analyze_added_cells.py`, `count_streamed_result.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
@@ -96,10 +100,11 @@ dataset the source file and its SHA-256, the columns used for customer, basket, 
 scale, the day range, the day range and number of lines of every batch under both schedules, the SHA-256 of every
 input file, and the exact threshold strings measured on each cell.
 
-## Earlier algorithm: IncHAUSP-PU
+## Earlier version: IncHAUSP-PU
 
-The result files and the source still use an earlier name, HAUSP-UB, for the arms (`HAUSP-UB[...]`); the labels are kept as
-recorded. "The paper" in this section is the manuscript that release v1.0.1 belongs to.
+IncHAUSP-PU is an earlier version of the algorithm, replaced by IncHAUSP-BT. It belongs to an earlier draft of the same
+manuscript and is not under review elsewhere. "The paper" in this section is that earlier draft. The result files and the
+source still use an older name, HAUSP-UB, for the arms (`HAUSP-UB[...]`); the labels are kept as recorded.
 
 ### Arm labels
 

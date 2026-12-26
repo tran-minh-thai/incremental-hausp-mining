@@ -38,6 +38,8 @@ public final class IncHAUSP_BT {
     /** Nodes and sums allowed per stored item occurrence; 0: no limit. */
     public double cap = 0;
     public boolean collect = false, remined;
+    /** With {@link #collect}: takes the patterns of a batch that is mined again; see {@link EhausmTruong2020#sink}. */
+    public java.util.function.ObjLongConsumer<String> sink = null;
     public long stored, size;
     private long minedCount = 0;
     private EhausmTruong2020 mined;
@@ -46,8 +48,11 @@ public final class IncHAUSP_BT {
      * "cap" (the size tested only when an evaluation starts, without the sums the differences add), "kids" (a child whose
      * extension the new sums of its parent leave out stays). */
     public String fault = "";
+    /** When set, called once the batch is in the store; from then on the list given to {@link #processBatch} is not read. */
+    public Runnable onLoaded = null;
     public long lastMaintNanos, lastDeltaNanos, lastFullNanos;
-    public long nodes, tracked, fullNodes, readDelta, readFull, evaluated;
+    /** fullNodes: the nodes evaluated; newNodes of them were not in the tree, sumNodes were and got new sums, the rest are ancestors passed. */
+    public long nodes, tracked, fullNodes, newNodes, sumNodes, readDelta, readFull, evaluated;
 
     /** A sequence reversed, without the items outside the set in use. */
     private static final class View {
@@ -122,7 +127,7 @@ public final class IncHAUSP_BT {
 
     public RunResult processBatch(List<Sequence> batch, int b) {
         long t0 = System.nanoTime();
-        added = nodes = tracked = fullNodes = readDelta = readFull = evaluated = 0;
+        added = nodes = tracked = fullNodes = newNodes = sumNodes = readDelta = readFull = evaluated = 0;
         batchNo++;
         // ---- store ----
         Map<Integer, Integer> from = new java.util.LinkedHashMap<>();
@@ -149,6 +154,7 @@ public final class IncHAUSP_BT {
             if (!fault.equals("enter")) for (int s : holders[i]) { old.putIfAbsent(s, view.get(s)); whole.add(s); }
         }
         for (int s : old.keySet()) view.set(s, build(s, whole.contains(s) ? 0 : from.get(s)));
+        if (onLoaded != null) onLoaded.run();
         long t1 = System.nanoTime();
         // ---- 1. differences ----
         Int2ObjectOpenHashMap<IntArrayList> at = new Int2ObjectOpenHashMap<>();
@@ -186,7 +192,10 @@ public final class IncHAUSP_BT {
             remined = true;
             mined = new EhausmTruong2020(xi);
             mined.collect = collect;
-            minedCount = mined.processBatch(sequences(), b).hauspFound;
+            mined.sink = sink;
+            List<Sequence> db = sequences();
+            if (onLoaded != null) mined.onLoaded = () -> Experiment17Runner.empty(db);
+            minedCount = mined.processBatch(db, b).hauspFound;
             lastMaintNanos = t1 - t0; lastDeltaNanos = t2 - t1; lastFullNanos = System.nanoTime() - t2;
             RunResult res = new RunResult();
             res.hauspFound = minedCount;
@@ -548,9 +557,10 @@ public final class IncHAUSP_BT {
     private void evaluate(Node n, int l, boolean one, Lst f, int[] allowI, int[] allowS, boolean made) {
         fullNodes++;
         withinLimit();
-        if (made) { n.u = best(f); n.tw = twaub(f, l); }
+        if (made) { newNodes++; n.u = best(f); n.tw = twaub(f, l); }
         if (n.tw < twNeed) return;
         if (n.acc == null || stale(n, allowI, allowS)) {
+            if (!made) sumNodes++;
             n.allowI = allowI; n.allowS = allowS;
             markSets(n);
             hit.clear();

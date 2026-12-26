@@ -52,10 +52,12 @@ public final class EhausmTruong2020 {
     public boolean asPrinted = false;
     /** Skip the removal of items (used to check the values the paper gives before the removal). */
     public boolean noReduce = false;
-    /** Fault injections of the self-check: "biub", "twaub", "cmap", "amub". Empty for the algorithm. */
+    /** Fault injections of the self-check: "biub", "twaub", "cmap", "amub", "zero". Empty for the algorithm. */
     public String fault = "";
     /** Keep the results as text (pattern to utility). */
     public boolean collect = false;
+    /** With {@link #collect}: takes every pattern and its utility in place of the map, for results that do not fit in memory. */
+    public java.util.function.ObjLongConsumer<String> sink = null;
     public final Map<String, Long> results = new TreeMap<>();
     /** When set, called with every node visited and every candidate evaluated. */
     public Trace trace = null;
@@ -66,6 +68,8 @@ public final class EhausmTruong2020 {
         void candidate(int[][] pattern, double biub);
     }
 
+    /** When set, called once the structures are built; from then on the list given to {@link #processBatch} is not read. */
+    public Runnable onLoaded = null;
     public long lastBuildNanos = -1, lastSearchNanos = -1;
     public long nodes, candidates, found;
     public int relevantItems;
@@ -111,6 +115,7 @@ public final class EhausmTruong2020 {
         nodes = candidates = found = 0;
         results.clear();
         build(db);
+        if (onLoaded != null) onLoaded.run();
         long t1 = System.nanoTime();
         search();
         lastBuildNanos = t1 - t0;
@@ -252,6 +257,7 @@ public final class EhausmTruong2020 {
             for (int k = iSeqOff[x]; k < iSeqOff[x + 1]; k++) {
                 int s = iSeq[k], end = sOff[s + 1];
                 long v = Math.min(sU[s], 2 * sMax[s]);
+                if (v == 0 && !fault.equals("zero")) continue;     // adds nothing, and a zero sum would list its items again and again
                 mark++;
                 for (int j = iPosOff[k]; j < iPosOff[k + 1]; j++) {
                     int p = iPos[j];
@@ -362,7 +368,7 @@ public final class EhausmTruong2020 {
         }
         if (exact.meets(u, l)) {
             found++;
-            if (collect) results.put(text(pat), u);
+            if (collect) { if (sink == null) results.put(text(pat), u); else sink.accept(text(pat), u); }
         }
         double tw = twaub(e, l);
         if (trace != null) {

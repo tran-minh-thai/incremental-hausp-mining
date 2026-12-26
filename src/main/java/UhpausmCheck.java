@@ -242,7 +242,7 @@ public class UhpausmCheck {
             UhpausmDuong2025 m = miner(1e-9, fault);
             m.trace = r;
             m.processBatch(db, 0);
-            if (!r.node.keySet().equals(all.keySet()) || !def.keySet().equals(all.keySet())) wrongBounds++;
+            if (!EhausmCheck.visited(r.node.keySet(), all) || !def.keySet().equals(all.keySet())) wrongBounds++;
             for (Map.Entry<String, double[]> x : r.node.entrySet()) {
                 String p = x.getKey();
                 double[] v = x.getValue(), d = def.get(p);
@@ -250,9 +250,9 @@ public class UhpausmCheck {
                 if (v[0] != all.get(p)) wrongBounds++;
                 if (Math.abs(v[1] - d[0]) > EPS) wrongBounds++;
                 if (Math.abs(v[2] - d[1]) > EPS) wrongBounds++;
-                if (v[1] > twaub.get(p) + EPS) wrongBounds++;
+                if (v[1] > twaub.getOrDefault(p, Double.MAX_VALUE) + EPS) wrongBounds++;
                 if (fwd.getOrDefault(p, 0.0) > v[1] + EPS) wrongBounds++;
-                if (v[1] < twaub.get(p) - EPS) deep++;
+                if (v[1] < twaub.getOrDefault(p, 0.0) - EPS) deep++;
                 if (r.cand.containsKey(p)) { bounds++; if (Math.abs(r.cand.get(p) - d[1]) > EPS) wrongBounds++; }
             }
         }

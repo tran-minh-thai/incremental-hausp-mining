@@ -221,7 +221,14 @@ public class EhausmCheck {
                 if (a.itemsets.stream().mapToInt(e -> e.items.size()).sum() + is.items.size() <= 11) a.addItemset(is);
             db.add(a);
         }
-        return db;
+        return db.stream().mapToLong(s -> s.totalUtility).sum() > 0 ? db : db(rnd);
+    }
+
+    /** At the lowest threshold a miner visits every pattern; with utilities of 0, all but patterns of utility 0. */
+    static boolean visited(Set<String> nodes, Map<String, Long> all) {
+        if (!BackwardUpdateCheck.ZEROS) return nodes.equals(all.keySet());
+        for (Map.Entry<String, Long> e : all.entrySet()) if (e.getValue() > 0 && !nodes.contains(e.getKey())) return false;
+        return all.keySet().containsAll(nodes);
     }
 
     static final double[] XIS = {0.02, 0.05, 0.1, 0.15, 0.25};
@@ -272,7 +279,7 @@ public class EhausmCheck {
                 public void candidate(int[][] p, double bi) { cand.put(EhausmTruong2020.format(p), bi); }
             };
             m.processBatch(db, 0);
-            if (!node.keySet().equals(all.keySet())) wrongBounds++;
+            if (!visited(node.keySet(), all)) wrongBounds++;
             for (Map.Entry<String, double[]> e : node.entrySet()) {
                 String p = e.getKey();
                 double[] v = e.getValue();

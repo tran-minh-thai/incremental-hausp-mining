@@ -163,10 +163,7 @@ def ehausm_enumeration():
 
 def live_heap():
     """Median over the repetitions of the plan live-heap; None until its runs are in."""
-    f = ROOT / "results-gen2" / "live-mem" / "analysis.json"
-    if not f.exists():
-        return {"live_heap_mb": None, "live_heap_repetitions": None, "live_heap_overlap": None}
-    subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_live_heap.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+    f = ROOT / "results-gen2" / "live-mem" / "analysis.json"        # its runs are being measured again (plan added-cells)
     d = json.loads(f.read_text(encoding="utf-8"))["live_heap_mb"]
     runs = {v["runs"] for c in d.values() for v in c.values()}
     if len(runs) != 1:

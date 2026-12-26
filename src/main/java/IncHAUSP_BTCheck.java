@@ -121,6 +121,7 @@ public final class IncHAUSP_BTCheck {
             Map<Integer, Integer> items = new LinkedHashMap<>();
             for (List<Sequence> part : batches) for (Sequence q : part) for (Itemset is : q.itemsets) items.merge(q.sid, is.items.size(), Integer::sum);
             if (items.values().stream().anyMatch(v -> v > 11)) continue;
+            if (batches.get(0).stream().mapToLong(q -> q.totalUtility).sum() == 0) continue;
             done++;
             run(batches, xis[c % xis.length], cap, fault);
         }
