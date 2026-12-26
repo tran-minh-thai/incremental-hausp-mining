@@ -70,12 +70,13 @@ public class Experiment17Runner {
 
     public static void main(String[] args) throws Exception {
         ExperimentConfig.ExperimentSpec spec = ExperimentConfig.EXP17;
-        int rep = 1;
+        int rep = 1, threads = 0;
         double xi = Double.NaN, limitS = 3600, cap = 10;
         String mode = "time";
         double growth = 0.1;
         for (int i = 0; i + 1 < args.length; i++) {
             if (args[i].equals("--rep")) rep = Integer.parseInt(args[i + 1]);
+            if (args[i].equals("--threads")) threads = Integer.parseInt(args[i + 1]);
             if (args[i].equals("--xi")) xi = Double.parseDouble(args[i + 1]);
             if (args[i].equals("--cap")) cap = Double.parseDouble(args[i + 1]);
             if (args[i].equals("--mode")) mode = args[i + 1];
@@ -117,7 +118,12 @@ public class Experiment17Runner {
             bt = new IncHAUSP_BT(xi);
             bt.forward = arm.equals(FORWARD);
             bt.cap = cap;
+            bt.threads = Math.max(1, threads);
             bt.collect = result;
+        }
+        if (threads > 0) {
+            if (remine) throw new IllegalArgumentException("--threads is for the incremental arms");
+            arm += "[threads=" + threads + "]";            // part of the identity of the row
         }
         String capText = remine ? "0" : Double.toString(cap);
         File work = new File("build/batch-input");

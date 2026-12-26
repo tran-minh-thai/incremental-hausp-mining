@@ -133,7 +133,7 @@ public final class IncHAUSP_BTCheck {
 
     private static void run(List<List<Sequence>> batches, double xi, double cap, String fault) {
         IncHAUSP_BT t = new IncHAUSP_BT(xi);
-        t.cap = cap; t.collect = true; t.fault = fault;
+        t.cap = cap; t.collect = true; t.fault = fault; t.threads = Integer.getInteger("threads", 1);
         Map<Integer, Sequence> acc = new LinkedHashMap<>();
         boolean before = false;
         boolean[] use = new boolean[0];
