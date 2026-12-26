@@ -29,6 +29,7 @@ XI = {"TAFENG": ("0.001006556457468284", "0.001363134665831572", "0.001486508893
       "HM": ("2.6450303651111185E-5", "9.702014156824094E-5", "2.627801297667858E-4")}
 #: left out by day: its second day has tens of millions of patterns
 EXCLUDED = {("REES46_MULTI-D56", "7.8125E-5")}
+ADDED = sorted(EXCLUDED)            # measured later, plan added-cells
 CELLS = [(f"{d}-{s}", x) for d in XI for s in ("W8", "D56") for x in XI[d] if (f"{d}-{s}", x) not in EXCLUDED]
 
 

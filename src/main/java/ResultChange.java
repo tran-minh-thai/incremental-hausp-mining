@@ -29,6 +29,10 @@ import java.util.TreeMap;
  * one with the largest average utility (ties: the first in the order of the pattern strings).
  * <pre>java -cp JAR ResultChange DIRECTORY MINUTIL CAP [FILE]</pre>
  * FILE receives the lines "batch TAB pattern" of every result, for a recount by another program.
+ *
+ * <p>Second use, for a result too large to be held: the patterns after one batch, how many of them occur in the history of exactly one
+ * customer, the customer that holds most of these and how many it holds. The patterns come one by one from U-HPAUSM.
+ * <pre>java -cp JAR ResultChange DIRECTORY MINUTIL --owners BATCH</pre>
  */
 public final class ResultChange {
     private final Map<Integer, Integer> index = new HashMap<>();
@@ -38,7 +42,45 @@ public final class ResultChange {
     private int topCustomer, topItem, topBatch;
 
     public static void main(String[] a) throws Exception {
-        new ResultChange().run(Paths.get(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]), a.length > 3 ? a[3] : null);
+        if (a[2].equals("--owners")) new ResultChange().ownersAfter(Paths.get(a[0]), Double.parseDouble(a[1]), Integer.parseInt(a[3]));
+        else new ResultChange().run(Paths.get(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]), a.length > 3 ? a[3] : null);
+    }
+
+    private void ownersAfter(Path dir, double xi, int batch) throws Exception {
+        Experiment15Runner.verifyInputs(dir);
+        String[] key = Files.readString(dir.resolve("keys.txt")).trim().split("\\s+");
+        String[] sizes = Files.readString(dir.resolve("sizes.txt")).trim().split(",");
+        Map<Integer, StringBuilder> all = new LinkedHashMap<>();
+        int lines = 0;
+        for (int b = 0; b <= batch; b++) lines += Integer.parseInt(sizes[b].trim());
+        try (BufferedReader in = Files.newBufferedReader(dir.resolve("db_seq.txt"))) {
+            for (int i = 0; i < lines; i++) {
+                String s = in.readLine();
+                all.computeIfAbsent(Integer.parseInt(key[i]), k -> new StringBuilder()).append(s, 0, s.lastIndexOf("-2"));
+            }
+        }
+        File input = File.createTempFile("result-change", ".txt"), spare = new File(input.getPath() + ".next");
+        input.deleteOnExit();
+        spare.deleteOnExit();
+        Experiment17Runner.writeInput(input, spare, all, false);
+        List<Sequence> db = Experiment17Runner.read(input);
+        store(db, 0);
+        Map<Integer, int[]> h = holders();
+        int[] sole = new int[ids.size()];
+        long[] n = new long[2];
+        UhpausmDuong2025 m = new UhpausmDuong2025(xi);
+        m.collect = true;
+        m.sink = (p, u) -> {
+            List<Integer> c = customers(p, h, 2);
+            if (c.isEmpty()) throw new IllegalStateException("no history holds " + p);
+            n[0]++;
+            if (c.size() == 1) { n[1]++; sole[c.get(0)]++; }
+        };
+        long found = m.processBatch(db, 0).hauspFound;
+        if (n[0] != found) throw new IllegalStateException(n[0] + " patterns taken, " + found + " counted");
+        int top = 0;
+        for (int c = 1; c < sole.length; c++) if (sole[c] > sole[top]) top = c;
+        System.out.println(batch + "\t" + found + "\t" + n[1] + "\t" + (n[1] == 0 ? "none" : keys.get(top)) + "\t" + sole[top]);
     }
 
     private void run(Path dir, double xi, double cap, String dump) throws Exception {
@@ -143,10 +185,23 @@ public final class ResultChange {
         return h;
     }
 
+    /** "&lt;(1,2)(3)>" as {{1, 2}, {3}}. */
     private static int[][] parse(String p) {
-        String[] s = p.substring(2, p.length() - 2).split("\\)\\(");
-        int[][] r = new int[s.length][];
-        for (int i = 0; i < s.length; i++) r[i] = Arrays.stream(s[i].split(",")).mapToInt(Integer::parseInt).toArray();
+        int sets = 0;
+        for (int i = 0; i < p.length(); i++) if (p.charAt(i) == '(') sets++;
+        int[][] r = new int[sets][];
+        int[] buffer = new int[8];
+        for (int i = 0, s = 0, n = 0, v = 0; i < p.length(); i++) {
+            char c = p.charAt(i);
+            if (c >= '0' && c <= '9') v = 10 * v + c - '0';
+            else if (c == '(') { n = 0; v = 0; }
+            else if (c == ',' || c == ')') {
+                if (n == buffer.length) buffer = Arrays.copyOf(buffer, 2 * n);
+                buffer[n++] = v;
+                v = 0;
+                if (c == ')') r[s++] = Arrays.copyOf(buffer, n);
+            }
+        }
         return r;
     }
 

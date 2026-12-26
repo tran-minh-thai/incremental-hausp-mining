@@ -52,7 +52,14 @@ def compare():
                 if r[c] != timed[(cell, float(xi), r["batch"])][c]:
                     bad += 1
                     print(f"count_update_work: {cell} {xi} batch {r['batch']} {c}: {r[c]}, timed run {timed[(cell, float(xi), r['batch'])][c]}")
-    print(f"count_update_work: {len(res.CELLS)} cells, {seen} values compared with the timed runs, {bad} problems; {'PASS' if seen and not bad else 'FAIL'}")
+    # the added cell: its timed runs come from another campaign; until then, only the patterns can be compared
+    for cell, xi in res.ADDED:
+        rows, ref = table(path(cell, xi)), table(ROOT / "results-invariant" / "streamed-result" / f"{cell}_{xi}_{res.ARMS[0]}.tsv")
+        if [(r["patterns"], r["mined_again"]) for r in rows] != [(r["patterns"], r["mined_again"]) for r in ref] or not rows:
+            bad += 1
+            print(f"count_update_work: {cell} {xi}: patterns or re-mined batches differ from the streamed result, or were not counted")
+        seen += 2 * len(rows)
+    print(f"count_update_work: {len(res.CELLS) + len(res.ADDED)} cells, {seen} values compared with the recorded runs, {bad} problems; {'PASS' if seen and not bad else 'FAIL'}")
     return 0 if seen and not bad else 1
 
 
@@ -79,7 +86,7 @@ def main():
         if p.returncode == 0:
             path(*t).write_bytes(f"{head}\n{p.stdout}".encode("utf-8"))
         print(f"{t[0]} {t[1]} exit {p.returncode} {p.stderr.strip()[-200:]}", flush=True)
-    todo = [t for t in res.CELLS if (not a.only or t[0] in a.only) and len(table(path(*t))) != res.batches(t[0])]
+    todo = [t for t in res.CELLS + res.ADDED if (not a.only or t[0] in a.only) and len(table(path(*t))) != res.batches(t[0])]
     with ThreadPoolExecutor(a.jobs) as ex:
         list(ex.map(run, todo))
     return compare()
