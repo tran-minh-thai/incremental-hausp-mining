@@ -67,7 +67,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
 | Live heap | `results-gen2/added-cells/live-mem/` | `analyze_live_heap.py` |
 | One more daily cell, and the size limit on H&M | `results-gen2/added-cells/` | `analyze_added_cells.py`, `count_streamed_result.py` |
-| Several threads | `results-gen2/threads/` | `analyze_threads.py`; class `MulticoreCheck` compares the whole tree between numbers of threads |
+| Several threads | `results-gen2/threads/`; whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
