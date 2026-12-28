@@ -17,7 +17,9 @@
       "build": 2155.375,
       "update": 41429.528,
       "search": 6768.079
-     }
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
     },
     "2": {
      "update_ms": 27557.695,
@@ -29,6 +31,8 @@
       "update": 22103.309,
       "search": 3835.934
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 1.831,
       "ci95": [
@@ -54,6 +58,8 @@
       "update": 12237.644,
       "search": 2272.706
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 3.176,
       "ci95": [
@@ -79,6 +85,8 @@
       "update": 7379.237,
       "search": 1763.122
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 4.884,
       "ci95": [
@@ -104,6 +112,8 @@
       "update": 5040.493,
       "search": 1782.619
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 6.323,
       "ci95": [
@@ -133,7 +143,9 @@
       "build": 1617.094,
       "update": 42097.667,
       "search": 3255.434
-     }
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
     },
     "2": {
      "update_ms": 25277.519,
@@ -145,6 +157,8 @@
       "update": 22305.87,
       "search": 1771.522
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 1.858,
       "ci95": [
@@ -170,6 +184,8 @@
       "update": 12223.355,
       "search": 1063.028
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 3.265,
       "ci95": [
@@ -195,6 +211,8 @@
       "update": 7551.923,
       "search": 916.796
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 4.977,
       "ci95": [
@@ -220,6 +238,8 @@
       "update": 5046.384,
       "search": 888.116
      },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
      "update": {
       "speedup": 6.783,
       "ci95": [

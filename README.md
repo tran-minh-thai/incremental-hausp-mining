@@ -67,7 +67,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
 | Live heap | `results-gen2/added-cells/live-mem/` | `analyze_live_heap.py` |
 | One more daily cell, and the size limit on H&M | `results-gen2/added-cells/` | `analyze_added_cells.py`, `count_streamed_result.py` |
-| Several threads | `results-gen2/threads/`; whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
+| Several threads | `results-gen2/threads/`, plan `threads-lowest`; whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Purchase lines left out | `results-invariant/dropped-lines/` | `count_dropped_lines.py` |
@@ -81,7 +81,8 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 ### Repeating the measurements
 
 The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/static-miners.json` (345 commands),
-`scripts/plans/added-cells.json` (164 commands) and `scripts/plans/threads.json` (50 commands), run by
+`scripts/plans/added-cells.json` (164 commands), `scripts/plans/threads.json` (50 commands) and
+`scripts/plans/threads-lowest.json` (150 commands), run by
 `scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
 inputs have to be built first:
 

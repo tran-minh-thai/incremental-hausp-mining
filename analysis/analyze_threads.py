@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""IncHAUSP-BT over 1, 2, 4, 8 and 16 threads on H&M at its lowest threshold, by week and by day (plan threads, results-gen2/threads).
+"""IncHAUSP-BT over 1, 2, 4, 8 and 16 threads at the lowest threshold, by week and by day: H&M (plan threads, results-gen2/threads) and the
+three other datasets (plan threads-lowest, results-gen2/threads-lowest).
 
 The speed-up is the time of one thread over that of n threads: medians over the repetitions of the total time of the update batches,
 reading included, with the 95% percentile bootstrap interval of the ratio (common.bootstrap_ratio). The arm is compared with itself only;
 the static miners of experiment 17 run on one thread.
 
 Integrity checks (exit 1 if one fails): every row OK; one clean commit and one environment, that of the main campaign; every planned
-run with every batch, and nothing else; deterministic columns of every run equal to those of the main campaign, whose class has no
-threads; phases not above the total. The time of one thread over that of the main campaign is reported, not judged.
+run with every batch, and nothing else; deterministic columns of every run equal to those of the earlier campaign of the cell, whose class
+has no threads (batch-update, or added-cells for its one cell); phases not above the total. The time of one thread over that of the main campaign is reported, not judged.
 
 Usage: python3 analysis/analyze_threads.py [--dir DIR] [--partial]
        --partial: a probe twin; other cells, missing runs and another environment are accepted
@@ -26,6 +27,11 @@ import analyze_batch_update as abu  # noqa: E402
 CSV = "exp17/experiment17_batch_update.csv"
 DIR = "results-gen2/threads"
 CELLS = [("HM-W8", "2.6450303651111185E-5"), ("HM-D56", "2.6450303651111185E-5")]
+LOWEST = "results-gen2/threads-lowest"
+LOWEST_CELLS = [("TAFENG-W8", "0.001006556457468284"), ("TAFENG-D56", "0.001006556457468284"),
+                ("REES46_COSMETICS-W8", "1.1048543456039807E-4"), ("REES46_COSMETICS-D56", "1.1048543456039807E-4"),
+                ("REES46_MULTI-W8", "7.8125E-5"), ("REES46_MULTI-D56", "7.8125E-5")]    # the last two mine again, on one thread
+PLANNED = {DIR: CELLS, LOWEST: LOWEST_CELLS}
 THREADS, REPS = (1, 2, 4, 8, 16), range(1, 6)
 arm = lambda n: f"{abu.BT}[threads={n}]"
 
@@ -39,11 +45,15 @@ def main() -> int:
     prov, rows = abu.ae.read(base / CSV)
     main_prov, main_rows = abu.ae.read(ROOT / "results-gen2" / "batch-update" / CSV)
     table, before = abu.index(rows), abu.index(main_rows)
+    for k, v in abu.index(abu.ae.read(ROOT / "results-gen2" / "added-cells" / CSV)[1]).items():
+        before.setdefault(k, v)
     if len(prov) != 1 or any(k[4] != "clean" for k in prov):
         problems.append(f"not one clean commit and environment: {sorted(map(str, prov))}")
     elif not a.partial and next(iter(prov))[1:5] != next(iter(main_prov))[1:5]:
         problems.append(f"environment {next(iter(prov))[1:5]} differs from that of the main campaign {next(iter(main_prov))[1:5]}")
-    want = {((c, float(x)), arm(n), "10.0") for c, x in CELLS for n in THREADS}
+    want = {((c, float(x)), arm(n), "10.0") for c, x in PLANNED.get(a.dir, []) for n in THREADS}
+    if not want and not a.partial:
+        problems.append(f"{a.dir} is not the directory of a plan")
     if not a.partial:
         problems += [f"no run of {k}" for k in sorted(want - set(table))] + [f"unplanned run {k}" for k in sorted(set(table) - want)]
     cells = {}
@@ -83,7 +93,9 @@ def main() -> int:
             d = {}
             for n, t in sorted(runs.items()):
                 d[n] = {"update_ms": med(update(t).values()), "load_ms": med(load(t).values()), "repetitions": len(t),
-                        "phases_ms": {p[:-3]: med(update(t, p).values()) for p in abu.PHASES}}
+                        "phases_ms": {p[:-3]: med(update(t, p).values()) for p in abu.PHASES},
+                        "mined_again": [b for b, r in sorted(next(iter(t.values())).items()) if r["mined_again"] == "1"],
+                        "mined_again_ms": med([sum(int(r["total_ns"]) for b, r in v.items() if b and r["mined_again"] == "1") for v in t.values()])}
                 if 1 in runs and n > 1:
                     d[n]["update"], d[n]["load"] = speed(update(runs[1]), update(t)), speed(load(runs[1]), load(t))
             old = statistics.median(update(before[(cell, abu.BT, "10.0")]).values())
