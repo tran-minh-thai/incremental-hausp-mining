@@ -1,0 +1,242 @@
+{
+ "source": "results-gen2/threads",
+ "commits": [
+  "8d7427a"
+ ],
+ "values_compared": 16500,
+ "problems": [],
+ "cells": {
+  "HM-D56/2.6450303651111185e-05": {
+   "threads": {
+    "1": {
+     "update_ms": 50467.827,
+     "load_ms": 24582.305,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 61.529,
+      "build": 2155.375,
+      "update": 41429.528,
+      "search": 6768.079
+     }
+    },
+    "2": {
+     "update_ms": 27557.695,
+     "load_ms": 15652.506,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 61.615,
+      "build": 1542.516,
+      "update": 22103.309,
+      "search": 3835.934
+     },
+     "update": {
+      "speedup": 1.831,
+      "ci95": [
+       1.787,
+       1.868
+      ]
+     },
+     "load": {
+      "speedup": 1.571,
+      "ci95": [
+       1.563,
+       1.597
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 15888.536,
+     "load_ms": 11147.02,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 66.187,
+      "build": 1294.467,
+      "update": 12237.644,
+      "search": 2272.706
+     },
+     "update": {
+      "speedup": 3.176,
+      "ci95": [
+       3.103,
+       3.22
+      ]
+     },
+     "load": {
+      "speedup": 2.205,
+      "ci95": [
+       2.201,
+       2.25
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 10333.277,
+     "load_ms": 8762.03,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 62.122,
+      "build": 1127.29,
+      "update": 7379.237,
+      "search": 1763.122
+     },
+     "update": {
+      "speedup": 4.884,
+      "ci95": [
+       4.641,
+       4.989
+      ]
+     },
+     "load": {
+      "speedup": 2.805,
+      "ci95": [
+       2.785,
+       2.887
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 7981.408,
+     "load_ms": 7748.519,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 68.1,
+      "build": 1090.385,
+      "update": 5040.493,
+      "search": 1782.619
+     },
+     "update": {
+      "speedup": 6.323,
+      "ci95": [
+       6.252,
+       6.526
+      ]
+     },
+     "load": {
+      "speedup": 3.172,
+      "ci95": [
+       3.165,
+       3.229
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 1.0089
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "threads": {
+    "1": {
+     "update_ms": 46958.853,
+     "load_ms": 24654.602,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 64.311,
+      "build": 1617.094,
+      "update": 42097.667,
+      "search": 3255.434
+     }
+    },
+    "2": {
+     "update_ms": 25277.519,
+     "load_ms": 15726.991,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 63.964,
+      "build": 1176.909,
+      "update": 22305.87,
+      "search": 1771.522
+     },
+     "update": {
+      "speedup": 1.858,
+      "ci95": [
+       1.805,
+       1.873
+      ]
+     },
+     "load": {
+      "speedup": 1.568,
+      "ci95": [
+       1.523,
+       1.58
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 14381.339,
+     "load_ms": 10954.453,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 57.819,
+      "build": 1018.709,
+      "update": 12223.355,
+      "search": 1063.028
+     },
+     "update": {
+      "speedup": 3.265,
+      "ci95": [
+       3.193,
+       3.296
+      ]
+     },
+     "load": {
+      "speedup": 2.251,
+      "ci95": [
+       2.203,
+       2.274
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 9434.923,
+     "load_ms": 8769.035,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 54.165,
+      "build": 845.613,
+      "update": 7551.923,
+      "search": 916.796
+     },
+     "update": {
+      "speedup": 4.977,
+      "ci95": [
+       4.939,
+       5.135
+      ]
+     },
+     "load": {
+      "speedup": 2.812,
+      "ci95": [
+       2.77,
+       2.886
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 6922.811,
+     "load_ms": 7767.005,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 56.99,
+      "build": 815.808,
+      "update": 5046.384,
+      "search": 888.116
+     },
+     "update": {
+      "speedup": 6.783,
+      "ci95": [
+       6.651,
+       7.1
+      ]
+     },
+     "load": {
+      "speedup": 3.174,
+      "ci95": [
+       3.141,
+       3.228
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 1.0048
+  }
+ }
+}
