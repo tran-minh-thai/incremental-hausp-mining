@@ -1,0 +1,826 @@
+{
+ "source": "results-gen2/threads-lowest",
+ "commits": [
+  "0d756ba"
+ ],
+ "values_compared": 49250,
+ "problems": [],
+ "cells": {
+  "REES46_COSMETICS-D56/0.00011048543456039807": {
+   "threads": {
+    "1": {
+     "update_ms": 2273.657,
+     "load_ms": 505.538,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 24.498,
+      "build": 135.415,
+      "update": 1361.54,
+      "search": 748.278
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
+    },
+    "2": {
+     "update_ms": 1388.901,
+     "load_ms": 418.979,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 23.258,
+      "build": 124.951,
+      "update": 814.283,
+      "search": 421.117
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.637,
+      "ci95": [
+       1.613,
+       1.68
+      ]
+     },
+     "load": {
+      "speedup": 1.207,
+      "ci95": [
+       1.136,
+       1.222
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 975.14,
+     "load_ms": 437.716,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 24.293,
+      "build": 118.91,
+      "update": 573.798,
+      "search": 274.648
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 2.332,
+      "ci95": [
+       2.213,
+       2.395
+      ]
+     },
+     "load": {
+      "speedup": 1.155,
+      "ci95": [
+       1.082,
+       1.17
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 903.542,
+     "load_ms": 534.172,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 21.159,
+      "build": 114.968,
+      "update": 544.139,
+      "search": 222.387
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 2.516,
+      "ci95": [
+       2.459,
+       2.65
+      ]
+     },
+     "load": {
+      "speedup": 0.946,
+      "ci95": [
+       0.826,
+       1.141
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 867.99,
+     "load_ms": 593.186,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 21.184,
+      "build": 116.896,
+      "update": 492.553,
+      "search": 227.984
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 2.619,
+      "ci95": [
+       2.486,
+       2.824
+      ]
+     },
+     "load": {
+      "speedup": 0.852,
+      "ci95": [
+       0.816,
+       0.974
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 1.0277
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "threads": {
+    "1": {
+     "update_ms": 1500.088,
+     "load_ms": 509.345,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 13.247,
+      "build": 114.349,
+      "update": 1096.822,
+      "search": 281.342
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
+    },
+    "2": {
+     "update_ms": 968.519,
+     "load_ms": 431.188,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 12.832,
+      "build": 98.597,
+      "update": 703.149,
+      "search": 152.521
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.549,
+      "ci95": [
+       1.456,
+       1.717
+      ]
+     },
+     "load": {
+      "speedup": 1.181,
+      "ci95": [
+       1.089,
+       1.244
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 794.718,
+     "load_ms": 433.579,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 13.335,
+      "build": 111.934,
+      "update": 567.554,
+      "search": 112.9
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.888,
+      "ci95": [
+       1.755,
+       2.156
+      ]
+     },
+     "load": {
+      "speedup": 1.175,
+      "ci95": [
+       1.136,
+       1.208
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 795.541,
+     "load_ms": 579.628,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 12.151,
+      "build": 101.74,
+      "update": 564.894,
+      "search": 112.8
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.886,
+      "ci95": [
+       1.725,
+       1.964
+      ]
+     },
+     "load": {
+      "speedup": 0.879,
+      "ci95": [
+       0.854,
+       1.062
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 824.489,
+     "load_ms": 598.256,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 12.932,
+      "build": 112.626,
+      "update": 552.831,
+      "search": 147.234
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.819,
+      "ci95": [
+       1.758,
+       2.115
+      ]
+     },
+     "load": {
+      "speedup": 0.851,
+      "ci95": [
+       0.839,
+       0.924
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 1.0203
+  },
+  "REES46_MULTI-D56/7.8125e-05": {
+   "threads": {
+    "1": {
+     "update_ms": 15797.153,
+     "load_ms": 1024.111,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 74.432,
+      "build": 541.1,
+      "update": 2409.381,
+      "search": 12756.825
+     },
+     "mined_again": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ],
+     "mined_again_ms": 9084.355
+    },
+    "2": {
+     "update_ms": 12782.941,
+     "load_ms": 1001.671,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 72.11,
+      "build": 503.034,
+      "update": 1321.735,
+      "search": 10899.915
+     },
+     "mined_again": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ],
+     "mined_again_ms": 8964.486,
+     "update": {
+      "speedup": 1.236,
+      "ci95": [
+       1.199,
+       1.264
+      ]
+     },
+     "load": {
+      "speedup": 1.022,
+      "ci95": [
+       0.965,
+       1.044
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 11283.228,
+     "load_ms": 1043.368,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 72.225,
+      "build": 483.796,
+      "update": 888.745,
+      "search": 9851.387
+     },
+     "mined_again": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ],
+     "mined_again_ms": 8817.949,
+     "update": {
+      "speedup": 1.4,
+      "ci95": [
+       1.378,
+       1.422
+      ]
+     },
+     "load": {
+      "speedup": 0.982,
+      "ci95": [
+       0.929,
+       1.02
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 11067.601,
+     "load_ms": 1059.02,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 71.779,
+      "build": 496.154,
+      "update": 850.312,
+      "search": 9652.617
+     },
+     "mined_again": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ],
+     "mined_again_ms": 8823.923,
+     "update": {
+      "speedup": 1.427,
+      "ci95": [
+       1.412,
+       1.464
+      ]
+     },
+     "load": {
+      "speedup": 0.967,
+      "ci95": [
+       0.903,
+       0.987
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 11165.532,
+     "load_ms": 1077.286,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 72.535,
+      "build": 492.814,
+      "update": 927.442,
+      "search": 9667.085
+     },
+     "mined_again": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+     ],
+     "mined_again_ms": 8736.666,
+     "update": {
+      "speedup": 1.415,
+      "ci95": [
+       1.399,
+       1.446
+      ]
+     },
+     "load": {
+      "speedup": 0.951,
+      "ci95": [
+       0.929,
+       0.985
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 0.0798
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "threads": {
+    "1": {
+     "update_ms": 2987.61,
+     "load_ms": 1005.294,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 64.08,
+      "build": 468.202,
+      "update": 1217.701,
+      "search": 1245.797
+     },
+     "mined_again": [
+      0,
+      1
+     ],
+     "mined_again_ms": 254.789
+    },
+    "2": {
+     "update_ms": 1927.0,
+     "load_ms": 1036.399,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 64.761,
+      "build": 446.345,
+      "update": 673.995,
+      "search": 740.706
+     },
+     "mined_again": [
+      0,
+      1
+     ],
+     "mined_again_ms": 255.173,
+     "update": {
+      "speedup": 1.55,
+      "ci95": [
+       1.473,
+       1.609
+      ]
+     },
+     "load": {
+      "speedup": 0.97,
+      "ci95": [
+       0.941,
+       1.028
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 1397.252,
+     "load_ms": 1025.941,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 66.282,
+      "build": 437.67,
+      "update": 417.479,
+      "search": 491.057
+     },
+     "mined_again": [
+      0,
+      1
+     ],
+     "mined_again_ms": 242.903,
+     "update": {
+      "speedup": 2.138,
+      "ci95": [
+       2.041,
+       2.205
+      ]
+     },
+     "load": {
+      "speedup": 0.98,
+      "ci95": [
+       0.959,
+       1.046
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 1381.164,
+     "load_ms": 1050.449,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 67.009,
+      "build": 415.097,
+      "update": 450.464,
+      "search": 422.745
+     },
+     "mined_again": [
+      0,
+      1
+     ],
+     "mined_again_ms": 232.614,
+     "update": {
+      "speedup": 2.163,
+      "ci95": [
+       2.044,
+       2.266
+      ]
+     },
+     "load": {
+      "speedup": 0.957,
+      "ci95": [
+       0.924,
+       0.998
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 1431.011,
+     "load_ms": 1048.399,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 63.769,
+      "build": 419.25,
+      "update": 447.423,
+      "search": 492.835
+     },
+     "mined_again": [
+      0,
+      1
+     ],
+     "mined_again_ms": 251.227,
+     "update": {
+      "speedup": 2.088,
+      "ci95": [
+       2.002,
+       2.12
+      ]
+     },
+     "load": {
+      "speedup": 0.959,
+      "ci95": [
+       0.93,
+       1.018
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 0.9876
+  },
+  "TAFENG-D56/0.001006556457468284": {
+   "threads": {
+    "1": {
+     "update_ms": 1266.585,
+     "load_ms": 203.301,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 22.562,
+      "build": 159.127,
+      "update": 926.022,
+      "search": 160.037
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
+    },
+    "2": {
+     "update_ms": 801.719,
+     "load_ms": 188.647,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 21.898,
+      "build": 135.692,
+      "update": 522.854,
+      "search": 110.149
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.58,
+      "ci95": [
+       1.555,
+       1.606
+      ]
+     },
+     "load": {
+      "speedup": 1.078,
+      "ci95": [
+       1.056,
+       1.113
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 639.349,
+     "load_ms": 202.754,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 22.911,
+      "build": 127.706,
+      "update": 398.027,
+      "search": 89.268
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.981,
+      "ci95": [
+       1.923,
+       2.032
+      ]
+     },
+     "load": {
+      "speedup": 1.003,
+      "ci95": [
+       0.927,
+       1.146
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 649.381,
+     "load_ms": 240.867,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 21.026,
+      "build": 117.058,
+      "update": 421.615,
+      "search": 92.724
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.95,
+      "ci95": [
+       1.83,
+       2.15
+      ]
+     },
+     "load": {
+      "speedup": 0.844,
+      "ci95": [
+       0.752,
+       1.032
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 634.244,
+     "load_ms": 258.28,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 21.372,
+      "build": 124.306,
+      "update": 368.74,
+      "search": 111.272
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.997,
+      "ci95": [
+       1.917,
+       2.112
+      ]
+     },
+     "load": {
+      "speedup": 0.787,
+      "ci95": [
+       0.733,
+       0.905
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 0.9813
+  },
+  "TAFENG-W8/0.001006556457468284": {
+   "threads": {
+    "1": {
+     "update_ms": 812.385,
+     "load_ms": 203.451,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 12.973,
+      "build": 107.44,
+      "update": 601.842,
+      "search": 87.834
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0
+    },
+    "2": {
+     "update_ms": 498.744,
+     "load_ms": 188.388,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 13.087,
+      "build": 85.492,
+      "update": 344.832,
+      "search": 53.22
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.629,
+      "ci95": [
+       1.596,
+       1.644
+      ]
+     },
+     "load": {
+      "speedup": 1.08,
+      "ci95": [
+       0.948,
+       1.302
+      ]
+     }
+    },
+    "4": {
+     "update_ms": 436.919,
+     "load_ms": 201.428,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 14.186,
+      "build": 104.345,
+      "update": 280.603,
+      "search": 43.799
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.859,
+      "ci95": [
+       1.63,
+       2.053
+      ]
+     },
+     "load": {
+      "speedup": 1.01,
+      "ci95": [
+       0.951,
+       1.295
+      ]
+     }
+    },
+    "8": {
+     "update_ms": 464.424,
+     "load_ms": 238.033,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 14.352,
+      "build": 104.499,
+      "update": 262.404,
+      "search": 78.244
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.749,
+      "ci95": [
+       1.435,
+       1.931
+      ]
+     },
+     "load": {
+      "speedup": 0.855,
+      "ci95": [
+       0.797,
+       1.031
+      ]
+     }
+    },
+    "16": {
+     "update_ms": 452.11,
+     "load_ms": 275.553,
+     "repetitions": 5,
+     "phases_ms": {
+      "read": 14.668,
+      "build": 94.762,
+      "update": 267.668,
+      "search": 86.498
+     },
+     "mined_again": [],
+     "mined_again_ms": 0.0,
+     "update": {
+      "speedup": 1.797,
+      "ci95": [
+       1.578,
+       1.923
+      ]
+     },
+     "load": {
+      "speedup": 0.738,
+      "ci95": [
+       0.714,
+       0.96
+      ]
+     }
+    }
+   },
+   "one_thread_over_main_campaign": 0.9451
+  }
+ }
+}
