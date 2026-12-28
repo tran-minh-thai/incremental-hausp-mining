@@ -17,4 +17,4 @@ Largest live heap over the batches of a run, MB (10^6 bytes), as build phase / r
 | HM-W8/9.702014156824094e-05 | 3450.8 / 2430.7 | 3450.4 / 2397.5 | 2956.6 / 951.1 | 1.17 | 2.56 |
 | HM-W8/0.0002627801297667858 | 3196.0 / 1368.1 | 3197.2 / 1370.8 | 2733.7 / 723.8 | 1.17 | 1.89 |
 
-Integrity: 0 problems; 9720 values compared with the timed runs; fewest readings in a batch: 46.
+Integrity: 0 problems; 9708 values compared with the timed runs; fewest readings in a batch: 46.

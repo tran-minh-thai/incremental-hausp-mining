@@ -12,7 +12,7 @@ reached the changed step. Statistic and outcome rule are those of analysis/analy
 
 Integrity checks (exit 1 if one fails): one clean commit and the environment of the main campaign over the three parts; every planned run
 with every batch, status OK, and nothing else; deterministic columns, the batches mined again among them, equal to those of the runs
-replaced; no run outside the plan in the older campaigns mined a batch again; between the main campaign and this one no source file changed
+replaced (abu.fixed); no run outside the plan in the older campaigns mined a batch again; between the main campaign and this one no source file changed
 but those in MAY_DIFFER; phases not above the total.
 
 Usage: python3 analysis/analyze_remine.py [--dir DIR] [--partial]
@@ -81,7 +81,7 @@ def main() -> int:
                 runs.setdefault(k, {})[rp] = batches
                 for b, r in batches.items():
                     compared += 1
-                    if any(r[c] != before[k[1:]][b][c] for c in abu.DET):
+                    if abu.fixed(r) != abu.fixed(before[k[1:]][b]):
                         problems.append(f"{k} rep {rp} batch {b}: a deterministic column differs from the run it replaces")
                     if sum(int(r[c]) for c in abu.PHASES) > int(r["total_ns"]):
                         problems.append(f"{k} rep {rp} batch {b}: phases above the total")

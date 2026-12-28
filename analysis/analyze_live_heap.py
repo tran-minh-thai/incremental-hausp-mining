@@ -72,10 +72,10 @@ def main() -> int:
                     v = {n: int(r[f"live_{n}_bytes"]) for n in ("peak", "read", "build", "work", "end")}
                     if v["read"] > v["build"] or v["end"] > v["work"] or v["peak"] != max(v["build"], v["work"]):
                         problems.append(f"{k} rep {rp} batch {b}: inconsistent readings {v}")
-                    for col in abu.DET:
-                        compared += 1
-                        if r[col] != timed[k][1][b][col]:
-                            problems.append(f"{k} rep {rp} batch {b}: {col} {r[col]}, timed run {timed[k][1][b][col]}")
+                    here, there = abu.fixed(r), abu.fixed(timed[k][1][b])
+                    compared += len(here)
+                    if here != there:
+                        problems.append(f"{k} rep {rp} batch {b}: {here}, timed run {there}")
             if runs:
                 line[arm] = {"runs": len(runs)}
                 for name, col in VALUES.items():

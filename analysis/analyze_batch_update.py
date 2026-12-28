@@ -46,6 +46,12 @@ REMINED = ("REES46_MULTI-W8", "7.8125E-5")
 MEM_CELLS = [c for c in res.CELLS if c[0].endswith("-W8")]
 
 
+def fixed(r):
+    """The deterministic columns of a row. The positions read before a tree was given up depend on the order of its subtrees, which changed
+    when they became tasks for several threads."""
+    return [r[c] for c in DET if c != "positions_evaluated" or r["mined_again"] == "0"]
+
+
 def index(rows):
     """{(cell, arm, cap): {rep: {batch: row}}}"""
     out = collections.defaultdict(lambda: collections.defaultdict(dict))
