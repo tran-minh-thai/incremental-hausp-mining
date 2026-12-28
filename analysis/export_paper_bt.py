@@ -14,6 +14,7 @@ Sources, all inside the repository:
   results-gen2/added-cells/                     the daily cell measured later, the size limit on H&M, and the live heap by phase, the input list
                                                 emptied once the structures are built (analysis/analyze_added_cells.py, analyze_live_heap.py)
   results-gen2/threads/                         IncHAUSP-BT over 1 to 16 threads (analysis/analyze_threads.py)
+  results-invariant/dropped-lines/              purchase lines left out of the inputs (analysis/count_dropped_lines.py)
   results-invariant/streamed-result/            the results of that daily cell, compared by hash over its arms (analysis/count_streamed_result.py)
   results-gen2/static-miners/                   two static miners in one campaign (analysis/analyze_static_miners.py); null until it is measured
   results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
@@ -48,6 +49,7 @@ import count_update_work as work  # noqa: E402
 import export_paper_v2 as v2  # noqa: E402
 import rank_correlations  # noqa: E402
 import run_batch_update_results as res  # noqa: E402
+from update_profile import SCALE  # noqa: E402
 
 OUT = ROOT / "results-gen2" / "paper-bt"
 BASE = ROOT / "results-gen2" / "batch-update"
@@ -247,8 +249,14 @@ def threads():
     d = json.loads((ROOT / "results-gen2" / "threads" / "analysis.json").read_text(encoding="utf-8"))
     if d["problems"] or len(d["cells"]) != 2:
         fail("the analysis of the runs over several threads reports a problem")
-    return {k: {n: {x: v.get(x) for x in ("update_ms", "load_ms", "update", "load", "repetitions")} for n, v in c["threads"].items()}
+    return {k: {n: {x: v.get(x) for x in ("update_ms", "load_ms", "phases_ms", "update", "load", "repetitions")} for n, v in c["threads"].items()}
             for k, c in d["cells"].items()}
+
+
+def purchase_lines():
+    """Purchase lines of the source logs, those left out, and the factor that scales a value to an integer."""
+    d = json.loads((ROOT / "results-invariant" / "dropped-lines" / "dropped_lines.json").read_text(encoding="utf-8"))
+    return {k: {"read": v["purchase_lines"], "dropped": v["dropped"], "scale": SCALE[k], "kept_utility": v["kept_utility"]} for k, v in d.items()}
 
 
 def thresholds():
@@ -305,7 +313,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     limit = {c: {k: v for k, v in x.items() if v is not None and k != "vs_ehausm"} for c, x in more["limit"].items()}
     data = {"cells": cells({**analysis["cells"], DAILY: more["daily"]["summary"]}, timed()), "rank_correlations": None,
-            "cap": {**analysis["cap"], f"{added.LIMIT[0]}/{float(added.LIMIT[1])}": limit}, **live_heap(), **static_miners(), "threads": threads(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
+            "cap": {**analysis["cap"], f"{added.LIMIT[0]}/{float(added.LIMIT[1])}": limit}, **live_heap(), **static_miners(), "threads": threads(), "purchase_lines": purchase_lines(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     data["rank_correlations"] = rank_correlations.coefficients(data["cells"])
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))

@@ -9979,6 +9979,32 @@
    "live-mem": 1
   }
  },
+ "purchase_lines": {
+  "HM": {
+   "dropped": 0,
+   "kept_utility": 884646511241,
+   "read": 31788324,
+   "scale": 1000000
+  },
+  "REES46_COSMETICS": {
+   "dropped": 127,
+   "kept_utility": 635183029,
+   "read": 1287007,
+   "scale": 100
+  },
+  "REES46_MULTI": {
+   "dropped": 0,
+   "kept_utility": 50515239277,
+   "read": 1659788,
+   "scale": 100
+  },
+  "TAFENG": {
+   "dropped": 0,
+   "kept_utility": 107840076,
+   "read": 817741,
+   "scale": 1
+  }
+ },
  "rank_correlations": {
   "D56": {
    "cells": 12,
@@ -13032,6 +13058,12 @@
    "1": {
     "load": null,
     "load_ms": 24582.305,
+    "phases_ms": {
+     "build": 2155.375,
+     "read": 61.529,
+     "search": 6768.079,
+     "update": 41429.528
+    },
     "repetitions": 5,
     "update": null,
     "update_ms": 50467.827
@@ -13045,6 +13077,12 @@
      "speedup": 3.172
     },
     "load_ms": 7748.519,
+    "phases_ms": {
+     "build": 1090.385,
+     "read": 68.1,
+     "search": 1782.619,
+     "update": 5040.493
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13064,6 +13102,12 @@
      "speedup": 1.571
     },
     "load_ms": 15652.506,
+    "phases_ms": {
+     "build": 1542.516,
+     "read": 61.615,
+     "search": 3835.934,
+     "update": 22103.309
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13083,6 +13127,12 @@
      "speedup": 2.205
     },
     "load_ms": 11147.02,
+    "phases_ms": {
+     "build": 1294.467,
+     "read": 66.187,
+     "search": 2272.706,
+     "update": 12237.644
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13102,6 +13152,12 @@
      "speedup": 2.805
     },
     "load_ms": 8762.03,
+    "phases_ms": {
+     "build": 1127.29,
+     "read": 62.122,
+     "search": 1763.122,
+     "update": 7379.237
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13117,6 +13173,12 @@
    "1": {
     "load": null,
     "load_ms": 24654.602,
+    "phases_ms": {
+     "build": 1617.094,
+     "read": 64.311,
+     "search": 3255.434,
+     "update": 42097.667
+    },
     "repetitions": 5,
     "update": null,
     "update_ms": 46958.853
@@ -13130,6 +13192,12 @@
      "speedup": 3.174
     },
     "load_ms": 7767.005,
+    "phases_ms": {
+     "build": 815.808,
+     "read": 56.99,
+     "search": 888.116,
+     "update": 5046.384
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13149,6 +13217,12 @@
      "speedup": 1.568
     },
     "load_ms": 15726.991,
+    "phases_ms": {
+     "build": 1176.909,
+     "read": 63.964,
+     "search": 1771.522,
+     "update": 22305.87
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13168,6 +13242,12 @@
      "speedup": 2.251
     },
     "load_ms": 10954.453,
+    "phases_ms": {
+     "build": 1018.709,
+     "read": 57.819,
+     "search": 1063.028,
+     "update": 12223.355
+    },
     "repetitions": 5,
     "update": {
      "ci95": [
@@ -13187,6 +13267,12 @@
      "speedup": 2.812
     },
     "load_ms": 8769.035,
+    "phases_ms": {
+     "build": 845.613,
+     "read": 54.165,
+     "search": 916.796,
+     "update": 7551.923
+    },
     "repetitions": 5,
     "update": {
      "ci95": [

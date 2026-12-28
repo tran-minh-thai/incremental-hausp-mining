@@ -1,0 +1,34 @@
+{
+ "TAFENG": {
+  "purchase_lines": 817741,
+  "dropped": 0,
+  "price_not_positive": 0,
+  "kept_utility": 107840076,
+  "source_file": "ta_feng_all_months_merged.csv",
+  "source_sha256": "1d575e5d0b7207d7706d22ca56c7535886fff8175ca5537a310333a4ab7a7b67"
+ },
+ "REES46_MULTI": {
+  "purchase_lines": 1659788,
+  "dropped": 0,
+  "price_not_positive": 0,
+  "kept_utility": 50515239277,
+  "source_file": "ecommerce-behavior-data-from-multi-category-store.zip",
+  "source_sha256": "0d23bc5116a31f34ee97e459bcd1ebfff5a4d262391ae82a4ddaab830314eecb"
+ },
+ "REES46_COSMETICS": {
+  "purchase_lines": 1287007,
+  "dropped": 127,
+  "price_not_positive": 127,
+  "kept_utility": 635183029,
+  "source_file": "ecommerce-events-history-in-cosmetics-shop.zip",
+  "source_sha256": "9e6412743b279180e025d0d4491033dc693867ae92a7851264ea2dbbf5568922"
+ },
+ "HM": {
+  "purchase_lines": 31788324,
+  "dropped": 0,
+  "price_not_positive": 0,
+  "kept_utility": 884646511241,
+  "source_file": "transactions_train.csv",
+  "source_sha256": "fff5e3b35c1b26016aa0bf2231be9525bc766eed32c94f1653420b465aef84fa"
+ }
+}

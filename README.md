@@ -70,6 +70,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Several threads | `results-gen2/threads/`; whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
+| Purchase lines left out | `results-invariant/dropped-lines/` | `count_dropped_lines.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
 | Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/`, `results-invariant/uhpausm-check/` | `run_batch_update_results.py`, `run_uhpausm_results.py`, `check_inchausp_bt.py`, `check_uhpausm.py` |
 | Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
