@@ -82,7 +82,7 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 
 The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/static-miners.json` (345 commands),
 `scripts/plans/added-cells.json` (164 commands), `scripts/plans/threads.json` (50 commands) and
-`scripts/plans/threads-lowest.json` (150 commands), run by
+`scripts/plans/threads-lowest.json` (150 commands), `scripts/plans/remine.json` (112 commands), run by
 `scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
 inputs have to be built first:
 

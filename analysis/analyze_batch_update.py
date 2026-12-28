@@ -40,6 +40,9 @@ REPS, CAP_REPS, MEM_REPS, CAPS = range(1, 6), range(1, 4), range(1, 4), ("1.0", 
 CAP_CELLS = [("TAFENG-D56", "0.001006556457468284"), ("REES46_COSMETICS-D56", "2.2097086912079613E-4"),
              ("REES46_MULTI-D56", "2.51639114367071E-4"), ("REES46_COSMETICS-W8", "1.1048543456039807E-4"),
              ("REES46_MULTI-W8", "7.8125E-5"), ("HM-W8", "2.627801297667858E-4")]
+#: mines a batch again at the limit 10; its results were recorded anew when that step was given to U-HPAUSM, so their code is not that of
+#: the timed runs here, which analysis/analyze_remine.py replaces
+REMINED = ("REES46_MULTI-W8", "7.8125E-5")
 MEM_CELLS = [c for c in res.CELLS if c[0].endswith("-W8")]
 
 
@@ -101,7 +104,7 @@ def main() -> int:
                 problems.append(f"recorded results of {c} {x} {m}: incomplete or different from the other arms")
             if rows:
                 p, _ = ae.read(res.where(c, x, m) / "exp17" / "experiment17_results.csv")
-                src |= {(k[0], k[4], m == EHAUSM) for k in p}
+                src |= {(k[0], k[4], m == EHAUSM) for k in p if m == EHAUSM or (c, x) != REMINED or k[4] != "clean"}
         known[(c, float(x))] = {b: v[0] for b, v in ref.items()}
     if not src or any(k[1] != "clean" for k in src):
         problems.append(f"recorded results come from {sorted(src)}")
