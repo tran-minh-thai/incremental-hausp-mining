@@ -218,7 +218,14 @@ def ehausm_enumeration():
     faults = re.findall(r"^fault '\w+': .*wrong sets (\d+)", text, re.M)
     if not m or not n or len(faults) != 4 or "0" in faults:
         fail("the comparison of EHAUSM with the enumeration failed, or a fault was not caught")
-    return {"ehausm_databases": int(m.group(1)), "ehausm_results": int(n.group(1))}
+    # U-HPAUSM, the step beyond the size limit: the same number of databases and runs, four seeds
+    text = sorted((ROOT / "results-invariant" / "uhpausm-check").glob("*.txt"))[-1].read_text(encoding="utf-8")
+    runs = re.findall(r"^random (\d+) \d+ \| exit 0 \| fault '': compared (\d+) result sets .*?; wrong sets 0, bounds 0;", text, re.M)
+    wrong = re.findall(r"^random \d+ \d+ \w+ \| exit 1 \| fault '\w+': .*?; wrong sets (\d+)", text, re.M)
+    if len(re.findall(r"^random \d+ \d+ \|", text, re.M)) != len(runs) or len(wrong) != 5 or "0" in wrong:
+        fail("the comparison of U-HPAUSM with the enumeration failed, or a fault was not caught")
+    return {"ehausm_databases": int(m.group(1)), "ehausm_results": int(n.group(1)),
+            "uhpausm_databases": sum(int(a) for a, _ in runs), "uhpausm_results": sum(int(b) for _, b in runs)}
 
 
 def live_heap(again):
@@ -322,6 +329,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     limit = {k: {c: {n: v for n, v in x.items() if v is not None and n != "vs_ehausm"} for c, x in y.items()} for k, y in again["limit"].items()}
     data = {"cells": cells({**analysis["cells"], **{k: c["summary"] for k, c in again["cells"].items()}}, timed()), "rank_correlations": None,
+            # the daily cell that mines again, with EHAUSM at that step, before the step was given to U-HPAUSM
+            "remined_with_ehausm": {"cell": DAILY, "update_ms": more["daily"]["update_ms"]},
             "cap": {**analysis["cap"], **limit}, **live_heap(again), **static_miners(again), "threads": threads(), "purchase_lines": purchase_lines(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     data["rank_correlations"] = rank_correlations.coefficients(data["cells"])

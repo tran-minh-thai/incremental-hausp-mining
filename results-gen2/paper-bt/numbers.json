@@ -9731,7 +9731,9 @@
    "stored children": 368215,
    "stored values": 1570484
   },
-  "random_databases": 2400
+  "random_databases": 2400,
+  "uhpausm_databases": 2000,
+  "uhpausm_results": 20000
  },
  "false_difference": {
   "3": 0.2622,
@@ -10016,6 +10018,15 @@
    "cells": 12,
    "nodes": 0.9371,
    "passes": 0.4685
+  }
+ },
+ "remined_with_ehausm": {
+  "cell": "REES46_MULTI-D56/7.8125e-05",
+  "update_ms": {
+   "EHAUSM-2020": 207916.657,
+   "IncHAUSP-BT": 198015.889,
+   "IncHAUSP-BT[forward]": 206487.071,
+   "U-HPAUSM-2025": 22236.969
   }
  },
  "result_change": {
