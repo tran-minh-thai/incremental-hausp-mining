@@ -28,7 +28,7 @@ import java.util.TreeMap;
  * count as changed. A child whose sum falls below the threshold leaves the tree, and its sum stays with its parent.
  *
  * <p>With {@link #cap} > 0 the tree may hold at most cap nodes and sums per stored item occurrence. Passing it drops the
- * tree, and the batch is mined again by {@link EhausmTruong2020} on the stored database; the tree is built again at the
+ * tree, and the batch is mined again by {@link UhpausmDuong2025} on the stored database; the tree is built again at the
  * first batch after a result with no more patterns than that limit.
  */
 public final class IncHAUSP_BT {
@@ -38,15 +38,15 @@ public final class IncHAUSP_BT {
     /** Nodes and sums allowed per stored item occurrence; 0: no limit. */
     public double cap = 0;
     public boolean collect = false, remined;
-    /** With {@link #collect}: takes the patterns of a batch that is mined again; see {@link EhausmTruong2020#sink}. */
+    /** With {@link #collect}: takes the patterns of a batch that is mined again; see {@link UhpausmDuong2025#sink}. */
     public java.util.function.ObjLongConsumer<String> sink = null;
     public long stored, size;
     private long minedCount = 0;
-    private EhausmTruong2020 mined;
+    private UhpausmDuong2025 mined;
     private static final class Full extends RuntimeException { Full() { super(null, null, false, false); } }
     /** Fault injections: "old" (old form not subtracted), "gain" (gained items ignored), "enter" (holders of an entering item not re-read),
      * "cap" (the size tested only when an evaluation starts, without the sums the differences add), "kids" (a child whose
-     * extension the new sums of its parent leave out stays). */
+     * extension the new sums of its parent leave out stays), "miner" (a wrong bound in the miner of a batch that is mined again). */
     public String fault = "";
     /** When set, called once the batch is in the store; from then on the list given to {@link #processBatch} is not read. */
     public Runnable onLoaded = null;
@@ -209,8 +209,9 @@ public final class IncHAUSP_BT {
             roots.clear();
             size = 0;
             remined = true;
-            mined = new EhausmTruong2020(xi);
+            mined = new UhpausmDuong2025(xi);
             mined.collect = collect;
+            if (fault.equals("miner")) mined.fault = "width";
             mined.sink = sink;
             List<Sequence> db = sequences();
             if (onLoaded != null) mined.onLoaded = () -> Experiment17Runner.empty(db);
