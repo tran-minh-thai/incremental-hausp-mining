@@ -1,0 +1,556 @@
+{
+ "source": "results-probe/remine",
+ "commits": [
+  "39af1ba"
+ ],
+ "values_compared": 1487,
+ "problems": [],
+ "cells": {
+  "REES46_MULTI-W8/7.8125e-05": {
+   "update_ms": {
+    "IncHAUSP-BT": 2720.603,
+    "IncHAUSP-BT[forward]": 3898.457,
+    "EHAUSM-2020": 2430.106,
+    "U-HPAUSM-2025": 1995.117
+   },
+   "vs": {
+    "IncHAUSP-BT[forward]": {
+     "ratio_of_medians": 0.6979,
+     "repetitions": 2,
+     "ci95": [
+      0.6641,
+      0.7312
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "win",
+     "per_rep": [
+      0.7312,
+      0.6641
+     ],
+     "per_rep_sd": 0.0474,
+     "repetitions_above_1": 0
+    },
+    "EHAUSM-2020": {
+     "ratio_of_medians": 1.1195,
+     "repetitions": 2,
+     "ci95": [
+      1.0537,
+      1.2034
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      1.0537,
+      1.2034
+     ],
+     "per_rep_sd": 0.1059,
+     "repetitions_above_1": 2
+    },
+    "U-HPAUSM-2025": {
+     "ratio_of_medians": 1.3636,
+     "repetitions": 2,
+     "ci95": [
+      1.2776,
+      1.4511
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      1.4511,
+      1.2776
+     ],
+     "per_rep_sd": 0.1227,
+     "repetitions_above_1": 2
+    }
+   },
+   "uhpausm_vs_ehausm": {
+    "ratio_of_medians": 0.821,
+    "repetitions": 2,
+    "ci95": [
+     0.7262,
+     0.9419
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "outcome": "win",
+    "per_rep": [
+     0.7262,
+     0.9419
+    ],
+    "per_rep_sd": 0.1525,
+    "repetitions_above_1": 0
+   },
+   "nodes": {
+    "EHAUSM-2020": 705595,
+    "U-HPAUSM-2025": 182606
+   },
+   "remined_ms": {
+    "IncHAUSP-BT": 177.857,
+    "IncHAUSP-BT[forward]": 126.565
+   },
+   "mined_again": {
+    "IncHAUSP-BT": [
+     0,
+     1
+    ],
+    "IncHAUSP-BT[forward]": [
+     0,
+     1
+    ]
+   },
+   "replaced_ms": {
+    "IncHAUSP-BT": 3025.195,
+    "IncHAUSP-BT[forward]": 4172.99
+   }
+  },
+  "REES46_MULTI-D56/7.8125e-05": {
+   "update_ms": {
+    "IncHAUSP-BT": 16288.88,
+    "IncHAUSP-BT[forward]": 23013.597,
+    "EHAUSM-2020": 215755.373,
+    "U-HPAUSM-2025": 20486.811
+   },
+   "vs": {
+    "IncHAUSP-BT[forward]": {
+     "ratio_of_medians": 0.7078,
+     "repetitions": 2,
+     "ci95": [
+      0.6877,
+      0.7285
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "win",
+     "per_rep": [
+      0.7285,
+      0.6877
+     ],
+     "per_rep_sd": 0.0288,
+     "repetitions_above_1": 0
+    },
+    "EHAUSM-2020": null,
+    "U-HPAUSM-2025": {
+     "ratio_of_medians": 0.7951,
+     "repetitions": 2,
+     "ci95": [
+      0.7721,
+      0.8188
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "win",
+     "per_rep": [
+      0.8188,
+      0.7721
+     ],
+     "per_rep_sd": 0.033,
+     "repetitions_above_1": 0
+    }
+   },
+   "uhpausm_vs_ehausm": null,
+   "nodes": {
+    "EHAUSM-2020": 2852588967,
+    "U-HPAUSM-2025": 124377035
+   },
+   "remined_ms": {
+    "IncHAUSP-BT": 9929.525,
+    "IncHAUSP-BT[forward]": 11097.957
+   },
+   "mined_again": {
+    "IncHAUSP-BT": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9
+    ],
+    "IncHAUSP-BT[forward]": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "replaced_ms": {
+    "IncHAUSP-BT": 198015.889,
+    "IncHAUSP-BT[forward]": 207378.132
+   }
+  }
+ },
+ "limit": {
+  "REES46_COSMETICS-D56/0.00022097086912079613": {
+   "1.0": {
+    "update_ms": 16158.631,
+    "mined_again": 57,
+    "vs_10": {
+     "ratio_of_medians": 11.0516,
+     "repetitions": 2,
+     "ci95": [
+      10.8784,
+      11.2722
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      11.2722,
+      10.8784
+     ],
+     "per_rep_sd": 0.2785,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "2.0": {
+    "update_ms": 21240.334,
+    "mined_again": 57,
+    "vs_10": {
+     "ratio_of_medians": 14.5273,
+     "repetitions": 2,
+     "ci95": [
+      14.4026,
+      14.6252
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      14.4026,
+      14.6252
+     ],
+     "per_rep_sd": 0.1574,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "5.0": {
+    "update_ms": 1474.58,
+    "mined_again": 0,
+    "vs_10": {
+     "ratio_of_medians": 1.0085,
+     "repetitions": 2,
+     "ci95": [
+      1.0051,
+      1.0129
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      1.0129,
+      1.0051
+     ],
+     "per_rep_sd": 0.0055,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "10.0": {
+    "update_ms": 1462.103,
+    "mined_again": 0,
+    "vs_10": null,
+    "vs_ehausm": null
+   },
+   "20.0": {
+    "update_ms": 1362.752,
+    "mined_again": 0,
+    "vs_10": {
+     "ratio_of_medians": 0.932,
+     "repetitions": 2,
+     "ci95": [
+      0.8492,
+      1.0376
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "tie",
+     "per_rep": [
+      1.0376,
+      0.8492
+     ],
+     "per_rep_sd": 0.1332,
+     "repetitions_above_1": 1
+    },
+    "vs_ehausm": null
+   }
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "1.0": {
+    "update_ms": 4635.365,
+    "mined_again": 9,
+    "vs_10": {
+     "ratio_of_medians": 2.2992,
+     "repetitions": 2,
+     "ci95": [
+      2.2089,
+      2.3977
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      2.2089,
+      2.3977
+     ],
+     "per_rep_sd": 0.1335,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "2.0": {
+    "update_ms": 5434.851,
+    "mined_again": 9,
+    "vs_10": {
+     "ratio_of_medians": 2.6957,
+     "repetitions": 2,
+     "ci95": [
+      2.5768,
+      2.8047
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      2.8047,
+      2.5768
+     ],
+     "per_rep_sd": 0.1611,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "5.0": {
+    "update_ms": 6032.765,
+    "mined_again": 6,
+    "vs_10": {
+     "ratio_of_medians": 2.9923,
+     "repetitions": 2,
+     "ci95": [
+      2.8571,
+      3.1399
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      2.8571,
+      3.1399
+     ],
+     "per_rep_sd": 0.2,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "10.0": {
+    "update_ms": 2016.093,
+    "mined_again": 0,
+    "vs_10": null,
+    "vs_ehausm": null
+   },
+   "20.0": {
+    "update_ms": 2257.614,
+    "mined_again": 0,
+    "vs_10": {
+     "ratio_of_medians": 1.1198,
+     "repetitions": 2,
+     "ci95": [
+      1.0491,
+      1.1846
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      1.1846,
+      1.0491
+     ],
+     "per_rep_sd": 0.0958,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   }
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "1.0": {
+    "update_ms": 3714.581,
+    "mined_again": 2,
+    "vs_10": {
+     "ratio_of_medians": 1.1902,
+     "repetitions": 2,
+     "ci95": [
+      1.1803,
+      1.2012
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "loss",
+     "per_rep": [
+      1.2012,
+      1.1803
+     ],
+     "per_rep_sd": 0.0148,
+     "repetitions_above_1": 2
+    },
+    "vs_ehausm": null
+   },
+   "2.0": {
+    "update_ms": 3365.165,
+    "mined_again": 2,
+    "vs_10": {
+     "ratio_of_medians": 1.0783,
+     "repetitions": 2,
+     "ci95": [
+      0.9377,
+      1.2325
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "tie",
+     "per_rep": [
+      1.2325,
+      0.9377
+     ],
+     "per_rep_sd": 0.2085,
+     "repetitions_above_1": 1
+    },
+    "vs_ehausm": null
+   },
+   "5.0": {
+    "update_ms": 2911.677,
+    "mined_again": 2,
+    "vs_10": {
+     "ratio_of_medians": 0.933,
+     "repetitions": 2,
+     "ci95": [
+      0.9027,
+      0.9662
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "win",
+     "per_rep": [
+      0.9662,
+      0.9027
+     ],
+     "per_rep_sd": 0.0449,
+     "repetitions_above_1": 0
+    },
+    "vs_ehausm": null
+   },
+   "10.0": {
+    "update_ms": 3120.865,
+    "mined_again": 2,
+    "vs_10": null,
+    "vs_ehausm": null
+   },
+   "20.0": {
+    "update_ms": 3296.32,
+    "mined_again": 2,
+    "vs_10": {
+     "ratio_of_medians": 1.0562,
+     "repetitions": 2,
+     "ci95": [
+      0.9287,
+      1.1724
+     ],
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "outcome": "tie",
+     "per_rep": [
+      0.9287,
+      1.1724
+     ],
+     "per_rep_sd": 0.1723,
+     "repetitions_above_1": 1
+    },
+    "vs_ehausm": null
+   }
+  }
+ },
+ "live_heap_mb": {
+  "REES46_MULTI-W8/7.8125e-05": {
+   "IncHAUSP-BT": {
+    "runs": 1,
+    "peak": {
+     "median": 402.4,
+     "min": 402.4,
+     "max": 402.4
+    },
+    "build": {
+     "median": 402.4,
+     "min": 402.4,
+     "max": 402.4
+    },
+    "work": {
+     "median": 364.7,
+     "min": 364.7,
+     "max": 364.7
+    },
+    "read": {
+     "median": 348.6,
+     "min": 348.6,
+     "max": 348.6
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 1,
+    "peak": {
+     "median": 398.8,
+     "min": 398.8,
+     "max": 398.8
+    },
+    "build": {
+     "median": 398.8,
+     "min": 398.8,
+     "max": 398.8
+    },
+    "work": {
+     "median": 364.4,
+     "min": 364.4,
+     "max": 364.4
+    },
+    "read": {
+     "median": 348.7,
+     "min": 348.7,
+     "max": 348.7
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 1,
+    "peak": {
+     "median": 346.2,
+     "min": 346.2,
+     "max": 346.2
+    },
+    "build": {
+     "median": 346.2,
+     "min": 346.2,
+     "max": 346.2
+    },
+    "work": {
+     "median": 80.3,
+     "min": 80.3,
+     "max": 80.3
+    },
+    "read": {
+     "median": 267.7,
+     "min": 267.7,
+     "max": 267.7
+    }
+   }
+  }
+ }
+}
