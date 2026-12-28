@@ -1,0 +1,859 @@
+{
+ "problems": [],
+ "values_compared": 9720,
+ "fewest_samples": 46,
+ "live_heap_mb": {
+  "TAFENG-W8/0.001006556457468284": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 81.0,
+     "min": 80.2,
+     "max": 81.1
+    },
+    "build": {
+     "median": 81.0,
+     "min": 80.2,
+     "max": 81.1
+    },
+    "work": {
+     "median": 78.0,
+     "min": 77.9,
+     "max": 78.0
+    },
+    "read": {
+     "median": 69.4,
+     "min": 69.0,
+     "max": 69.5
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 188.1,
+     "min": 186.2,
+     "max": 189.5
+    },
+    "build": {
+     "median": 188.1,
+     "min": 186.2,
+     "max": 189.5
+    },
+    "work": {
+     "median": 186.0,
+     "min": 186.0,
+     "max": 187.8
+    },
+    "read": {
+     "median": 175.6,
+     "min": 175.5,
+     "max": 175.6
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 68.3,
+     "min": 68.3,
+     "max": 68.5
+    },
+    "build": {
+     "median": 68.3,
+     "min": 68.3,
+     "max": 68.5
+    },
+    "work": {
+     "median": 27.1,
+     "min": 27.1,
+     "max": 27.4
+    },
+    "read": {
+     "median": 42.8,
+     "min": 42.8,
+     "max": 42.9
+    }
+   }
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 60.7,
+     "min": 60.5,
+     "max": 61.1
+    },
+    "build": {
+     "median": 60.7,
+     "min": 60.5,
+     "max": 61.1
+    },
+    "work": {
+     "median": 58.3,
+     "min": 58.3,
+     "max": 58.4
+    },
+    "read": {
+     "median": 51.6,
+     "min": 51.5,
+     "max": 51.6
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 70.3,
+     "min": 69.7,
+     "max": 70.5
+    },
+    "build": {
+     "median": 70.3,
+     "min": 69.7,
+     "max": 70.5
+    },
+    "work": {
+     "median": 67.9,
+     "min": 67.5,
+     "max": 68.0
+    },
+    "read": {
+     "median": 60.8,
+     "min": 60.0,
+     "max": 60.8
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 66.6,
+     "min": 65.9,
+     "max": 66.6
+    },
+    "build": {
+     "median": 66.6,
+     "min": 65.9,
+     "max": 66.6
+    },
+    "work": {
+     "median": 24.8,
+     "min": 24.1,
+     "max": 24.8
+    },
+    "read": {
+     "median": 42.9,
+     "min": 42.1,
+     "max": 42.9
+    }
+   }
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 58.9,
+     "min": 58.4,
+     "max": 59.8
+    },
+    "build": {
+     "median": 58.9,
+     "min": 58.4,
+     "max": 59.8
+    },
+    "work": {
+     "median": 55.2,
+     "min": 55.1,
+     "max": 55.4
+    },
+    "read": {
+     "median": 49.4,
+     "min": 48.9,
+     "max": 49.7
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 62.0,
+     "min": 61.4,
+     "max": 62.3
+    },
+    "build": {
+     "median": 62.0,
+     "min": 61.4,
+     "max": 62.3
+    },
+    "work": {
+     "median": 59.4,
+     "min": 58.6,
+     "max": 59.6
+    },
+    "read": {
+     "median": 51.8,
+     "min": 51.8,
+     "max": 51.8
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 66.0,
+     "min": 66.0,
+     "max": 66.0
+    },
+    "build": {
+     "median": 66.0,
+     "min": 66.0,
+     "max": 66.0
+    },
+    "work": {
+     "median": 23.7,
+     "min": 23.6,
+     "max": 23.8
+    },
+    "read": {
+     "median": 42.9,
+     "min": 42.8,
+     "max": 42.9
+    }
+   }
+  },
+  "REES46_COSMETICS-W8/0.00011048543456039807": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 279.8,
+     "min": 277.1,
+     "max": 281.4
+    },
+    "build": {
+     "median": 271.3,
+     "min": 271.1,
+     "max": 272.7
+    },
+    "work": {
+     "median": 279.8,
+     "min": 277.1,
+     "max": 281.4
+    },
+    "read": {
+     "median": 263.4,
+     "min": 261.6,
+     "max": 264.9
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 292.3,
+     "min": 292.3,
+     "max": 292.9
+    },
+    "build": {
+     "median": 282.3,
+     "min": 282.3,
+     "max": 283.0
+    },
+    "work": {
+     "median": 292.3,
+     "min": 292.3,
+     "max": 292.9
+    },
+    "read": {
+     "median": 272.2,
+     "min": 271.6,
+     "max": 272.6
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 144.2,
+     "min": 143.9,
+     "max": 144.4
+    },
+    "build": {
+     "median": 144.2,
+     "min": 143.9,
+     "max": 144.4
+    },
+    "work": {
+     "median": 75.6,
+     "min": 75.5,
+     "max": 75.6
+    },
+    "read": {
+     "median": 71.6,
+     "min": 71.4,
+     "max": 71.8
+    }
+   }
+  },
+  "REES46_COSMETICS-W8/0.00015625": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 224.0,
+     "min": 223.4,
+     "max": 225.2
+    },
+    "build": {
+     "median": 219.6,
+     "min": 219.5,
+     "max": 219.8
+    },
+    "work": {
+     "median": 224.0,
+     "min": 223.4,
+     "max": 225.2
+    },
+    "read": {
+     "median": 210.4,
+     "min": 210.3,
+     "max": 211.9
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 235.4,
+     "min": 234.9,
+     "max": 235.6
+    },
+    "build": {
+     "median": 230.5,
+     "min": 229.6,
+     "max": 230.6
+    },
+    "work": {
+     "median": 235.4,
+     "min": 234.9,
+     "max": 235.6
+    },
+    "read": {
+     "median": 221.3,
+     "min": 219.2,
+     "max": 222.9
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 133.2,
+     "min": 133.1,
+     "max": 133.2
+    },
+    "build": {
+     "median": 133.2,
+     "min": 133.1,
+     "max": 133.2
+    },
+    "work": {
+     "median": 63.3,
+     "min": 63.1,
+     "max": 63.4
+    },
+    "read": {
+     "median": 71.6,
+     "min": 71.5,
+     "max": 71.6
+    }
+   }
+  },
+  "REES46_COSMETICS-W8/0.00022097086912079613": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 177.7,
+     "min": 177.5,
+     "max": 178.6
+    },
+    "build": {
+     "median": 175.9,
+     "min": 175.9,
+     "max": 177.8
+    },
+    "work": {
+     "median": 177.7,
+     "min": 177.5,
+     "max": 178.6
+    },
+    "read": {
+     "median": 166.8,
+     "min": 166.7,
+     "max": 168.9
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 189.3,
+     "min": 189.2,
+     "max": 189.8
+    },
+    "build": {
+     "median": 186.3,
+     "min": 185.8,
+     "max": 186.7
+    },
+    "work": {
+     "median": 189.3,
+     "min": 189.2,
+     "max": 189.8
+    },
+    "read": {
+     "median": 177.9,
+     "min": 177.7,
+     "max": 178.6
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 125.9,
+     "min": 125.9,
+     "max": 126.1
+    },
+    "build": {
+     "median": 125.9,
+     "min": 125.9,
+     "max": 126.1
+    },
+    "work": {
+     "median": 55.2,
+     "min": 55.0,
+     "max": 55.3
+    },
+    "read": {
+     "median": 71.6,
+     "min": 71.6,
+     "max": 71.8
+    }
+   }
+  },
+  "REES46_MULTI-W8/7.8125e-05": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 395.6,
+     "min": 394.6,
+     "max": 406.5
+    },
+    "build": {
+     "median": 395.6,
+     "min": 394.6,
+     "max": 406.5
+    },
+    "work": {
+     "median": 357.2,
+     "min": 356.7,
+     "max": 361.7
+    },
+    "read": {
+     "median": 342.6,
+     "min": 342.2,
+     "max": 342.9
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 398.6,
+     "min": 397.1,
+     "max": 399.4
+    },
+    "build": {
+     "median": 398.6,
+     "min": 397.1,
+     "max": 399.4
+    },
+    "work": {
+     "median": 360.7,
+     "min": 358.7,
+     "max": 364.4
+    },
+    "read": {
+     "median": 343.9,
+     "min": 342.2,
+     "max": 344.4
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 344.1,
+     "min": 343.4,
+     "max": 344.4
+    },
+    "build": {
+     "median": 344.1,
+     "min": 343.4,
+     "max": 344.4
+    },
+    "work": {
+     "median": 79.1,
+     "min": 78.7,
+     "max": 80.2
+    },
+    "read": {
+     "median": 267.1,
+     "min": 266.1,
+     "max": 267.8
+    }
+   }
+  },
+  "REES46_MULTI-W8/0.000251639114367071": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 370.2,
+     "min": 368.6,
+     "max": 370.5
+    },
+    "build": {
+     "median": 370.2,
+     "min": 368.6,
+     "max": 370.5
+    },
+    "work": {
+     "median": 330.0,
+     "min": 329.7,
+     "max": 330.9
+    },
+    "read": {
+     "median": 318.3,
+     "min": 318.0,
+     "max": 318.9
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 369.4,
+     "min": 367.8,
+     "max": 380.9
+    },
+    "build": {
+     "median": 369.4,
+     "min": 367.8,
+     "max": 380.9
+    },
+    "work": {
+     "median": 331.2,
+     "min": 329.0,
+     "max": 333.5
+    },
+    "read": {
+     "median": 319.7,
+     "min": 317.6,
+     "max": 320.0
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 333.1,
+     "min": 331.6,
+     "max": 334.2
+    },
+    "build": {
+     "median": 333.1,
+     "min": 331.6,
+     "max": 334.2
+    },
+    "work": {
+     "median": 66.5,
+     "min": 65.6,
+     "max": 66.8
+    },
+    "read": {
+     "median": 267.9,
+     "min": 267.8,
+     "max": 269.3
+    }
+   }
+  },
+  "REES46_MULTI-W8/0.0014865088937534012": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 355.6,
+     "min": 354.2,
+     "max": 357.9
+    },
+    "build": {
+     "median": 355.6,
+     "min": 354.2,
+     "max": 357.9
+    },
+    "work": {
+     "median": 314.5,
+     "min": 314.0,
+     "max": 314.7
+    },
+    "read": {
+     "median": 306.8,
+     "min": 306.0,
+     "max": 307.1
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 359.2,
+     "min": 355.2,
+     "max": 365.5
+    },
+    "build": {
+     "median": 359.2,
+     "min": 355.2,
+     "max": 365.5
+    },
+    "work": {
+     "median": 315.4,
+     "min": 313.8,
+     "max": 317.3
+    },
+    "read": {
+     "median": 307.0,
+     "min": 306.0,
+     "max": 309.5
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 326.1,
+     "min": 326.0,
+     "max": 327.2
+    },
+    "build": {
+     "median": 326.1,
+     "min": 326.0,
+     "max": 327.2
+    },
+    "work": {
+     "median": 58.4,
+     "min": 58.2,
+     "max": 59.1
+    },
+    "read": {
+     "median": 268.7,
+     "min": 267.8,
+     "max": 268.8
+    }
+   }
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 8386.2,
+     "min": 8369.3,
+     "max": 8388.2
+    },
+    "build": {
+     "median": 8347.7,
+     "min": 8344.2,
+     "max": 8350.6
+    },
+    "work": {
+     "median": 8386.2,
+     "min": 8369.3,
+     "max": 8388.2
+    },
+    "read": {
+     "median": 8187.7,
+     "min": 8184.8,
+     "max": 8191.4
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 8248.7,
+     "min": 8239.5,
+     "max": 8250.5
+    },
+    "build": {
+     "median": 8185.3,
+     "min": 8183.9,
+     "max": 8191.7
+    },
+    "work": {
+     "median": 8248.7,
+     "min": 8239.5,
+     "max": 8250.5
+    },
+    "read": {
+     "median": 8033.7,
+     "min": 8031.7,
+     "max": 8033.9
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 3365.1,
+     "min": 3363.7,
+     "max": 3365.6
+    },
+    "build": {
+     "median": 3365.1,
+     "min": 3363.7,
+     "max": 3365.6
+    },
+    "work": {
+     "median": 1372.1,
+     "min": 1372.1,
+     "max": 1372.9
+    },
+    "read": {
+     "median": 2022.0,
+     "min": 2020.6,
+     "max": 2022.5
+    }
+   }
+  },
+  "HM-W8/9.702014156824094e-05": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 3450.8,
+     "min": 3444.3,
+     "max": 3450.9
+    },
+    "build": {
+     "median": 3450.8,
+     "min": 3444.3,
+     "max": 3450.9
+    },
+    "work": {
+     "median": 2430.7,
+     "min": 2423.8,
+     "max": 2432.7
+    },
+    "read": {
+     "median": 2318.8,
+     "min": 2313.6,
+     "max": 2320.7
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 3450.4,
+     "min": 3444.2,
+     "max": 3450.9
+    },
+    "build": {
+     "median": 3450.4,
+     "min": 3444.2,
+     "max": 3450.9
+    },
+    "work": {
+     "median": 2397.5,
+     "min": 2394.6,
+     "max": 2399.8
+    },
+    "read": {
+     "median": 2274.0,
+     "min": 2271.2,
+     "max": 2277.1
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 2956.6,
+     "min": 2955.1,
+     "max": 2957.5
+    },
+    "build": {
+     "median": 2956.6,
+     "min": 2955.1,
+     "max": 2957.5
+    },
+    "work": {
+     "median": 951.1,
+     "min": 942.9,
+     "max": 951.2
+    },
+    "read": {
+     "median": 2022.0,
+     "min": 2020.5,
+     "max": 2022.9
+    }
+   }
+  },
+  "HM-W8/0.0002627801297667858": {
+   "IncHAUSP-BT": {
+    "runs": 3,
+    "peak": {
+     "median": 3196.0,
+     "min": 3195.3,
+     "max": 3199.3
+    },
+    "build": {
+     "median": 3196.0,
+     "min": 3195.3,
+     "max": 3199.3
+    },
+    "work": {
+     "median": 1368.1,
+     "min": 1361.8,
+     "max": 1370.2
+    },
+    "read": {
+     "median": 1953.9,
+     "min": 1952.4,
+     "max": 1956.5
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 3,
+    "peak": {
+     "median": 3197.2,
+     "min": 3196.8,
+     "max": 3198.0
+    },
+    "build": {
+     "median": 3197.2,
+     "min": 3196.8,
+     "max": 3198.0
+    },
+    "work": {
+     "median": 1370.8,
+     "min": 1368.9,
+     "max": 1371.5
+    },
+    "read": {
+     "median": 1954.5,
+     "min": 1954.0,
+     "max": 1956.5
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 3,
+    "peak": {
+     "median": 2733.7,
+     "min": 2733.5,
+     "max": 2741.8
+    },
+    "build": {
+     "median": 2733.7,
+     "min": 2733.5,
+     "max": 2741.8
+    },
+    "work": {
+     "median": 723.8,
+     "min": 715.9,
+     "max": 723.9
+    },
+    "read": {
+     "median": 2021.6,
+     "min": 2021.4,
+     "max": 2022.0
+    }
+   }
+  }
+ }
+}

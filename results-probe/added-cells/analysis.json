@@ -1,0 +1,47 @@
+{
+ "source": "results-probe/added-cells",
+ "commits": [
+  "1a14b51"
+ ],
+ "values_compared": 249,
+ "problems": [],
+ "stopped": {},
+ "daily": {
+  "update_ms": {
+   "U-HPAUSM-2025": 34641.78
+  },
+  "phases_ms": {
+   "U-HPAUSM-2025": {
+    "read": 4956.079,
+    "build": 4144.924,
+    "update": 0.0,
+    "search": 25540.455
+   }
+  },
+  "vs": {
+   "EHAUSM-2020": null,
+   "U-HPAUSM-2025": null,
+   "IncHAUSP-BT[forward]": null
+  },
+  "mined_again": []
+ },
+ "limit": {
+  "1.0": {
+   "update_ms": 370871.529,
+   "mined_again": 9,
+   "vs_10": null,
+   "vs_ehausm": null
+  },
+  "10.0": {
+   "update_ms": 93198.678,
+   "mined_again": 0,
+   "vs_10": null,
+   "vs_ehausm": null
+  }
+ },
+ "control": {
+  "TAFENG-W8/0.001006556457468284 IncHAUSP-BT": 2.2594,
+  "TAFENG-W8/0.001006556457468284 EHAUSM-2020": 2.065,
+  "HM-W8/2.6450303651111185e-05 IncHAUSP-BT": 1.9942
+ }
+}

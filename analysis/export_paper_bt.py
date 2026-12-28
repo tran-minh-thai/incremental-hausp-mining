@@ -11,7 +11,9 @@ Sources, all inside the repository:
   results-probe/inchausp-bt-results/summary.json   every pattern set against EHAUSM's; no times
   results-invariant/inchausp-bt-check/          the class against the definitions on random databases, with injected faults
   results-invariant/ehausm-check/               EHAUSM against an exhaustive enumeration on random databases
-  results-gen2/live-mem/                        live heap (analysis/analyze_live_heap.py); null in the output until it is measured
+  results-gen2/added-cells/                     the daily cell measured later, the size limit on H&M, and the live heap by phase, the input list
+                                                emptied once the structures are built (analysis/analyze_added_cells.py, analyze_live_heap.py)
+  results-invariant/streamed-result/            the results of that daily cell, compared by hash over its arms (analysis/count_streamed_result.py)
   results-gen2/static-miners/                   two static miners in one campaign (analysis/analyze_static_miners.py); null until it is measured
   results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
   datasets/maint/<NAME>-<W8|D56>/               the inputs, checked against MANIFEST.sha256; results-gen2/paper-bt/
@@ -37,8 +39,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
 import analyze_batch_update as abu  # noqa: E402
+import analyze_added_cells as added  # noqa: E402
 import common  # noqa: E402
 import count_result_change as change  # noqa: E402
+import count_streamed_result as streamed  # noqa: E402
 import count_update_work as work  # noqa: E402
 import export_paper_v2 as v2  # noqa: E402
 import rank_correlations  # noqa: E402
@@ -48,6 +52,8 @@ OUT = ROOT / "results-gen2" / "paper-bt"
 BASE = ROOT / "results-gen2" / "batch-update"
 BT, FORWARD, EHAUSM = res.ARMS
 SCHEDULES = ("W8", "D56")
+ADDED = ROOT / added.DIR
+DAILY = f"{added.DAILY[0]}/{float(added.DAILY[1])}"
 
 
 def fail(msg):
@@ -56,10 +62,10 @@ def fail(msg):
 
 
 def timed():
-    """{(cell, xi, arm): {repetition: {batch: row}}} of the timed runs."""
+    """{(cell, xi, arm): {repetition: {batch: row}}} of the timed runs, the cell measured later included."""
     out = {}
-    with open(BASE / "exp17" / "experiment17_batch_update.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+    for d in (BASE, ADDED):
+        for r in csv.DictReader(l for l in (d / added.CSV).read_text(encoding="utf-8").splitlines() if not l.startswith("#")):
             if r["dataset"] != "dataset":
                 out.setdefault((f"{r['dataset']}-{r['schedule']}", float(r["xi"]), r["arm"]), {}).setdefault(int(r["rep"]), {})[int(r["batch"])] = r
     return out
@@ -67,9 +73,9 @@ def timed():
 
 def cells(analysis, rows):
     out = {}
-    for cell, xi in res.CELLS:
+    for cell, xi in res.CELLS + res.ADDED:
         k = f"{cell}/{float(xi)}"
-        a = analysis["cells"][k]
+        a = analysis[k]
         total = lambda arm, f: {rp: sum(f(b, r) for b, r in v.items()) for rp, v in rows[(cell, float(xi), arm)].items()}
         update = lambda b, r: int(r["total_ns"]) if b else 0
         no_read = lambda b, r: int(r["total_ns"]) - int(r["read_ns"]) if b else 0
@@ -85,7 +91,11 @@ def cells(analysis, rows):
         if len(w) != res.batches(cell):
             fail(f"{k}: update-work covers {len(w)} of {res.batches(cell)} batches; run analysis/count_update_work.py")
         bt = rows[(cell, float(xi), BT)][1]
+        fw = rows[(cell, float(xi), FORWARD)][1]
         kept = [b for b in w if b and w[b]["mined_again"] == "0"]
+        both = [b for b in kept if fw[b]["mined_again"] == "0"]
+        in_both = lambda t, col: sum(int(t[b][col]) for b in both)
+        again = lambda b, r: int(r["total_ns"]) if b and r["mined_again"] == "1" else 0
         out[k] = {
             "dataset": cell.rsplit("-", 1)[0], "schedule": cell.rsplit("-", 1)[1], "xi": xi, "batches": a["batches"],
             "patterns_last": a["patterns_last"], "update_ms": a["update_ms"], "load_ms": a["load_ms"], "phases_ms": a["phases_ms"],
@@ -105,8 +115,10 @@ def cells(analysis, rows):
             "batches_kept": len(kept), "occurrences_sum": sum(int(w[b]["occurrences"]) for b in kept),
             "positions_changed_sum": sum(int(w[b]["positions_changed"]) for b in kept),
             "positions_evaluated_sum": sum(int(w[b]["positions_evaluated"]) for b in kept),
-            "forward_positions_changed_sum": sum(int(r["positions_changed"]) for b, r in rows[(cell, float(xi), FORWARD)][1].items() if b),
-            "forward_positions_evaluated_sum": sum(int(r["positions_evaluated"]) for b, r in rows[(cell, float(xi), FORWARD)][1].items() if b),
+            # the reading of the two trees, over the batches that neither mines again
+            "batches_kept_by_both": len(both), "forward_mined_again": [b for b in sorted(fw) if fw[b]["mined_again"] == "1"],
+            "read_by_both": {arm: {c: in_both(t, f"positions_{c}") for c in ("changed", "evaluated")} for arm, t in ((BT, bt), (FORWARD, fw))},
+            "remine_share": round(statistics.median(x / y for x, y in zip(total(BT, again).values(), total(BT, update).values())), 4),
             "series_ms": {arm: [statistics.median(int(v[b]["total_ns"]) for v in rows[(cell, float(xi), arm)].values()) / 1e6
                                 for b in range(a["batches"] + 1)] for arm in res.ARMS}}
         if a["update_ms"][BT] != round(statistics.median(total(BT, update).values()) / 1e6, 3):
@@ -153,6 +165,19 @@ def result_change():
             "patterns": n, "patterns_first": n[0], "patterns_last": n[-1], "absent_from_first": int(rows[-1]["absent_from_base"]),
             change.ABSENT: 0, change.WITH_TOP: 0,  # replaced below where a final pattern is of one customer
             **{k: int(v) if v.isdigit() else v for k, v in facts.items() if not k.startswith("example_")}}
+    # the cell measured later: its rows from the streamed results; its first and last result are those of the weekly schedule, which
+    # reaches the same data (count_streamed_result compares their sizes)
+    cell, xi = added.DAILY
+    week, rows, own = f"{cell.replace('-D56', '-W8')}/{float(xi)}", added.streamed(BT), streamed.owners()
+    n = [int(r["patterns"]) for r in rows]
+    median = lambda col, of: statistics.median(int(rows[b][col]) / of(b) for b in range(1, len(rows)))
+    if (n[0], n[-1], int(rows[-1]["absent_from_base"])) != tuple(out[week][c] for c in ("patterns_first", "patterns_last", "absent_from_first")):
+        fail("the added cell does not start and end as its weekly schedule does")
+    top = own[max(own)]
+    out[DAILY] = {**{k: v for k, v in out[week].items() if k != "top_occurrence_batch"}, "patterns": n,
+                  "entering_median": median("entering", lambda b: n[b]), "leaving_median": median("leaving", lambda b: n[b - 1]),
+                  "largest": {"batch": int(top["batch"]), "patterns": int(top["patterns"]), "top_customer": top["top_customer"],
+                              "top_customer_patterns": int(top["top_customer_patterns"])}}
     return out
 
 
@@ -167,8 +192,12 @@ def exactness():
     wrong = [int(x) for l in text.splitlines() if "fault=none" in l for x in re.findall(r"wrong (\d+)|over (\d+)", l) for x in x if x]
     if any(wrong) or not wrong or set(faults.values()) != {"True"}:
         fail(f"{files[-1].name}: a check without a fault failed, or a fault was not caught")
-    return {"cells": s["cells"], "batches_compared": s["compared_and_different"],
-            "max_length": {k: v["max_length"] for k, v in s["detail"].items()},
+    # the cell measured later: count, sum of the hashes of "pattern TAB utility" and lengths of every batch
+    ref = added.streamed(EHAUSM)
+    longest = max(int(x.split(":")[0]) for r in ref for x in r["lengths"].split())
+    return {"cells": s["cells"] + 1, "cells_by_hash": 1, "batches_by_hash": len(ref),
+            "batches_compared": {m: [v[0] + len(ref), v[1]] for m, v in s["compared_and_different"].items()},
+            "max_length": {**{k: v["max_length"] for k, v in s["detail"].items()}, " ".join(added.DAILY): longest},
             "random_databases": sum(int(m) for m in re.findall(r"^databases=(\d+) .*fault=none", text, re.M)), "random_compared": total,
             "faults": sorted(faults), "file": files[-1].name}
 
@@ -185,16 +214,14 @@ def ehausm_enumeration():
 
 
 def live_heap():
-    """Median over the repetitions of the plan live-heap; None until its runs are in."""
-    f = ROOT / "results-gen2" / "live-mem" / "analysis.json"        # its runs are being measured again (plan added-cells)
-    d = json.loads(f.read_text(encoding="utf-8"))["live_heap_mb"]
+    """Largest live heap by phase, medians over the repetitions of the plan added-cells."""
+    d = json.loads((ADDED / "live-mem" / "analysis.json").read_text(encoding="utf-8"))["live_heap_mb"]
     runs = {v["runs"] for c in d.values() for v in c.values()}
     if len(runs) != 1:
         fail(f"live heap: numbers of repetitions differ: {runs}")
-    bt, eh = "IncHAUSP-BT", "EHAUSM-2020"
-    overlap = sorted(k for k, c in d.items() if c[bt]["min"] <= c[eh]["max"] and c[eh]["min"] <= c[bt]["max"])
-    return {"live_heap_mb": {k: {m: v["median"] for m, v in c.items()} for k, c in d.items()}, "live_heap_repetitions": runs.pop(),
-            "live_heap_overlap": overlap}        # cells where the runs of the two arms do not separate
+    overlap = sorted(k for k, c in d.items() if c[BT]["peak"]["min"] <= c[EHAUSM]["peak"]["max"] and c[EHAUSM]["peak"]["min"] <= c[BT]["peak"]["max"])
+    return {"live_heap_mb": {k: {m: {p: v[p]["median"] for p in ("peak", "build", "work")} for m, v in c.items()} for k, c in d.items()},
+            "live_heap_repetitions": runs.pop(), "live_heap_overlap": overlap}        # cells where the runs of the two arms do not separate
 
 
 def static_miners():
@@ -207,7 +234,10 @@ def static_miners():
     if len(d["cells"]) != len(res.CELLS):
         fail(f"static miners: {len(d['cells'])} cells")
     keep = ("update_ms", "vs_ehausm", "vs_uhpausm", "uhpausm_vs_ehausm", "nodes")
-    return {"static_miners": {"cells": {k: {x: c[x] for x in keep} for k, c in d["cells"].items()},
+    a = json.loads((ADDED / "analysis.json").read_text(encoding="utf-8"))["daily"]         # the four arms of the added cell ran side by side
+    own = {"update_ms": {m: v for m, v in a["update_ms"].items() if m != FORWARD}, "vs_ehausm": a["vs"][EHAUSM], "vs_uhpausm": a["vs"][added.UHPAUSM],
+           "uhpausm_vs_ehausm": a["uhpausm_vs_ehausm"], "nodes": a["nodes"]}
+    return {"static_miners": {"cells": {**{k: {x: c[x] for x in keep} for k, c in d["cells"].items()}, DAILY: own},
                               "outcome_differs_from_main_campaign": d["outcome_differs_from_main_campaign"]}}
 
 
@@ -247,19 +277,25 @@ def protocol(prov):
 
 
 def main():
-    subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / "analyze_batch_update.py")], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
+    for f in ("analyze_batch_update.py", "analyze_added_cells.py", "analyze_live_heap.py"):
+        subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / f)], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
     if work.compare():
         fail("the counts of update work do not match the timed runs")
     if change.compare():
         fail("the counts of the changes of the result do not match the recorded results")
+    if streamed.compare():
+        fail("the streamed results of the added cell differ over its arms")
+    more = json.loads((ADDED / "analysis.json").read_text(encoding="utf-8"))
     analysis = json.loads((BASE / "analysis.json").read_text(encoding="utf-8"))
-    if analysis["problems"]:
+    if analysis["problems"] or more["problems"]:
         fail("the analysis of experiment 17 reports a problem")
     prov, _ = abu.ae.read(BASE / "exp17" / "experiment17_batch_update.csv")
     if len(prov) != 1:
         fail(f"more than one environment: {prov}")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"cells": cells(analysis, timed()), "rank_correlations": None, "cap": analysis["cap"], **live_heap(), **static_miners(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
+    limit = {c: {k: v for k, v in x.items() if v is not None and k != "vs_ehausm"} for c, x in more["limit"].items()}
+    data = {"cells": cells({**analysis["cells"], DAILY: more["daily"]["summary"]}, timed()), "rank_correlations": None,
+            "cap": {**analysis["cap"], f"{added.LIMIT[0]}/{float(added.LIMIT[1])}": limit}, **live_heap(), **static_miners(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     data["rank_correlations"] = rank_correlations.coefficients(data["cells"])
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))

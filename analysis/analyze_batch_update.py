@@ -51,6 +51,24 @@ def index(rows):
     return out
 
 
+def summary(t, c):
+    """Times, outcomes and series of one cell; t: index() of its runs, three arms at the size limit 10."""
+    arms = {m: t[(c, m, "0" if m == EHAUSM else "10.0")] for m in res.ARMS}
+    ms = lambda v: round(statistics.median(v) / 1e6, 3)
+    tot = {(c, m): {r: sum(int(x["total_ns"]) for b, x in rows.items() if b) for r, rows in runs.items()} for m, runs in arms.items()}
+    load = {(c, m): {r: int(rows[0]["total_ns"]) for r, rows in runs.items()} for m, runs in arms.items()}
+    bt, eh = arms[BT], arms[EHAUSM]
+    series = {b: (ms([int(rows[b]["total_ns"]) for rows in bt.values()]), ms([int(rows[b]["total_ns"]) for rows in eh.values()]))
+              for b in range(res.batches(c[0]))}
+    return {"update_ms": {m: ms(tot[(c, m)].values()) for m in arms}, "load_ms": {m: ms(load[(c, m)].values()) for m in arms},
+            "vs_ehausm": ae.compare(tot, c, BT, EHAUSM), "vs_forward": ae.compare(tot, c, BT, FORWARD), "load_vs_ehausm": ae.compare(load, c, BT, EHAUSM),
+            "phases_ms": {m: {p[:-3]: ms([sum(int(r[p]) for b, r in rows.items() if b) for rows in runs.values()]) for p in PHASES} for m, runs in arms.items()},
+            "batches": res.batches(c[0]) - 1, "batches_faster": sum(x < y for b, (x, y) in series.items() if b),
+            "mined_again": [b for b, r in bt[1].items() if r["mined_again"] == "1"],
+            "largest_tree_share": round(max(int(r["tree_size"]) / (10 * int(r["occurrences"])) for r in bt[1].values()), 4),
+            "patterns_last": int(bt[1][max(bt[1])]["patterns"]), "series_ms": series}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results-gen2/batch-update")
@@ -125,28 +143,9 @@ def main() -> int:
         ms = lambda v: round(statistics.median(v) / 1e6, 3)
         t = tables["time"]
         cells = [(c, float(x)) for c, x in res.CELLS if ((c, float(x)), BT, "10.0") in t]
-        tot, load = {}, {}
-        for (c, m, _), runs in t.items():
-            tot[(c, m)] = {r: total(rows) for r, rows in runs.items()}
-            load[(c, m)] = {r: int(rows[0]["total_ns"]) for r, rows in runs.items()}
         detail = {}
         for c in cells:
-            d = {"update_ms": {m: ms(tot[(c, m)].values()) for m in res.ARMS}, "load_ms": {m: ms(load[(c, m)].values()) for m in res.ARMS},
-                 "vs_ehausm": ae.compare(tot, c, BT, EHAUSM), "vs_forward": ae.compare(tot, c, BT, FORWARD),
-                 "load_vs_ehausm": ae.compare(load, c, BT, EHAUSM)}
-            for m in res.ARMS:
-                runs = t[(c, m, "0" if m == EHAUSM else "10.0")]
-                d.setdefault("phases_ms", {})[m] = {p[:-3]: ms([sum(int(r[p]) for b, r in rows.items() if b) for rows in runs.values()]) for p in PHASES}
-            bt, eh = t[(c, BT, "10.0")], t[(c, EHAUSM, "0")]
-            series = {b: (ms([rows[b]["total_ns"] and int(rows[b]["total_ns"]) for rows in bt.values()]),
-                          ms([int(rows[b]["total_ns"]) for rows in eh.values()])) for b in range(res.batches(c[0]))}
-            d["batches"] = res.batches(c[0]) - 1
-            d["batches_faster"] = sum(x < y for b, (x, y) in series.items() if b)
-            d["mined_again"] = [b for b, r in bt[1].items() if r["mined_again"] == "1"]
-            d["largest_tree_share"] = round(max(int(r["tree_size"]) / (10 * int(r["occurrences"])) for r in bt[1].values()), 4)
-            d["patterns_last"] = int(bt[1][max(bt[1])]["patterns"])
-            d["series_ms"] = series
-            detail[f"{c[0]}/{c[1]}"] = d
+            detail[f"{c[0]}/{c[1]}"] = summary(t, c)
         f = lambda r: f"{r['ratio_of_medians']} [{r['ci95'][0]}, {r['ci95'][1]}] {r['outcome']}"
         lines += ["Total time of the update batches, medians; ratio = IncHAUSP-BT over the other arm (below 1: IncHAUSP-BT is faster).", "",
                   "| cell | IncHAUSP-BT ms | EHAUSM ms | forward ms | against EHAUSM | against forward | batches faster | mined again | load against EHAUSM |",

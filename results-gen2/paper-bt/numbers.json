@@ -94,6 +94,100 @@
     }
    }
   },
+  "HM-W8/2.6450303651111185e-05": {
+   "1.0": {
+    "mined_again": 9,
+    "update_ms": 184007.307,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      3.9526,
+      4.0057
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      3.997,
+      3.9526,
+      4.0057
+     ],
+     "per_rep_sd": 0.0285,
+     "ratio_of_medians": 3.9669,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "10.0": {
+    "mined_again": 0,
+    "update_ms": 46385.971
+   },
+   "2.0": {
+    "mined_again": 9,
+    "update_ms": 203752.204,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      4.3294,
+      4.4696
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      4.4696,
+      4.3925,
+      4.3294
+     ],
+     "per_rep_sd": 0.0702,
+     "ratio_of_medians": 4.3925,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   },
+   "20.0": {
+    "mined_again": 0,
+    "update_ms": 46562.284,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.9925,
+      1.0118
+     ],
+     "outcome": "tie",
+     "per_rep": [
+      1.0118,
+      0.9982,
+      0.9925
+     ],
+     "per_rep_sd": 0.0099,
+     "ratio_of_medians": 1.0038,
+     "repetitions": 3,
+     "repetitions_above_1": 1
+    }
+   },
+   "5.0": {
+    "mined_again": 9,
+    "update_ms": 257222.549,
+    "vs_10": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      5.4324,
+      5.5874
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      5.5874,
+      5.5808,
+      5.4324
+     ],
+     "per_rep_sd": 0.0876,
+     "ratio_of_medians": 5.5453,
+     "repetitions": 3,
+     "repetitions_above_1": 3
+    }
+   }
+  },
   "REES46_COSMETICS-D56/0.00022097086912079613": {
    "1.0": {
     "mined_again": 57,
@@ -570,9 +664,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "HM",
-   "forward_positions_changed_sum": 77747241,
-   "forward_positions_evaluated_sum": 5052636,
+   "forward_mined_again": [],
    "items_entered": [
     1699,
     3,
@@ -700,12 +794,23 @@
    },
    "positions_changed_sum": 25313047,
    "positions_evaluated_sum": 7775217,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 25313047,
+     "evaluated": 7775217
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 77747241,
+     "evaluated": 5052636
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2759,
     "IncHAUSP-BT": 0.0221
    },
    "recorded_per_tree_max": 1.3873505996822967e-05,
    "referred_per_tree_max": 2.1436278281001025e-05,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -992,9 +1097,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "HM",
-   "forward_positions_changed_sum": 6673416830,
-   "forward_positions_evaluated_sum": 675318234,
+   "forward_mined_again": [],
    "items_entered": [
     29038,
     34,
@@ -1122,12 +1227,23 @@
    },
    "positions_changed_sum": 3439210218,
    "positions_evaluated_sum": 663941227,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 3439210218,
+     "evaluated": 663941227
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 6673416830,
+     "evaluated": 675318234
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.0407,
     "IncHAUSP-BT": 0.0013
    },
    "recorded_per_tree_max": 2.309019088064996e-05,
    "referred_per_tree_max": 0.00037711912558970273,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -1414,9 +1530,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "HM",
-   "forward_positions_changed_sum": 1595242300,
-   "forward_positions_evaluated_sum": 39951314,
+   "forward_mined_again": [],
    "items_entered": [
     9136,
     10,
@@ -1544,12 +1660,23 @@
    },
    "positions_changed_sum": 771473100,
    "positions_evaluated_sum": 49960443,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 771473100,
+     "evaluated": 49960443
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 1595242300,
+     "evaluated": 39951314
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.0909,
     "IncHAUSP-BT": 0.0039
    },
    "recorded_per_tree_max": 5.594707062828898e-06,
    "referred_per_tree_max": 1.8458452523594563e-05,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -1836,9 +1963,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "HM",
-   "forward_positions_changed_sum": 59785308,
-   "forward_positions_evaluated_sum": 4776380,
+   "forward_mined_again": [],
    "items_entered": [
     1699,
     14,
@@ -1918,12 +2045,23 @@
    },
    "positions_changed_sum": 23571211,
    "positions_evaluated_sum": 7266148,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 23571211,
+     "evaluated": 7266148
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 59785308,
+     "evaluated": 4776380
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2725,
     "IncHAUSP-BT": 0.018
    },
    "recorded_per_tree_max": 1.3777995163923698e-05,
    "referred_per_tree_max": 2.0948257803226033e-05,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -2066,9 +2204,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "HM",
-   "forward_positions_changed_sum": 3988325063,
-   "forward_positions_evaluated_sum": 396927691,
+   "forward_mined_again": [],
    "items_entered": [
     29038,
     227,
@@ -2148,12 +2286,23 @@
    },
    "positions_changed_sum": 2550566371,
    "positions_evaluated_sum": 334753876,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 2550566371,
+     "evaluated": 334753876
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 3988325063,
+     "evaluated": 396927691
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.0404,
     "IncHAUSP-BT": 0.0013
    },
    "recorded_per_tree_max": 2.0015819207001182e-05,
    "referred_per_tree_max": 0.00037426905319176636,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -2296,9 +2445,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "HM",
-   "forward_positions_changed_sum": 1069763902,
-   "forward_positions_evaluated_sum": 34866144,
+   "forward_mined_again": [],
    "items_entered": [
     9136,
     67,
@@ -2378,12 +2527,23 @@
    },
    "positions_changed_sum": 632478461,
    "positions_evaluated_sum": 44018136,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 632478461,
+     "evaluated": 44018136
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 1069763902,
+     "evaluated": 34866144
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.0955,
     "IncHAUSP-BT": 0.0031
    },
    "recorded_per_tree_max": 5.585538439460712e-06,
    "referred_per_tree_max": 1.843692377857619e-05,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -2526,9 +2686,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 96184102,
-   "forward_positions_evaluated_sum": 156329177,
+   "forward_mined_again": [],
    "items_entered": [
     8228,
     50,
@@ -2656,12 +2816,23 @@
    },
    "positions_changed_sum": 59339780,
    "positions_evaluated_sum": 69536900,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 59339780,
+     "evaluated": 69536900
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 96184102,
+     "evaluated": 156329177
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.1138,
     "IncHAUSP-BT": 0.0105
    },
    "recorded_per_tree_max": 0.0011440243922557888,
    "referred_per_tree_max": 0.006582572123206991,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -2948,9 +3119,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 68112724,
-   "forward_positions_evaluated_sum": 77622151,
+   "forward_mined_again": [],
    "items_entered": [
     5953,
     40,
@@ -3078,12 +3249,23 @@
    },
    "positions_changed_sum": 43438229,
    "positions_evaluated_sum": 34915365,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 43438229,
+     "evaluated": 34915365
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 68112724,
+     "evaluated": 77622151
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.1647,
     "IncHAUSP-BT": 0.0139
    },
    "recorded_per_tree_max": 0.0005251164619506146,
    "referred_per_tree_max": 0.001994136522168589,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -3370,9 +3552,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 49000960,
-   "forward_positions_evaluated_sum": 35712280,
+   "forward_mined_again": [],
    "items_entered": [
     4113,
     37,
@@ -3500,12 +3682,23 @@
    },
    "positions_changed_sum": 31420603,
    "positions_evaluated_sum": 17342604,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 31420603,
+     "evaluated": 17342604
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 49000960,
+     "evaluated": 35712280
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2048,
     "IncHAUSP-BT": 0.0175
    },
    "recorded_per_tree_max": 0.00025659786422600555,
    "referred_per_tree_max": 0.0006592418781972754,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -3792,9 +3985,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 65577934,
-   "forward_positions_evaluated_sum": 48894408,
+   "forward_mined_again": [],
    "items_entered": [
     8228,
     236,
@@ -3874,12 +4067,23 @@
    },
    "positions_changed_sum": 42881318,
    "positions_evaluated_sum": 27707193,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 42881318,
+     "evaluated": 27707193
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 65577934,
+     "evaluated": 48894408
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.1113,
     "IncHAUSP-BT": 0.0085
    },
    "recorded_per_tree_max": 0.0009555458145281166,
    "referred_per_tree_max": 0.006264635399837876,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -4022,9 +4226,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 46462883,
-   "forward_positions_evaluated_sum": 27355642,
+   "forward_mined_again": [],
    "items_entered": [
     5953,
     156,
@@ -4104,12 +4308,23 @@
    },
    "positions_changed_sum": 31147454,
    "positions_evaluated_sum": 16557642,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 31147454,
+     "evaluated": 16557642
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 46462883,
+     "evaluated": 27355642
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.147,
     "IncHAUSP-BT": 0.0109
    },
    "recorded_per_tree_max": 0.00041960626788041316,
    "referred_per_tree_max": 0.001920345430295895,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -4252,9 +4467,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "REES46_COSMETICS",
-   "forward_positions_changed_sum": 33382787,
-   "forward_positions_evaluated_sum": 14885431,
+   "forward_mined_again": [],
    "items_entered": [
     4113,
     132,
@@ -4334,12 +4549,23 @@
    },
    "positions_changed_sum": 22497599,
    "positions_evaluated_sum": 9483865,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 22497599,
+     "evaluated": 9483865
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 33382787,
+     "evaluated": 14885431
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.1922,
     "IncHAUSP-BT": 0.0129
    },
    "recorded_per_tree_max": 0.00024247842161154664,
    "referred_per_tree_max": 0.0006564788153550107,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -4482,9 +4708,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "REES46_MULTI",
-   "forward_positions_changed_sum": 60813567,
-   "forward_positions_evaluated_sum": 36582095,
+   "forward_mined_again": [],
    "items_entered": [
     439,
     29,
@@ -4612,12 +4838,23 @@
    },
    "positions_changed_sum": 19551886,
    "positions_evaluated_sum": 34538822,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 19551886,
+     "evaluated": 34538822
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 60813567,
+     "evaluated": 36582095
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.3396,
     "IncHAUSP-BT": 0.0322
    },
    "recorded_per_tree_max": 0.03843831756892735,
    "referred_per_tree_max": 0.2564098680922597,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -4904,9 +5141,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "REES46_MULTI",
-   "forward_positions_changed_sum": 10341508,
-   "forward_positions_evaluated_sum": 2159846,
+   "forward_mined_again": [],
    "items_entered": [
     97,
     1,
@@ -5034,12 +5271,23 @@
    },
    "positions_changed_sum": 3511506,
    "positions_evaluated_sum": 2562757,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 3511506,
+     "evaluated": 2562757
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 10341508,
+     "evaluated": 2159846
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.4449,
     "IncHAUSP-BT": 0.0701
    },
    "recorded_per_tree_max": 0.008874689385871494,
    "referred_per_tree_max": 0.02514587385384829,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -5322,13 +5570,467 @@
    },
    "xi": "0.0014865088937534012"
   },
+  "REES46_MULTI-D56/7.8125e-05": {
+   "batches": 56,
+   "batches_faster": 48,
+   "batches_kept": 49,
+   "batches_kept_by_both": 46,
+   "dataset": "REES46_MULTI",
+   "forward_mined_again": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "items_entered": [
+    1223,
+    97,
+    66,
+    49,
+    33,
+    45,
+    45,
+    29,
+    41,
+    34,
+    15,
+    17,
+    24,
+    16,
+    15,
+    14,
+    10,
+    17,
+    12,
+    12,
+    8,
+    13,
+    14,
+    6,
+    6,
+    6,
+    3,
+    10,
+    9,
+    7,
+    5,
+    11,
+    9,
+    7,
+    5,
+    6,
+    6,
+    10,
+    6,
+    6,
+    7,
+    0,
+    15,
+    75,
+    12,
+    8,
+    8,
+    5,
+    6,
+    7,
+    8,
+    10,
+    2,
+    6,
+    6,
+    7,
+    7
+   ],
+   "load_ms": {
+    "EHAUSM-2020": 812.067,
+    "IncHAUSP-BT": 1134.734,
+    "IncHAUSP-BT[forward]": 1138.618
+   },
+   "load_vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     1.3496,
+     1.4578
+    ],
+    "outcome": "loss",
+    "per_rep": [
+     1.4578,
+     1.4136,
+     1.377,
+     1.3496,
+     1.3976
+    ],
+    "per_rep_sd": 0.0406,
+    "ratio_of_medians": 1.3973,
+    "repetitions": 5,
+    "repetitions_above_1": 5
+   },
+   "mined_again": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "nodes_computed_sum": 1268419,
+   "nodes_new_sum": 1133316,
+   "nodes_resummed_sum": 84840,
+   "nodes_stored_sum": 2513936,
+   "occurrences_sum": 42890414,
+   "patterns_last": 6114,
+   "phase_share": {
+    "EHAUSM-2020": {
+     "build": 0.0158,
+     "read": 0.0136,
+     "search": 0.9706,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 0.0028,
+     "read": 0.0004,
+     "search": 0.9845,
+     "update": 0.0122
+    }
+   },
+   "phases_ms": {
+    "EHAUSM-2020": {
+     "build": 3288.827,
+     "read": 2825.667,
+     "search": 201842.068,
+     "update": 0.0
+    },
+    "IncHAUSP-BT": {
+     "build": 555.605,
+     "read": 72.944,
+     "search": 195000.951,
+     "update": 2434.95
+    },
+    "IncHAUSP-BT[forward]": {
+     "build": 564.326,
+     "read": 72.516,
+     "search": 198638.505,
+     "update": 7235.134
+    }
+   },
+   "positions_changed_sum": 161244137,
+   "positions_evaluated_sum": 139036375,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 156050828,
+     "evaluated": 133300268
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 572626426,
+     "evaluated": 144521355
+    }
+   },
+   "read_share": {
+    "EHAUSM-2020": 0.0136,
+    "IncHAUSP-BT": 0.0004
+   },
+   "recorded_per_tree_max": 1.266523892271249,
+   "referred_per_tree_max": 3.4874742816750888,
+   "remine_share": 0.9664,
+   "schedule": "D56",
+   "series_ms": {
+    "EHAUSM-2020": [
+     812.0675,
+     9745.5628,
+     22983.4196,
+     40689.7754,
+     1839.4044,
+     546.3111,
+     79.617,
+     74.8509,
+     98977.1568,
+     15693.7398,
+     2244.4163,
+     372.3755,
+     376.4767,
+     160.251,
+     156.6414,
+     129.4871,
+     146.5545,
+     147.0901,
+     155.9475,
+     161.3879,
+     159.4693,
+     175.0533,
+     170.9718,
+     186.2802,
+     183.2718,
+     203.0564,
+     209.5717,
+     207.1491,
+     226.776,
+     241.152,
+     263.0231,
+     274.1973,
+     282.4256,
+     287.5292,
+     304.5172,
+     318.0197,
+     325.5833,
+     333.0858,
+     352.3492,
+     369.0214,
+     383.2049,
+     386.622,
+     393.9209,
+     417.8974,
+     428.0885,
+     430.337,
+     449.6999,
+     461.8154,
+     492.6444,
+     499.7782,
+     508.7493,
+     536.4227,
+     562.2819,
+     577.2052,
+     597.2708,
+     610.7719,
+     635.4856
+    ],
+    "IncHAUSP-BT": [
+     1134.7342,
+     9765.1171,
+     23090.1451,
+     40848.0407,
+     2071.5222,
+     737.7063,
+     82.2044,
+     141.051,
+     98831.1174,
+     15920.2504,
+     157.0879,
+     239.2665,
+     83.8289,
+     79.9815,
+     61.1999,
+     53.9821,
+     60.377,
+     58.9952,
+     68.7197,
+     63.5712,
+     72.2832,
+     64.5093,
+     70.3046,
+     80.1974,
+     75.5733,
+     83.4355,
+     79.8803,
+     90.1637,
+     98.6368,
+     102.748,
+     128.9716,
+     124.831,
+     115.0157,
+     119.7336,
+     143.822,
+     126.0548,
+     175.455,
+     157.2013,
+     182.1247,
+     173.8589,
+     183.8493,
+     4.7019,
+     143.5228,
+     235.0342,
+     187.7919,
+     165.317,
+     177.4012,
+     171.7297,
+     196.8802,
+     182.2132,
+     199.5798,
+     207.4384,
+     221.634,
+     263.3353,
+     242.6735,
+     217.7381,
+     256.5801
+    ],
+    "IncHAUSP-BT[forward]": [
+     1138.6175,
+     9754.8868,
+     23067.2922,
+     40742.0777,
+     2031.6619,
+     719.646,
+     119.4935,
+     324.7256,
+     98758.4289,
+     15871.6636,
+     2537.5181,
+     696.7321,
+     723.4139,
+     131.766,
+     167.9746,
+     148.9292,
+     90.6497,
+     94.8647,
+     97.797,
+     98.8095,
+     102.7287,
+     104.1475,
+     107.8514,
+     131.4574,
+     134.3374,
+     140.1134,
+     142.2141,
+     149.0818,
+     172.2054,
+     178.091,
+     224.0139,
+     235.7702,
+     231.4992,
+     242.0542,
+     249.5898,
+     251.4699,
+     286.9812,
+     285.8666,
+     318.217,
+     345.1713,
+     356.5016,
+     5.7686,
+     330.1445,
+     486.585,
+     361.5752,
+     325.1298,
+     339.1613,
+     356.9904,
+     389.4802,
+     371.2443,
+     356.4016,
+     426.3467,
+     452.6478,
+     475.9472,
+     482.6477,
+     475.9582,
+     507.5228
+    ]
+   },
+   "tree_per_occurrence_max": 3.9539401890516883,
+   "update_ms": {
+    "EHAUSM-2020": 207916.657,
+    "IncHAUSP-BT": 198015.889,
+    "IncHAUSP-BT[forward]": 206487.071
+   },
+   "vs_ehausm": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8685,
+     0.9591
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.949,
+     0.9549,
+     0.8685,
+     0.9484,
+     0.9591
+    ],
+    "per_rep_sd": 0.038,
+    "ratio_of_medians": 0.9524,
+    "repetitions": 5,
+    "repetitions_above_1": 0
+   },
+   "vs_ehausm_search_only": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8944,
+     0.9878
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9776,
+     0.9835,
+     0.8944,
+     0.9765,
+     0.9878
+    ],
+    "ratio_of_medians": 0.9807,
+    "repetitions": 5
+   },
+   "vs_ehausm_with_load": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8705,
+     0.9608
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9509,
+     0.9566,
+     0.8705,
+     0.95,
+     0.9608
+    ],
+    "ratio_of_medians": 0.9543,
+    "repetitions": 5
+   },
+   "vs_ehausm_without_reading": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.88,
+     0.9719
+    ],
+    "outcome": "win",
+    "per_rep": [
+     0.9621,
+     0.9676,
+     0.88,
+     0.9612,
+     0.9719
+    ],
+    "ratio_of_medians": 0.9651,
+    "repetitions": 5
+   },
+   "vs_forward": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20261222,
+    "ci95": [
+     0.8867,
+     1.0428
+    ],
+    "outcome": "tie",
+    "per_rep": [
+     0.9549,
+     0.9616,
+     0.8867,
+     1.0428,
+     0.9619
+    ],
+    "per_rep_sd": 0.0553,
+    "ratio_of_medians": 0.959,
+    "repetitions": 5,
+    "repetitions_above_1": 1
+   },
+   "xi": "7.8125E-5"
+  },
   "REES46_MULTI-W8/0.000251639114367071": {
    "batches": 8,
    "batches_faster": 5,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "REES46_MULTI",
-   "forward_positions_changed_sum": 17413889,
-   "forward_positions_evaluated_sum": 12934241,
+   "forward_mined_again": [],
    "items_entered": [
     439,
     45,
@@ -5408,12 +6110,23 @@
    },
    "positions_changed_sum": 10122900,
    "positions_evaluated_sum": 12694095,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 10122900,
+     "evaluated": 12694095
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 17413889,
+     "evaluated": 12934241
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.3016,
     "IncHAUSP-BT": 0.047
    },
    "recorded_per_tree_max": 0.03843831756892735,
    "referred_per_tree_max": 0.2519431624969638,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -5556,9 +6269,9 @@
    "batches": 8,
    "batches_faster": 7,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "REES46_MULTI",
-   "forward_positions_changed_sum": 3803662,
-   "forward_positions_evaluated_sum": 2011104,
+   "forward_mined_again": [],
    "items_entered": [
     97,
     3,
@@ -5638,12 +6351,23 @@
    },
    "positions_changed_sum": 2113427,
    "positions_evaluated_sum": 1883828,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 2113427,
+     "evaluated": 1883828
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 3803662,
+     "evaluated": 2011104
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.3832,
     "IncHAUSP-BT": 0.079
    },
    "recorded_per_tree_max": 0.008050089445438283,
    "referred_per_tree_max": 0.02370304114490161,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -5786,9 +6510,12 @@
    "batches": 8,
    "batches_faster": 2,
    "batches_kept": 7,
+   "batches_kept_by_both": 7,
    "dataset": "REES46_MULTI",
-   "forward_positions_changed_sum": 119546743,
-   "forward_positions_evaluated_sum": 58848705,
+   "forward_mined_again": [
+    0,
+    1
+   ],
    "items_entered": [
     1223,
     240,
@@ -5871,12 +6598,23 @@
    },
    "positions_changed_sum": 65914410,
    "positions_evaluated_sum": 51721150,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 65914410,
+     "evaluated": 51721150
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 119546743,
+     "evaluated": 58848705
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.1742,
     "IncHAUSP-BT": 0.0211
    },
    "recorded_per_tree_max": 0.26707903045524783,
    "referred_per_tree_max": 1.0934542815028567,
+   "remine_share": 0.0715,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -6019,9 +6757,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 74203267,
-   "forward_positions_evaluated_sum": 21837359,
+   "forward_mined_again": [],
    "items_entered": [
     1226,
     2,
@@ -6149,12 +6887,23 @@
    },
    "positions_changed_sum": 37705316,
    "positions_evaluated_sum": 14330217,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 37705316,
+     "evaluated": 14330217
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 74203267,
+     "evaluated": 21837359
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2085,
     "IncHAUSP-BT": 0.0167
    },
    "recorded_per_tree_max": 0.05574581457838205,
    "referred_per_tree_max": 0.23155274620901975,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -6441,9 +7190,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 40163368,
-   "forward_positions_evaluated_sum": 9345067,
+   "forward_mined_again": [],
    "items_entered": [
     810,
     2,
@@ -6571,12 +7320,23 @@
    },
    "positions_changed_sum": 18572683,
    "positions_evaluated_sum": 8092324,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 18572683,
+     "evaluated": 8092324
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 40163368,
+     "evaluated": 9345067
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2736,
     "IncHAUSP-BT": 0.0266
    },
    "recorded_per_tree_max": 0.00760741495645058,
    "referred_per_tree_max": 0.033460502437934025,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -6863,9 +7623,9 @@
    "batches": 56,
    "batches_faster": 56,
    "batches_kept": 56,
+   "batches_kept_by_both": 56,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 33392929,
-   "forward_positions_evaluated_sum": 8652777,
+   "forward_mined_again": [],
    "items_entered": [
     727,
     3,
@@ -6993,12 +7753,23 @@
    },
    "positions_changed_sum": 15400314,
    "positions_evaluated_sum": 6424487,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 15400314,
+     "evaluated": 6424487
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 33392929,
+     "evaluated": 8652777
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2891,
     "IncHAUSP-BT": 0.03
    },
    "recorded_per_tree_max": 0.009834577365341941,
    "referred_per_tree_max": 0.04325196691547307,
+   "remine_share": 0.0,
    "schedule": "D56",
    "series_ms": {
     "EHAUSM-2020": [
@@ -7285,9 +8056,9 @@
    "batches": 8,
    "batches_faster": 7,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 29033924,
-   "forward_positions_evaluated_sum": 11293793,
+   "forward_mined_again": [],
    "items_entered": [
     1226,
     84,
@@ -7367,12 +8138,23 @@
    },
    "positions_changed_sum": 19872598,
    "positions_evaluated_sum": 8477450,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 19872598,
+     "evaluated": 8477450
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 29033924,
+     "evaluated": 11293793
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2055,
     "IncHAUSP-BT": 0.0157
    },
    "recorded_per_tree_max": 0.054059237632150474,
    "referred_per_tree_max": 0.22454059513592423,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -7515,9 +8297,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 16342515,
-   "forward_positions_evaluated_sum": 6026901,
+   "forward_mined_again": [],
    "items_entered": [
     810,
     58,
@@ -7597,12 +8379,23 @@
    },
    "positions_changed_sum": 10663915,
    "positions_evaluated_sum": 5402145,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 10663915,
+     "evaluated": 5402145
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 16342515,
+     "evaluated": 6026901
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.2591,
     "IncHAUSP-BT": 0.0226
    },
    "recorded_per_tree_max": 0.007586634224485787,
    "referred_per_tree_max": 0.033777146397860024,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -7745,9 +8538,9 @@
    "batches": 8,
    "batches_faster": 8,
    "batches_kept": 8,
+   "batches_kept_by_both": 8,
    "dataset": "TAFENG",
-   "forward_positions_changed_sum": 13645968,
-   "forward_positions_evaluated_sum": 5366747,
+   "forward_mined_again": [],
    "items_entered": [
     727,
     50,
@@ -7827,12 +8620,23 @@
    },
    "positions_changed_sum": 8738734,
    "positions_evaluated_sum": 4943953,
+   "read_by_both": {
+    "IncHAUSP-BT": {
+     "changed": 8738734,
+     "evaluated": 4943953
+    },
+    "IncHAUSP-BT[forward]": {
+     "changed": 13645968,
+     "evaluated": 5366747
+    }
+   },
    "read_share": {
     "EHAUSM-2020": 0.27,
     "IncHAUSP-BT": 0.0246
    },
    "recorded_per_tree_max": 0.0009841120575596208,
    "referred_per_tree_max": 0.004548803677868813,
+   "remine_share": 0.0,
    "schedule": "W8",
    "series_ms": {
     "EHAUSM-2020": [
@@ -8870,17 +9674,19 @@
   }
  },
  "exactness": {
+  "batches_by_hash": 57,
   "batches_compared": {
    "IncHAUSP-BT": [
-    735,
+    792,
     0
    ],
    "IncHAUSP-BT[forward]": [
-    735,
+    792,
     0
    ]
   },
-  "cells": 23,
+  "cells": 24,
+  "cells_by_hash": 1,
   "ehausm_databases": 2000,
   "ehausm_results": 20000,
   "faults": [
@@ -8906,6 +9712,7 @@
    "REES46_COSMETICS-W8 2.2097086912079613E-4": 3,
    "REES46_MULTI-D56 0.0014865088937534012": 4,
    "REES46_MULTI-D56 2.51639114367071E-4": 11,
+   "REES46_MULTI-D56 7.8125E-5": 25,
    "REES46_MULTI-W8 0.0014865088937534012": 4,
    "REES46_MULTI-W8 2.51639114367071E-4": 11,
    "REES46_MULTI-W8 7.8125E-5": 25,
@@ -8937,69 +9744,211 @@
  },
  "live_heap_mb": {
   "HM-W8/0.0002627801297667858": {
-   "EHAUSM-2020": 2649.3,
-   "IncHAUSP-BT": 3238.9,
-   "IncHAUSP-BT[forward]": 3208.5
+   "EHAUSM-2020": {
+    "build": 2733.7,
+    "peak": 2733.7,
+    "work": 723.8
+   },
+   "IncHAUSP-BT": {
+    "build": 3196.0,
+    "peak": 3196.0,
+    "work": 1368.1
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 3197.2,
+    "peak": 3197.2,
+    "work": 1370.8
+   }
   },
   "HM-W8/2.6450303651111185e-05": {
-   "EHAUSM-2020": 3380.2,
-   "IncHAUSP-BT": 9287.0,
-   "IncHAUSP-BT[forward]": 9227.9
+   "EHAUSM-2020": {
+    "build": 3365.1,
+    "peak": 3365.1,
+    "work": 1372.1
+   },
+   "IncHAUSP-BT": {
+    "build": 8347.7,
+    "peak": 8386.2,
+    "work": 8386.2
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 8185.3,
+    "peak": 8248.7,
+    "work": 8248.7
+   }
   },
   "HM-W8/9.702014156824094e-05": {
-   "EHAUSM-2020": 2903.5,
-   "IncHAUSP-BT": 4092.5,
-   "IncHAUSP-BT[forward]": 4120.4
+   "EHAUSM-2020": {
+    "build": 2956.6,
+    "peak": 2956.6,
+    "work": 951.1
+   },
+   "IncHAUSP-BT": {
+    "build": 3450.8,
+    "peak": 3450.8,
+    "work": 2430.7
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 3450.4,
+    "peak": 3450.4,
+    "work": 2397.5
+   }
   },
   "REES46_COSMETICS-W8/0.00011048543456039807": {
-   "EHAUSM-2020": 152.5,
-   "IncHAUSP-BT": 281.4,
-   "IncHAUSP-BT[forward]": 292.1
+   "EHAUSM-2020": {
+    "build": 144.2,
+    "peak": 144.2,
+    "work": 75.6
+   },
+   "IncHAUSP-BT": {
+    "build": 271.3,
+    "peak": 279.8,
+    "work": 279.8
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 282.3,
+    "peak": 292.3,
+    "work": 292.3
+   }
   },
   "REES46_COSMETICS-W8/0.00015625": {
-   "EHAUSM-2020": 134.6,
-   "IncHAUSP-BT": 223.9,
-   "IncHAUSP-BT[forward]": 236.5
+   "EHAUSM-2020": {
+    "build": 133.2,
+    "peak": 133.2,
+    "work": 63.3
+   },
+   "IncHAUSP-BT": {
+    "build": 219.6,
+    "peak": 224.0,
+    "work": 224.0
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 230.5,
+    "peak": 235.4,
+    "work": 235.4
+   }
   },
   "REES46_COSMETICS-W8/0.00022097086912079613": {
-   "EHAUSM-2020": 126.9,
-   "IncHAUSP-BT": 179.8,
-   "IncHAUSP-BT[forward]": 190.0
+   "EHAUSM-2020": {
+    "build": 125.9,
+    "peak": 125.9,
+    "work": 55.2
+   },
+   "IncHAUSP-BT": {
+    "build": 175.9,
+    "peak": 177.7,
+    "work": 177.7
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 186.3,
+    "peak": 189.3,
+    "work": 189.3
+   }
   },
   "REES46_MULTI-W8/0.000251639114367071": {
-   "EHAUSM-2020": 313.4,
-   "IncHAUSP-BT": 338.0,
-   "IncHAUSP-BT[forward]": 339.5
+   "EHAUSM-2020": {
+    "build": 333.1,
+    "peak": 333.1,
+    "work": 66.5
+   },
+   "IncHAUSP-BT": {
+    "build": 370.2,
+    "peak": 370.2,
+    "work": 330.0
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 369.4,
+    "peak": 369.4,
+    "work": 331.2
+   }
   },
   "REES46_MULTI-W8/0.0014865088937534012": {
-   "EHAUSM-2020": 312.7,
-   "IncHAUSP-BT": 326.9,
-   "IncHAUSP-BT[forward]": 328.4
+   "EHAUSM-2020": {
+    "build": 326.1,
+    "peak": 326.1,
+    "work": 58.4
+   },
+   "IncHAUSP-BT": {
+    "build": 355.6,
+    "peak": 355.6,
+    "work": 314.5
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 359.2,
+    "peak": 359.2,
+    "work": 315.4
+   }
   },
   "REES46_MULTI-W8/7.8125e-05": {
-   "EHAUSM-2020": 311.6,
-   "IncHAUSP-BT": 360.1,
-   "IncHAUSP-BT[forward]": 369.9
+   "EHAUSM-2020": {
+    "build": 344.1,
+    "peak": 344.1,
+    "work": 79.1
+   },
+   "IncHAUSP-BT": {
+    "build": 395.6,
+    "peak": 395.6,
+    "work": 357.2
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 398.6,
+    "peak": 398.6,
+    "work": 360.7
+   }
   },
   "TAFENG-W8/0.001006556457468284": {
-   "EHAUSM-2020": 74.0,
-   "IncHAUSP-BT": 77.7,
-   "IncHAUSP-BT[forward]": 186.7
+   "EHAUSM-2020": {
+    "build": 68.3,
+    "peak": 68.3,
+    "work": 27.1
+   },
+   "IncHAUSP-BT": {
+    "build": 81.0,
+    "peak": 81.0,
+    "work": 78.0
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 188.1,
+    "peak": 188.1,
+    "work": 186.0
+   }
   },
   "TAFENG-W8/0.001363134665831572": {
-   "EHAUSM-2020": 67.7,
-   "IncHAUSP-BT": 58.4,
-   "IncHAUSP-BT[forward]": 68.0
+   "EHAUSM-2020": {
+    "build": 66.6,
+    "peak": 66.6,
+    "work": 24.8
+   },
+   "IncHAUSP-BT": {
+    "build": 60.7,
+    "peak": 60.7,
+    "work": 58.3
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 70.3,
+    "peak": 70.3,
+    "work": 67.9
+   }
   },
   "TAFENG-W8/0.0014865088937534012": {
-   "EHAUSM-2020": 66.5,
-   "IncHAUSP-BT": 55.5,
-   "IncHAUSP-BT[forward]": 59.4
+   "EHAUSM-2020": {
+    "build": 66.0,
+    "peak": 66.0,
+    "work": 23.7
+   },
+   "IncHAUSP-BT": {
+    "build": 58.9,
+    "peak": 58.9,
+    "work": 55.2
+   },
+   "IncHAUSP-BT[forward]": {
+    "build": 62.0,
+    "peak": 62.0,
+    "work": 59.4
+   }
   }
  },
- "live_heap_overlap": [
-  "REES46_MULTI-W8/0.0014865088937534012"
- ],
+ "live_heap_overlap": [],
  "live_heap_repetitions": 3,
  "protocol": {
   "commands": 471,
@@ -9032,9 +9981,9 @@
  },
  "rank_correlations": {
   "D56": {
-   "cells": 11,
-   "nodes": 0.9818,
-   "passes": 0.3909
+   "cells": 12,
+   "nodes": 0.986,
+   "passes": 0.5315
   },
   "W8": {
    "cells": 12,
@@ -9856,6 +10805,90 @@
    "patterns_first": 95,
    "patterns_last": 102,
    "top_occurrence_batch": 43,
+   "top_occurrence_customer": 230571,
+   "top_occurrence_item": 31,
+   "top_occurrence_utility": 5473639,
+   "total_utility": 50515239277
+  },
+  "REES46_MULTI-D56/7.8125e-05": {
+   "absent_from_first": 4291,
+   "base_one_customer": 7062185,
+   "base_top_customer": 800,
+   "base_top_customer_patterns": 7056232,
+   "entering_median": 0.033238365585373644,
+   "final_one_customer": 0,
+   "final_one_customer_absent_from_base": 0,
+   "final_one_customer_with_top_item": 0,
+   "final_top_customer": "none",
+   "final_top_customer_patterns": 0,
+   "largest": {
+    "batch": 1,
+    "patterns": 73301074,
+    "top_customer": "800",
+    "top_customer_patterns": 73293026
+   },
+   "leaving_median": 0.02239488778204056,
+   "patterns": [
+    7064615,
+    73301074,
+    2600963,
+    105230,
+    10312,
+    5588,
+    9546,
+    33510,
+    1959764,
+    280386,
+    70305,
+    18719,
+    10703,
+    6127,
+    4729,
+    4518,
+    4311,
+    4208,
+    4081,
+    4077,
+    4112,
+    4112,
+    4148,
+    4220,
+    4275,
+    4357,
+    4408,
+    4531,
+    4654,
+    4663,
+    4728,
+    4801,
+    4894,
+    4973,
+    5041,
+    5066,
+    5145,
+    5243,
+    5328,
+    5396,
+    5502,
+    5502,
+    5286,
+    5018,
+    5108,
+    5176,
+    5281,
+    5366,
+    5448,
+    5523,
+    5597,
+    5674,
+    5746,
+    5824,
+    5932,
+    6013,
+    6114
+   ],
+   "patterns_first": 7064615,
+   "patterns_last": 6114,
    "top_occurrence_customer": 230571,
    "top_occurrence_item": 31,
    "top_occurrence_utility": 5473639,
@@ -11279,6 +12312,77 @@
      "ratio_of_medians": 0.137,
      "repetitions": 5,
      "repetitions_above_1": 0
+    }
+   },
+   "REES46_MULTI-D56/7.8125e-05": {
+    "nodes": {
+     "EHAUSM-2020": 2852588967,
+     "U-HPAUSM-2025": 124377035
+    },
+    "uhpausm_vs_ehausm": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.1055,
+      0.1088
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.1088,
+      0.1065,
+      0.1055,
+      0.1062,
+      0.1071
+     ],
+     "per_rep_sd": 0.0012,
+     "ratio_of_medians": 0.107,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "update_ms": {
+     "EHAUSM-2020": 207916.657,
+     "IncHAUSP-BT": 198015.889,
+     "U-HPAUSM-2025": 22236.969
+    },
+    "vs_ehausm": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      0.8685,
+      0.9591
+     ],
+     "outcome": "win",
+     "per_rep": [
+      0.949,
+      0.9549,
+      0.8685,
+      0.9484,
+      0.9591
+     ],
+     "per_rep_sd": 0.038,
+     "ratio_of_medians": 0.9524,
+     "repetitions": 5,
+     "repetitions_above_1": 0
+    },
+    "vs_uhpausm": {
+     "bootstrap_resamples": 1000,
+     "bootstrap_seed": 20261222,
+     "ci95": [
+      8.2341,
+      8.9681
+     ],
+     "outcome": "loss",
+     "per_rep": [
+      8.7213,
+      8.9681,
+      8.2341,
+      8.9269,
+      8.9566
+     ],
+     "per_rep_sd": 0.3114,
+     "ratio_of_medians": 8.9048,
+     "repetitions": 5,
+     "repetitions_above_1": 5
     }
    },
    "REES46_MULTI-W8/0.000251639114367071": {

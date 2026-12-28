@@ -1,0 +1,220 @@
+{
+ "problems": [],
+ "values_compared": 810,
+ "fewest_samples": 50,
+ "live_heap_mb": {
+  "TAFENG-W8/0.001006556457468284": {
+   "IncHAUSP-BT": {
+    "runs": 1,
+    "peak": {
+     "median": 79.0,
+     "min": 79.0,
+     "max": 79.0
+    },
+    "build": {
+     "median": 79.0,
+     "min": 79.0,
+     "max": 79.0
+    },
+    "work": {
+     "median": 77.6,
+     "min": 77.6,
+     "max": 77.6
+    },
+    "read": {
+     "median": 69.4,
+     "min": 69.4,
+     "max": 69.4
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 1,
+    "peak": {
+     "median": 186.2,
+     "min": 186.2,
+     "max": 186.2
+    },
+    "build": {
+     "median": 185.3,
+     "min": 185.3,
+     "max": 185.3
+    },
+    "work": {
+     "median": 186.2,
+     "min": 186.2,
+     "max": 186.2
+    },
+    "read": {
+     "median": 174.9,
+     "min": 174.9,
+     "max": 174.9
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 1,
+    "peak": {
+     "median": 68.3,
+     "min": 68.3,
+     "max": 68.3
+    },
+    "build": {
+     "median": 68.3,
+     "min": 68.3,
+     "max": 68.3
+    },
+    "work": {
+     "median": 28.2,
+     "min": 28.2,
+     "max": 28.2
+    },
+    "read": {
+     "median": 42.8,
+     "min": 42.8,
+     "max": 42.8
+    }
+   }
+  },
+  "TAFENG-W8/0.001363134665831572": {
+   "IncHAUSP-BT": {
+    "runs": 1,
+    "peak": {
+     "median": 60.7,
+     "min": 60.7,
+     "max": 60.7
+    },
+    "build": {
+     "median": 60.7,
+     "min": 60.7,
+     "max": 60.7
+    },
+    "work": {
+     "median": 58.2,
+     "min": 58.2,
+     "max": 58.2
+    },
+    "read": {
+     "median": 51.6,
+     "min": 51.6,
+     "max": 51.6
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 1,
+    "peak": {
+     "median": 70.0,
+     "min": 70.0,
+     "max": 70.0
+    },
+    "build": {
+     "median": 70.0,
+     "min": 70.0,
+     "max": 70.0
+    },
+    "work": {
+     "median": 68.0,
+     "min": 68.0,
+     "max": 68.0
+    },
+    "read": {
+     "median": 60.0,
+     "min": 60.0,
+     "max": 60.0
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 1,
+    "peak": {
+     "median": 66.1,
+     "min": 66.1,
+     "max": 66.1
+    },
+    "build": {
+     "median": 66.1,
+     "min": 66.1,
+     "max": 66.1
+    },
+    "work": {
+     "median": 24.6,
+     "min": 24.6,
+     "max": 24.6
+    },
+    "read": {
+     "median": 42.5,
+     "min": 42.5,
+     "max": 42.5
+    }
+   }
+  },
+  "TAFENG-W8/0.0014865088937534012": {
+   "IncHAUSP-BT": {
+    "runs": 1,
+    "peak": {
+     "median": 58.4,
+     "min": 58.4,
+     "max": 58.4
+    },
+    "build": {
+     "median": 58.4,
+     "min": 58.4,
+     "max": 58.4
+    },
+    "work": {
+     "median": 54.9,
+     "min": 54.9,
+     "max": 54.9
+    },
+    "read": {
+     "median": 49.7,
+     "min": 49.7,
+     "max": 49.7
+    }
+   },
+   "IncHAUSP-BT[forward]": {
+    "runs": 1,
+    "peak": {
+     "median": 61.9,
+     "min": 61.9,
+     "max": 61.9
+    },
+    "build": {
+     "median": 61.9,
+     "min": 61.9,
+     "max": 61.9
+    },
+    "work": {
+     "median": 59.9,
+     "min": 59.9,
+     "max": 59.9
+    },
+    "read": {
+     "median": 51.8,
+     "min": 51.8,
+     "max": 51.8
+    }
+   },
+   "EHAUSM-2020": {
+    "runs": 1,
+    "peak": {
+     "median": 65.9,
+     "min": 65.9,
+     "max": 65.9
+    },
+    "build": {
+     "median": 65.9,
+     "min": 65.9,
+     "max": 65.9
+    },
+    "work": {
+     "median": 23.5,
+     "min": 23.5,
+     "max": 23.5
+    },
+    "read": {
+     "median": 42.8,
+     "min": 42.8,
+     "max": 42.8
+    }
+   }
+  }
+ }
+}

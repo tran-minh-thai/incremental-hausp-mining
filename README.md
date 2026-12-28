@@ -65,21 +65,21 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 |---|---|---|
 | Update time, load, forward tree | `results-gen2/batch-update/exp17/` | `analyze_batch_update.py` |
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
-| Live heap | `results-gen2/live-mem/`; measured again by the plan `added-cells` | `analyze_live_heap.py` |
-| One more daily cell and size limits | plan `added-cells` | `analyze_added_cells.py`, `count_streamed_result.py` |
+| Live heap | `results-gen2/added-cells/live-mem/` | `analyze_live_heap.py` |
+| One more daily cell, and the size limit on H&M | `results-gen2/added-cells/` | `analyze_added_cells.py`, `count_streamed_result.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Change of the result, patterns of one customer | `results-invariant/result-change/` | `count_result_change.py` |
 | Correctness of the output | `results-probe/inchausp-bt-results/`, `results-invariant/inchausp-bt-check/`, `results-invariant/ehausm-check/`, `results-invariant/uhpausm-check/` | `run_batch_update_results.py`, `run_uhpausm_results.py`, `check_inchausp_bt.py`, `check_uhpausm.py` |
 | Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
 
-`results-gen2/batch-update/live-mem/` holds a first set of live-heap runs that no number uses; the file `SUPERSEDED.md`
-there says why.
+`results-gen2/batch-update/live-mem/` and `results-gen2/live-mem/` hold earlier live-heap runs that no number uses; the file
+`SUPERSEDED.md` in each says why.
 
 ### Repeating the measurements
 
-The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/live-heap.json` (108 commands) and
-`scripts/plans/static-miners.json` (345 commands), run by
+The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/static-miners.json` (345 commands),
+`scripts/plans/added-cells.json` (164 commands) and `scripts/plans/threads.json` (50 commands), run by
 `scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
 inputs have to be built first:
 

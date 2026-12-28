@@ -119,6 +119,10 @@ def main() -> int:
                      "vs": {m: ratio(at(BT), at(m), dc) for m in (EHAUSM, UHPAUSM, FORWARD)},
                      "mined_again": sorted(b for t in list(runs.get(("", dc, BT, "10.0"), {}).values())[:1] for b, r in t.items() if r["mined_again"] == "1")},
            "limit": {}, "control": {}}
+    if len([m for m in known if at(m)]) == len(known):
+        cell = {k[1:]: v for k, v in runs.items() if not k[0]}
+        nodes = {m: sum(int(r["nodes"]) for b, r in next(iter(cell[(dc, m, "0")].values())).items() if b) for m in (EHAUSM, UHPAUSM)}
+        out["daily"].update(summary=abu.summary(cell, dc), uhpausm_vs_ehausm=ratio(at(UHPAUSM), at(EHAUSM), dc), nodes=nodes)
     eh = tot.get(("cap", lc, EHAUSM, "0"), {})
     for k in abu.CAPS:
         x = tot.get(("cap", lc, BT, k), {})
