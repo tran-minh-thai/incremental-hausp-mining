@@ -13027,6 +13027,178 @@
   },
   "outcome_differs_from_main_campaign": {}
  },
+ "threads": {
+  "HM-D56/2.6450303651111185e-05": {
+   "1": {
+    "load": null,
+    "load_ms": 24582.305,
+    "repetitions": 5,
+    "update": null,
+    "update_ms": 50467.827
+   },
+   "16": {
+    "load": {
+     "ci95": [
+      3.165,
+      3.229
+     ],
+     "speedup": 3.172
+    },
+    "load_ms": 7748.519,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      6.252,
+      6.526
+     ],
+     "speedup": 6.323
+    },
+    "update_ms": 7981.408
+   },
+   "2": {
+    "load": {
+     "ci95": [
+      1.563,
+      1.597
+     ],
+     "speedup": 1.571
+    },
+    "load_ms": 15652.506,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      1.787,
+      1.868
+     ],
+     "speedup": 1.831
+    },
+    "update_ms": 27557.695
+   },
+   "4": {
+    "load": {
+     "ci95": [
+      2.201,
+      2.25
+     ],
+     "speedup": 2.205
+    },
+    "load_ms": 11147.02,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      3.103,
+      3.22
+     ],
+     "speedup": 3.176
+    },
+    "update_ms": 15888.536
+   },
+   "8": {
+    "load": {
+     "ci95": [
+      2.785,
+      2.887
+     ],
+     "speedup": 2.805
+    },
+    "load_ms": 8762.03,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      4.641,
+      4.989
+     ],
+     "speedup": 4.884
+    },
+    "update_ms": 10333.277
+   }
+  },
+  "HM-W8/2.6450303651111185e-05": {
+   "1": {
+    "load": null,
+    "load_ms": 24654.602,
+    "repetitions": 5,
+    "update": null,
+    "update_ms": 46958.853
+   },
+   "16": {
+    "load": {
+     "ci95": [
+      3.141,
+      3.228
+     ],
+     "speedup": 3.174
+    },
+    "load_ms": 7767.005,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      6.651,
+      7.1
+     ],
+     "speedup": 6.783
+    },
+    "update_ms": 6922.811
+   },
+   "2": {
+    "load": {
+     "ci95": [
+      1.523,
+      1.58
+     ],
+     "speedup": 1.568
+    },
+    "load_ms": 15726.991,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      1.805,
+      1.873
+     ],
+     "speedup": 1.858
+    },
+    "update_ms": 25277.519
+   },
+   "4": {
+    "load": {
+     "ci95": [
+      2.203,
+      2.274
+     ],
+     "speedup": 2.251
+    },
+    "load_ms": 10954.453,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      3.193,
+      3.296
+     ],
+     "speedup": 3.265
+    },
+    "update_ms": 14381.339
+   },
+   "8": {
+    "load": {
+     "ci95": [
+      2.77,
+      2.886
+     ],
+     "speedup": 2.812
+    },
+    "load_ms": 8769.035,
+    "repetitions": 5,
+    "update": {
+     "ci95": [
+      4.939,
+      5.135
+     ],
+     "speedup": 4.977
+    },
+    "update_ms": 9434.923
+   }
+  }
+ },
  "thresholds": {
   "cosmetics_accepted": [
    {

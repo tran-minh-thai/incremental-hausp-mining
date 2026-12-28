@@ -13,6 +13,7 @@ Sources, all inside the repository:
   results-invariant/ehausm-check/               EHAUSM against an exhaustive enumeration on random databases
   results-gen2/added-cells/                     the daily cell measured later, the size limit on H&M, and the live heap by phase, the input list
                                                 emptied once the structures are built (analysis/analyze_added_cells.py, analyze_live_heap.py)
+  results-gen2/threads/                         IncHAUSP-BT over 1 to 16 threads (analysis/analyze_threads.py)
   results-invariant/streamed-result/            the results of that daily cell, compared by hash over its arms (analysis/count_streamed_result.py)
   results-gen2/static-miners/                   two static miners in one campaign (analysis/analyze_static_miners.py); null until it is measured
   results-invariant/pair-count-simulation/      how often the outcome rule separates two identical arms, by paired runs
@@ -241,6 +242,15 @@ def static_miners():
                               "outcome_differs_from_main_campaign": d["outcome_differs_from_main_campaign"]}}
 
 
+def threads():
+    """IncHAUSP-BT over several threads against itself on one thread, in its own campaign."""
+    d = json.loads((ROOT / "results-gen2" / "threads" / "analysis.json").read_text(encoding="utf-8"))
+    if d["problems"] or len(d["cells"]) != 2:
+        fail("the analysis of the runs over several threads reports a problem")
+    return {k: {n: {x: v.get(x) for x in ("update_ms", "load_ms", "update", "load", "repetitions")} for n, v in c["threads"].items()}
+            for k, c in d["cells"].items()}
+
+
 def thresholds():
     """The registered choice: neighbours of the target of 10^4 on Ta-Feng, and what limited the grid of REES46 cosmetics."""
     out = v2.thresholds()
@@ -277,7 +287,7 @@ def protocol(prov):
 
 
 def main():
-    for f in ("analyze_batch_update.py", "analyze_added_cells.py", "analyze_live_heap.py"):
+    for f in ("analyze_batch_update.py", "analyze_added_cells.py", "analyze_live_heap.py", "analyze_threads.py"):
         subprocess.run([sys.executable, "-B", str(ROOT / "analysis" / f)], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
     if work.compare():
         fail("the counts of update work do not match the timed runs")
@@ -295,7 +305,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     limit = {c: {k: v for k, v in x.items() if v is not None and k != "vs_ehausm"} for c, x in more["limit"].items()}
     data = {"cells": cells({**analysis["cells"], DAILY: more["daily"]["summary"]}, timed()), "rank_correlations": None,
-            "cap": {**analysis["cap"], f"{added.LIMIT[0]}/{float(added.LIMIT[1])}": limit}, **live_heap(), **static_miners(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
+            "cap": {**analysis["cap"], f"{added.LIMIT[0]}/{float(added.LIMIT[1])}": limit}, **live_heap(), **static_miners(), "threads": threads(), "result_change": result_change(), "initial_days": initial_days(), "datasets": datasets(),
             "exactness": {**exactness(), **ehausm_enumeration()}, "false_difference": false_difference(), "protocol": protocol([str(x) for x in next(iter(prov))]), "thresholds": thresholds()}
     data["rank_correlations"] = rank_correlations.coefficients(data["cells"])
     (OUT / "numbers.json").write_bytes((json.dumps(data, indent=1, sort_keys=True) + "\n").encode("utf-8"))
