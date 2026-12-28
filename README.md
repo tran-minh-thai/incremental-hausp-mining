@@ -15,7 +15,7 @@ extended sequence whose new part does not hold the last item of the pattern.
 |---|---|
 | `IncHAUSP_BT` | The algorithm; its class comment describes the tree, the bounds and the size limit |
 | `EhausmTruong2020` | Re-mining by EHAUSM, written from Truong et al., 2020 |
-| `UhpausmDuong2025` | Re-mining by U-HPAUSM without probabilities, written from Duong et al., 2025 |
+| `UhpausmDuong2025` | Re-mining by U-HPAUSM without probabilities, written from Duong et al., 2025; also the step of `IncHAUSP_BT` beyond its size limit |
 | `Experiment17Runner` | One arm, one cell, one repetition; its class comment says what the clock covers |
 | `IncHAUSP_BTCheck` | The tree against the definitions on random databases, with injected faults |
 | `EhausmCheck` | EHAUSM against exhaustive enumeration |
@@ -67,7 +67,8 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Size limit | `results-gen2/batch-update/cap/` | `analyze_batch_update.py` |
 | Live heap | `results-gen2/added-cells/live-mem/` | `analyze_live_heap.py` |
 | One more daily cell, and the size limit on H&M | `results-gen2/added-cells/` | `analyze_added_cells.py`, `count_streamed_result.py` |
-| Several threads | `results-gen2/threads/`, plan `threads-lowest`; whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
+| Every run in which a batch is mined again: REES46 multi-category at its lowest threshold, and the size limit on the cells where a value of it is passed | `results-gen2/remine/` | `analyze_remine.py` |
+| Several threads | `results-gen2/threads/` (H&M), `results-gen2/threads-lowest/` (the other datasets); whole tree: `results-invariant/threads-state/` | `analyze_threads.py`, `count_threads_state.py` |
 | U-HPAUSM as a second static miner | `results-gen2/static-miners/` | `analyze_static_miners.py` |
 | Nodes and positions computed | `results-invariant/update-work/` | `count_update_work.py` |
 | Purchase lines left out | `results-invariant/dropped-lines/` | `count_dropped_lines.py` |
@@ -76,13 +77,15 @@ inputs under `datasets/maint/` are not needed; without them the dataset table is
 | Datasets and thresholds | `datasets/maint/MANIFEST.sha256`, `results-probe/select-xi/`, `results-probe/first-batch-static/` | `export_paper_bt.py` |
 
 `results-gen2/batch-update/live-mem/` and `results-gen2/live-mem/` hold earlier live-heap runs that no number uses; the file
-`SUPERSEDED.md` in each says why.
+`SUPERSEDED.md` in each says why. IncHAUSP-BT first mined a batch again with EHAUSM; it now does so with U-HPAUSM.
+`results-gen2/remine/` replaces the runs that reached this step in `batch-update/`, `added-cells/` and `static-miners/`, whose
+rows are kept as measured; no other run reached it, which `analyze_remine.py` checks.
 
 ### Repeating the measurements
 
 The plans are `scripts/plans/batch-update.json` (471 commands), `scripts/plans/static-miners.json` (345 commands),
-`scripts/plans/added-cells.json` (164 commands), `scripts/plans/threads.json` (50 commands) and
-`scripts/plans/threads-lowest.json` (150 commands), `scripts/plans/remine.json` (112 commands), run by
+`scripts/plans/added-cells.json` (164 commands), `scripts/plans/threads.json` (50 commands),
+`scripts/plans/threads-lowest.json` (150 commands) and `scripts/plans/remine.json` (112 commands), run by
 `scripts/campaign.py` on the machine declared in `MEASUREMENT_MACHINE.txt`; see "Measurement campaign" below. The
 inputs have to be built first:
 
