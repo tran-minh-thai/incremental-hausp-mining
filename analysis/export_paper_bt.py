@@ -207,7 +207,7 @@ def exactness():
             "batches_compared": {m: [v[0] + len(ref), v[1]] for m, v in s["compared_and_different"].items()},
             "max_length": {**{k: v["max_length"] for k, v in s["detail"].items()}, " ".join(added.DAILY): longest},
             "random_databases": sum(int(m) for m in re.findall(r"^databases=(\d+) .*fault=none", text, re.M)), "random_compared": total,
-            "faults": sorted(faults), "file": files[-1].name}
+            "faults": sorted(faults)}
 
 
 def ehausm_enumeration():
